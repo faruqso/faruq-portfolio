@@ -1,7 +1,6 @@
 # Quillo: full project context
 
-> **Handoff brief.** Paste this whole file into any new chat or project (Claude, Claude Code, Cursor, Codex) as the starting context. It covers Quillo from day one (2026-11-15) to where it stands now (2026-12-08).
-> Keep it current: when something changes, update the "Where it stands" and "Timeline" sections.
+> **Moved.** The canonical, up-to-date copy now lives in the Quillo repo: `faruqso/quillo` → `docs/context.md` (local: `Codes/Quillo/docs/context.md`). This copy is a 2026-12-08 snapshot.
 
 ---
 
