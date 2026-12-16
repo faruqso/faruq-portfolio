@@ -9,7 +9,6 @@ import Published from '../app/screens/Published.astro';
 import { cms, statusLabel, cmsDetail, faqs, faqsMobile, plans, compare, uses, steps, clients } from '../../../data/quillo-landing';
 
 const p = '/images/case/quillo/photos';
-const sparkle = '<path d="M12 2.5c.4 3.9 2.6 6.1 6.5 6.5-3.9.4-6.1 2.6-6.5 6.5-.4-3.9-2.6-6.1-6.5-6.5 3.9-.4 6.1-2.6 6.5-6.5Z" fill="currentColor"/><path d="M19 14.5c.2 1.8 1.2 2.8 3 3-1.8.2-2.8 1.2-3 3-.2-1.8-1.2-2.8-3-3 1.8-.2 2.8-1.2 3-3Z" fill="currentColor"/>';
 const feather = '<path d="M20.2 3.8a5.5 5.5 0 0 0-7.8 0L5 11.2V19h7.8l7.4-7.4a5.5 5.5 0 0 0 0-7.8Z"/><path d="M16 8 3 21M17.5 15H9"/>';
 const pro = plans[1];
 ---
@@ -54,7 +53,6 @@ const pro = plans[1];
 	<!-- CMS picker -->
 	<section class="m-sec" data-sec="cms">
 		<div class="qs-head m-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Integrations</span>
 			<h2 class="qs-h">Which CMS runs<br /><em>your website?</em></h2>
 			<p class="qs-lead">Sanity is live in beta. Contentful and Strapi are next.</p>
 		</div>
@@ -96,7 +94,6 @@ const pro = plans[1];
 	<!-- Demo -->
 	<section class="m-sec m-demo" data-sec="demo">
 		<div class="qs-head m-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Product demo</span>
 			<h2 class="qs-h">See Quillo in<br /><em>60 seconds.</em></h2>
 		</div>
 		<div class="m-player" data-player data-in>
@@ -114,7 +111,6 @@ const pro = plans[1];
 	<!-- Features -->
 	<section class="m-sec" data-sec="features">
 		<div class="qs-head m-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Why Quillo</span>
 			<h2 class="qs-h">The little website jobs,<br />finally <em>phone-sized.</em></h2>
 			<p class="qs-lead">Typos, prices, photos and approvals, handled from your phone.</p>
 		</div>
@@ -184,7 +180,6 @@ const pro = plans[1];
 	<!-- How it works -->
 	<section class="m-sec" data-sec="how">
 		<div class="qs-head m-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />How Quillo works</span>
 			<h2 class="qs-h">Up and running<br />in <em>three steps.</em></h2>
 		</div>
 		<div class="m-how" data-in>
@@ -218,7 +213,6 @@ const pro = plans[1];
 	<!-- Use cases -->
 	<section class="m-sec" data-sec="uses">
 		<div class="qs-head m-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Who it’s for</span>
 			<h2 class="qs-h">Made for people<br /><em>not at a desk.</em></h2>
 		</div>
 		<ul class="m-uses" data-in data-swipe>
@@ -249,7 +243,6 @@ const pro = plans[1];
 		<div class="m-agency__card">
 			<span class="m-agency__glow" aria-hidden="true"></span>
 			<div class="m-agency__copy" data-in>
-				<span class="qs-eyebrow m-agency__eb"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />For agencies</span>
 				<h2 class="qs-h">White-label it for<br /><em>every client.</em></h2>
 				<p class="m-agency__lead">Every client site gets its own branded editing app.</p>
 				<ul class="m-agency__list">
@@ -285,7 +278,6 @@ const pro = plans[1];
 	<!-- Comparison -->
 	<section class="m-sec" data-sec="compare">
 		<div class="qs-head m-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Compare</span>
 			<h2 class="qs-h">Laptop, browser,<br /><em>or Quillo?</em></h2>
 		</div>
 		<div class="m-table" data-in>
@@ -308,7 +300,6 @@ const pro = plans[1];
 	<!-- Pricing -->
 	<section class="m-sec" data-sec="pricing">
 		<div class="qs-head m-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Pricing</span>
 			<h2 class="qs-h">Simple pricing.<br /><em>Free while you’re small.</em></h2>
 		</div>
 		<div class="m-ptabs" role="tablist" data-in>
@@ -339,7 +330,6 @@ const pro = plans[1];
 	<!-- FAQ -->
 	<section class="m-sec qs-faq" data-sec="faq">
 		<div class="qs-head m-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />FAQ</span>
 			<h2 class="qs-h">Questions,<br /><em>answered.</em></h2>
 		</div>
 		<div class="m-faq" data-in>
@@ -555,11 +545,7 @@ const pro = plans[1];
 		text-shadow: 0 6px 30px rgba(13, 51, 140, 0.25);
 	}
 	.m-hero__h em {
-		font-family: 'Instrument Serif', Georgia, serif;
-		font-style: italic;
-		font-weight: 400;
-		font-size: 52px;
-		letter-spacing: -0.5px;
+		font-style: normal;
 	}
 	.m-hero__sub {
 		font-size: 16px;
@@ -1309,10 +1295,6 @@ const pro = plans[1];
 	.m-agency__copy :global(.qs-h em) {
 		color: var(--lime);
 	}
-	.m-agency__eb {
-		background: rgba(255, 255, 255, 0.1);
-		color: var(--lime);
-	}
 	.m-agency__lead {
 		font-size: 16px;
 		line-height: 1.5;
@@ -1702,11 +1684,7 @@ const pro = plans[1];
 		text-align: center;
 	}
 	.m-cta__h em {
-		font-family: 'Instrument Serif', Georgia, serif;
-		font-style: italic;
-		font-weight: 400;
-		font-size: 48px;
-		letter-spacing: -0.5px;
+		font-style: normal;
 	}
 	.m-join {
 		display: flex;
