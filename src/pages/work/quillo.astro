@@ -5,7 +5,6 @@
  */
 import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/plus-jakarta-sans/800.css';
-import '@fontsource/instrument-serif/400-italic.css';
 import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/Button.astro';
 import Device from '../../components/quillo/app/Device.astro';
@@ -257,7 +256,7 @@ const nextProject = getNextInWork('quillo');
 					<p class="qcs-specimen">
 						Your website, edited right from your <span class="qcs-specimen__accent">pocket.</span>
 					</p>
-					<p class="qcs-brand__note">Plus Jakarta Sans · Instrument Serif Italic for one accent word</p>
+					<p class="qcs-brand__note">Plus Jakarta Sans only</p>
 				</div>
 				<div class="qcs-brand__icon" data-reveal style="--d:1">
 					<img src={img('app-icon')} alt="Quillo app icon: a white quill on a blue rounded square" width="360" height="360" loading="lazy" />
@@ -802,11 +801,6 @@ const nextProject = getNextInWork('quillo');
 
 	.qcs-specimen__accent {
 		display: inline-block;
-		font-family: 'Instrument Serif', serif;
-		font-style: italic;
-		font-weight: 400;
-		font-size: 1.12em;
-		letter-spacing: -0.01em;
 		color: var(--q-blue);
 	}
 

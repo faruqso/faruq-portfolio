@@ -64,7 +64,7 @@
 	outline-offset: 3px;
 }
 
-/* Section header: eyebrow, two-tone heading, lead */
+/* Section header: two-tone heading, lead */
 .qs-head {
 	display: flex;
 	flex-direction: column;
@@ -78,29 +78,6 @@
 	text-align: left;
 }
 
-.qs-eyebrow {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 6px 14px 6px 12px;
-	border-radius: 999px;
-	background: rgba(47, 91, 255, 0.08);
-	color: var(--b);
-	font-size: 13px;
-	font-weight: 600;
-	line-height: 1.25;
-	white-space: nowrap;
-}
-
-.qs-eyebrow svg {
-	transition: transform 600ms var(--ease);
-}
-
-.qs-eyebrow:hover svg,
-.is-seen .qs-eyebrow svg {
-	transform: rotate(18deg) scale(1.15);
-}
-
 .qs-h {
 	font-size: 52px;
 	font-weight: 700;
@@ -110,11 +87,7 @@
 
 .qs-h em,
 .qs-serif {
-	font-family: 'Instrument Serif', Georgia, serif;
-	font-style: italic;
-	font-weight: 400;
-	font-size: 1.19em;
-	letter-spacing: -0.5px;
+	font-style: normal;
 	color: var(--b);
 }
 
