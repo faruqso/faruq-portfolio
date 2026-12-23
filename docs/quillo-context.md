@@ -60,7 +60,7 @@ React Native / Expo app + a small backend (webhooks, push notifications). About 
 
 - **Inspiration:** Omar Yassir's "Wavy" eSIM landing (sky blues, glass cards, 3D stickers) and the "Cashbud" hero (phone centred on a sky + green hill with floating glass cards).
 - **Theme:** "Sky, glass and a lime spark."
-- **Type:** Plus Jakarta Sans, with an **Instrument Serif italic** accent word (e.g. "*pocket*").
+- **Type:** Plus Jakarta Sans only. The Instrument Serif italic accent word was removed on 2026-12-16 (FAR-65).
 - **Colours:** primary blue `#2F5BFF`, lime `#C8F25A`, sky blues, glass cards.
 - **Demo content:** "Crumb & Co. Bakery" (main demo site), "Northwind Realty" (white-label agency brand). Avatars: Amara, Marcus, Priya.
 
