@@ -1,0 +1,102 @@
+---
+import { featuredQuotes, links, stats, upworkReviews } from '../../data/home';
+import MagButton from './MagButton.astro';
+
+const two = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="kw" aria-labelledby="kw-heading" data-kw>
+	<header class="kw__head wrap">
+		<h2 id="kw-heading">Kind words <sup>({featuredQuotes.length} + 31)</sup></h2>
+		<p>From founders I’ve worked with on Contra and Upwork.</p>
+	</header>
+
+	<div class="quote wrap" data-quote>
+		<div class="quote__slides">
+			<span class="quote__mark" aria-hidden="true">“</span>
+			{
+				featuredQuotes.map((q, i) => (
+					<figure class:list={['quote__slide', { 'is-active': i === 0 }]}>
+						<blockquote data-split>{q.quote}</blockquote>
+						<figcaption>
+							<span class="quote__logo" aria-hidden="true">{q.initials}</span>
+							<span class="quote__who">
+								<strong>{q.name}</strong>
+								<span>{q.role}</span>
+							</span>
+							<span class="pill">VIA CONTRA</span>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+		<div class="quote__controls">
+			<p class="quote__count">
+				<span data-count>01</span> / {two(featuredQuotes.length)}
+			</p>
+			<div class="quote__bars" aria-hidden="true">
+				{featuredQuotes.map(() => <span><i /></span>)}
+			</div>
+			<div class="quote__arrows">
+				<button type="button" class="round round--light" data-prev data-magnetic="round" aria-label="Previous quote">
+					<span class="fill" aria-hidden="true"></span>
+					<span data-mag-inner>←</span>
+				</button>
+				<button type="button" class="round round--dark" data-next data-magnetic="round" aria-label="Next quote">
+					<span class="fill" aria-hidden="true"></span>
+					<span data-mag-inner>→</span>
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="kw__label wrap">
+		<span>MORE REVIEWS FROM UPWORK</span>
+		<span class="d-only">HOVER TO PAUSE</span>
+	</div>
+
+	<div class="marquee" data-marquee>
+		<ul class="marquee__track">
+			{
+				upworkReviews.map((r) => (
+					<li class="review">
+						<div>
+							<p class="review__stars" role="img" aria-label="5 out of 5">
+								★★★★★ <span>5.0</span>
+							</p>
+							<p class="review__text">{r.review}</p>
+						</div>
+						<div class="review__foot">
+							<p>
+								<strong>{r.job}</strong>
+								<span>{r.date}</span>
+							</p>
+							<span class="pill">UPWORK</span>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+		<div class="ptag ptag--paused" aria-hidden="true">Paused</div>
+	</div>
+	<div class="dots m-only" aria-hidden="true">
+		{upworkReviews.map((_, i) => <i class:list={{ 'is-on': i === 0 }} />)}
+	</div>
+
+	<div class="proof wrap">
+		<ul data-stats>
+			{
+				stats.map((s) => (
+					<li>
+						<strong>
+							<span data-to={s.value}>{s.value}</span>
+							{s.suffix}
+						</strong>
+						<span>{s.label}</span>
+					</li>
+				))
+			}
+		</ul>
+		<MagButton href={links.upwork} label="See my Upwork profile" arrow="↗" variant="dark" />
+	</div>
+</section>

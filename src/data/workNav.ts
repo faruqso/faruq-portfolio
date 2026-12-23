@@ -2,7 +2,7 @@ import { caseStudies } from './caseStudies';
 import { projects } from './site';
 
 /** Homepage work section order — used for “Next project” on case-study pages. */
-export const workSlugs = projects.map((p) => p.slug);
+export const workSlugs = projects.filter((p) => !p.archived).map((p) => p.slug);
 
 export type WorkNeighbor = {
 	slug: string;

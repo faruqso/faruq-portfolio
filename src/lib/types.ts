@@ -16,6 +16,8 @@ export type ClientLogo = {
 };
 
 export type Project = {
+	/** Kept at its old URL but no longer listed. */
+	archived?: boolean;
 	slug: string;
 	category: string;
 	title: string;

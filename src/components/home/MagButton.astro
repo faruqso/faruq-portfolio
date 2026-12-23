@@ -1,0 +1,27 @@
+---
+type Props = {
+	href: string;
+	label: string;
+	variant: 'dark' | 'light' | 'outline-dark';
+	arrow?: '↓' | '→' | '↗';
+	class?: string;
+};
+
+const { href, label, variant, arrow, class: className } = Astro.props;
+const external = href.startsWith('http');
+---
+
+<a
+	class:list={['btn', `btn--${variant}`, className]}
+	href={href}
+	data-magnetic="pill"
+	{...external ? { target: '_blank', rel: 'noopener' } : {}}
+>
+	<span class="fill" aria-hidden="true"></span>
+	<span class="btn__label" data-mag-inner>
+		<span class="btn__roll">
+			<span>{label}{arrow && <i aria-hidden="true">{arrow}</i>}</span>
+			<span aria-hidden="true">{label}{arrow && <i>{arrow}</i>}</span>
+		</span>
+	</span>
+</a>

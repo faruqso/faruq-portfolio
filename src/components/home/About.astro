@@ -1,0 +1,39 @@
+---
+import { bio } from '../../data/home';
+
+/** One entry per word so the scroll fill can colour them in reading order. */
+const words = (text: string) => text.split(/(\s+)/).filter(Boolean);
+---
+
+<div class="ab">
+	<section class="ab__section" id="about" aria-labelledby="about-heading">
+		<div class="ab__grid wrap">
+			<div class="ab__label">
+				<div>
+					<h2 id="about-heading">About</h2>
+					<p>LAGOS · REMOTE</p>
+				</div>
+				<img src="/images/faruq.jpg" alt="Faruq So" width="72" height="72" loading="lazy" />
+			</div>
+			<div class="ab__body">
+				<p class="ab__bio" data-bio>
+					{
+						bio.map((part, p) =>
+							part.href ? (
+								<a class="ab__link w" href={part.href} data-preview={part.preview} data-name={part.text}>
+									{part.text}
+								</a>
+							) : (
+								words(part.text).map((w, i) =>
+									/^\s+$/.test(w) ? ' ' : <span class:list={['w', { 'w--first': p === 0 && i < 4 }]}>{w}</span>,
+								)
+							),
+						)
+					}
+				</p>
+			</div>
+		</div>
+		<div class="ptag ptag--preview" aria-hidden="true" data-preview-card><small></small><span></span></div>
+	</section>
+	<div class="dome dome--bottom dome--white" aria-hidden="true" data-dome="c"></div>
+</div>

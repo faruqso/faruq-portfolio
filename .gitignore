@@ -35,3 +35,6 @@ notes/
 
 # resume PDF build scratch
 scripts/resume/.out/
+
+# Two-way sync folder with claude.ai (contains private context; repo is public)
+claude-sync/
