@@ -1,0 +1,42 @@
+---
+import { links, photos } from '../../data/home';
+import MagButton from './MagButton.astro';
+---
+
+<section class="hero" aria-labelledby="hero-heading" data-hero>
+	<div class="hero__inner">
+		<ul class="stage" data-stage>
+			{
+				photos.map((photo, i) => (
+					<li class={`photo photo--${i + 1}`} style={`--i:${i}`} data-kicker={photo.kicker} data-label={photo.label}>
+						<div class="photo__drift">
+							<button type="button" class="photo__card" aria-label={`${photo.alt}. ${photo.label}`}>
+								<img src={photo.src} alt="" width="400" height="560" fetchpriority={i === 2 ? 'high' : 'auto'} />
+							</button>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+		<p class="hero__hi">Hola, I’m Faruq.</p>
+		<h1 id="hero-heading" class="hero__title">
+			I turn confusing <br class="m-only" />AI products <br class="d-only" /><span>into clear ones.</span>
+		</h1>
+		<p class="hero__text">
+			UI/UX product designer with 5+ years and 40+ businesses behind me, from startups and beyond. I partner with AI
+			founders and use AI to move faster without cutting corners on quality.
+		</p>
+		<div class="hero__ctas">
+			<MagButton href="#work" label="See my work" arrow="↓" variant="dark" />
+			<MagButton href={links.bookCall} label="Book a call" variant="light" />
+		</div>
+		<ul class="hero__proof d-only-flex">
+			<li>5+ years designing products</li>
+			<li>40+ businesses, startups and beyond</li>
+			<li>100% Job Success Score on Upwork</li>
+		</ul>
+		<p class="hero__proof-m m-only">5+ years · 40+ businesses<br />100% Job Success Score on Upwork</p>
+	</div>
+	<div class="hero__dim" aria-hidden="true"></div>
+	<div class="ptag" aria-hidden="true" data-tag><small></small><span></span></div>
+</section>

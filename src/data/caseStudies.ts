@@ -59,13 +59,13 @@ const resultNote = 'Performance results and client-specific evidence are still t
 export const caseStudies: CaseStudy[] = [
 	{
 		slug: 'mightyocto',
-		title: 'MightyOcto',
+		title: 'MightyOcto dashboard',
 		label: 'AI-powered document management for teams',
-		summary: 'One designer, three layers: brand, product and website for an AI documentation startup.',
-		role: 'Branding, the full SaaS dashboard UI in Figma, and the website, designed in Figma and built in Framer.',
+		summary: 'The web app for an AI documentation startup, with AI as co-pilot beside the writer.',
+		role: 'The full SaaS dashboard UI in Figma.',
 		tools: {
-			primary: 'Figma · Framer · Canva',
-			note: 'Website designed and built by Faruq. Web app UI designed in Figma and built by MightyOcto’s developers.',
+			primary: 'Figma',
+			note: 'Web app UI designed by Faruq and built by MightyOcto’s developers.',
 		},
 		facts: [
 			{ label: 'Client', value: 'MightyOcto, bootstrapped SaaS' },
@@ -73,32 +73,20 @@ export const caseStudies: CaseStudy[] = [
 			{ label: 'Engagement', value: 'Upwork, ongoing' },
 		],
 		problemHeading: 'A founder validating AI docs had designs but no brand trust',
-		decisionHeading: 'Brand first, then AI as co-pilot beside the writer',
+		decisionHeading: 'AI as co-pilot beside the writer',
 		resultHeading: 'Shipped MVP, returned for v1.5 — no invented metrics',
 		problem: {
-			text: 'MightyOcto uses AI agents to write and maintain software documentation. The founder came to me while the team was still validating the market: there were early designs, but no brand he believed in. Logo, fonts and colours were all open. He needed one designer to give the product a face, an interface and a launch page, while working alongside the developers already in Slack.',
+			text: 'MightyOcto uses AI agents to write and maintain software documentation. The founder came to me while the team was still validating the market, with early designs and developers already in Slack. The product needed an interface that made writing with AI feel like the writer’s own work.',
 		},
 		decision: {
-			text: 'I started with the brand, because every screen after it depended on it. The guideline maps the user journey (Discover, Activate, Elevate) onto the system: Outfit for marketing headlines, Inter for the product, Roboto Slab for story moments, all rooted in one seed colour, Mighty Aqua. In the app, AI is a co-pilot, not a takeover. The dashboard offers “Start from scratch” right next to “Start with Octo AI”, and the assistant lives in a side panel instead of in the editor.',
+			text: 'AI is a co-pilot, not a takeover. The interface uses Inter and one seed colour, Mighty Aqua, from the brand system. The dashboard offers “Start from scratch” right next to “Start with Octo AI”, and the assistant lives in a side panel instead of in the editor.',
 		},
 		reflection:
 			'If I repeated the engagement, I would push for earlier engineering pairing on the editor — a few layout assumptions shifted once real data hit the UI.',
 		deliverables: [
 			{
-				title: 'Brand guideline',
-				description: 'Logo system, colour, type, voice, photography and an Octo mascot. 80+ slides from strategy to mockups.',
-			},
-			{
 				title: 'Web app UI',
 				description: 'Dashboard, projects and sub-projects, a rich-text document editor, approval workflows, team invites and sharing.',
-			},
-			{
-				title: 'Website design + build',
-				description: 'Home, about, blog, contact and a “first 100 pioneers” waitlist, designed in Figma and built in Framer.',
-			},
-			{
-				title: 'Social templates',
-				description: 'Canva templates for LinkedIn, Facebook, Instagram and Google Business, in light and dark.',
 			},
 		],
 		gallery: [
@@ -116,6 +104,38 @@ export const caseStudies: CaseStudy[] = [
 				width: 1440,
 				height: 1024,
 			},
+		],
+		result: {
+			text: 'MightyOcto’s developers shipped the MVP on these designs, and the founder came back for the design work for version 1.5. I don’t have usage numbers yet, so I won’t invent any.',
+			note: 'Development was handled by MightyOcto’s own team. Version 1.5 is in planning.',
+		},
+		nextLine: 'AI-powered document management · Web app design',
+	},
+	{
+		slug: 'mightyocto-website',
+		title: 'MightyOcto website',
+		label: 'AI-powered document management for teams',
+		summary: 'A brand and a launch site for an AI documentation startup.',
+		role: 'Branding, then the website, designed in Figma and built in Framer.',
+		tools: { primary: 'Figma · Framer · Canva', note: 'Website designed and built by Faruq.' },
+		facts: [
+			{ label: 'Client', value: 'MightyOcto, bootstrapped SaaS' },
+			{ label: 'Timeline', value: 'Feb – Aug 2025' },
+		],
+		problemHeading: 'Early designs, but no brand the founder believed in',
+		decisionHeading: 'Brand first, then the site',
+		problem: {
+			text: 'MightyOcto uses AI agents to write and maintain software documentation. Logo, fonts and colours were all open, and the product needed a face and a launch page.',
+		},
+		decision: {
+			text: 'I started with the brand, because every page after it depended on it. The guideline maps the user journey (Discover, Activate, Elevate) onto the system: Outfit for marketing headlines, Inter for the product and Roboto Slab for story moments, all rooted in one seed colour, Mighty Aqua.',
+		},
+		deliverables: [
+			{ title: 'Brand guideline', description: 'Logo system, colour, type, voice, photography and an Octo mascot. 80+ slides from strategy to mockups.' },
+			{ title: 'Website design + build', description: 'Home, about, blog, contact and a “first 100 pioneers” waitlist, designed in Figma and built in Framer.' },
+			{ title: 'Social templates', description: 'Canva templates for LinkedIn, Facebook, Instagram and Google Business, in light and dark.' },
+		],
+		gallery: [
 			{
 				src: '/images/case/mightyocto/brand-logo.webp',
 				alt: 'MightyOcto logo on light, neutral and dark backgrounds',
@@ -138,12 +158,44 @@ export const caseStudies: CaseStudy[] = [
 				height: 1080,
 				wide: true,
 			},
+				],
+		result: {
+			text: 'The brand, the website and the social templates were delivered, and the founder came back for more design work. I don’t have traffic or waitlist numbers, so I won’t invent any.',
+		},
+		nextLine: 'AI-powered document management · Brand and website',
+	},
+	{
+		slug: 'quillo-website',
+		title: 'Quillo website',
+		label: 'Self-initiated · Startup concept',
+		summary: 'The landing page for Quillo, a mobile app for editing a headless-CMS website from your phone.',
+		role: 'Landing page design for desktop and mobile.',
+		problem: {
+			text: 'Editors of headless-CMS websites are tied to a desktop studio for small changes. The page has to explain that and the fix quickly.',
+		},
+		decision: {
+			text: 'One main action, joining the waitlist, with a separate demo request for agencies only.',
+		},
+		deliverables: [
+			{ title: 'Desktop landing page', description: 'The full page designed for large screens.' },
+			{ title: 'Mobile landing page', description: 'The same story laid out for phones.' },
 		],
 		result: {
-			text: 'MightyOcto’s developers shipped the MVP on these designs, and the founder came back for more: social templates in August 2025, then the design work for version 1.5. I don’t have usage numbers yet, so I won’t invent any.',
-			note: 'Development was handled by MightyOcto’s own team. Version 1.5 is in planning.',
+			text: 'Quillo is a concept and has not launched, so there are no results to report yet.',
 		},
-		nextLine: 'AI-powered document management · Brand, product and website',
+		nextLine: 'Self-initiated concept · Landing page',
+	},
+	{
+		slug: 'contractors-hub',
+		title: 'Contractors Hub',
+		label: 'Team project',
+		summary: 'A product I worked on as part of a team.',
+		role: 'Team project.',
+		problem: { text: 'The story of this project is still being written.', pending: '[Add the challenge and what the product does]' },
+		decision: { text: 'My part in the team belongs here.', pending: '[Add your exact role and the key design decision]' },
+		deliverables: [{ title: 'Design contribution', description: 'To be described.' }],
+		result: { text: 'No outcome to report yet.', pending: '[Add a verified outcome]' },
+		nextLine: 'Team project',
 	},
 	{
 		slug: 'ishasplace',

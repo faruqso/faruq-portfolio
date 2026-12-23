@@ -43,10 +43,9 @@ export const seo = {
 
 export const navItems: NavItem[] = [
 	{ label: 'Work', href: '#work' },
-	{ label: 'Services', href: '#services' },
-	{ label: 'Process', href: '#process' },
-	{ label: 'Resume', href: '/resume' },
 	{ label: 'About', href: '#about' },
+	{ label: 'Contact', href: '#contact' },
+	{ label: 'Resume', href: '/resume' },
 ];
 
 export const primaryCta = { label: 'Start a project', href: '/#contact' } as const;
@@ -110,18 +109,38 @@ export const projects: Project[] = [
 	{
 		category: 'AI-powered document management for teams',
 		slug: 'mightyocto',
-		title: 'MightyOcto',
-		outcome: 'From brand identity to a complete product interface and a Framer website.',
+		title: 'MightyOcto dashboard',
+		outcome: 'The web app: dashboard, document editor and approvals, with AI beside the writer.',
 		scope:
-			'Branding, the full SaaS dashboard UI in Figma, and the website, designed in Figma and built in Framer.',
+			'The full SaaS dashboard UI in Figma.',
 		image: '/images/work/mightyocto.png',
 		imageMobile: '/images/work/mightyocto-mobile.png',
 		href: '/work/mightyocto',
 	},
 	{
+		category: 'AI-powered document management for teams',
+		slug: 'mightyocto-website',
+		title: 'MightyOcto website',
+		outcome: 'A launch site and waitlist for a new AI documentation product.',
+		scope: 'Designed in Figma and built in Framer.',
+		image: '',
+		imageMobile: '',
+		href: '/work/mightyocto-website',
+	},
+	{
+		category: 'Self-initiated · Startup concept',
+		slug: 'quillo-website',
+		title: 'Quillo website',
+		outcome: 'The landing page for a mobile CMS app.',
+		scope: 'Landing page design for desktop and mobile.',
+		image: '',
+		imageMobile: '',
+		href: '/work/quillo-website',
+	},
+	{
 		category: 'Self-initiated · Startup concept',
 		slug: 'quillo',
-		title: 'Quillo',
+		title: 'Quillo app',
 		outcome: 'A mobile app for editing a headless-CMS website from your phone, designed from zero.',
 		scope:
 			'Product strategy, brand, 24 iOS app screens, the landing page and the Sanity Studio connect flow. Concept stage, not built yet.',
@@ -130,7 +149,18 @@ export const projects: Project[] = [
 		href: '/work/quillo',
 	},
 	{
+		category: 'Team project',
+		slug: 'contractors-hub',
+		title: 'Contractors Hub',
+		outcome: 'A product I worked on as part of a team.',
+		scope: 'Team project.',
+		image: '',
+		imageMobile: '',
+		href: '/work/contractors-hub',
+	},
+	{
 		category: 'Spa & beauty',
+		archived: true,
 		slug: 'ishasplace',
 		title: 'Ishasplace',
 		outcome: 'A brand, an online shop, appointment booking and the dashboards behind them.',
@@ -142,6 +172,7 @@ export const projects: Project[] = [
 	},
 	{
 		category: 'Padel club business in Belgium',
+		archived: true,
 		slug: 'padel-peer',
 		title: 'Padel Peer',
 		outcome: 'A redesigned website and product interface, with implementation by the client’s team.',
@@ -152,6 +183,7 @@ export const projects: Project[] = [
 	},
 	{
 		category: 'Digital payments',
+		archived: true,
 		slug: 'reedo',
 		title: 'Reedo',
 		outcome: 'A redesigned website and product interface, with implementation by the client’s team.',

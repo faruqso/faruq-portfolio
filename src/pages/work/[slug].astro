@@ -28,12 +28,12 @@ const pageUrl = absoluteUrl(`/work/${slug}`);
 	description={pageDescription}
 	navItems={subpageNavItems}
 	type="article"
-	image={study.ogImage ?? project.image}
+	image={study.ogImage || project.image || undefined}
 	jsonLd={articleJsonLd({
 		title: pageTitle,
 		description: pageDescription,
 		url: pageUrl,
-		image: absoluteUrl(study.ogImage ?? project.image),
+		image: absoluteUrl(study.ogImage || project.image || '/images/og/default.png'),
 	})}
 >
 	<CaseStudyPage study={study} project={project} next={next} />

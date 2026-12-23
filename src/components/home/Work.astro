@@ -1,0 +1,83 @@
+---
+import { sideProjects, work } from '../../data/home';
+import MagButton from './MagButton.astro';
+
+const two = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="wk" id="work" aria-labelledby="work-heading" data-work data-dark>
+	<div class="dome dome--top" aria-hidden="true" data-dome="a"></div>
+
+	<div class="wk__stack" style={`--n:${work.length}`}>
+		<header class="wk__head">
+			<h2 id="work-heading">Selected work <sup>({two(work.length)})</sup></h2>
+			<p>Dashboards, websites and apps I’ve designed.</p>
+		</header>
+		<ol class="wk__cards">
+			{
+				work.map((item, i) => (
+					<li class="case" style={`--k:${i}`} data-case>
+						<div class="case__copy">
+							<div class="case__top">
+								<p class="case__index">
+									<span>
+										{two(i + 1)} / {two(work.length)}
+									</span>
+									<b>{item.tag}</b>
+								</p>
+								<h3>{item.title}</h3>
+								<p class="case__desc">{item.description}</p>
+							</div>
+							<div class="case__bottom">
+								<dl>
+									{item.meta.map((m) => (
+										<div>
+											<dt>{m.label}</dt>
+											<dd>{m.value}</dd>
+										</div>
+									))}
+								</dl>
+								<MagButton href={item.href} label="View case study" arrow="→" variant="light" class="case__btn" />
+							</div>
+						</div>
+						<div class="screen" aria-hidden="true">
+							<div class="screen__bar">
+								<i />
+								<i />
+								<i />
+							</div>
+							<span class="screen__side" />
+							<span class="screen__hero" />
+							<span class="screen__line" style="--w:69%" />
+							<span class="screen__line" style="--w:50%" />
+							<span class="screen__line" style="--w:84%" />
+							<span class="screen__line" style="--w:40%" />
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+
+	<div class="side" data-side>
+		<header class="wk__head wk__head--side">
+			<h2>Side projects <sup>({two(sideProjects.length)})</sup></h2>
+			<p>Smaller experiments while learning to build with AI.</p>
+		</header>
+		<ul class="fan" data-fan>
+			{
+				sideProjects.map((p, i) => (
+					<li class="fan__item" style={`--c:${i - (sideProjects.length - 1) / 2}`} data-c={i - (sideProjects.length - 1) / 2}>
+						<article class="fan__card">
+							<div class="fan__image" />
+							<h3>{p.title}</h3>
+							<p>[ {p.tag} ]</p>
+						</article>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<div class="dome dome--bottom dome--work" aria-hidden="true" data-dome="b"></div>
+</section>

@@ -59,19 +59,23 @@ const { study, project, next } = Astro.props;
 		</div>
 	</header>
 
-	<div class="container cs-visual">
-		<picture>
-			<source media="(max-width: 47.99rem)" srcset={project.imageMobile} width="342" height="360" />
-			<img
-				src={project.image}
-				alt={`${study.title} — project preview`}
-				width="1280"
-				height="570"
-				fetchpriority="high"
-				decoding="async"
-			/>
-		</picture>
-	</div>
+	{
+		project.image && (
+			<div class="container cs-visual">
+				<picture>
+					<source media="(max-width: 47.99rem)" srcset={project.imageMobile} width="342" height="360" />
+					<img
+						src={project.image}
+						alt={`${study.title} — project preview`}
+						width="1280"
+						height="570"
+						fetchpriority="high"
+						decoding="async"
+					/>
+				</picture>
+			</div>
+		)
+	}
 
 	<div class="container cs-pair">
 		{

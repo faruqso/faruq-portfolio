@@ -1,0 +1,153 @@
+/**
+ * Home page content. Layout and motion follow the Figma file "Faruq Portfolio V.Xn"
+ * (chosen column + "DEV NOTES · Motion spec" cards).
+ */
+import { email, socialLinks } from './site';
+
+const social = (label: string) => socialLinks.find((l) => l.label === label)!;
+
+export const links = {
+	email,
+	/** No booking calendar yet — swap this for a Cal.com / Calendly URL when there is one. */
+	bookCall: `mailto:${email}?subject=${encodeURIComponent('Book a call')}`,
+	upwork: social('Upwork').href,
+	socials: ['LinkedIn', 'X', 'Upwork', 'Contra'].map(social),
+};
+
+export const nav = [
+	{ label: 'Work', href: '#work' },
+	{ label: 'About', href: '#about' },
+	{ label: 'Contact', href: '#contact' },
+];
+
+/** Four desktop photos in left-to-right order. Phones show the last three. */
+export const photos = [
+	{ src: '/images/hero/card-1.webp', alt: 'Faruq talking to the camera', kicker: '01 — ON CAMERA', label: 'Talking through a design' },
+	{ src: '/images/hero/card-2.webp', alt: 'Faruq at a desk with code on the monitor', kicker: '02 — THE DESK', label: 'Late-night build sessions' },
+	{ src: '/images/hero/card-3.webp', alt: 'Faruq smiling in a gold cap', kicker: '03 — HELLO', label: 'This is me, Faruq' },
+	{ src: '/images/hero/card-4.webp', alt: 'An iPad on a keyboard showing a design in progress', kicker: '04 — IN PROGRESS', label: 'Testing a design on iPad' },
+];
+
+export type WorkCard = {
+	title: string;
+	tag: string;
+	description: string;
+	href: string;
+	/** Only what is known — nothing here is filled in by guesswork. */
+	meta: { label: string; value: string }[];
+};
+
+export const work: WorkCard[] = [
+	{
+		title: 'MightyOcto dashboard',
+		tag: 'AI · SaaS',
+		description: 'A web app where AI agents help teams write software docs, with the AI beside the writer, not in their place.',
+		href: '/work/mightyocto',
+		meta: [
+			{ label: 'ROLE', value: 'Product design' },
+			{ label: 'YEAR', value: '2025' },
+			{ label: 'RESULT', value: 'Shipped as MVP' },
+		],
+	},
+	{
+		title: 'MightyOcto website',
+		tag: 'AI · Website',
+		description: 'A launch site and waitlist that gave a new AI documentation product a face people could trust.',
+		href: '/work/mightyocto-website',
+		meta: [
+			{ label: 'ROLE', value: 'Design + build' },
+			{ label: 'YEAR', value: '2025' },
+			{ label: 'BUILT IN', value: 'Framer' },
+		],
+	},
+	{
+		title: 'Quillo website',
+		tag: 'Mobile CMS · Website',
+		description: 'The landing page for Quillo, a mobile app for editing a headless-CMS website from your phone.',
+		href: '/work/quillo-website',
+		meta: [
+			{ label: 'ROLE', value: 'Web design' },
+			{ label: 'YEAR', value: '2026' },
+			{ label: 'STAGE', value: 'Concept' },
+		],
+	},
+	{
+		title: 'Quillo app',
+		tag: 'Mobile · App',
+		description: 'Edit a headless-CMS website from your phone. Strategy, brand and 24 iOS screens, designed from zero.',
+		href: '/work/quillo',
+		meta: [
+			{ label: 'ROLE', value: 'Product + brand' },
+			{ label: 'YEAR', value: '2026' },
+			{ label: 'STAGE', value: 'Concept' },
+		],
+	},
+	{
+		title: 'Contractors Hub',
+		tag: 'Team project',
+		description: 'A product I worked on as part of a team. The full story is being written.',
+		href: '/work/contractors-hub',
+		meta: [{ label: 'ROLE', value: 'Team project' }],
+	},
+];
+
+export const sideProjects = [
+	{ title: '3D hotel booking', tag: 'EXPLORATION' },
+	{ title: 'Photora', tag: 'SIDE PROJECT' },
+	{ title: 'Procedural helix', tag: '3D · WEB' },
+	{ title: 'Clay Eats', tag: '3D · ANDROID' },
+];
+
+/** Big rotating quotes — from contra.com/faruq_so_qqpt2w2u/reviews, word for word. */
+export const featuredQuotes = [
+	{
+		quote: 'Faruq was excellent to work with – highly professional, communicative, and reliable, delivering high-quality product design for our AI film editing software on time, and even under tight deadlines.',
+		name: 'Khaldun Nombamba',
+		role: 'IPMG Global Ltd',
+		initials: 'IPMG',
+	},
+	{
+		quote: 'Faruq pays attention to details, also always does his best to give you the best work, he enjoys what he does . He asks a lot of questions until he’s sure he gets you.',
+		name: 'Mutiu Oyekunle',
+		role: 'Reedo Technologies Limited',
+		initials: 'RT',
+	},
+	{
+		quote: '… He has been simply amazing, extremely responsive, and more importantly, has become somewhat of a design consultant guiding the company through design best practices and standards. …',
+		name: 'Tom Kebbie',
+		role: 'Fataba',
+		initials: 'F',
+	},
+];
+
+export const upworkReviews = [
+	{
+		review: 'Faruq is extremely knowledgeable and very professional, super easy to communicate and collaborate with him. Would definitely work with him again.',
+		job: 'Paid research interview',
+		date: 'JAN 2026',
+	},
+	{
+		review: 'Faruq is an exceptional designer who goes above and beyond to support the team. … His combination of design excellence and development capability is rare and valuable.',
+		job: 'Landing page project',
+		date: '2025',
+	},
+	{
+		review: 'Maintaining creativity and accuracy at the speed at which he works is commendable. …',
+		job: 'Admin panel and workspace',
+		date: 'JAN 2025',
+	},
+];
+
+export const stats = [
+	{ value: 100, suffix: '%', label: 'Job Success Score on Upwork' },
+	{ value: 40, suffix: '+', label: 'Businesses worked with' },
+	{ value: 5, suffix: '+', label: 'Years designing products' },
+];
+
+export const bio: { text: string; href?: string; preview?: string }[] = [
+	{ text: 'I’m Faruq, a product designer in Lagos. For five years I’ve helped startups and growing teams ship products people understand on first use. Now I’m focused on AI, turning confusing AI products into clear ones, and building ' },
+	{ text: 'Quillo', href: '/work/quillo', preview: 'Edit your headless-CMS website from your phone.' },
+	{ text: ' and ' },
+	{ text: 'Tape', href: '/work/tape', preview: 'Catch ideas on the go (working name).' },
+	{ text: ' on the side.' },
+];

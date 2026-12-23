@@ -11,6 +11,8 @@ type Props = SeoProps & {
 	navItems?: NavItem[];
 	/** Landing-page mode: no nav, no links everywhere in the header or footer. */
 	minimal?: boolean;
+	/** False when the page brings its own header and footer. */
+	chrome?: boolean;
 };
 
 const {
@@ -22,6 +24,7 @@ const {
 	jsonLd,
 	navItems = [],
 	minimal = false,
+	chrome = true,
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
@@ -42,11 +45,11 @@ const pathname = Astro.url.pathname;
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Skip to content</a>
-		<SiteHeader items={navItems} minimal={minimal}><slot name="brand" slot="brand" /></SiteHeader>
+		{chrome && <SiteHeader items={navItems} minimal={minimal}><slot name="brand" slot="brand" /></SiteHeader>}
 		<main id="main">
 			<slot />
 		</main>
-		<SiteFooter minimal={minimal} />
+		{chrome && <SiteFooter minimal={minimal} />}
 	</body>
 </html>
 

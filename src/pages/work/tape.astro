@@ -1,0 +1,34 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { subpageNavItems } from '../../data/site';
+---
+
+<Layout title="Tape — case study" description="Catch ideas on the go (working name)." navItems={subpageNavItems} noindex>
+	<div class="container tape">
+		<a href="/#about">← Back to home</a>
+		<p class="eyebrow">Case study · Placeholder</p>
+		<h1 class="text-display">Tape</h1>
+		<p class="text-lead">Catch ideas on the go (working name).</p>
+		<div class="tape__cover">Cover image</div>
+	</div>
+</Layout>
+
+<style>
+	.tape {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-4);
+		padding-block: var(--space-7) var(--space-10);
+	}
+
+	.tape__cover {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		aspect-ratio: 16 / 7;
+		border-radius: var(--radius-lg);
+		background: var(--color-bg-subtle);
+		font-size: var(--text-caption);
+	}
+</style>

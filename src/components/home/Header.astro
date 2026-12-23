@@ -1,0 +1,65 @@
+---
+import { links, nav } from '../../data/home';
+---
+
+<header class="hd">
+	<a class="logo" href="/" aria-label="faruqso. — home" data-logo>
+		<svg class="logo__line" width="48.76" height="42.31" viewBox="0 0 48.7579 42.3079" fill="none" aria-hidden="true">
+			<path
+				pathLength="1"
+				d="M18.1766 40.5133C16.2966 39.7433 9.7466 38.2133 6.9066 35.8833C4.0566 33.5533 1.8266 29.9433 1.1066 26.5133C0.386604 23.0933 0.956604 18.7833 2.5866 15.3333C4.2266 11.8933 7.4266 8.23332 10.8966 5.85332C14.3666 3.47332 19.1966 1.61332 23.4266 1.03332C27.6466 0.453322 32.5966 0.973321 36.2466 2.38332C39.8966 3.79332 43.4066 6.53332 45.3466 9.49332C47.2866 12.4433 48.2566 16.5433 47.8766 20.1133C47.4966 23.6933 45.6266 27.8633 43.0466 30.9433C40.4566 34.0133 36.3766 36.8133 32.3566 38.5733C28.3466 40.3333 23.3466 41.5933 18.9366 41.5033C14.5366 41.4033 8.1066 38.5933 5.9366 38.0133"
+				stroke="currentColor"
+				stroke-width="1.6"
+				stroke-linecap="round"
+				stroke-linejoin="round"></path>
+		</svg>
+		<span class="logo__word" aria-hidden="true">
+			<span>f</span>{
+				['a', 'r', 'u', 'q', 's', 'o'].map((letter, i) => (
+					<span class:list={['logo__letter', { 'logo__letter--grey': i > 3 }]} style={`--i:${i}`}>
+						{letter}
+					</span>
+				))
+			}<span class="logo__stop">.</span>
+		</span>
+		<span class="logo__dot" aria-hidden="true"></span>
+	</a>
+	<nav aria-label="Primary" class="hd__nav">
+		{nav.map((item) => <a href={item.href}>{item.label}</a>)}
+	</nav>
+</header>
+
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="menu" data-magnetic="round" data-menu-button>
+	<span class="fill" aria-hidden="true"></span>
+	<span class="mbtn__icon" data-mag-inner aria-hidden="true"><i></i><i></i></span>
+	<span class="sr-only">Menu</span>
+</button>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+	<div class="menu__dim" data-menu-close></div>
+	<a class="menu__brand" href="/" aria-label="faruqso. — home">faruq<span>so</span>.</a>
+	<div class="menu__panel">
+		<svg class="menu__bow" aria-hidden="true" preserveAspectRatio="none"><path></path></svg>
+		<div class="menu__body">
+			<p class="menu__kicker">NAVIGATION</p>
+			<nav aria-label="Menu">
+				{nav.map((item, i) => (
+					<a class="menu__link menu__in" style={`--i:${i}`} href={item.href} data-menu-close>
+						{item.label}
+					</a>
+				))}
+			</nav>
+			<a class="menu__cta menu__in btn btn--light" style="--i:3" href={links.bookCall} data-magnetic="pill">
+				<span class="fill" aria-hidden="true"></span>
+				<span class="btn__label" data-mag-inner>
+					<span class="btn__roll"><span>Book a call</span><span aria-hidden="true">Book a call</span></span>
+				</span>
+			</a>
+			<ul class="menu__socials menu__in" style="--i:4">
+				{links.socials.map((s) => (
+					<li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
+				))}
+			</ul>
+		</div>
+	</div>
+</div>

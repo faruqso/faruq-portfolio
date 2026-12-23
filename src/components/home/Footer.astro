@@ -1,0 +1,41 @@
+---
+import { links, nav } from '../../data/home';
+import MagButton from './MagButton.astro';
+---
+
+<footer class="ft" id="contact" data-footer>
+	<div class="ft__card">
+		<h2 class="ft__title">
+			Got an AI product<br class="d-only" /> that confuses people?<br /><span>Book a call.</span>
+		</h2>
+		<div class="ft__next">
+			<a class="ft__page d-only" href="#work">
+				<small>NEXT PAGE</small>
+				<span>Work</span>
+			</a>
+			<MagButton href={links.bookCall} label="Book a call" variant="light" class="ft__cta" />
+		</div>
+		<div class="ft__info">
+			<div class="ft__sitemap">
+				<small>SITEMAP</small>
+				<ul>
+					<li><a href="/">Home</a></li>
+					{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+				</ul>
+			</div>
+			<div class="ft__contact">
+				<ul>
+					{links.socials.map((s) => (
+						<li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
+					))}
+				</ul>
+				<a class="ft__mail" href={`mailto:${links.email}`}>{links.email}</a>
+			</div>
+			<p class="ft__legal">
+				<span>© {new Date().getFullYear()} Faruq</span>
+				<span>Lagos · <span data-time>--:--</span> WAT</span>
+			</p>
+		</div>
+		<div class="ft__mark d-only" aria-hidden="true"><span>f.</span></div>
+	</div>
+</footer>
