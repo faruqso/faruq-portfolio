@@ -1056,6 +1056,21 @@ body:has(.home) {
 	background: #232323;
 }
 
+/* Image cards keep the visual’s own shape, so its sides are never cut off. */
+.screen--img {
+	align-self: center;
+	aspect-ratio: 750 / 558;
+	max-height: 100%;
+}
+
+.screen img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
 .screen__bar {
 	position: absolute;
 	inset: 0 0 auto;
@@ -1960,7 +1975,7 @@ body:has(.home) {
 	.wk__stack {
 		--head: 92px;
 		--stick: 168px;
-		--card: min(660px, calc(100svh - var(--stick) - 40px));
+		--card: min(560px, calc(100svh - var(--stick) - 40px));
 	}
 
 	.wk__head h2,
@@ -2018,6 +2033,16 @@ body:has(.home) {
 		flex: 1 1 0;
 		min-height: 0;
 		border-radius: 12px;
+	}
+
+	.screen--img {
+		flex: 0 1 auto;
+		align-self: stretch;
+	}
+
+	/* Spare height goes above the button, as in the mobile card design. */
+	.case:has(.screen--img) .case__copy {
+		flex: 1 0 auto;
 	}
 
 	.side {

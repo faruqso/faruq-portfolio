@@ -33,6 +33,8 @@ export type WorkCard = {
 	tag: string;
 	description: string;
 	href: string;
+	/** Card visual in /public/images/home, and the edge to keep when it is cropped. */
+	image?: { src: string; position: string };
 	/** Only what is known — nothing here is filled in by guesswork. */
 	meta: { label: string; value: string }[];
 };
@@ -43,6 +45,7 @@ export const work: WorkCard[] = [
 		tag: 'AI · SaaS',
 		description: 'A web app where AI agents help teams write software docs, with the AI beside the writer, not in their place.',
 		href: '/work/mightyocto',
+		image: { src: '/images/home/mightyocto.webp', position: 'left top' },
 		meta: [
 			{ label: 'ROLE', value: 'Product design' },
 			{ label: 'YEAR', value: '2025' },
@@ -50,21 +53,11 @@ export const work: WorkCard[] = [
 		],
 	},
 	{
-		title: 'MightyOcto website',
-		tag: 'AI · Website',
-		description: 'A launch site and waitlist that gave a new AI documentation product a face people could trust.',
-		href: '/work/mightyocto-website',
-		meta: [
-			{ label: 'ROLE', value: 'Design + build' },
-			{ label: 'YEAR', value: '2025' },
-			{ label: 'BUILT IN', value: 'Framer' },
-		],
-	},
-	{
 		title: 'Quillo website',
 		tag: 'Mobile CMS · Website',
 		description: 'The landing page for Quillo, a mobile app for editing a headless-CMS website from your phone.',
 		href: '/work/quillo-website',
+		image: { src: '/images/home/quillo-website.webp', position: 'center top' },
 		meta: [
 			{ label: 'ROLE', value: 'Web design' },
 			{ label: 'YEAR', value: '2026' },
@@ -72,10 +65,23 @@ export const work: WorkCard[] = [
 		],
 	},
 	{
+		title: 'MightyOcto website',
+		tag: 'AI · Website',
+		description: 'A launch site and waitlist that gave a new AI documentation product a face people could trust.',
+		href: '/work/mightyocto-website',
+		image: { src: '/images/home/mightyocto-website.webp', position: 'center top' },
+		meta: [
+			{ label: 'ROLE', value: 'Design + build' },
+			{ label: 'YEAR', value: '2025' },
+			{ label: 'BUILT IN', value: 'Framer' },
+		],
+	},
+	{
 		title: 'Quillo app',
 		tag: 'Mobile · App',
 		description: 'Edit a headless-CMS website from your phone. Strategy, brand and 24 iOS screens, designed from zero.',
 		href: '/work/quillo',
+		image: { src: '/images/home/quillo.webp', position: 'center' },
 		meta: [
 			{ label: 'ROLE', value: 'Product + brand' },
 			{ label: 'YEAR', value: '2026' },

@@ -118,16 +118,6 @@ export const projects: Project[] = [
 		href: '/work/mightyocto',
 	},
 	{
-		category: 'AI-powered document management for teams',
-		slug: 'mightyocto-website',
-		title: 'MightyOcto website',
-		outcome: 'A launch site and waitlist for a new AI documentation product.',
-		scope: 'Designed in Figma and built in Framer.',
-		image: '',
-		imageMobile: '',
-		href: '/work/mightyocto-website',
-	},
-	{
 		category: 'Self-initiated · Startup concept',
 		slug: 'quillo-website',
 		title: 'Quillo website',
@@ -136,6 +126,16 @@ export const projects: Project[] = [
 		image: '',
 		imageMobile: '',
 		href: '/work/quillo-website',
+	},
+	{
+		category: 'AI-powered document management for teams',
+		slug: 'mightyocto-website',
+		title: 'MightyOcto website',
+		outcome: 'A launch site and waitlist for a new AI documentation product.',
+		scope: 'Designed in Figma and built in Framer.',
+		image: '',
+		imageMobile: '',
+		href: '/work/mightyocto-website',
 	},
 	{
 		category: 'Self-initiated · Startup concept',
