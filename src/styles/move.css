@@ -73,9 +73,16 @@ html[data-leave='menu'] .mbtn {
 	}
 }
 
+/* The old page shrinks to 94%, but only its picture gets narrower: the edge colours behind stay full width. */
 @keyframes move-out {
 	to {
-		transform: translateY(-20vh) scale(0.94);
+		transform: translateY(-20vh) scale(1, 0.94);
+	}
+}
+
+@keyframes move-narrow {
+	to {
+		transform: scale(0.94, 1);
 	}
 }
 
@@ -123,14 +130,25 @@ html[data-arrive]::view-transition-group(*) {
 }
 
 /* The old page moves up and darkens, 0 to 0.9s. */
-html[data-arrive]::view-transition-old(page-old) {
+html[data-arrive='move']::view-transition-group(page-old) {
+	background: var(--edges);
 	animation:
 		move-out 0.9s var(--ease-curve) both,
 		move-dim 0.8s var(--ease-curve) both;
 }
 
+html[data-arrive]::view-transition-old(page-old) {
+	animation: none;
+}
+
+html[data-arrive='move']::view-transition-old(page-old) {
+	/* Not the scrollbar's strip: the edge colour fills it. */
+	clip-path: inset(0 var(--strip) 0 0);
+	animation: move-narrow 0.9s var(--ease-curve) both;
+}
+
 /* The wash is there before the curve has gone far, or the first part of it would be dark on dark. */
-html[data-arrive='move'][data-shade='wash']::view-transition-old(page-old) {
+html[data-arrive='move'][data-shade='wash']::view-transition-group(page-old) {
 	animation:
 		move-out 0.9s var(--ease-curve) both,
 		move-wash 0.3s linear both;
@@ -147,11 +165,7 @@ html[data-arrive]::view-transition-new(page-new) {
 	animation: move-in 0.9s var(--ease-curve) 0.1s both;
 }
 
-/* The menu stays still under the curve; only its links leave. */
-html:is([data-arrive='menu'], [data-arrive='hold'])::view-transition-old(page-old) {
-	animation: none;
-}
-
+/* The menu stays still under the curve and gets the wash; only its links leave. */
 html[data-arrive='menu'][data-shade='wash']::view-transition-old(page-old) {
 	animation: move-wash 0.3s linear both;
 }
@@ -179,10 +193,6 @@ html[data-arrive='menu']::view-transition-old(menu-button) {
 }
 
 /* Reduced motion: a crossfade and nothing else. */
-html[data-arrive='fade']::view-transition-old(page-old) {
-	animation: none;
-}
-
 html[data-arrive='fade']::view-transition-group(page-new) {
 	background: none;
 	animation: none;

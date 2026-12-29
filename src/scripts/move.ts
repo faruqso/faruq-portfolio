@@ -2,6 +2,7 @@
  * The leaving half of the page transition (Dev spec 13): it decides which clicks play it, waits for a slow page, and
  * marks this page for the picture the browser takes. The arriving half is components/Arrive.astro.
  */
+import { edges } from './edges';
 import { $, $$, phone, reduced } from './shared';
 
 type Kind = 'move' | 'menu' | 'hold' | 'fade';
@@ -104,6 +105,10 @@ async function go(url: URL, fromMenu: boolean) {
 	}
 	try {
 		sessionStorage.setItem('move', `${kind} ${Date.now()} ${top} ${shade}`);
+	} catch {}
+	// On its own: whatever goes wrong here, the move still plays.
+	try {
+		if (kind === 'move') sessionStorage.setItem('edges', edges());
 	} catch {}
 	page.dataset.leave = kind;
 	location.href = url.href;

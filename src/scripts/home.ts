@@ -103,7 +103,8 @@ function setUpHero() {
 	return {
 		/** p = how far the work panel has climbed over the pinned hero (0–1). */
 		cover(p: number) {
-			hero.style.scale = p && !reduced.matches ? String(1 - 0.04 * p) : '';
+			// Only the contents shrink; the hero's own colour stays at the screen's edges.
+			inner.style.scale = p && !reduced.matches ? String(1 - 0.04 * p) : '';
 			$('.hero__dim', hero)!.style.opacity = String(0.28 * p);
 			hero.classList.toggle('is-covered', p >= 1);
 			const hoverable = p < 0.2 && stage.classList.contains('is-spread');

@@ -28,45 +28,47 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
 >
 	<div class="rs-pin">
 		<section class="rs-hero" data-hero>
-			<div class="rs-hero__copy">
-				<p class="rs-label">Résumé · Updated {updated}</p>
-				<h1><span data-line="designer">I design the product,</span> <span data-line="engineer">then I build it.</span></h1>
-				<div class="rs-sub">{both.map(([lens, l]) => <p data-for={lens}>{l.subline}</p>)}</div>
-				<fieldset class="rs-switch">
-					<legend class="rs-label">Read it as a</legend>
-					<div class="rs-switch__track">
+			<div class="rs-hero__inner">
+				<div class="rs-hero__copy">
+					<p class="rs-label">Résumé · Updated {updated}</p>
+					<h1><span data-line="designer">I design the product,</span> <span data-line="engineer">then I build it.</span></h1>
+					<div class="rs-sub">{both.map(([lens, l]) => <p data-for={lens}>{l.subline}</p>)}</div>
+					<fieldset class="rs-switch">
+						<legend class="rs-label">Read it as a</legend>
+						<div class="rs-switch__track">
+							{
+								both.map(([lens, l]) => (
+									<label>
+										<input type="radio" name="lens" value={lens} checked={lens === 'designer'} />
+										<span>{l.label}</span>
+									</label>
+								))
+							}
+						</div>
+					</fieldset>
+					<div class="rs-hero__ctas">
 						{
 							both.map(([lens, l]) => (
-								<label>
-									<input type="radio" name="lens" value={lens} checked={lens === 'designer'} />
-									<span>{l.label}</span>
-								</label>
+								<div data-for={lens}>
+									<MagButton href={l.file} download={l.saveAs} label="Download résumé" arrow="↓" variant="dark" />
+								</div>
 							))
 						}
+						<MagButton href={links.bookCall} label="Book a call" variant="light" />
 					</div>
-				</fieldset>
-				<div class="rs-hero__ctas">
+				</div>
+				{/* The switch does the same, so these stay out of the tab order. */}
+				<div class="rs-sheets" aria-hidden="true" data-sheets>
 					{
 						both.map(([lens, l]) => (
-							<div data-for={lens}>
-								<MagButton href={l.file} download={l.saveAs} label="Download résumé" arrow="↓" variant="dark" />
-							</div>
+							<button type="button" class="rs-sheet" tabindex="-1" data-sheet={lens} data-tag-text={`${l.label} · ${pages(l.pages)}`}>
+								<img src={l.sheet} alt="" width="1323" height="1871" fetchpriority="high" />
+							</button>
 						))
 					}
-					<MagButton href={links.bookCall} label="Book a call" variant="light" />
 				</div>
+				<ul class="rs-proof">{proof.map((p) => <li>{p}</li>)}</ul>
 			</div>
-			{/* The switch does the same, so these stay out of the tab order. */}
-			<div class="rs-sheets" aria-hidden="true" data-sheets>
-				{
-					both.map(([lens, l]) => (
-						<button type="button" class="rs-sheet" tabindex="-1" data-sheet={lens} data-tag-text={`${l.label} · ${pages(l.pages)}`}>
-							<img src={l.sheet} alt="" width="1323" height="1871" fetchpriority="high" />
-						</button>
-					))
-				}
-			</div>
-			<ul class="rs-proof">{proof.map((p) => <li>{p}</li>)}</ul>
 			<div class="hero__dim" aria-hidden="true"></div>
 		</section>
 	</div>

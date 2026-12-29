@@ -283,6 +283,7 @@ function setUpPrinter() {
 
 function setUpScroll() {
 	const hero = $('[data-hero]')!;
+	const inner = $('.rs-hero__inner', hero)!;
 	const dim = $('.hero__dim', hero)!;
 	const ex = $('[data-ex]')!;
 	const tools = $('[data-tools]')!;
@@ -294,7 +295,8 @@ function setUpScroll() {
 		const still = reduced.matches;
 		const pinned = getComputedStyle(hero).position === 'sticky';
 		const climb = clamp(1 - ex.getBoundingClientRect().top / vh);
-		hero.style.scale = pinned && climb && !still ? String(1 - 0.04 * climb) : '';
+		// Only the contents shrink; the hero's own colour stays at the screen's edges.
+		inner.style.scale = pinned && climb && !still ? String(1 - 0.04 * climb) : '';
 		dim.style.opacity = pinned ? String(0.28 * climb) : '0';
 		domes.a.style.transform = `scaleY(${still ? 0 : 1 - easeInOut(climb)})`;
 		ex.style.setProperty('--radius', `${(phone.matches ? 24 : 40) * (1 - climb)}px`);

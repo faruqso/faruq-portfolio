@@ -26,6 +26,8 @@
 	padding: 88px 24px 0;
 	text-align: center;
 	zoom: var(--fit, 1);
+	/* The middle of the screen: it shrinks towards it as the work climbs over. */
+	transform-origin: 50% calc(50svh / var(--fit, 1));
 }
 
 .stage {

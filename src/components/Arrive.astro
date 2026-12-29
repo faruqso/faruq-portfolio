@@ -21,11 +21,15 @@
 		try {
 			const [name, time, ...look] = (sessionStorage.getItem('move') || '').split(' ');
 			sessionStorage.removeItem('move');
+			const [strip, edges] = (sessionStorage.getItem('edges') || '0px|none').split('|');
+			page.style.setProperty('--strip', strip);
+			page.style.setProperty('--edges', edges);
+			sessionStorage.removeItem('edges');
 			if (name && Date.now() - time < 15000) [kind, band, shade] = [name, ...look];
 			// Reaching Home from another page counts as having seen the hello loader.
 			if (kind) sessionStorage.setItem('hello', '1');
 		} catch {}
-		if (!kind) return;
+		if (!kind) return page.removeAttribute('style');
 		const moves = 'onpagereveal' in window;
 		page.dataset.arrive = moves ? kind : 'plain';
 		page.dataset.band = band;
@@ -84,6 +88,8 @@
 				delete page.dataset.arrive;
 				delete page.dataset.band;
 				delete page.dataset.shade;
+				page.style.removeProperty('--edges');
+				page.style.removeProperty('--strip');
 				return;
 			}
 			start = performance.now();
@@ -94,6 +100,8 @@
 				delete page.dataset.arrive;
 				delete page.dataset.band;
 				delete page.dataset.shade;
+				page.style.removeProperty('--edges');
+				page.style.removeProperty('--strip');
 				const heading = document.querySelector('.home h1');
 				if (heading && !location.hash && document.activeElement === document.body) {
 					heading.tabIndex = -1;
