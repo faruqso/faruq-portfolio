@@ -1,0 +1,19 @@
+---
+/** The same shop with another brand colour, drawn small (KJ 07). */
+import { file } from '../../../data/kujera';
+type Props = { hero: string; brand: string; chair: string; label: string };
+const { hero, brand, chair, label } = Astro.props;
+---
+
+<div class="kj-mini" role="img" aria-label={label} data-brand={brand} style={`--hero:${hero};--brand:${brand}`}>
+	<div class="kj-mini__hero">
+		<b>Your shop</b>
+		<p><span>Shop</span><span>About Us</span><span>Contact</span></p>
+		<strong>Transform Your Space<br />Into A Sleek, Modern<br />Retreat.</strong>
+		<i>Shop now</i>
+		<img src={file(chair)} width="337" height="460" alt="" loading="lazy" decoding="async" />
+	</div>
+	<ul>
+		{['stellar', 'galactic', 'nebula', 'mushroom table lamp'].map((p) => <li><img src={file(p)} width="294" height="460" alt="" loading="lazy" decoding="async" /></li>)}
+	</ul>
+</div>

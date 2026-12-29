@@ -1,0 +1,247 @@
+---
+/**
+ * Kujera case study. Figma "Faruq Portfolio V Xn", page "Case studies":
+ * desktop 218:15471, phone 293:20148. Pictures come from the live shop; its products and prices are sample content.
+ */
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
+import '../../styles/kujera.css';
+import MagButton from '../../components/home/MagButton.astro';
+import Opening from '../../components/case/Opening.astro';
+import Facts from '../../components/case/Facts.astro';
+import PartHead from '../../components/case/PartHead.astro';
+import Numbers from '../../components/case/Numbers.astro';
+import SeeItLive from '../../components/case/SeeItLive.astro';
+import MiniShop from '../../components/case/kujera/MiniShop.astro';
+import { file, labels, mixed, products, settings, tokens } from '../../data/kujera';
+
+const site = 'https://kujera-furniture-starter.vercel.app';
+const line = 'An open-source shop I took from a free Figma template to a live website, with product pictures made to match each other.';
+const request = 'A black mushroom table lamp, soft light, same style as the room';
+---
+
+<CaseLayout
+	name="Kujera"
+	description={line}
+	path="/work/kujera"
+	image="/images/work/all/kujera-1400.webp"
+	more={['tafiya', 'luxora-hotel', 'plumbify', 'photora']}
+	class="kj"
+	theme="--ink:#1c1a17;--body:#575048;--tint:#23211e;--tint-label:#e2a84b;--tint-text:#d9d3ca"
+>
+	<Opening label="Kujera · Furniture shop · Side project" title="Furniture that looks like it was shot in one room" line={line} dark>
+		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
+			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" class="kj-amber" />
+		</div>
+		<div class="cp-open__behind kj-room" slot="behind">
+			<picture>
+				<source media="(max-width: 767px)" srcset={file('room phone')} />
+				<img src={file('room')} width="1295" height="993" alt="A dark living room with a cream sofa, a marble table, a vase, a lamp and a round pouf, all under the same light" fetchpriority="high" />
+			</picture>
+			<ul>
+				{
+					labels.map((l, i) => (
+						<li class:list={{ 'd-only': !l.mx }} style={`--k:${i}`}>
+							<i style={`left:${(l.dot[0] / 14.08).toFixed(2)}%;top:${(l.dot[1] / 10.8).toFixed(2)}%`}></i>
+							<p style={`--x:${(l.x / 14.08).toFixed(2)}%;--y:${(l.y / 10.8).toFixed(2)}%;--mx:${((l.mx ?? 0) / 3.74).toFixed(2)}%;--my:${((l.my ?? 0) / 8.6).toFixed(2)}%;--ox:${l.dot[0] - l.x}px;--oy:${l.dot[1] - l.y}px`}>
+								{l.name} <span>{l.price}</span>
+							</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</Opening>
+
+	<Facts
+		cols="250fr 250fr 320fr 240fr 220fr"
+		stack
+		items={[
+			['Project for', 'Myself, round two of a series'],
+			['My role', 'Design changes, pictures and build'],
+			['Built with', 'Figma, ChatGPT, Cursor, Decap CMS'],
+			['Timeline', 'About 2 days, June 2026'],
+			['Status', 'Live, code open'],
+		]}
+	/>
+
+	<section class="cp-part" aria-labelledby="start">
+		<PartHead id="start" label="The starting point" heading="The layout was free. The pictures were the real job">
+			A template saves you the grid and the spacing. It doesn’t give you a shop full of products that belong together.
+		</PartHead>
+		<div class="kj-pair" data-group>
+			<div class="kj-sketch" data-rise>
+				<h3 class="kj-label">What the template gives you</h3>
+				<svg viewBox="0 0 464 420" role="img" aria-label="A sketch of an empty shop: grey bars and four empty pictures">
+					<rect width="464" height="420" rx="20" fill="#fff" />
+					{[[24, 22, 70, '#cfcfcb'], [300, 22, 34, '#e2e2de'], [348, 22, 34, '#e2e2de'], [396, 22, 34, '#e2e2de']].map(([x, y, w, f], i) => <rect class="kj-bar" style={`--k:${i}`} x={x} y={y} width={w} height="10" rx="5" fill={f} />)}
+					<rect class="kj-bar" style="--k:4" x="24" y="52" width="416" height="130" rx="12" fill="#e7e7e3" />
+					<rect class="kj-bar" style="--k:6" x="150" y="96" width="164" height="14" rx="7" fill="#cfcfcb" />
+					<rect class="kj-bar" style="--k:7" x="180" y="122" width="104" height="10" rx="5" fill="#d9d9d5" />
+					{[24, 130, 236, 342].map((x, i) => (
+						<g class="kj-bar" style={`--k:${8 + i}`}>
+							<rect x={x} y="206" width="98" height="120" rx="10" fill="#f1f1ee" stroke="#cfcfcb" stroke-dasharray="4 4" />
+							<rect x={x} y="340" width="70" height="9" rx="4.5" fill="#cfcfcb" />
+							<rect x={x} y="358" width="40" height="9" rx="4.5" fill="#e2e2de" />
+						</g>
+					))}
+				</svg>
+			</div>
+			<div class="kj-real" data-rise data-dark>
+				<h3 class="kj-label kj-label--amber">What a shop needs</h3>
+				<picture>
+					<source media="(max-width: 767px)" srcset={file('shop beds')} />
+					<img src={file('shop chairs')} width="1192" height="700" alt="The live shop: products in rows, all under the same light" loading="lazy" decoding="async" />
+				</picture>
+			</div>
+		</div>
+		<p class="kj-caption cp-wrap"><span class="d-only">Left, a sketch. Right, the live shop.</span><span class="m-only">First, a sketch. Then, the live shop on a phone.</span></p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="pictures">
+		<PartHead id="pictures" label="The pictures" heading="For furniture websites, consistency is everything">
+			So I stopped searching and asked ChatGPT for the exact products I wanted, all in one style.
+		</PartHead>
+		<div class="kj-mixed cp-panel">
+			<div>
+				<h3>What searching gives you</h3>
+				<p>Five PNG websites open, hoping for a transparent image that looks good. When you find some, the light, the angle and the style are all different.</p>
+			</div>
+			<ul data-rise>
+				{
+					mixed.map((m, i) => (
+						<li style={`--k:${i};--drop:${m.drop};--mdrop:${m.mdrop};--tilt:${m.tilt}deg;background:${m.bg}`}>
+							<i style={`left:${m.shade[0] / 2.02}%;top:${m.shade[1] / 2.59}%;width:${m.shade[2] / 2.02}%`}></i>
+							<img class:list={{ 'is-flipped': m.flip }} style={`left:${m.x / 2.02}%;top:${m.y / 2.59}%;width:${m.w / 2.02}%`} src={file(m.src)} width="294" height="460" alt={i ? '' : 'Four chairs with different light, angles and backgrounds'} loading="lazy" decoding="async" />
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<div class="kj-match cp-panel">
+			<div class="kj-match__head">
+				<h3>What I asked for</h3>
+				<p>One light, one angle, one shop.</p>
+			</div>
+			<ul data-rise>
+				{products.map((name, i) => <li style={`--k:${i}`}><img src={file(name)} width="220" height="190" alt="" loading="lazy" decoding="async" /><p>{name}</p></li>)}
+			</ul>
+		</div>
+		<p class="kj-caption cp-wrap">Below, the shop’s own pictures. Above, an example of a mixed set, made with chairs from the shop.</p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="made">
+		<PartHead id="made" label="How I made them" heading="Something that would have taken me hours now takes a few minutes">
+			I described the product, brought it into Figma, removed the background in a few clicks, and it was ready.
+		</PartHead>
+		<div class="kj-steps cp-panel" data-dark>
+			<ol class="cp-swipe" data-group tabindex="0" aria-label="Four steps">
+				<li data-rise>
+					<div class="kj-ask">
+						<p class="sr-only">{request}</p>
+						<p aria-hidden="true" data-types>{request}</p>
+						<b aria-hidden="true">Create</b>
+					</div>
+					<p>01</p>
+					<h3>Ask for it</h3>
+				</li>
+				<li data-rise>
+					<div class="kj-got"><i></i><img src={file('mushroom table lamp')} width="128" height="187" alt="The lamp, on a cream background" loading="lazy" decoding="async" /></div>
+					<p>02</p>
+					<h3>Get the picture</h3>
+				</li>
+				<li data-rise>
+					<div class="kj-cut"><img src={file('mushroom table lamp')} width="128" height="187" alt="The lamp with no background, inside a selection frame" loading="lazy" decoding="async" /><span aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+					<p>03</p>
+					<h3>Remove the background</h3>
+				</li>
+				<li data-rise>
+					<div class="kj-sold"><s><img src={file('mushroom table lamp')} width="128" height="187" alt="The lamp in the shop" loading="lazy" decoding="async" /></s><strong>Mushroom Table Lamp</strong><b>$149</b><i aria-hidden="true">+</i></div>
+					<p>04</p>
+					<h3>Put it in the shop</h3>
+				</li>
+			</ol>
+		</div>
+		<p class="kj-caption cp-wrap">The shop’s lamp. The wording of the request is an example.</p>
+	</section>
+
+	<section class="cp-part kj-by" aria-label="What changed for me">
+		<figure class="kj-lamp cp-panel" data-lamp data-dark>
+			<i aria-hidden="true"></i>
+			<img src={file('lamp')} width="128" height="187" alt="The black mushroom lamp, switched on" loading="lazy" decoding="async" />
+			<blockquote>“Instead of spending time looking for assets, I can spend more time thinking about the actual user experience and the design itself.”</blockquote>
+			<figcaption>From my post about this project, 28 June 2026.</figcaption>
+		</figure>
+	</section>
+
+	<section class="cp-part" aria-labelledby="copied">
+		<PartHead id="copied" label="Made to be copied" heading="Change two files and it’s your shop, not mine">I wanted people to take this and use it.</PartHead>
+		<div class="kj-copy cp-panel" data-rise>
+			<div class="kj-files">
+				<div>
+					<h3>tokens.css</h3>
+					<dl>
+						{
+							tokens.map(([key, value], i) => (
+								<div>
+									<dt>{key}</dt>
+									<dd class:list={{ 'is-colour': value.startsWith('#') }}>
+										{value.startsWith('#') && <i style={`background:${value}`} data-brand-dot={i ? undefined : ''} />}
+										<span data-brand-value={i ? undefined : ''}>{value}</span>
+									</dd>
+								</div>
+							))
+						}
+					</dl>
+				</div>
+				<div>
+					<h3>settings.json</h3>
+					<dl>{settings.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+				</div>
+			</div>
+			<div class="kj-shops" tabindex="0" role="group" aria-label="One shop, three brands">
+				<img src={file('shop')} width="1312" height="908" alt="The live shop: “Transform Your Space Into A Sleek, Modern Retreat.”" loading="lazy" decoding="async" />
+				<MiniShop hero="#1d3a2e" brand="#2f7a55" chair="galactic" label="The same shop in green, with another name" />
+				<MiniShop hero="#4a241c" brand="#c0533a" chair="nebula" label="The same shop in red, with another name" />
+			</div>
+		</div>
+		<ul class="kj-three cp-wrap" data-group>
+			<li data-rise style="background:#f3ede3"><h3>tokens.css</h3><p>Every colour, font and space.</p></li>
+			<li data-rise style="background:#ececea"><h3>settings.json</h3><p>The shop’s name, menu and currency.</p></li>
+			<li data-rise style="background:#e9ebe0"><h3>The admin page</h3><p>Products, edited without code.</p></li>
+		</ul>
+		<p class="kj-caption cp-wrap"><span class="d-only">The big shop is the live site. The green and red ones are examples.</span><span class="m-only">The first shop is the live site. The green and red ones are examples.</span></p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="now">
+		<PartHead id="now" label="Where it is now" heading="A live furniture shop, open for anyone to build on">
+			These little explorations have become one of my favourite ways to learn. The products, prices and reviews in the demo are not real ones.
+		</PartHead>
+		<Numbers
+			items={[
+				{ value: 25, label: 'products in the demo shop', fill: '#f3ede3', ink: '#7a5416' },
+				{ value: 2, label: 'files to change to make it yours', fill: '#e9ebe0', ink: '#4a5026' },
+				{ value: 2, label: 'days, more or less, from template to live', fill: '#ececea', ink: '#3b3833' },
+			]}
+		/>
+	</section>
+
+	<div class="kj-live" data-dark>
+		<SeeItLive
+			heading="Look round the shop"
+			text="Browse the rooms and open a product. The code is open too, so you can make it your own."
+			href={site}
+			address="kujera-furniture-starter.vercel.app"
+			src={file('shop')}
+			w={1312}
+			h={908}
+			alt="The live shop’s first screen: a cream sofa in a dark room"
+		/>
+	</div>
+</CaseLayout>
+
+<script>
+	import '../../scripts/kujera';
+</script>
