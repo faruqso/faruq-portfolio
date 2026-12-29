@@ -10,10 +10,10 @@ const social = (label: string) => socialLinks.find((l) => l.label === label)!;
 export const links = {
 	email,
 	/** Every “Book a call” button. Hours and wording live in booking.ts. */
-	bookCall: '/book',
+	bookCall: '/book/',
 	upwork: social('Upwork').href,
 	/** Every “See all work” link. */
-	allWork: '/work',
+	allWork: '/work/',
 	socials: ['LinkedIn', 'X', 'Upwork', 'Contra'].map(social),
 };
 
@@ -28,16 +28,16 @@ export const sitemap = [
 	[
 		{ label: 'Home', href: '/' },
 		{ label: 'Work', href: links.allWork },
-		{ label: 'Lab', href: '/lab' },
+		{ label: 'Lab', href: '/lab/' },
 		{ label: 'About', href: '/#about' },
 		{ label: 'Contact', href: '#contact' },
 	],
 	[
-		{ label: 'Résumé', href: '/resume' },
+		{ label: 'Résumé', href: '/resume/' },
 		{ label: 'Book a call', href: links.bookCall },
-		{ label: 'Website sprint', href: '/sprint' },
-		{ label: 'Free audit', href: '/audit' },
-		{ label: 'Free checklist', href: '/checklist' },
+		{ label: 'Website sprint', href: '/sprint/' },
+		{ label: 'Free audit', href: '/audit/' },
+		{ label: 'Free checklist', href: '/checklist/' },
 	],
 ];
 
@@ -79,7 +79,7 @@ export const work: WorkCard[] = [
 		title: 'MightyOcto dashboard',
 		tag: 'AI · SaaS',
 		description: 'A web app where AI agents help teams write software docs, with the AI beside the writer, not in their place.',
-		href: '/work/mightyocto',
+		href: '/work/mightyocto/',
 		image: { src: '/images/home/mightyocto.webp', position: 'left top' },
 		meta: [
 			{ label: 'ROLE', value: 'Product design' },
@@ -91,7 +91,7 @@ export const work: WorkCard[] = [
 		title: 'Quillo website',
 		tag: 'Mobile CMS · Website',
 		description: 'The landing page for Quillo, a mobile app for editing a headless-CMS website from your phone.',
-		href: '/work/quillo-website',
+		href: '/work/quillo-website/',
 		image: { src: '/images/home/quillo-website.webp', position: 'center top' },
 		meta: [
 			{ label: 'ROLE', value: 'Web design' },
@@ -103,7 +103,7 @@ export const work: WorkCard[] = [
 		title: 'MightyOcto website',
 		tag: 'AI · Website',
 		description: 'A launch site and waitlist that gave a new AI documentation product a face people could trust.',
-		href: '/work/mightyocto-website',
+		href: '/work/mightyocto-website/',
 		image: { src: '/images/home/mightyocto-website.webp', position: 'center top' },
 		meta: [
 			{ label: 'ROLE', value: 'Design + build' },
@@ -115,7 +115,7 @@ export const work: WorkCard[] = [
 		title: 'Quillo app',
 		tag: 'Mobile · App',
 		description: 'Edit a headless-CMS website from your phone. Strategy, brand and 24 iOS screens, designed from zero.',
-		href: '/work/quillo',
+		href: '/work/quillo/',
 		image: { src: '/images/home/quillo.webp', position: 'center' },
 		meta: [
 			{ label: 'ROLE', value: 'Product + brand' },
@@ -186,8 +186,8 @@ export const stats = [
 
 export const bio: { text: string; href?: string; preview?: string }[] = [
 	{ text: 'I’m Faruq, a product designer in Lagos. For five years I’ve helped startups and growing teams ship products people understand on first use. Now I’m focused on AI, turning confusing AI products into clear ones, and building ' },
-	{ text: 'Quillo', href: '/work/quillo', preview: 'Edit your headless-CMS website from your phone.' },
+	{ text: 'Quillo', href: '/work/quillo/', preview: 'Edit your headless-CMS website from your phone.' },
 	{ text: ' and ' },
-	{ text: 'Tape', href: '/work/tape', preview: 'Catch ideas on the go (working name).' },
+	{ text: 'Tape', href: '/work/tape/', preview: 'Catch ideas on the go (working name).' },
 	{ text: ' on the side.' },
 ];

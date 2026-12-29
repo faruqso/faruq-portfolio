@@ -108,7 +108,7 @@ export const clients: Client[] = [
 			'Asked back to plan version 1.5 of the web app and the landing page.',
 		],
 		picture: '/images/resume/octopus.webp',
-		study: '/work/mightyocto',
+		study: '/work/mightyocto/',
 	},
 	{
 		name: 'DotTut',

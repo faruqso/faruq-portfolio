@@ -123,7 +123,7 @@ export const checklist = {
 		description:
 			'Send me your homepage and I’ll record a free 5-minute video audit: what a first-time visitor understands, where they’d leave, and the one change I’d make first.',
 		label: 'Get a free audit',
-		href: '/audit',
+		href: '/audit/',
 	},
 } as const;
 
@@ -160,7 +160,7 @@ export const audit = {
 		title: 'Check your homepage yourself first',
 		description: 'The 21 checks I run before any startup homepage goes live, from the first 5 seconds to pricing and proof. About 15 minutes, free, no email needed.',
 		label: 'Open the checklist',
-		href: '/checklist',
+		href: '/checklist/',
 	},
 } as const;
 

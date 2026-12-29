@@ -51,7 +51,7 @@ const lie = (i: number) => {
 						const Tag = k === kind ? 'h1' : 'p';
 						return (
 							<Tag>
-								<a href={`/${k}`} aria-current={k === kind ? 'page' : undefined} data-cross={k !== kind ? '' : undefined}>
+								<a href={`/${k}/`} aria-current={k === kind ? 'page' : undefined} data-cross={k !== kind ? '' : undefined}>
 									{rooms[k].name}{' '}
 									<sup aria-hidden="true">
 										(<span data-count={k === kind ? '' : undefined}>{only(k).length}</span>)
@@ -141,7 +141,7 @@ const lie = (i: number) => {
 			</p>
 			<div class="aw__float" aria-hidden="true" data-float></div>
 		</div>
-		<a class="door" href={`/${next}`} style={`--n:${cards.length}`} data-cross data-door>
+		<a class="door" href={`/${next}/`} style={`--n:${cards.length}`} data-cross data-door>
 			<strong class="door__name">{rooms[next].name} <sup aria-hidden="true">({cards.length})</sup></strong>
 			<span class="door__text">{rooms[next].door}</span>
 			<span class="door__fan" aria-hidden="true">

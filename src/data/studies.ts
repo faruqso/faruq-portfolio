@@ -18,7 +18,7 @@ export type Study = {
 const cover = (name: string) => `/images/work/covers/${name}.webp`;
 
 /** /work/… or /lab/…, whichever page the project is on. */
-const hrefOf = (slug: string) => works.find((w) => w.href.endsWith(`/${slug}`))!.href;
+const hrefOf = (slug: string) => works.find((w) => w.href.endsWith(`/${slug}/`))!.href;
 
 export const studies: Study[] = [
 	{

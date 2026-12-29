@@ -56,7 +56,7 @@ const pale = 'var(--line)';
 			<p class="sp-ticket__price"><strong>{price}</strong><span>{time}</span></p>
 			<div class="sp-ticket__stub">
 				<MagButton href={links.bookCall} label={sprint.callLabel} variant="light" class="ld-btn" />
-				<MagButton href="/audit" label={sprint.auditLabel} variant="outline-dark" class="ld-btn" />
+				<MagButton href="/audit/" label={sprint.auditLabel} variant="outline-dark" class="ld-btn" />
 			</div>
 		</div>
 	</div>
@@ -225,7 +225,7 @@ const pale = 'var(--line)';
 	<ClosingPanel title={sprint.closing.title} text={sprint.closing.description} class="sp-end" data-end>
 		<Fragment slot="buttons">
 			<MagButton href={links.bookCall} label={sprint.callLabel} variant="light" class="ld-btn" />
-			<MagButton href="/audit" label={sprint.auditLabel} variant="outline-dark" class="ld-btn" />
+			<MagButton href="/audit/" label={sprint.auditLabel} variant="outline-dark" class="ld-btn" />
 		</Fragment>
 		<div class="sp-two" aria-hidden="true" data-two>
 			<p class="ld-label">{time}</p>

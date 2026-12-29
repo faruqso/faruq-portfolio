@@ -27,7 +27,7 @@ export type Work = {
 
 const work = (id: string, slug: string, rest: Omit<Work, 'id' | 'href' | 'cover'>): Work => ({
 	id,
-	href: `/${rest.kind}/${slug}`,
+	href: `/${rest.kind}/${slug}/`,
 	cover: `/images/work/all/${id}`,
 	...rest,
 });
