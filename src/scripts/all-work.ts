@@ -109,7 +109,8 @@ const float = (() => {
 				images = frames.map((f) => {
 					const img = new Image();
 					img.alt = '';
-					img.src = $<HTMLImageElement>('img', f)!.srcset.split(' ')[0];
+					const cover = $<HTMLImageElement>('img', f)!;
+					img.src = cover.currentSrc || cover.src;
 					box.append(img);
 					return img;
 				});
@@ -277,7 +278,11 @@ function go(next: State, remember = true) {
 		else url.searchParams.set('show', state.show);
 		if (state.list) url.searchParams.set('as', 'list');
 		else url.searchParams.delete('as');
-		history.pushState(null, '', url);
+		try {
+			history.pushState(null, '', url);
+		} catch {
+			// Inside a sandboxed preview the address can't change. The page still works.
+		}
 	}
 	lightMiddle();
 }
