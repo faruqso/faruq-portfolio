@@ -376,7 +376,7 @@
 	box-shadow: 0 0 0 2px #2f2f2f;
 	font-size: calc(20 * var(--u));
 	line-height: 1.3;
-	color: #7d7d7d;
+	color: #8d8d8d;
 }
 
 .ph-story > img {
@@ -418,6 +418,7 @@
 }
 
 .ph-story em {
+	font-style: normal;
 	display: block;
 	color: #e5b96a;
 }
@@ -614,8 +615,12 @@
 	color: #fff;
 }
 
-.ph .cp-live :is(.cp-label, .cp-live__address) {
-	color: #cfc9d6;
+.ph .cp-live .cp-label {
+	color: #f6eedf;
+}
+
+.ph .cp-live__address {
+	color: #fff;
 }
 
 /* ---------- 768 to 1279px ---------- */

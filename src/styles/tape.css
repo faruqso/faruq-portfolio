@@ -2457,3 +2457,27 @@
 		transition: none !important;
 	}
 }
+
+/* The same quiet label as on every other page. */
+.tp .cp-more .cp-label {
+	color: var(--soft);
+}
+
+.tp .cp-short li {
+	color: var(--head);
+}
+
+@media (max-width: 767px) {
+	.tp .cp-open {
+		--tint-label: #fff;
+		--tint-text: #fff;
+	}
+
+	.tp-scope__out {
+		color: #5f6470;
+	}
+
+	.tp-scope__out strong {
+		color: #3f4a5c;
+	}
+}

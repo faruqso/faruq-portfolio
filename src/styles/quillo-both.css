@@ -71,8 +71,11 @@
 		margin-bottom: 28px;
 	}
 
-	:is(.qa, .qw) .cp-head h2 {
+	.qw .cp-head h2 {
 		padding-right: 8px;
+	}
+
+	:is(.qa, .qw) .cp-head h2 {
 		margin-top: 12px;
 		font-size: 34px;
 		line-height: 40px;

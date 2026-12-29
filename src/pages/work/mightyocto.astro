@@ -107,9 +107,10 @@ const numbers = [
 			['Timeline', 'March to July 2025'],
 			['Status', 'Launched'],
 		]}
+		stack
 	/>
 
-	<section class="cp-part" aria-labelledby="idea">
+	<section class="cp-part" aria-labelledby="idea" style="--top: 120px; --gap-head: 94px; --after: 120px">
 		<PartHead id="idea" label="The idea" heading="Teams write a lot down. The trouble starts after that.">
 			Muci came with an idea for documentation and three problems worth solving. Each one turned into a part of the app.
 		</PartHead>
@@ -127,7 +128,7 @@ const numbers = [
 		</ul>
 	</section>
 
-	<section class="cp-part" aria-labelledby="brand">
+	<section class="cp-part" aria-labelledby="brand" style="--top: 40px; --gap-head: 72px; --after: 34px">
 		<PartHead id="brand" label="The brand" heading="Before any screen, it needed a face">
 			We agreed to do the brand first, so every screen after it would speak the same language. The octopus became the mark, and its colours run through the whole app.
 		</PartHead>
@@ -157,7 +158,7 @@ const numbers = [
 		</div>
 	</section>
 
-	<section class="cp-part mo-people cp-wrap" aria-labelledby="people">
+	<section class="cp-part mo-people cp-wrap" aria-labelledby="people" style="--top: 60px; --after: 80px">
 		<div class="mo-people__left">
 			<div class="mo-people__words" data-rise>
 				<p class="cp-label">Who opens it</p>
@@ -190,7 +191,7 @@ const numbers = [
 						<span class="mo-box__tag mo-box__tag--sun">Light users start here</span>
 						<div class="mo-box mo-box--5">
 							<p><small>Section</small></p>
-							<img src="/images/work/mightyocto/section.webp" width="976" height="792" alt="One section of a document, open in the editor" loading="lazy" decoding="async" />
+							<span class="mo-box__pic"><img src="/images/work/mightyocto/section.webp" width="976" height="792" alt="One section of a document, open in the editor" loading="lazy" decoding="async" /></span>
 						</div>
 					</div>
 				</div>
@@ -198,7 +199,7 @@ const numbers = [
 		</div>
 	</section>
 
-	<section class="cp-part mo-eight" id="eight-parts" aria-labelledby="whole-app" data-dark>
+	<section class="cp-part mo-eight" id="eight-parts" aria-labelledby="whole-app" data-dark style="--top: 40px; --after: 40px">
 		<div class="cp-panel" data-rise>
 			<PartHead id="whole-app" label="The whole app" heading="One octopus, eight arms" inPanel>
 				The app grew into eight parts. The rest of this page goes through them one by one: how each works, and one choice that shaped it.
@@ -207,14 +208,14 @@ const numbers = [
 		</div>
 	</section>
 
-	<section class="cp-part" aria-labelledby="flow">
+	<section class="cp-part" aria-labelledby="flow" style="--top: 110px; --gap-head: 80px; --after: 110px">
 		<PartHead id="flow" label="The main flow" heading="One document goes from first word to final yes in six steps">
 			This is the path I designed around. Everything else in the app is there to support it.
 		</PartHead>
 		<Steps steps={flow} arrows />
 	</section>
 
-	<section class="cp-part" id={parts[0].id} aria-labelledby="dashboard-h" data-part>
+	<section class="cp-part" id={parts[0].id} aria-labelledby="dashboard-h" data-part style="--top: 90px; --gap-choice: 58px; --choice: 204px; --after: 56px">
 		<Head id="dashboard-h" part={part(0)} heading="The first screen asks one question">
 			“Want to start a new documentation?” You answer with one of two buttons: start from scratch, or start with Octo AI. Everything else on the screen is for getting back into work you’ve already started.
 		</Head>
@@ -236,7 +237,7 @@ const numbers = [
 		/>
 	</section>
 
-	<section class="cp-part" id={parts[1].id} aria-labelledby="projects-h" data-part>
+	<section class="cp-part" id={parts[1].id} aria-labelledby="projects-h" data-part style="--top: 40px; --gap-head: 128px; --after: 78px">
 		<Head id="projects-h" part={part(1)} heading="Setting up a project takes four small steps">
 			The basics, the team, the sub-projects, then a review. The list of steps stays on the right the whole time, so you always know how much is left. Sub-projects are optional, and the screen says so.
 		</Head>
@@ -314,7 +315,7 @@ const numbers = [
 		</div>
 	</section>
 
-	<section class="cp-part" id={parts[2].id} aria-labelledby="editor-h" data-part>
+	<section class="cp-part" id={parts[2].id} aria-labelledby="editor-h" data-part style="--top: 60px; --gap-choice: 100px; --choice: 204px; --after: 60px">
 		<Head id="editor-h" part={part(2)} heading="A quiet page, with the tools close by">
 			A document is a stack of sections. Each has its own title, its own people and its own menu, which is also what makes it possible to share one section and keep the next one private.
 		</Head>
@@ -344,7 +345,7 @@ const numbers = [
 		</div>
 	</section>
 
-	<section class="cp-part" id={parts[3].id} aria-labelledby="octo-h" data-part>
+	<section class="cp-part" id={parts[3].id} aria-labelledby="octo-h" data-part style="--top: 20px; --choice: 204px; --after: 20px">
 		<div class="mo-octo cp-panel" data-rise>
 			<div class="cp-head">
 				<div class="cp-head__title">
@@ -398,7 +399,7 @@ const numbers = [
 		</div>
 	</section>
 
-	<section class="cp-part" id={parts[4].id} aria-labelledby="reasoning-h" data-part>
+	<section class="cp-part" id={parts[4].id} aria-labelledby="reasoning-h" data-part style="--top: 90px; --gap-head: 118px; --gap-choice: 50px; --choice: 230px; --after: 60px">
 		<Head id="reasoning-h" part={part(4)} heading="The reason stays beside the sentence">
 			A document tells you what was decided. The why often lives in one person’s head, and it goes when they go. This is the part that answers that problem most directly.
 		</Head>
@@ -419,7 +420,7 @@ const numbers = [
 		</div>
 	</section>
 
-	<section class="cp-part" id={parts[5].id} aria-labelledby="approvals-h" data-part>
+	<section class="cp-part" id={parts[5].id} aria-labelledby="approvals-h" data-part style="--top: 40px; --gap-pics: 80px; --gap-foot: 83px; --gap-choice: 50px; --choice: 230px; --after: 70px">
 		<Head id="approvals-h" part={part(5)} heading="You can always see whose turn it is">
 			Someone sets the order once: who approves first, who goes next, and how many days each of them has. After that the document moves along the line by itself.
 		</Head>
@@ -460,7 +461,7 @@ const numbers = [
 		/>
 	</section>
 
-	<section class="cp-part" id={parts[6].id} aria-labelledby="inviting-h" data-part>
+	<section class="cp-part" id={parts[6].id} aria-labelledby="inviting-h" data-part style="--top: 60px; --gap-pics: 70px; --gap-words: 24px; --gap-choice: 34px; --choice: 180px; --after: 40px">
 		<Head id="inviting-h" part={part(6)} heading="Invite someone to exactly as much as they need">
 			A person can join a whole project, one sub-project, or a single document. The invite looks the same in all three places, so you only learn it once.
 		</Head>
@@ -482,7 +483,7 @@ const numbers = [
 		/>
 	</section>
 
-	<section class="cp-part" id={parts[7].id} aria-labelledby="settings-h" data-part>
+	<section class="cp-part" id={parts[7].id} aria-labelledby="settings-h" data-part style="--top: 90px; --gap-head: 118px; --gap-pics: 80px; --gap-foot: 90px; --gap-choice: 82px; --choice: 204px; --after: 96px">
 		<Head id="settings-h" part={part(7)} heading="One table answers “who can see what?”">
 			Teams lives in settings, away from daily work. Each person has one row that counts their projects, sub-projects, documents and sections. Open a count to change it.
 		</Head>
@@ -506,7 +507,7 @@ const numbers = [
 
 	<section class="mo-wall cp-panel" aria-labelledby="wall" data-rise data-dark data-wall>
 		<PartHead id="wall" label="Everything side by side" heading="More than 100 screens, one language" inPanel>
-			Eight parts, drawn with the same colours, the same corners and the same two buttons.
+			Eight parts, drawn with the same colours, <span class="d-only">the same </span>corners and the same two buttons.
 		</PartHead>
 		<picture>
 			<source media="(max-width: 767px)" srcset="/images/work/mightyocto/wall-m.webp" width="748" height="1180" />
