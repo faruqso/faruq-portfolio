@@ -1,369 +1,278 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Button from '../components/Button.astro';
+/** Résumé (Figma page "Résumé", specs R0 to R7). One page, two ways to read it. */
+import '@fontsource-variable/dm-sans/opsz.css';
+import '@fontsource/dm-mono/500.css';
+import '../styles/home.css';
 import '../styles/resume.css';
-import { subpageNavItems, email, site } from '../data/site';
-import {
-	resumeMeta,
-	resumeStats,
-	resumeVersions,
-	resumeEducation,
-	resumeRecognition,
-	resumeLanguages,
-	resumePdfs,
-	type ResumeVersion,
-} from '../data/resume';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import MagButton from '../components/home/MagButton.astro';
+import { hasPage, works } from '../data/all-work';
+import { links } from '../data/home';
+import { also, clients, lenses, more, proof, start, started, toolbox, updated, type Lens } from '../data/resume-page';
 import { absoluteUrl, webPageJsonLd } from '../lib/seo';
 
-const initialVersion: ResumeVersion =
-	Astro.url.searchParams.get('v') === 'engineer' ? 'engineer' : 'designer';
-
-const pageTitle = 'Resume — Faruq Soremekun, product designer & design engineer';
-const pageDescription =
-	'Interactive resume with Upwork stats, client work, skills and PDF download. Product designer and design engineer versions.';
-
-const contactLinks: { label: string; href?: string }[] = [
-	{ label: email, href: `mailto:${email}` },
-	{ label: 'faruqso.com', href: site.url },
-	{ label: 'linkedin.com/in/faruq-so', href: 'https://www.linkedin.com/in/faruq-so' },
-	{ label: 'github.com/faruqso', href: resumeMeta.github },
-	{ label: resumeMeta.location },
-];
+const title = 'Résumé';
+const description =
+	'Faruq Soremekun, product designer and design engineer: clients who came back, tools, own projects and a copy to download.';
+const both = Object.entries(lenses) as [Lens, (typeof lenses)[Lens]][];
+const now = new Date();
+const total = (now.getFullYear() - start.year) * 12 + now.getMonth() + 1 - start.month + now.getDate() / 31;
+const years = Array.from({ length: now.getFullYear() - start.year }, (_, i) => start.year + 1 + i);
+const january = (year: number) => (year - start.year) * 12 + 1 - start.month;
+const two = (n: number) => String(n).padStart(2, '0');
+const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
 ---
 
 <Layout
-	title={pageTitle}
-	description={pageDescription}
-	navItems={subpageNavItems}
-	jsonLd={webPageJsonLd({ title: pageTitle, description: pageDescription, url: absoluteUrl('/resume') })}
+	title={title}
+	description={description}
+	chrome={false}
+	jsonLd={webPageJsonLd({ title, description, url: absoluteUrl('/resume') })}
 >
-	<div class="resume" data-resume-root data-version={initialVersion} data-email={email}>
-		<div class="container resume-intro" data-entrance-group>
-			<p class="eyebrow" data-entrance>{resumeMeta.eyebrow}</p>
-			<div data-entrance>
-				<h1 class="resume-intro__name">{resumeMeta.name}</h1>
-				{
-					(Object.keys(resumeVersions) as ResumeVersion[]).map((key) => (
-						<p
-							class="resume-role-line"
-							data-version-swap
-							data-version-panel={key}
-							hidden={key !== initialVersion}
-						>
-							{resumeVersions[key].roleLine}
-						</p>
-					))
-				}
-			</div>
+	<div class="home rs" data-resume data-as="designer" style={`--total:${total.toFixed(3)}`}>
+		<script is:inline>
+			document.documentElement.classList.add('js');
+		</script>
+		<Header />
 
-			<div class="resume-intro__controls" data-entrance>
-				<div
-					class="resume-toggle"
-					data-resume-toggle
-					data-active={initialVersion}
-					role="group"
-					aria-label="Resume version"
-				>
-					<span class="resume-toggle__pill" aria-hidden="true"></span>
-					<button
-						type="button"
-						class="resume-toggle__option"
-						data-version-option="designer"
-						aria-selected={initialVersion === 'designer'}
-					>
-						Product Designer
-					</button>
-					<button
-						type="button"
-						class="resume-toggle__option"
-						data-version-option="engineer"
-						aria-selected={initialVersion === 'engineer'}
-					>
-						Design Engineer
-					</button>
+		<div class="rs-pin">
+			<section class="rs-hero" data-hero>
+				<div class="rs-hero__copy">
+					<p class="rs-label">Résumé · Updated {updated}</p>
+					<h1><span data-line="designer">I design the product,</span> <span data-line="engineer">then I build it.</span></h1>
+					<div class="rs-sub">{both.map(([lens, l]) => <p data-for={lens}>{l.subline}</p>)}</div>
+					<fieldset class="rs-switch">
+						<legend class="rs-label">Read it as a</legend>
+						<div class="rs-switch__track">
+							{
+								both.map(([lens, l]) => (
+									<label>
+										<input type="radio" name="lens" value={lens} checked={lens === 'designer'} />
+										<span>{l.label}</span>
+									</label>
+								))
+							}
+						</div>
+					</fieldset>
+					<div class="rs-hero__ctas">
+						{
+							both.map(([lens, l]) => (
+								<div data-for={lens}>
+									<MagButton href={l.file} download={l.saveAs} label="Download résumé" arrow="↓" variant="dark" />
+								</div>
+							))
+						}
+						<MagButton href={links.bookCall} label="Book a call" variant="light" />
+					</div>
 				</div>
-
-				<a
-					class="ds-button ds-button--primary resume-no-print"
-					data-resume-pdf
-					href={resumePdfs[initialVersion]}
-					download
-				>
-					<span>Download PDF</span>
-					<img src="/icons/arrow-up-right-white.svg" alt="" width="24" height="24" class="ds-button__icon" />
-				</a>
-
-				<button type="button" class="resume-copy resume-no-print" data-copy-email>
-					<img
-						class="resume-copy__icon--copy"
-						src="/icons/icon-copy.svg"
-						alt=""
-						width="16"
-						height="16"
-					/>
-					<img
-						class="resume-copy__icon--check"
-						src="/icons/icon-check.svg"
-						alt=""
-						width="16"
-						height="16"
-					/>
-					<span data-copy-label>Copy email</span>
-				</button>
-			</div>
-
-			<nav class="resume-contact" aria-label="Contact" data-entrance>
-				{
-					contactLinks.map((item) =>
-						item.href ? (
-							<a
-								href={item.href}
-								target={item.href.startsWith('http') ? '_blank' : undefined}
-								rel="noopener noreferrer"
-							>
-								{item.label}
-							</a>
-						) : (
-							<span>{item.label}</span>
-						),
-					)
-				}
-			</nav>
+				{/* The switch does the same, so these stay out of the tab order. */}
+				<div class="rs-sheets" aria-hidden="true" data-sheets>
+					{
+						both.map(([lens, l]) => (
+							<button type="button" class="rs-sheet" tabindex="-1" data-sheet={lens} data-tag-text={`${l.label} · ${pages(l.pages)}`}>
+								<img src={l.sheet} alt="" width="1323" height="1871" fetchpriority="high" />
+							</button>
+						))
+					}
+				</div>
+				<ul class="rs-proof">{proof.map((p) => <li>{p}</li>)}</ul>
+				<div class="hero__dim" aria-hidden="true"></div>
+			</section>
 		</div>
 
-		<section class="resume-stats resume-no-print" aria-label="Proof" data-resume-stats>
-			<div class="container resume-stats__grid">
-				{
-					resumeStats.map((stat) => (
-						<div class="resume-stat">
-							<p
-								class="resume-stat__value"
-								data-display={stat.display}
-								{...(stat.countUp
-									? {
-											'data-count': stat.countUp.target,
-											'data-prefix': stat.countUp.prefix ?? '',
-											'data-suffix': stat.countUp.suffix ?? '',
-											'data-decimals': stat.countUp.decimals ?? 0,
-										}
-									: {})}
-							>
-								{stat.display}
-							</p>
-							<p class="resume-stat__label">{stat.label}</p>
-						</div>
-					))
-				}
-			</div>
-		</section>
+		<section class="rs-ex" aria-labelledby="rs-clients" data-dark data-ex>
+			<div class="dome dome--top" aria-hidden="true" data-dome="a"></div>
+			<div class="rs-wrap">
+				<header class="rs-head">
+					<h2 id="rs-clients">Clients come back <sup aria-hidden="true">({two(clients.length)})</sup></h2>
+					<p>29 of my 42 Upwork contracts are with clients who hired me more than once.</p>
+				</header>
 
-		<section class="resume-section" aria-labelledby="summary-heading" data-reveal>
-			<div class="container resume-row">
-				<div class="resume-row__label">
-					<p class="eyebrow" data-reveal-item>01 / SUMMARY</p>
-					<h2 id="summary-heading" class="resume-row__title" data-reveal-item>In short</h2>
-				</div>
-				{
-					(Object.keys(resumeVersions) as ResumeVersion[]).map((key) => (
-						<p
-							class="resume-row__body"
-							data-version-swap
-							data-version-panel={key}
-							data-reveal-item
-							hidden={key !== initialVersion}
-						>
-							{resumeVersions[key].summary}
-						</p>
-					))
-				}
-			</div>
-		</section>
+				<div class="rs-time" data-time-line>
+					<div class="rs-axis" aria-hidden="true">
+						<span style="--a:0" class="rs-wide">Sept {start.year}</span>
+						{years.map((y) => <span style={`--a:${january(y)}`}>{y}</span>)}
+						<span class="rs-axis__now">Now</span>
+					</div>
+					<p class="rs-own"><span>On my own, through Upwork</span><i aria-hidden="true"></i></p>
 
-		<section class="resume-section" aria-labelledby="experience-heading" data-reveal>
-			<div class="container">
-				<div class="resume-block-head">
-					<p class="eyebrow" data-reveal-item>02 / EXPERIENCE</p>
-					<h2 id="experience-heading" class="resume-row__title" data-reveal-item>Where I have worked</h2>
-				</div>
-
-				{
-					(Object.keys(resumeVersions) as ResumeVersion[]).map((key) => {
-						const content = resumeVersions[key];
-						return (
-							<div data-version-panel={key} hidden={key !== initialVersion} data-version-swap>
-								<div class="resume-umbrella">
-									<span class="resume-umbrella__title">{content.umbrella.title}</span>
-									<span class="resume-umbrella__spacer" aria-hidden="true"></span>
-									<span class="resume-umbrella__meta">{content.umbrella.meta}</span>
-								</div>
-								<div class="resume-accordion">
-									{content.roles.map((role) => (
-										<article
-											class:list={['resume-role', role.defaultOpen && 'is-open']}
-											data-default-open={role.defaultOpen || undefined}
-										>
-											<button
-												type="button"
-												class="resume-role__header"
-												aria-expanded={role.defaultOpen ? 'true' : 'false'}
-											>
-												<span class="resume-role__dates">{role.dates}</span>
-												<span class="resume-role__client-wrap">
-													<span class="resume-role__client">{role.client}</span>
-													<span class="resume-role__descriptor">{role.descriptor}</span>
-												</span>
-												<span class="resume-role__toggle" aria-hidden="true">
-													<img class="resume-role__icon-plus" src="/icons/icon-plus.svg" alt="" width="20" height="20" />
-													<img class="resume-role__icon-minus" src="/icons/icon-minus.svg" alt="" width="20" height="20" />
-												</span>
+					<ol class="rs-rows">
+						{
+							clients.map((c, i) => {
+								const open = c.name === 'MightyOcto';
+								return (
+									<li
+										class:list={['rs-row', { 'is-open': open }]}
+										style={`--a:${c.from};--b:${c.to ?? 'var(--total)'};--k:${i}`}
+										data-row
+										data-from={c.from}
+										data-to={c.to}
+										data-before={c.before?.map((b) => b.join('-')).join(' ')}
+										data-lit={c.lit.join(' ')}
+									>
+										<h3>
+											<button type="button" aria-expanded={open ? 'true' : 'false'} aria-controls={`rs-did-${i}`}>
+												<span class="rs-row__name">{c.name}</span>
+												<span class="rs-row__what">{c.what}</span>
+												<i class="rs-row__sign" aria-hidden="true" />
 											</button>
-											<div class="resume-role__panel">
-												<div class="resume-role__panel-inner">
-													<div class="resume-role__detail">
-														<div>
-															<ul class="resume-bullets">
-																{role.bullets.map((bullet) => (
-																	<li>{bullet}</li>
-																))}
-															</ul>
-															{
-																role.caseStudy && (
-																	<a class="resume-link" href={role.caseStudy.href}>
-																		{role.caseStudy.label}
-																		<img src="/icons/arrow-up-right-accent.svg" alt="" width="16" height="16" />
-																	</a>
-																)
-															}
-														</div>
-														{
-															role.quote && (
-																<figure class="resume-quote">
-																	<blockquote>“{role.quote.text}”</blockquote>
-																	<figcaption>{role.quote.attribution}</figcaption>
-																</figure>
-															)
-														}
+										</h3>
+										<div class="rs-track">
+											{years.map((y) => <i class="rs-year" style={`--a:${january(y)}`} aria-hidden="true" />)}
+											{c.before?.map(([a, b]) => <i class="rs-bar rs-bar--before" style={`--a:${a};--b:${b}`} aria-hidden="true" />)}
+											<i class="rs-bar" aria-hidden="true" />
+											<p
+												class:list={['rs-dates', { 'rs-dates--out': c.outside, 'rs-dates--split': c.before }]}
+												style={c.before && `--first:${c.before[c.before.length - 1][0]}`}
+											>
+												<span>
+													{c.inBar && <span class="rs-wide">{c.inBar}</span>}
+													<span class={c.inBar && 'rs-narrow'}>{c.dates}</span>
+												</span>
+												<span class="rs-dates__n">{c.contracts} contracts</span>
+											</p>
+										</div>
+										<div class="rs-did" id={`rs-did-${i}`} data-did>
+											<div>
+												<div class="rs-did__card">
+													<p class="rs-label rs-wide">What I did</p>
+													<div class="rs-did__text">
+														{c.did.map((d) => <p>{d}</p>)}
+														{c.study && <MagButton href={c.study} label="View case study" arrow="→" variant="light" />}
 													</div>
+													{c.picture && <img class="rs-did__pic" src={c.picture} alt="" width="708" height="1070" loading="lazy" />}
 												</div>
 											</div>
-										</article>
+										</div>
+									</li>
+								);
+							})
+						}
+					</ol>
+					<div class="rs-playhead" aria-hidden="true" data-playhead><i></i><span></span></div>
+				</div>
+
+				<div class="rs-also">
+					<h3>Also</h3>
+					<p>{also}</p>
+				</div>
+			</div>
+			<div class="dome dome--bottom dome--work" aria-hidden="true" data-dome="b"></div>
+		</section>
+
+		<section class="rs-tools" aria-labelledby="rs-toolbox" data-tools>
+			<div class="rs-wrap">
+				<div class="rs-tools__top">
+					<div>
+						<h2 id="rs-toolbox">Toolbox</h2>
+						<p class="rs-label">Design · Build · AI</p>
+					</div>
+					<p class="rs-say" data-say>
+						{
+							both.map(([lens]) => (
+								<span data-half={lens}>
+									{toolbox[lens].split(' ').map((w) => (
+										<>
+											<span class="w">{w}</span>{' '}
+										</>
 									))}
-								</div>
+								</span>
+							))
+						}
+					</p>
+				</div>
+				<div class="rs-lists">
+					{
+						toolbox.lists.map((l) => (
+							<div>
+								<h3 class="rs-label">{l.title}</h3>
+								<ul>
+									{l.items.map((item) => (
+										<li>{item}</li>
+									))}
+								</ul>
 							</div>
-						);
-					})
-				}
+						))
+					}
+				</div>
+				<figure class="rs-quote">
+					<i aria-hidden="true">“</i>
+					<div>
+						{both.map(([lens, l]) => <blockquote data-for={lens}>{l.quote}</blockquote>)}
+						<figcaption><strong>Founder, MightyOcto</strong><span class="rs-label">Upwork review</span></figcaption>
+					</div>
+				</figure>
 			</div>
 		</section>
 
-		<section class="resume-section resume-section--band" aria-labelledby="spotlight-heading" data-reveal>
-			<div class="container">
+		<section class="rs-started rs-wrap" aria-labelledby="rs-own-things">
+			<header class="rs-head">
+				<h2 id="rs-own-things">Things I started <sup aria-hidden="true">({two(started.length)})</sup></h2>
+				<p>All made in 2026, each with its own case study.</p>
+			</header>
+			<ul data-started>
 				{
-					(Object.keys(resumeVersions) as ResumeVersion[]).map((key) => {
-						const spot = resumeVersions[key].spotlight;
+					started.map((s) => {
+						const w = works.find((x) => x.id === s.work)!;
 						return (
-							<div data-version-panel={key} hidden={key !== initialVersion} data-version-swap>
-								<div class="resume-block-head">
-									<p class="eyebrow" data-reveal-item>{spot.eyebrow}</p>
-									<h2 id="spotlight-heading" class="resume-row__title" data-reveal-item>
-										{spot.title}
-									</h2>
-								</div>
-								<div class="resume-spotlight-card">
-									<div class="resume-spotlight-card__media">
-										<img src={spot.image} alt={spot.imageAlt} width="720" height="480" loading="lazy" />
-									</div>
-									<div class="resume-spotlight-card__text">
-										<p class="resume-spotlight-card__meta" data-reveal-item>{spot.meta}</p>
-										<p class="resume-spotlight-card__body" data-reveal-item>{spot.body}</p>
-										{
-											spot.caseStudy && (
-												<a class="resume-link" href={spot.caseStudy.href} data-reveal-item>
-													{spot.caseStudy.label}
-													<img src="/icons/arrow-up-right-accent.svg" alt="" width="16" height="16" />
-												</a>
-											)
-										}
-									</div>
-								</div>
-							</div>
+							<li>
+								<a href={hasPage(w) ? w.href : undefined} data-cover={`${w.cover}-720.webp`}>
+									<strong>{s.name}</strong>
+									<span class="rs-started__line">{s.line}</span>
+									<span class="rs-label rs-started__type">{s.type}</span>
+									<i aria-hidden="true">→</i>
+								</a>
+							</li>
 						);
 					})
 				}
-			</div>
+			</ul>
+			<div class="rs-peek" aria-hidden="true" data-peek></div>
 		</section>
 
-		<section class="resume-section" aria-labelledby="skills-heading" data-reveal>
-			<div class="container">
-				<div class="resume-block-head">
-					<p class="eyebrow" data-reveal-item>04 / SKILLS</p>
-					<h2 id="skills-heading" class="resume-row__title" data-reveal-item>What I bring</h2>
-				</div>
-				{
-					(Object.keys(resumeVersions) as ResumeVersion[]).map((key) => (
-						<div data-version-panel={key} hidden={key !== initialVersion} data-version-swap>
-							<div class="resume-skills">
-								{resumeVersions[key].skills.map((group) => (
-									<div class="resume-skill-group">
-										<h3>{group.title}</h3>
-										<ul class="resume-chips">
-											{group.chips.map((chip) => (
-												<li>{chip}</li>
-											))}
-										</ul>
-									</div>
-								))}
-							</div>
+		<section class="rs-more rs-wrap" aria-label="Education, languages and more">
+			{
+				more.map((m) => (
+					<div>
+						<h2 class="rs-label">{m.label}</h2>
+						<p class="rs-more__title">{m.title}</p>
+						<p>{m.text}</p>
+					</div>
+				))
+			}
+		</section>
+
+		<section class="rs-print" aria-labelledby="rs-copy" data-dark>
+			<div class="rs-print__copy">
+				<h2 id="rs-copy">Take a copy</h2>
+				<p>Two versions of the same person. Pick the one your role needs.</p>
+				<p class="rs-label rs-wide">Updated {updated}</p>
+			</div>
+			{
+				both.map(([lens, l]) => (
+					<div class="rs-slot" data-slot={lens}>
+						<div class="rs-slot__window" aria-hidden="true">
+							<img src={l.sheet} alt="" width="1323" height="1871" loading="lazy" />
 						</div>
-					))
-				}
-			</div>
+						<i class="rs-slot__mouth" aria-hidden="true" />
+						<h3>{l.label}</h3>
+						<p class="rs-label">PDF · {pages(l.pages)}</p>
+						<MagButton href={l.file} download={l.saveAs} label="Download" arrow="↓" variant="light" class="rs-slot__btn" />
+						<a class="rs-slot__link" href={l.file} download={l.saveAs}>
+							{l.label}, {pages(l.pages)} <span aria-hidden="true">↓</span>
+						</a>
+					</div>
+				))
+			}
 		</section>
-
-		<section class="resume-section" aria-label="Education, recognition and languages" data-reveal>
-			<div class="container resume-meta">
-				<div>
-					<p class="eyebrow" data-reveal-item>{resumeEducation.eyebrow}</p>
-					<h3 class="resume-meta__title" data-reveal-item>{resumeEducation.title}</h3>
-					<p class="resume-meta__detail" data-reveal-item>{resumeEducation.detail}</p>
-				</div>
-				<div>
-					<p class="eyebrow" data-reveal-item>{resumeRecognition.eyebrow}</p>
-					<h3 class="resume-meta__title" data-reveal-item>{resumeRecognition.title}</h3>
-					<p class="resume-meta__detail" data-reveal-item>{resumeRecognition.detail}</p>
-				</div>
-				<div>
-					<p class="eyebrow" data-reveal-item>{resumeLanguages.eyebrow}</p>
-					<h3 class="resume-meta__title" data-reveal-item>{resumeLanguages.title}</h3>
-					<p class="resume-meta__detail" data-reveal-item>{resumeLanguages.detail}</p>
-				</div>
-			</div>
-		</section>
-
-		<section class="resume-section" aria-labelledby="hire-heading">
-			<div class="container resume-cta">
-				<div>
-					<h2 id="hire-heading" class="resume-cta__title">Hiring a product designer?</h2>
-					<p class="resume-cta__lead">Email me, or grab the PDF for your hiring team.</p>
-				</div>
-				<Button href={`mailto:${email}`}>Email me</Button>
-			</div>
-		</section>
+		<p class="sr-only" role="status" data-said></p>
+		<div class="ptag" aria-hidden="true" data-tag><span></span></div>
+		<Footer />
 	</div>
 </Layout>
 
-<style is:global>
-	/* Primary download on resume: no forced min-width on smaller screens */
-	.resume .ds-button[data-resume-pdf] {
-		min-width: 0;
-	}
-</style>
-
 <script>
-	import { initResumePage } from '../scripts/resume';
-
-	document.querySelectorAll<HTMLElement>('[data-resume-root]').forEach((root) => {
-		const email = root.dataset.email ?? '';
-		initResumePage(root, email);
-	});
+	import '../scripts/resume';
 </script>

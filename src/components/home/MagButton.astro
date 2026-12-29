@@ -5,9 +5,11 @@ type Props = {
 	variant: 'dark' | 'light' | 'outline-dark';
 	arrow?: '↓' | '→' | '↗';
 	class?: string;
+	/** Saves the file under this name instead of opening it. */
+	download?: string;
 };
 
-const { href, label, variant, arrow, class: className } = Astro.props;
+const { href, label, variant, arrow, download, class: className } = Astro.props;
 const external = href.startsWith('http');
 ---
 
@@ -15,6 +17,7 @@ const external = href.startsWith('http');
 	class:list={['btn', `btn--${variant}`, className]}
 	href={href}
 	data-magnetic="pill"
+	download={download}
 	{...external ? { target: '_blank', rel: 'noopener' } : {}}
 >
 	<span class="fill" aria-hidden="true"></span>
