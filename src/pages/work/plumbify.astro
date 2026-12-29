@@ -1,0 +1,196 @@
+---
+/**
+ * Plumbify case study. Figma "Faruq Portfolio V Xn", page "Case studies":
+ * desktop 216:14327, phone 294:20384. Every picture of the plumber is AI-made and the page says so.
+ * Rule for the whole page: the plumber never moves by himself, only things around him do (PL 01).
+ */
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import '../../styles/plumbify.css';
+import MagButton from '../../components/home/MagButton.astro';
+import Opening from '../../components/case/Opening.astro';
+import Facts from '../../components/case/Facts.astro';
+import PartHead from '../../components/case/PartHead.astro';
+import Choice from '../../components/case/Choice.astro';
+import Numbers from '../../components/case/Numbers.astro';
+import SeeItLive from '../../components/case/SeeItLive.astro';
+import SiteMap from '../../components/case/plumbify/SiteMap.astro';
+import { faces, scenes } from '../../data/plumbify';
+
+const img = (name: string) => `/images/work/plumbify/${name}.webp`;
+const site = 'https://plumbify-starter.vercel.app';
+const line = 'A website for a plumbing company that doesn’t exist. I built it to see if AI could take the place of a business photoshoot.';
+---
+
+<CaseLayout
+	name="Plumbify"
+	description={line}
+	path="/work/plumbify"
+	image="/images/work/all/plumbify-1400.webp"
+	more={['kujera', 'tafiya', 'power-craft', 'photora']}
+	class="pl"
+	theme="--ink:#0e1a33;--body:#465269;--tint:#2f7cf6;--tint-label:#dbe9ff;--tint-text:#e4eeff"
+>
+	<Opening label="Plumbify · Website · Side project" title="One plumber, every job, and no photoshoot" line={line} dark>
+		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
+			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" class="pl-dark" />
+		</div>
+		<div class="cp-open__behind" slot="behind">
+			<i class="cp-at pl-q pl-q--bl" style="--x:1008;--y:0;--w:400;--h:400;--mx:214;--my:0;--mw:160;--mh:160;--k:0;background:#5a9bff"></i>
+			<i class="cp-at pl-q pl-q--tl d-only" style="--x:608;--y:620;--w:400;--h:400;--k:1;background:#1c5fd0"></i>
+			<i class="cp-at pl-q pl-q--tr m-only" style="--mx:0;--my:640;--mw:220;--mh:220;--k:1;background:#1c5fd0"></i>
+			<i class="cp-at pl-base" style="--x:1008;--y:799;--w:400;--h:221;--mx:174;--my:679;--mw:200;--mh:181;background:#f2673a"></i>
+			<i class="cp-at pl-q pl-q--tl" style="--x:1008;--y:400;--w:400;--h:400;--mx:174;--my:480;--mw:200;--mh:200;--k:2;background:#f2673a"></i>
+			<img class="cp-at" style="--x:560;--y:276;--w:862;--h:744;--mx:-68;--my:430;--mw:498;--mh:430" src={img('plumber')} width="503" height="434" alt="The Plumbify plumber: shaved head, full beard, navy uniform and a big wrench" fetchpriority="high" />
+		</div>
+	</Opening>
+
+	<Facts
+		cols="250fr 250fr 320fr 240fr 220fr"
+		stack
+		items={[
+			['Project for', 'Myself, a made-up company'],
+			['My role', 'Idea, pictures, design and build'],
+			['Built with', 'Figma, Cursor, Google Antigravity, ChatGPT, Gemini'],
+			['Timeline', 'July 2026'],
+			['Status', 'Live, code open'],
+		]}
+	/>
+
+	<section class="cp-part" aria-labelledby="question">
+		<PartHead id="question" label="The question" heading="Will AI replace business photoshoots?">
+			A few years ago you’d book a shoot, hope for good light, and pray the photos matched. I wanted to skip all of that.
+		</PartHead>
+		<ul class="pl-scenes cp-panel">
+			{scenes.map((alt, i) => <li data-rise style={`--d:${i % 4}`}><img src={img(`scene-${i + 1}`)} width="560" height="560" alt={`The plumber ${alt}`} loading="lazy" decoding="async" /></li>)}
+		</ul>
+		<p class="pl-caption cp-wrap">Twelve pictures from the site. All of them are AI-made, and all of them are him.</p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="character">
+		<PartHead id="character" label="The character" heading="Different scenes. The same character. A consistent uniform">
+			One good AI picture is easy. The hard part is the second one, when the face or the shirt quietly changes.
+		</PartHead>
+		<div class="pl-same cp-panel">
+			<i class="cp-at pl-q pl-q--tr pl-still" style="--x:0;--y:240;--w:400;--h:400;--mx:0;--my:64;--mw:260;--mh:260;background:#cfe1fb"></i>
+			<img class="cp-at" style="--x:56;--y:97;--w:630;--h:543;--mx:-4;--my:24;--mw:374;--mh:323" src={img('plumber')} width="503" height="434" alt="The plumber, facing you" loading="lazy" decoding="async" />
+			<div class="pl-same__words">
+				<h3>What had to stay the same</h3>
+				<ol class="pl-keep" data-rise>
+					<li><span>1</span><h4>His face</h4><p>Shaved head, full beard.</p></li>
+					<li><span>2</span><h4>His uniform</h4><p>Navy, with the Plumbify badge.</p></li>
+					<li><span>3</span><h4>His tools</h4><p>They come with him to every job.</p></li>
+				</ol>
+			</div>
+		</div>
+		<ul class="pl-faces cp-wrap" data-group>
+			{faces.map(([name, label]) => <li data-rise><img src={img(`face-${name}`)} width="472" height="472" alt="" loading="lazy" decoding="async" /><p>{label}</p></li>)}
+		</ul>
+		<p class="pl-caption cp-wrap">The same face, zoomed in on four of the site’s pictures. I started from a few reference images, then used ChatGPT and Gemini.</p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="workflow">
+		<PartHead id="workflow" label="The workflow" heading="I made the pictures inside the project, next to the page they were for">
+			From my prompts, Antigravity could ask Gemini for the exact picture a page needed, right inside the build.
+		</PartHead>
+		<div class="pl-flow cp-panel" data-dark>
+			<ol class="cp-swipe" data-group tabindex="0" aria-label="Three steps">
+				<li data-rise>
+					<p class="pl-flow__n">01</p>
+					<div style="background:#edf4f8"><img class="pl-flow__man" src={img('plumber')} width="503" height="434" alt="The plumber, cut out" loading="lazy" decoding="async" /></div>
+					<h3>Reference</h3>
+					<p>The plumber, once</p>
+				</li>
+				<li data-rise>
+					<svg class="pl-arrow" viewBox="0 0 61 20" aria-hidden="true"><path d="M2 10h56m-9-8 9 8-9 8"></path></svg>
+					<p class="pl-flow__n">02</p>
+					<div class="pl-ask">
+						<p class="sr-only">Same man, same uniform. New scene: a water heater.</p>
+						<p aria-hidden="true" data-types>Same man, same uniform. New scene: a water heater.</p>
+						<b aria-hidden="true">Create</b>
+					</div>
+					<h3>Ask for a scene</h3>
+					<p>In the project, to Gemini</p>
+				</li>
+				<li data-rise>
+					<svg class="pl-arrow" viewBox="0 0 61 20" aria-hidden="true"><path d="M2 10h56m-9-8 9 8-9 8"></path></svg>
+					<p class="pl-flow__n">03</p>
+					<div><img class="pl-flow__page" src={img('on-the-page')} width="640" height="480" alt="The water heater picture on the page it was made for" loading="lazy" decoding="async" /></div>
+					<h3>On the page</h3>
+					<p>Checked where it will live</p>
+				</li>
+			</ol>
+		</div>
+		<div class="pl-project cp-panel" data-rise data-dark>
+			<i class="cp-at pl-q pl-q--tl" style="--x:1008;--y:500;--w:400;--h:400;--mx:214;--my:270;--mw:160;--mh:160;--k:0;background:#5a9bff"></i>
+			<i class="cp-at pl-q pl-q--br" style="--x:0;--y:0;--w:300;--h:300;--mx:0;--my:0;--mw:140;--mh:140;--k:1;background:#1c5fd0"></i>
+			<img class="cp-at pl-window" style="--x:104;--y:80;--w:1200;--h:831;--mx:24;--my:40;--mw:506;--mh:350;--r:28;--mr:16" src={img('project')} width="1312" height="908" alt="A project page on the live site: Commercial Pipe Upgrade" loading="lazy" decoding="async" />
+		</div>
+		<p class="pl-caption cp-wrap">A project page from the live site. The wording of the request above is an example.</p>
+	</section>
+
+	<section class="cp-part pl-stay" aria-label="The line">
+		<div class="pl-line cp-panel" data-dark>
+			<img src={img('boiler-room')} width="1500" height="820" alt="The plumber smiling in a room full of pipes" loading="lazy" decoding="async" />
+			<div class="pl-line__words" data-rise><p data-lines>If the face changes, it’s stock photography. If it stays, it’s a company.</p></div>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="home">
+		<PartHead id="home" label="The home page" heading="The first thing you meet is him, not a stock photo of a tap">
+			He stands in the middle with the services beside him. Corners are quarter circles, like a bend in a pipe, on every page.
+		</PartHead>
+		<div class="pl-home cp-panel" data-rise>
+			<i class="cp-at pl-q pl-q--br" style="--x:0;--y:0;--w:360;--h:360;--mx:0;--my:0;--mw:130;--mh:130;--k:0;background:#f2673a"></i>
+			<i class="cp-at pl-q pl-q--tl" style="--x:1008;--y:560;--w:400;--h:400;--mx:214;--my:560;--mw:160;--mh:160;--k:1;background:#2f7cf6"></i>
+			<i class="cp-at pl-base m-only" style="--mx:214;--my:719;--mw:160;--mh:181;background:#2f7cf6"></i>
+			<img class="cp-at pl-window d-only" style="--x:94;--y:70;--w:1220;--h:844;--r:28" src={img('home')} width="1312" height="908" alt="The home page: “Your Reliable Plumber Partner with Plumbify”, with the plumber in the middle" loading="lazy" decoding="async" />
+			<img class="cp-at pl-window m-only" style="--mx:16;--my:24;--mw:342;--mh:400;--mr:20" src={img('home-close')} width="614" height="718" alt="The plumber on the home page, up close" loading="lazy" decoding="async" />
+			<img class="cp-at pl-window m-only" style="--mx:62;--my:448;--mw:250;--mh:428;--mr:20" src={img('home-phone')} width="805" height="1378" alt="The home page on a phone: “Your Reliable Plumber Partner with Plumbify”" loading="lazy" decoding="async" />
+		</div>
+		<p class="pl-caption cp-wrap m-only">The live home page: up close on a computer, then on a phone.</p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="scope">
+		<PartHead id="scope" label="The scope" heading="I had to lock the first version, ship it and move on">
+			It was meant to be a quick, one-day build. One page became 21.
+		</PartHead>
+		<SiteMap />
+		<Choice
+			items={[
+				['The problem', 'The page gained services, then projects, then a blog. I could easily have spent weeks refining it.'],
+				['What I chose', 'The goal was to explore a way of working, and it had done that. So I fixed what version one was and made it public.'],
+				['What it costs', 'A one-day idea became a full website before I stopped.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" aria-labelledby="away">
+		<PartHead id="away" label="What I took away" heading="A small company with a full set of pictures, and no photoshoot">
+			I’m not saying photography is dead. Far from it. But for a business that just needs a clean, professional presence online, the conversation has changed.
+		</PartHead>
+		<Numbers
+			items={[
+				{ value: 1, label: 'plumber, kept the same across the main pages', fill: '#e4effc', ink: '#1c55b8' },
+				{ value: 21, label: 'pages from a one-page plan', fill: '#fde4da', ink: '#a63c17' },
+				{ value: 10, label: 'days from my first post to open source', fill: '#dfe4f2', ink: '#10204a' },
+			]}
+		/>
+	</section>
+
+	<div class="pl-live" data-dark>
+		<SeeItLive
+			heading="Meet the plumber on every page"
+			text="Follow one made-up plumber from the first screen to a finished project."
+			href={site}
+			address="plumbify-starter.vercel.app"
+			src={img('home')}
+			w={1312}
+			h={908}
+			alt="The live site’s home page, with the plumber beside the services"
+		/>
+	</div>
+</CaseLayout>
+
+<script>
+	import '../../scripts/plumbify';
+</script>
