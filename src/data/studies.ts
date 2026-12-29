@@ -59,10 +59,20 @@ export const studies: Study[] = [
 		line: 'Android app · Save a thought by voice, photo or text',
 		cover: '/images/work/all/tape-720.webp',
 	},
+	...(
+		[
+			['luxora-hotel', 'Luxora Hotel', '3D booking · Pick your room on the building'],
+			['photora', 'Photora', 'Portfolio website · Portraits that spell the headline'],
+			['power-craft', 'Power Craft', '3D customiser · Design a power bank and order it'],
+			['plumbify', 'Plumbify', 'Website · One plumber, every job, no photoshoot'],
+			['kujera', 'Kujera', 'Furniture shop · Products made to match'],
+			['tafiya', 'Tafiya', 'Travel website · Four languages, two directions'],
+		] as const
+	).map(([slug, title, line]) => ({ slug, href: `/work/${slug}`, title, line, cover: `/images/work/all/${slug}-720.webp` })),
 ];
 
 /** Case studies that already have a page. Links only go to these. */
-export const built = new Set(['quillo-website', 'quillo', 'tape', 'mightyocto', 'mightyocto-website', 'clay-eats']);
+export const built = new Set(['quillo-website', 'quillo', 'tape', 'mightyocto', 'mightyocto-website', 'clay-eats', 'luxora-hotel']);
 
 /** The first two of `slugs` that may be shown. List a spare or two after the pair drawn in Figma. */
 export function relatedStudies(slugs: string[]): Study[] {

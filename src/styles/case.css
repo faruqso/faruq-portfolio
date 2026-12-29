@@ -839,6 +839,20 @@ body:has(.cp) {
 		line-height: 24px;
 	}
 
+	.cp-facts--stack div {
+		display: block;
+		padding: 12px 0;
+	}
+
+	.cp-facts--stack dt {
+		font-size: 14px;
+		line-height: 21px;
+	}
+
+	.cp-facts--stack dd {
+		margin-top: 4px !important;
+	}
+
 	.cp-short {
 		display: block;
 		margin-top: 72px;
@@ -1062,6 +1076,11 @@ body:has(.cp) {
 		scroll-snap-type: x mandatory;
 		scroll-padding-inline: 20px;
 		scrollbar-width: none;
+	}
+
+	/* A swipe row runs off both sides of the screen. */
+	.cp .cp-wrap.cp-swipe {
+		width: 100%;
 	}
 
 	.cp-swipe::-webkit-scrollbar {

@@ -1,0 +1,1171 @@
+@import './case.css';
+
+/* Luxora Hotel case study. Only what this page does its own way; the shared parts are in case.css. */
+
+.lx {
+	--gold: #e2b768;
+	--serif: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+}
+
+:where(.lx) img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.lx .cp-panel {
+	--u: calc(100cqi / 1408);
+}
+
+.lx .lx-caption {
+	margin-top: 28px !important;
+	font-size: 17px;
+	line-height: 26px;
+	color: var(--soft);
+}
+
+.lx-mono {
+	font: 500 0.86em/1.35 var(--mono);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #8a7f70;
+}
+
+.lx :is(.lx-room, .lx-search, .lx-options, .lx-bill) h3 {
+	font-family: var(--serif);
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+/* The live site's gold, on both of its buttons (Shared note 11). */
+.lx :is(.lx-gold, .lx-live .btn) {
+	background: var(--gold);
+	color: #12182a;
+}
+
+.lx :is(.lx-gold, .lx-live .btn).is-in {
+	color: #12182a;
+	box-shadow: none;
+}
+
+/* ---------- Opening (LX 02) ---------- */
+
+.lx .cp-open {
+	height: calc(1000px + (100vw - 1440px) * 0.6);
+	min-height: 720px;
+	max-height: 1200px;
+}
+
+.lx .cp-open__title {
+	max-width: 640px;
+	color: #fff;
+	text-wrap: wrap;
+}
+
+.lx .cp-open__line {
+	max-width: 480px;
+}
+
+.lx-stars {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0.75;
+}
+
+.lx-night {
+	animation: cp-rise 0.8s var(--ease-soft) 0.1s backwards;
+}
+
+.lx-night__light {
+	position: absolute;
+	inset: 0;
+	/* Four groups: the top floors first, the entrance and the garden last. */
+	clip-path: inset(calc(var(--k) * 18% + 10%) 0 calc(72% - var(--k) * 18%) 0);
+	animation: lx-on 0.25s linear calc(1s + var(--k) * 150ms) backwards;
+}
+
+.lx-night__light:last-child {
+	clip-path: inset(64% 0 0 0);
+}
+
+@keyframes lx-on {
+	from {
+		opacity: 0;
+	}
+}
+
+.lx-time {
+	border-radius: 24px;
+	padding: 14px 24px;
+	background: rgb(255 255 255 / 0.1);
+	backdrop-filter: blur(10px);
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 24px;
+	color: var(--gold);
+}
+
+.lx-time p {
+	display: flex;
+	justify-content: space-between;
+}
+
+.lx-time span {
+	color: #fff;
+}
+
+.lx-time i {
+	position: relative;
+	display: block;
+	height: 4px;
+	margin-top: 16px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, var(--gold) 95%, rgb(255 255 255 / 0.25) 0);
+}
+
+.lx-time i::after {
+	content: '';
+	position: absolute;
+	left: calc(95% - 9px);
+	top: -7px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #fff;
+	animation: lx-slide 1s var(--ease-curve, ease-in-out) 0.7s backwards;
+}
+
+@keyframes lx-slide {
+	from {
+		left: 45%;
+	}
+}
+
+/* ---------- The picture (LX 03) ---------- */
+
+.lx-picture {
+	display: grid;
+	grid-template-columns: 820fr 588fr;
+	background: #efefef;
+}
+
+.lx-picture__pic {
+	position: relative;
+	mix-blend-mode: multiply;
+}
+
+.lx-picture__words {
+	padding: calc(84 * var(--u)) calc(60 * var(--u)) 0 calc(70 * var(--u));
+}
+
+.lx .lx-picture h3,
+.lx .lx-sides h3 {
+	font-size: 34px;
+	line-height: 42px;
+	letter-spacing: -0.02em;
+}
+
+.lx-picture ol {
+	margin-top: calc(60 * var(--u)) !important;
+}
+
+.lx-picture li {
+	position: relative;
+	min-height: 40px;
+	padding: 6px 0 0 60px;
+	font-size: var(--size-name);
+	line-height: 28px;
+}
+
+.lx-picture li + li {
+	margin-top: calc(46 * var(--u));
+}
+
+.lx-picture li:nth-child(2) + li {
+	margin-top: calc(24 * var(--u));
+}
+
+.lx-picture li .cp-pin {
+	position: absolute;
+	left: 0;
+	top: 0;
+	box-shadow: none;
+}
+
+.lx-dot {
+	position: absolute;
+	left: calc(var(--x) - 20px);
+	top: calc(var(--y) - 20px);
+}
+
+.is-waiting .lx-dot {
+	opacity: 0;
+}
+
+.is-in .lx-dot {
+	animation: cp-pop 0.35s var(--ease-pop) calc(0.5s + var(--k) * 80ms) backwards;
+}
+
+.lx .lx-sides {
+	margin-top: 16px;
+	padding: 60px 64px 86px;
+	background: #f3ece0;
+}
+
+.lx-sides > p {
+	position: absolute;
+	right: 58px;
+	top: 64px;
+	width: min(410px, 40%);
+	font-size: var(--size-lead);
+	line-height: 28px;
+	color: var(--body);
+}
+
+.lx-sides ul {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 78px !important;
+}
+
+.lx-sides li {
+	font-size: var(--size-name);
+	line-height: 28px;
+	text-indent: 4px;
+	transition:
+		opacity 0.6s var(--ease-soft) calc(0.2s + var(--k) * 100ms),
+		transform 0.6s var(--ease-soft) calc(0.2s + var(--k) * 100ms);
+}
+
+.is-waiting.lx-sides li {
+	opacity: 0;
+	transform: translateX(-24px);
+}
+
+.lx-sides img {
+	aspect-ratio: 308 / 400;
+	margin-bottom: 20px;
+	border-radius: 28px;
+	object-fit: cover;
+}
+
+/* ---------- One slider, three hours (LX 04) ---------- */
+
+.lx-hours {
+	--a: 0.3333;
+	--b: 0.6667;
+	--p: 0.5;
+	position: relative;
+}
+
+.lx-hours__panel {
+	height: calc(1000 * (100vw - 32px) / 1408);
+	max-height: 1193px;
+	background: #1c2c50;
+}
+
+.lx-hour {
+	position: absolute;
+	inset: 0;
+	color: #12182a;
+}
+
+.lx-hour--day {
+	background: linear-gradient(#d5e6f3, #f3ede0);
+	clip-path: inset(0 calc(100% - var(--a) * 100%) 0 0);
+}
+
+.lx-hour--dusk {
+	background: linear-gradient(#f7b27a, #ef8f63);
+	clip-path: inset(0 calc(100% - var(--b) * 100%) 0 calc(var(--a) * 100%));
+	color: #3a1206;
+}
+
+.lx-hour--night {
+	background: linear-gradient(#0c1530, #1c2c50);
+	clip-path: inset(0 0 0 calc(var(--b) * 100%));
+	color: #fff;
+}
+
+.lx-hour img {
+	position: absolute;
+	left: calc(90 * var(--u));
+	top: calc(60 * var(--u));
+	width: calc(1240 * var(--u));
+}
+
+.lx-hour p {
+	position: absolute;
+	left: 44px;
+	top: 44px;
+	font-size: var(--size-lead);
+	line-height: 28px;
+	white-space: nowrap;
+}
+
+.lx-hour--dusk p {
+	left: calc(var(--a) * 100% + 44px);
+}
+
+.lx-hour--night p {
+	left: calc(var(--b) * 100% + 44px);
+}
+
+.lx-hour strong {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 28px;
+	line-height: 36px;
+	letter-spacing: -0.01em;
+}
+
+.lx-slider {
+	position: absolute;
+	left: 50%;
+	bottom: 36px;
+	width: min(600px, 60%);
+	height: 64px;
+	padding: 0 36px;
+	border-radius: 32px;
+	background: #fff;
+	box-shadow: 0 14px 34px rgb(12 21 48 / 0.22);
+	translate: -50% 0;
+}
+
+.lx-slider:focus-within {
+	outline: 3px solid var(--gold);
+	outline-offset: 3px;
+}
+
+.lx-slider input {
+	appearance: none;
+	width: 100%;
+	height: 64px;
+	margin: 0;
+	background: linear-gradient(90deg, #a9792b calc(var(--p) * 100%), #e6e2da 0) 0 50% / 100% 4px no-repeat;
+	outline: none;
+	cursor: grab;
+	/* A swipe down the page must stay a swipe down the page (LX 10). */
+	touch-action: pan-y;
+}
+
+.lx-slider input:active {
+	cursor: grabbing;
+}
+
+.lx-slider input::-webkit-slider-thumb {
+	appearance: none;
+	width: 24px;
+	height: 24px;
+	border: 0;
+	border-radius: 50%;
+	background: #12182a;
+	transition: scale 0.2s var(--ease-soft);
+}
+
+.lx-slider input::-moz-range-thumb {
+	width: 24px;
+	height: 24px;
+	border: 0;
+	border-radius: 50%;
+	background: #12182a;
+}
+
+.lx-slider input:hover::-webkit-slider-thumb {
+	scale: 1.15;
+}
+
+/* ---------- Weather (LX 05) ---------- */
+
+.lx-weather {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 24px !important;
+}
+
+.lx-weather li {
+	padding: 22px 24px 20px;
+	border-radius: 28px;
+	font-size: var(--size-name);
+	line-height: 28px;
+}
+
+.lx-weather svg {
+	display: block;
+	width: 60px;
+	height: 44px;
+	margin: 0 0 16px -2px;
+	overflow: visible;
+}
+
+.lx-sun {
+	transform-origin: 18px 22px;
+}
+
+.is-in .lx-sun {
+	animation: lx-turn 0.9s var(--ease-soft) 0.5s backwards;
+}
+
+@keyframes lx-turn {
+	from {
+		transform: rotate(-45deg);
+	}
+}
+
+.is-in .lx-drops {
+	animation: lx-fall 0.5s ease-in 0.6s 2 backwards;
+}
+
+@keyframes lx-fall {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
+
+.lx-weather--storm.is-in {
+	animation: lx-flash 0.5s linear 0.9s;
+}
+
+@keyframes lx-flash {
+	15%,
+	45% {
+		filter: brightness(1.35);
+	}
+	30% {
+		filter: none;
+	}
+}
+
+.is-in .lx-fog {
+	animation: lx-drift 1s var(--ease-soft) 0.5s backwards;
+}
+
+@keyframes lx-drift {
+	from {
+		transform: translateX(-8px);
+		opacity: 0.4;
+	}
+}
+
+/* ---------- Rooms (LX 06) ---------- */
+
+.lx .lx-rooms {
+	height: calc(920 * var(--u));
+	background: linear-gradient(#f6efe2, #eadfcb);
+}
+
+.lx-rooms__model {
+	position: absolute;
+	left: calc(110 * var(--u));
+	top: calc(40 * var(--u));
+	width: calc(1180 * var(--u)) !important;
+}
+
+.lx-room,
+.lx-search {
+	position: absolute;
+	width: calc(329 * var(--u));
+	border-radius: 26px;
+	overflow: hidden;
+	background: #fbfaf5;
+	box-shadow: 0 20px 44px rgb(70 50 20 / 0.16);
+	font-size: calc(18 * var(--u));
+	line-height: 1.55;
+	color: #6d665c;
+}
+
+.lx-room {
+	left: calc(1015 * var(--u));
+	top: calc(56 * var(--u));
+}
+
+.lx-room > div {
+	padding: 1.4em 1.4em 1.3em;
+}
+
+.lx-room h3,
+.lx-search h3 {
+	font-size: 1.72em;
+	line-height: 1.35;
+	color: #1d1b18;
+}
+
+.lx-room h3 {
+	margin: 0.2em 0;
+}
+
+.lx-room__price {
+	margin: 0.8em 0 0.55em !important;
+	padding-top: 0.7em !important;
+	border-top: 1px solid #e4ddd0;
+}
+
+.lx-room__price strong {
+	margin-right: 0.15em;
+	font-size: 1.72em;
+	line-height: 1.32;
+	color: #1d1b18;
+}
+
+.lx-press {
+	display: block;
+	border-radius: 0.85em;
+	background: #1d1b18;
+	font-weight: 500;
+	line-height: 2.8;
+	text-align: center;
+	color: #fff;
+}
+
+.lx-search {
+	left: calc(64 * var(--u));
+	top: calc(56 * var(--u));
+	width: calc(281 * var(--u));
+	padding: calc(22 * var(--u)) calc(23 * var(--u));
+	border-radius: 23px;
+	font-size: calc(17 * var(--u));
+}
+
+.lx-search p,
+.lx-search dt {
+	font-size: 0.83em;
+	line-height: 1.4;
+	color: #8a7f70;
+}
+
+.lx-search h3 {
+	font-size: 1.82em;
+}
+
+.lx-search dl {
+	margin: 1.2em 0 !important;
+}
+
+.lx-search dd {
+	margin: 0.15em 0 0.7em !important;
+	padding: 0.4em 0.75em !important;
+	border: 1px solid #e4ddd0;
+	border-radius: 12px;
+	background: #fff;
+	line-height: 1.4;
+	color: #1d1b18;
+}
+
+.lx-press--gold {
+	background: #a5752a;
+}
+
+.lx-rooms__dot {
+	position: absolute;
+	left: calc(895 * var(--u));
+	top: calc(377 * var(--u));
+	width: calc(22 * var(--u));
+	height: calc(22 * var(--u));
+	border: calc(5 * var(--u)) solid #a9792b;
+	border-radius: 50%;
+	background: #fff;
+}
+
+.lx-rooms__line {
+	position: absolute;
+	left: calc(916 * var(--u));
+	top: calc(386.5 * var(--u));
+	width: calc(99 * var(--u));
+	height: 3px;
+	background: #a9792b;
+	transform-origin: 0 50%;
+	transition: transform 0.4s var(--ease-soft) 0.9s;
+}
+
+.lx-room {
+	transition:
+		opacity 0.5s var(--ease-soft) 1.2s,
+		transform 0.5s var(--ease-soft) 1.2s;
+}
+
+.is-in .lx-rooms__dot {
+	animation: cp-pop 0.35s var(--ease-pop) 0.6s backwards;
+}
+
+.is-waiting .lx-rooms__line {
+	transform: scaleX(0);
+}
+
+.is-waiting .lx-rooms__dot {
+	opacity: 0;
+}
+
+.is-waiting .lx-room {
+	opacity: 0;
+	transform: translateX(24px);
+}
+
+.lx-views {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 16px;
+	margin: 24px auto 28px !important;
+}
+
+.lx-views li {
+	font-size: var(--size-lead);
+	line-height: 28px;
+	text-indent: 4px;
+}
+
+.lx-views img {
+	aspect-ratio: 243 / 310;
+	margin-bottom: 14px;
+	border-radius: 28px;
+	object-fit: cover;
+}
+
+/* ---------- Shape your stay (LX 07) ---------- */
+
+.lx .lx-stay {
+	display: grid;
+	grid-template-columns: 707fr 381fr;
+	gap: calc(132 * var(--u));
+	padding: calc(54 * var(--u)) calc(94 * var(--u)) calc(55 * var(--u));
+	background: linear-gradient(#1c2c50, #0c1530);
+}
+
+.lx-options,
+.lx-bill {
+	border-radius: 27px;
+	background: #fbfaf5;
+	font-size: calc(18 * var(--u));
+	line-height: 1.5;
+	color: #6d665c;
+}
+
+.lx-options {
+	padding: calc(32 * var(--u)) calc(38 * var(--u)) calc(27 * var(--u));
+}
+
+.lx-options h3 {
+	font-size: 1.94em;
+	line-height: 1.35;
+	color: #1d1b18;
+}
+
+.lx-options .lx-mono {
+	margin: 1.5em 0 0.55em;
+}
+
+.lx-options li {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	min-height: calc(73 * var(--u));
+	padding: 0.45em 1.2em 0.45em 3.6em;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: inset 0 0 0 1px #e9e2d6;
+	transition: opacity 0.4s var(--ease-soft) calc(0.4s + var(--k) * 60ms);
+}
+
+.is-waiting .lx-options li {
+	opacity: 0;
+}
+
+.lx-options li + li {
+	margin-top: calc(8 * var(--u));
+}
+
+.lx-options li i {
+	position: absolute;
+	left: 1.22em;
+	top: calc(50% - 0.67em);
+	width: 1.33em;
+	height: 1.33em;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px #cfc6b7;
+}
+
+.lx-options .is-picked {
+	background: #fdf6e6;
+	box-shadow: inset 0 0 0 1.5px #c9983f;
+}
+
+.lx-options .is-picked i {
+	background: radial-gradient(#fff 30%, #a5752a 32%);
+	box-shadow: none;
+}
+
+.lx-options strong {
+	font-size: 1.11em;
+	line-height: 1.35;
+	color: #1d1b18;
+}
+
+.lx-options li > span {
+	grid-row: 2;
+	font-size: 0.89em;
+	line-height: 1.35;
+}
+
+.lx-options b {
+	grid-area: 1 / 2 / span 2;
+	font-weight: 400;
+	color: #6b4b16;
+}
+
+.lx-bill {
+	display: flex;
+	flex-direction: column;
+	padding: calc(35 * var(--u)) calc(33 * var(--u)) calc(27 * var(--u));
+	background: #1d1b18;
+	color: #cfc6b7;
+}
+
+.lx-bill .lx-mono {
+	color: #b8a98f;
+}
+
+.lx-bill h3 {
+	margin: 0.25em 0 0.1em;
+	font-size: 1.67em;
+	line-height: 1.33;
+	color: #fff;
+}
+
+.lx-bill dl {
+	flex: 1;
+	margin-top: calc(20 * var(--u)) !important;
+	padding-top: calc(14 * var(--u)) !important;
+	border-top: 1px solid #45413a;
+	font-size: 1.05em;
+}
+
+.lx-bill dl > div {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: calc(8 * var(--u)) 0;
+}
+
+.lx-bill dd {
+	font-variant-numeric: tabular-nums;
+	color: #fff;
+}
+
+.lx-bill .lx-bill__total {
+	margin-top: calc(24 * var(--u));
+	padding-top: calc(12 * var(--u));
+	border-top: 1px solid #45413a;
+}
+
+.lx-bill__total dd {
+	font-size: 2.15em;
+	line-height: 1.3;
+	letter-spacing: -0.02em;
+	color: #f0c260;
+}
+
+.lx-bill .lx-press {
+	background: #f0c260;
+	font-size: 1.05em;
+	color: #1d1b18;
+}
+
+/* ---------- See it live ---------- */
+
+.lx .cp-live {
+	background: #12182a;
+}
+
+.lx .cp-live :is(h2, .cp-live__text) {
+	color: #fff;
+}
+
+.lx .cp-live .cp-label {
+	color: #a9b3c9;
+}
+
+.lx .cp-live__address {
+	color: #c9d2e6;
+}
+
+/* ---------- 768 to 1279px ---------- */
+
+@media (max-width: 1279px) {
+	.lx-picture li {
+		min-height: 32px;
+		padding: 3px 0 0 44px;
+		font-size: var(--size-body);
+		line-height: 24px;
+	}
+
+	.lx-picture .cp-pin {
+		width: 32px;
+		height: 32px;
+		font-size: 14px;
+	}
+
+	.lx .lx-picture h3 {
+		font-size: 26px;
+		line-height: 32px;
+	}
+
+	.lx .lx-rooms {
+		height: auto;
+		padding: calc(976 * var(--u)) 32px 32px;
+	}
+
+	.lx-rooms__dot,
+	.lx-rooms__line {
+		display: none;
+	}
+
+	.lx-rooms__cards {
+		display: flex;
+		align-items: flex-start;
+		justify-content: center;
+		gap: 16px;
+	}
+
+	.lx-room,
+	.lx-search {
+		position: relative;
+		inset: auto;
+		width: 320px;
+		font-size: 16px;
+	}
+
+	.lx-search {
+		padding: 22px 24px;
+	}
+
+	.lx .lx-stay {
+		gap: 16px;
+		padding: 32px;
+	}
+
+	.lx-options,
+	.lx-bill {
+		padding: 24px;
+		font-size: 15px;
+	}
+
+	.lx-options li {
+		min-height: 60px;
+	}
+}
+
+/* ---------- Phones (drawn at 390) ---------- */
+
+@media (max-width: 767px) {
+	.lx .cp-panel {
+		--u: calc(100cqi / 374);
+	}
+
+	.lx .lx-caption {
+		margin-top: 16px !important;
+		font-size: 14px;
+		line-height: 21px;
+	}
+
+	.lx .cp-open {
+		height: calc(962 * (100vw - 16px) / 374);
+		min-height: 0;
+		max-height: none;
+	}
+
+	.lx-time {
+		height: 78px;
+	}
+
+	.lx .lx-picture {
+		display: block;
+		padding-bottom: 26px;
+	}
+
+	.lx-picture__words {
+		padding: 22px 16px 0;
+	}
+
+	.lx .lx-picture h3,
+	.lx .lx-sides h3 {
+		font-size: 26px;
+		line-height: 33px;
+	}
+
+	.lx-picture ol {
+		margin-top: 18px !important;
+	}
+
+	.lx-picture li {
+		min-height: 28px;
+		padding: 1px 0 0 40px;
+		font-size: 17px;
+		line-height: 25px;
+	}
+
+	.lx-picture li + li,
+	.lx-picture li:nth-child(2) + li {
+		margin-top: 14px;
+	}
+
+	.lx-picture li .cp-pin {
+		width: 28px;
+		height: 28px;
+	}
+
+	.lx-picture .lx-dot {
+		left: calc(var(--x) - 13px);
+		top: calc(var(--y) - 13px);
+		width: 26px;
+		height: 26px;
+	}
+
+	.lx .lx-sides {
+		margin-top: 8px;
+		padding: 24px 16px 20px;
+	}
+
+	.lx-sides > p {
+		position: static;
+		width: auto;
+		margin-top: 7px;
+		font-size: 16px;
+		line-height: 25px;
+	}
+
+	.lx-sides ul {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 11px 8px;
+		margin-top: 20px !important;
+	}
+
+	.lx-sides li {
+		font-size: 16px;
+		line-height: 25px;
+	}
+
+	.lx-sides img {
+		aspect-ratio: 167 / 214;
+		margin-bottom: 6px;
+		border-radius: 18px;
+	}
+
+	/* Three rows, one slider (LX 10) */
+	.lx-hours__panel {
+		display: grid;
+		grid-template-rows: var(--rows, 1fr 1fr 1fr);
+		height: calc(840 * (100vw - 16px) / 374);
+	}
+
+	.lx-hour {
+		position: relative;
+		inset: auto;
+		min-height: 0;
+		overflow: hidden;
+		clip-path: none;
+	}
+
+	.lx-hour img {
+		left: 50%;
+		top: 34px;
+		width: auto;
+		max-width: none;
+		height: max(calc(325 * var(--u)), 100% - 10px);
+		translate: -50% 0;
+	}
+
+	.lx .lx-hour p {
+		left: 16px;
+		top: 14px;
+		font-size: 15px;
+		line-height: 22px;
+	}
+
+	.lx-hour strong {
+		margin: 0;
+		font-size: 20px;
+		line-height: 26px;
+	}
+
+	.lx-slider {
+		position: relative;
+		left: auto;
+		bottom: auto;
+		display: block;
+		width: calc(100% - 40px);
+		height: 56px;
+		margin: 8px auto 0;
+		padding: 0 24px;
+		translate: none;
+		box-shadow: inset 0 0 0 1px #e4e8ec, 0 6px 16px rgb(12 21 48 / 0.08);
+	}
+
+	.lx-slider input {
+		height: 56px;
+	}
+
+	.lx .lx-weather {
+		display: flex;
+		gap: 8px;
+		margin-top: 8px !important;
+	}
+
+	.lx-weather li {
+		width: 180px;
+		padding: 16px 18px 14px;
+		border-radius: 21px;
+		font-size: 15px;
+		line-height: 21px;
+	}
+
+	.lx-weather svg {
+		width: 45px;
+		height: 33px;
+		margin-bottom: 11px;
+	}
+
+	.lx .lx-rooms {
+		padding: calc(340 * var(--u)) 0 22px;
+	}
+
+	.lx-rooms__model {
+		left: calc(-30 * var(--u));
+		top: calc(10 * var(--u));
+		width: calc(420 * var(--u)) !important;
+	}
+
+	.lx-rooms__cards {
+		justify-content: flex-start;
+		gap: 10px;
+		padding-inline: 16px !important;
+		scroll-padding-inline: 16px;
+	}
+
+	.lx-room,
+	.lx-search {
+		width: 285px;
+		min-height: 410px;
+		border-radius: 22px;
+		box-shadow: none;
+	}
+
+	.is-waiting .lx-room {
+		transform: none;
+	}
+
+	.lx .lx-views {
+		display: flex;
+		gap: 8px;
+		margin: 8px auto 15px !important;
+	}
+
+	.lx-views li {
+		width: 220px;
+		font-size: 16px;
+		line-height: 25px;
+	}
+
+	.lx-views img {
+		aspect-ratio: 220 / 280;
+		margin-bottom: 8px;
+		border-radius: 20px;
+	}
+
+	.lx .lx-stay {
+		display: block;
+		padding: 16px 16px 16px;
+	}
+
+	.lx-options {
+		padding: 20px 14px 22px;
+		border-radius: 20px;
+	}
+
+	.lx-options h3 {
+		margin-inline: 4px;
+		font-size: 26px;
+		line-height: 33px;
+	}
+
+	.lx-options .lx-mono {
+		margin: 17px 4px 8px;
+		font-size: 12px;
+		line-height: 18px;
+	}
+
+	.lx-options li {
+		grid-template-columns: minmax(0, 1fr);
+		min-height: 96px;
+		padding: 12px 12px 11px 44px;
+		border-radius: 14px;
+	}
+
+	.lx-options li i {
+		left: 14px;
+		top: 16px;
+		width: 18px;
+		height: 18px;
+	}
+
+	.lx-options strong {
+		font-size: 17px;
+		line-height: 25px;
+	}
+
+	.lx-options li > span {
+		grid-row: auto;
+		font-size: 14px;
+		line-height: 21px;
+	}
+
+	.lx-options b {
+		grid-area: auto;
+		margin-top: 3px;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 21px;
+	}
+
+	.lx-bill {
+		margin-top: 8px;
+		padding: 30px 29px 25px;
+		border-radius: 24px;
+		font-size: 16px;
+	}
+
+	.lx-bill dl {
+		margin-top: 18px !important;
+		padding-top: 13px !important;
+	}
+
+	.lx-bill dl > div {
+		padding: 8.5px 0;
+	}
+
+	.lx-bill .lx-bill__total {
+		margin-top: 26px;
+		padding-top: 12px;
+	}
+
+	.lx-bill .lx-press {
+		margin-top: 14px;
+	}
+
+	.lx .cp-numbers {
+		margin-top: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lx *,
+	.lx *::before,
+	.lx *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

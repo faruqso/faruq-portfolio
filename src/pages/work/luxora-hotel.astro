@@ -1,0 +1,237 @@
+---
+/**
+ * Luxora Hotel case study. Figma "Faruq Portfolio V Xn", page "Case studies":
+ * desktop 210:337749, phone 297:24259. The hotel is the site's own model; the panels are redrawn in HTML.
+ */
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import '@fontsource-variable/playfair-display/index.css';
+import '../../styles/luxora.css';
+import MagButton from '../../components/home/MagButton.astro';
+import Opening from '../../components/case/Opening.astro';
+import Facts from '../../components/case/Facts.astro';
+import PartHead from '../../components/case/PartHead.astro';
+import Choice from '../../components/case/Choice.astro';
+import Numbers from '../../components/case/Numbers.astro';
+import SeeItLive from '../../components/case/SeeItLive.astro';
+import Hours from '../../components/case/luxora/Hours.astro';
+import { bill, marks, options, rooms, sides, weather } from '../../data/luxora';
+
+const img = (name: string) => `/images/work/luxora-hotel/${name}.webp`;
+const site = 'https://3d-hotel-booking.vercel.app';
+const line = 'I turned one made-up picture of a hotel into a 3D place where you change the light, check the weather and pick your room off the building.';
+const stars = [[700, 90, 3], [820, 150, 2], [930, 70, 4], [1040, 130, 2], [1150, 60, 3], [1230, 180, 2], [1330, 110, 4], [760, 240, 2], [1290, 290, 3], [90, 560, 2], [210, 640, 3], [60, 760, 2], [330, 590, 2], [1360, 420, 2]];
+const cloud = 'M9 33a11 11 0 0 1 0-22 17 17 0 0 1 31-2 12 12 0 0 1 2 24Z';
+---
+
+<CaseLayout
+	name="Luxora Hotel"
+	description={line}
+	path="/work/luxora-hotel"
+	image="/images/work/all/luxora-hotel-1400.webp"
+	more={['photora', 'power-craft', 'clay-eats', 'tape']}
+	class="lx"
+	theme="--ink:#12182a;--tint:linear-gradient(#0c1530, #1c2c50);--tint-label:#e2b768;--tint-text:#c9d2e6;--accent:#12182a;--accent-ink:#e2b768"
+>
+	<Opening label="Luxora Hotel · 3D booking · Side project" title="A hotel you walk around before you book it" line={line} dark>
+		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
+			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" class="lx-gold" />
+		</div>
+		<div class="cp-open__behind" slot="behind">
+			<svg class="lx-stars" viewBox="0 0 1408 1000" preserveAspectRatio="xMidYMin slice" fill="#fff" aria-hidden="true">
+				{stars.map(([x, y, r]) => <circle cx={x} cy={y} r={r / 2} />)}
+			</svg>
+			<div class="cp-at lx-night" style="--x:330;--y:120;--w:1140;--h:904;--mx:-190;--my:422;--mw:680;--mh:539">
+				<img src={img('model-off')} width="1262" height="1001" alt="A small 3D hotel at midnight, with warm light in its windows" fetchpriority="high" />
+				{[0, 1, 2, 3].map((i) => <img class="lx-night__light" style={`--k:${i}`} src={img('lights')} width="1262" height="1001" alt="" />)}
+			</div>
+			<div class="cp-at lx-time" style="--x:64;--y:858;--w:300;--h:78;--mx:37;--my:868;--mw:300;--mh:78">
+				<p><span>12:00 AM</span> Night</p>
+				<i></i>
+			</div>
+		</div>
+	</Opening>
+
+	<Facts
+		cols="250fr 250fr 320fr 240fr 220fr"
+		stack
+		items={[
+			['Project for', 'Myself, an exploration'],
+			['My role', 'Idea, design and build, working with AI'],
+			['Built with', 'ChatGPT, Codex, img2threejs, Three.js, Next.js'],
+			['Timeline', '6 days, August 2026'],
+			['Status', 'Live, open to try'],
+		]}
+	/>
+
+	<section class="cp-part" aria-labelledby="picture" data-pin-part>
+		<PartHead id="picture" label="The picture" heading="It started with a picture of a hotel that does not exist">
+			I made it with ChatGPT, then had Codex rebuild it in Three.js with Nick’s img2threejs skill. No traditional 3D software.
+		</PartHead>
+		<div class="lx-picture cp-panel" data-rise data-pins>
+			<div class="lx-picture__pic">
+				<img src={img('picture')} width="720" height="720" alt="The picture: a five floor hotel with a dark spine, a gold sign, a pool and a parking court" loading="lazy" decoding="async" />
+				{marks.map((m, i) => <span class="cp-pin lx-dot" style={`--x:${m.x}%;--y:${m.y}%;--k:${i}`} data-pin={i + 1} aria-hidden="true">{i + 1}</span>)}
+			</div>
+			<div class="lx-picture__words">
+				<h3>Lose one of these and it stops being this hotel</h3>
+				<ol>{marks.map((m, i) => <li data-pin-for={i + 1}><span class="cp-pin" aria-hidden="true">{i + 1}</span>{m.text}</li>)}</ol>
+			</div>
+		</div>
+		<div class="lx-sides cp-panel" data-rise>
+			<h3>Then it got four sides</h3>
+			<p>You can jump to any side of it, or let it turn by itself.</p>
+			<ul>
+				{sides.map((s, i) => (
+					<li style={`--k:${i}`}>
+						<img src={img(`side-${s.toLowerCase()}`)} width="616" height="648" alt={`The model from the ${s.toLowerCase()}`} loading="lazy" decoding="async" />
+						{s}
+					</li>
+				))}
+			</ul>
+		</div>
+		<p class="lx-caption cp-wrap">Test renders of the real model, from while I was building it.</p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="light">
+		<PartHead id="light" label="Light and weather" heading="You can see the hotel at noon, at dusk and in a storm">
+			A 24-hour slider moves the sun, and the windows warm up as it gets dark.
+		</PartHead>
+		<Hours />
+		<ul class="lx-weather cp-wrap cp-swipe" data-group tabindex="0" aria-label="Five kinds of weather">
+			{weather.map((w) => (
+				<li data-rise class={`lx-weather--${w.name.toLowerCase()}`} style={`background:${w.bg}`}>
+					<svg viewBox="0 0 60 44" aria-hidden="true">
+						{w.name === 'Sunny' && <path class="lx-sun" d="M18 4a18 18 0 1 0 .01 0ZM18 -3v3M18 44v3M-3 22h3M36 22h3" fill="#e8a72c" stroke="#e8a72c" stroke-width="2.4" stroke-linecap="round" />}
+						{['Cloudy', 'Rain', 'Storm'].includes(w.name) && <path d={cloud} fill="#8b97a8" />}
+						{['Rain', 'Storm'].includes(w.name) && <path class="lx-drops" d="M14 37l-2 6M25 37l-2 6M36 37l-2 6" stroke="#4d7fb8" stroke-width="2.6" stroke-linecap="round" />}
+						{w.name === 'Fog' && <path class="lx-fog" d="M2.500 12h51M8.500 25h48M14.500 38h43" stroke="#8f938f" stroke-width="5" stroke-linecap="round" />}
+					</svg>
+					{w.name}
+				</li>
+			))}
+		</ul>
+		<Choice
+			items={[
+				['The problem', 'A hotel photo shows one perfect hour.'],
+				['What I chose', 'Light, weather and sound in your hands, with room lights, four camera views and a slow turn if you’d rather watch.'],
+				['What it costs', 'Too many controls at first. I spent much of 10 August folding them into one small rail.'],
+			]}
+		/>
+		<p class="lx-caption cp-wrap">Noon is a real render. Dusk and midnight are the same render, recoloured to show what the slider does.</p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="rooms">
+		<PartHead id="rooms" label="The rooms" heading="The building is the room list">
+			Pick your dates and free rooms glow gold, while taken rooms go dark. Click a window and its room opens.
+		</PartHead>
+		<div class="lx-rooms cp-panel" data-rise>
+			<img class="lx-rooms__model" src={img('model-day')} width="1262" height="1001" alt="The hotel with a corner window on the fourth floor picked out" loading="lazy" decoding="async" />
+			<i class="lx-rooms__line"></i>
+			<i class="lx-rooms__dot"></i>
+			<div class="lx-rooms__cards cp-swipe" tabindex="0" role="group" aria-label="The room and the search">
+				<div class="lx-room">
+					<img src={img('suite')} width="696" height="330" alt="The suite’s bed" loading="lazy" decoding="async" />
+					<div>
+						<p class="lx-mono">Room 402 · Floor 4</p>
+						<h3>Corner Suite</h3>
+						<p>Pool view · 42 m² · sleeps 4<br />California king · 9 m² balcony</p>
+						<p class="lx-room__price"><strong>$414</strong> a night</p>
+						<span class="lx-press">Choose this room</span>
+					</div>
+				</div>
+				<div class="lx-search">
+					<p>Welcome to</p>
+					<h3>Luxora Hotel</h3>
+					<dl>
+						{[['Check-in', '14 Aug'], ['Check-out', '17 Aug'], ['Guests', '2 adults']].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+					</dl>
+					<span class="lx-press lx-press--gold">Search rooms</span>
+				</div>
+			</div>
+		</div>
+		<ul class="lx-views cp-wrap cp-swipe" data-group tabindex="0" aria-label="Pictures of the suite">
+			{rooms.map((r) => (
+				<li data-rise>
+					<img src={img(r.src)} width="480" height="640" alt={r.alt} loading="lazy" decoding="async" />
+					{r.name}
+				</li>
+			))}
+		</ul>
+		<Choice
+			items={[
+				['The problem', 'I put a room number on every window, looked at it, and took them all off six minutes later.'],
+				['What I chose', 'No numbers. Clicks also stop at the walls, so you never pick a room you can’t see.'],
+				['What it costs', 'You have to click a window to learn its number, so filters for floor, view and price sit beside it.'],
+			]}
+		/>
+		<p class="lx-caption cp-wrap">The model and room pictures are from the site. The panels are redrawn.</p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="stay">
+		<PartHead id="stay" label="The stay" heading="Choosing the room is only half of the stay">
+			Rate, meals, airport transfer, a cot, a birthday setup, a table by the pool. The total follows every choice, with taxes and fees in it.
+		</PartHead>
+		<div class="lx-stay cp-panel" data-rise data-dark>
+			<div class="lx-options">
+				<h3>Shape your stay</h3>
+				{options.map((o, i) => (
+					<>
+						<p class="lx-mono">{o.name}</p>
+						<ul>
+							{o.choices.map((c, j) => (
+								<li class:list={{ 'is-picked': c.picked }} style={`--k:${options.slice(0, i).reduce((n, x) => n + x.choices.length, 0) + j}`}>
+									<i></i>
+									<strong>{c.name}{c.picked && <span class="sr-only">, picked</span>}</strong>
+									<span>{c.text}</span>
+									<b>{c.price}</b>
+								</li>
+							))}
+						</ul>
+					</>
+				))}
+			</div>
+			<div class="lx-bill">
+				<p class="lx-mono">Your stay</p>
+				<h3>Corner Suite 402</h3>
+				<p>14 to 17 Aug · 2 adults</p>
+				<dl>
+					{bill.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+					<div class="lx-bill__total"><dt>Total</dt><dd data-total="1991">$1,991</dd></div>
+				</dl>
+				<span class="lx-press">Continue</span>
+			</div>
+		</div>
+		<p class="lx-caption cp-wrap">Redrawn from the site’s booking steps.</p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="next">
+		<PartHead id="next" label="Where it could go" heading="The same idea could sell a flat, not only a hotel night">
+			Explore a property, pick a unit, change the finishes, try another layout, then enquire or buy, all in the same place.
+		</PartHead>
+		<Numbers
+			items={[
+				{ value: 1, label: 'made-up picture to start from', fill: '#f3ece0', ink: '#7a5416' },
+				{ value: 6, label: 'days from first commit to sharing it', fill: '#fff0c9', ink: '#7a5416' },
+				{ value: 5, label: 'kinds of weather, with sound', fill: '#d8e6f5', ink: '#1c3f66' },
+				{ value: 0, label: 'traditional 3D programs opened', fill: '#dcdaf0', ink: '#342a7a' },
+			]}
+		/>
+	</section>
+
+	<div class="lx-live" data-dark>
+		<SeeItLive
+			heading="Turn the lights on yourself"
+			text="Drag to look round the hotel, change the hour or the weather, then pick a room off the building."
+			href={site}
+			address="3d-hotel-booking.vercel.app"
+			src={img('live')}
+			w={1402}
+			h={1122}
+			alt="The hotel on its live site, by day"
+		/>
+	</div>
+</CaseLayout>
+
+<script>
+	import '../../scripts/luxora';
+</script>
