@@ -1924,3 +1924,25 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		translate: none !important;
 	}
 }
+
+/* Narrow phones: both times still fit in their pill. */
+@media (max-width: 379px) {
+	.bk-times {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 6px;
+	}
+
+	.bk .bk-time {
+		gap: 4px;
+		padding: 0 11px;
+	}
+
+	.bk-time span {
+		font-size: 14px;
+	}
+
+	.bk-time small {
+		font-size: 12px;
+		letter-spacing: -0.02em;
+	}
+}

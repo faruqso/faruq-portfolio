@@ -1066,3 +1066,9 @@
 		transition: none !important;
 	}
 }
+
+@media (max-width: 767px) {
+	.ph .cp-head h2 {
+		letter-spacing: -0.025em;
+	}
+}

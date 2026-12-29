@@ -653,6 +653,10 @@ body:has(.cp) {
 	color: var(--ink);
 }
 
+.cp .mbtn {
+	--ink: #121212;
+}
+
 .cp-more__row {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1270,5 +1274,22 @@ body:has(.cp) {
 	.cp-card__cover img,
 	.cp-card__tiles {
 		transition: none;
+	}
+}
+
+/* Narrow phones, such as a folded Fold (344px): the opening's words shrink with its picture, so they never meet. */
+@media (max-width: 389px) {
+	.cp--lab .cp-open .cp-open__title {
+		font-size: calc(42 * var(--u));
+		line-height: 1.1;
+	}
+
+	.cp--lab .cp-open .cp-open__line {
+		font-size: max(15px, calc(17.4 * var(--u)));
+		line-height: 1.52;
+	}
+
+	.cp--lab .cp-open .cp-label {
+		font-size: 11px;
 	}
 }

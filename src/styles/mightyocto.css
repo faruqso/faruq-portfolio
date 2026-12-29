@@ -2386,3 +2386,27 @@
 		transition: none !important;
 	}
 }
+
+/* Narrow phones: smaller words in the octopus panel, clear of the drawing. */
+@media (max-width: 389px) {
+	.mo .mo-eight h2 {
+		font-size: calc(32 * var(--u));
+	}
+
+	.mo .mo-eight .cp-head__intro {
+		padding-top: 8px;
+		font-size: 14px;
+		line-height: 21px;
+	}
+}
+
+@media (max-width: 339px) {
+	.mo .mo-eight h2 {
+		font-size: 25px;
+	}
+
+	.mo .mo-eight .cp-head__intro {
+		font-size: 13px;
+		line-height: 19px;
+	}
+}

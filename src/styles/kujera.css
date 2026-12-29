@@ -1242,3 +1242,16 @@
 		transition: none !important;
 	}
 }
+
+@media (max-width: 379px) {
+	.kj-match li p {
+		margin-inline: 8px !important;
+		font-size: 3.6vw;
+		letter-spacing: -0.02em;
+	}
+
+	.kj-ask [data-types] {
+		max-width: none;
+		padding-right: calc(20 * var(--k1));
+	}
+}

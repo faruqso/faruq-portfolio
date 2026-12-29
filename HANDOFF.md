@@ -4,7 +4,7 @@ For whoever continues the build. Facts to check, not permissions.
 
 ## Where the code is
 - Repo `faruqso/faruq-portfolio` (public), Astro 7, plain CSS and TypeScript. A push to `main` deploys the live site: never do that without Faruq's yes.
-- Work is on branch `case-studies`. The Work and Lab pages and the new footer are not on `main` yet (29 Dec). Tafiya's code is in commit `bedc0aa` in its history (taken out in `d6379b7`).
+- Work is on branch `case-studies`. Tafiya's code is in commit `bedc0aa` in its history (taken out in `d6379b7`).
 - Run it: `npm install`, `npx astro dev`. Check it: `npx astro build`. `npx astro check` hangs, so skip it.
 
 ## Done
@@ -35,11 +35,13 @@ Figma file `2hlaEJZRfkcYgS2NbW4HTn`. Nothing drawn is left to build. Two videos 
 - `src/scripts/forms.ts` sends the form and fires an `enquiry` event (`sending`, `sent`, `failed`). The audit page draws those states.
 
 ## Checked and not checked
-- Checked: builds pass. Case studies: script tests on desktop and phone sizes, compared by eye with Figma from a simple renderer.
-- Checked in Chromium for the audit, checklist, sprint and 404 pages: 1440, 1100, 768, 390 and 320 wide, ticks and saving, one A4 page from the PDF button, form states with a pretend server, questions, price bar and the 404 drag.
-- Not checked: the case studies in a real browser, Safari, Android, real phones, sending a real form.
+- Every page was measured against its Figma frame at 1440 and 390 wide, then compared side by side in Chromium (29 Dec). Page heights are within a few pixels, except where real words are longer or a button is left out.
+- Every page opens at 1440, 1024, 390, 344 and 320 wide with no sideways scroll, missing pictures, script errors or dead links. 344 is a folded Galaxy Z Fold.
+- Not checked: Safari, a real Android phone, sending a real form.
+- Differences kept on purpose: real quotes and email, X instead of Dribbble, only the projects still on the site, Work and Lab as two pages (the list drawing in Figma still shows "All work").
+- Version 2: tablet and open-Fold layouts. The home "hello" loader waits for Faruq's yes.
 
 ## Still open with Faruq
-- Publishing: Faruq approved putting this work live on 29 Dec. Ask again before the next push to `main`.
+- Publishing: Faruq asked for this work to go live once finished (29 Dec). Ask again before the next push to `main`.
 - The résumé PDFs were rebuilt on 29 Dec from `scripts/resume`, and Faruq approved them for now.
 - Two video buttons are left out until the videos exist ("Walk through it with me" on the MightyOcto app, "Watch one order" on Clay Eats).

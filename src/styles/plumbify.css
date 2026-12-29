@@ -929,3 +929,9 @@
 		transition: none !important;
 	}
 }
+
+@media (max-width: 767px) {
+	.pl .pl-map__home {
+		letter-spacing: -0.01em;
+	}
+}

@@ -1606,3 +1606,18 @@
 		transition: none !important;
 	}
 }
+
+/* Narrow phones: the small drawing sits clear of the words. */
+@media (max-width: 379px) {
+	.ce-waits li:not(.ce-waits__picked) p {
+		max-width: calc(100% - 128px);
+	}
+
+	.ce-wait {
+		right: 12px;
+	}
+
+	.ce-wait--bar {
+		width: 116px;
+	}
+}

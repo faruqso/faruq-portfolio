@@ -1380,3 +1380,9 @@
 		transition: none !important;
 	}
 }
+
+@media (max-width: 379px) {
+	.qa-all h2 {
+		font-size: clamp(27px, 8.7vw, 34px);
+	}
+}

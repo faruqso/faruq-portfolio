@@ -1154,6 +1154,10 @@
 }
 
 @media (max-width: 379px) {
+	.sp-ticket__price strong {
+		font-size: 15.4vw;
+	}
+
 	.sp-bar a {
 		padding-inline: 16px;
 	}

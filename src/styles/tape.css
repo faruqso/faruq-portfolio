@@ -2481,3 +2481,15 @@
 		color: #3f4a5c;
 	}
 }
+
+/* Narrow phones: the words need more lines, so the pictures move down by the same amount. */
+@media (max-width: 389px) {
+	.tp .cp-open {
+		--push: calc(389px - 100vw);
+		height: calc(1295 * (100vw - 16px) / 374 + var(--push));
+	}
+
+	.tp-open {
+		top: var(--push);
+	}
+}
