@@ -1193,8 +1193,9 @@ body:has(.cp) {
 		scroll-snap-align: start;
 	}
 
+	/* The same space above the footer on every case study. */
 	.cp__end {
-		padding: 88px 0 16px;
+		padding: 88px 0 74px;
 	}
 
 	.cp-more__row {
@@ -1204,7 +1205,6 @@ body:has(.cp) {
 	/* These three pages draw the row a little further out, under a smaller label. */
 	:is(.ce, .tp, .mo) .cp__end {
 		--pad: 16px;
-		padding-bottom: 2px;
 	}
 
 	:is(.ce, .tp, .mo) .cp-more .cp-label {
