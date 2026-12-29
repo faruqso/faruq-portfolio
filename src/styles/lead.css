@@ -1,0 +1,196 @@
+/*
+ * What the audit, checklist, sprint and not found pages share. Desktop numbers are for 1440, phone numbers for 390.
+ * The phone layout starts below 1024. home.css comes first: header, menu, footer and buttons are from there.
+ */
+
+.ld {
+	--soft: var(--grey-42);
+	--line: #e2e2df;
+	--tile: #f3f3f1;
+	--shape: #cfcfcb;
+	--shape-dark: #bdbdb9;
+	--second: var(--grey-54); /* the grey half of a headline */
+	--col: 560px; /* widest a phone panel gets */
+	min-height: 100svh;
+	background: var(--light-bg);
+	letter-spacing: 0;
+}
+
+.ld [hidden] {
+	display: none !important;
+}
+
+.ld svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.ld-label {
+	font: 500 13px/18px var(--mono);
+	letter-spacing: 0;
+	text-transform: uppercase;
+	color: var(--soft);
+}
+
+.ld h1 {
+	font-size: clamp(56px, 5vw, 72px);
+	line-height: 1.0834;
+	letter-spacing: -0.039em;
+	color: var(--ink);
+}
+
+.ld h1 span,
+.ld h2 span {
+	color: var(--second);
+}
+
+.ld h2 {
+	font-size: 52px;
+	line-height: 60px;
+	letter-spacing: -0.035em;
+}
+
+.ld-lead {
+	font-size: 19px;
+	line-height: 30px;
+	color: var(--grey-36);
+}
+
+/* Text column, and the panels that reach further out. */
+.ld-text {
+	width: min(100% - 2 * var(--pad), var(--wide));
+	margin-inline: auto;
+}
+
+.ld-panel {
+	width: min(100% - 32px, 1408px);
+	margin-inline: auto;
+	border-radius: var(--round-panel);
+}
+
+.ld .ld-btn {
+	min-height: 60px;
+	font-size: var(--size-body);
+	letter-spacing: -0.02em;
+}
+
+.ld .btn--outline-dark:not(.is-in) {
+	color: var(--grey-100);
+	box-shadow: inset 0 0 0 1px var(--grey-29);
+}
+
+.ld-photo {
+	width: 168px;
+	height: 235px;
+	padding: 5px;
+	border-radius: 12px;
+	background: var(--grey-100);
+	box-shadow: -3px 6px 24px rgb(0 0 0 / 0.12);
+}
+
+.ld-photo img,
+.ld-face {
+	width: 100%;
+	height: 100%;
+	border-radius: var(--round-small);
+	object-fit: cover;
+}
+
+.ld-face {
+	border-radius: 50%;
+	object-position: 50% 42%;
+}
+
+.ld-tick {
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--ink);
+	color: var(--grey-100);
+}
+
+/* Things drawn from Figma numbers: --x --y --w --h --r, scaled by --u. */
+.ld-at {
+	position: absolute;
+	left: calc(var(--x) * var(--u));
+	top: calc(var(--y) * var(--u));
+	width: calc(var(--w) * var(--u));
+	height: calc(var(--h) * var(--u));
+	border-radius: calc(var(--r, 0) * var(--u));
+}
+
+/* Loading: each part rises, one after the other. */
+.ld-rise {
+	animation: ld-rise 0.64s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 90ms) backwards;
+}
+
+@keyframes ld-rise {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+}
+
+/* The logo opens to the right, so the picture beside it makes room. */
+.hd--minimal {
+	z-index: 5;
+	justify-content: flex-start;
+}
+
+.hd--minimal .logo {
+	flex: none;
+	width: 52px;
+}
+
+.hd--minimal .logo + * {
+	transition: translate var(--calm) var(--ease-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.hd--minimal .logo:hover + * {
+		translate: 60px 0;
+	}
+}
+
+@media (max-width: 1023px) {
+	.ld-label {
+		font-size: 12px;
+		line-height: 17px;
+	}
+
+	.ld h1 {
+		font-size: 40px;
+		line-height: 44px;
+		letter-spacing: -0.035em;
+	}
+
+	.ld h2 {
+		font-size: 34px;
+		line-height: 40px;
+	}
+
+	.ld-lead {
+		font-size: var(--size-body);
+		line-height: 27px;
+	}
+
+	.ld-text {
+		width: min(100% - 40px, calc(var(--col) - 24px));
+	}
+
+	.ld-panel {
+		width: min(100% - 16px, var(--col));
+		border-radius: var(--round-card);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ld *,
+	.ld *::before,
+	.ld *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

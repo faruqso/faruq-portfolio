@@ -1,15 +1,15 @@
 ---
 /**
- * Avatar that sits beside the wordmark and reveals a short "who I am" card.
+ * Avatar that sits beside the logo and reveals a short "who I am" card.
  * ≥768px: card opens on hover (mouse) or keyboard focus; a click pins it open.
  * <768px: a tap opens the same content as a bottom action sheet.
  * The avatar sways slowly to hint that it does something. It pauses while hovered
  * or open and starts again once closed. Still under prefers-reduced-motion.
  */
-import { about } from '../data/site';
 import { audit } from '../data/leads';
 
 const card = audit.about;
+const photo = '/images/hero/card-3.webp';
 ---
 
 <div class="avatar" data-avatar>
@@ -22,7 +22,7 @@ const card = audit.about;
 		data-avatar-button
 	>
 		<span class="avatar__photo">
-			<img src={about.photo} alt="" width="472" height="1080" />
+			<img src={photo} alt="" width="400" height="560" />
 		</span>
 	</button>
 
@@ -40,7 +40,7 @@ const card = audit.about;
 		<div class="avatar__sheet-panel">
 			<div class="avatar__sheet-head">
 				<span class="avatar__photo avatar__photo--lg">
-					<img src={about.photo} alt="" width="472" height="1080" />
+					<img src={photo} alt="" width="400" height="560" />
 				</span>
 				<button type="button" class="avatar__close" aria-label="Close" data-avatar-close>
 					<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"
@@ -133,7 +133,7 @@ const card = audit.about;
 		display: block;
 		padding: 0;
 		border: 0;
-		border-radius: 14px;
+		border-radius: 50%;
 		background: none;
 		cursor: pointer;
 		transform-origin: 50% 90%;
@@ -157,19 +157,17 @@ const card = audit.about;
 	@media (min-width: 48rem) {
 		.avatar__button:hover .avatar__photo {
 			transform: scale(1.14);
-			box-shadow:
-				0 0 0 1px rgba(24, 26, 27, 0.08),
-				0 6px 16px rgba(24, 26, 27, 0.16);
+			box-shadow: 0 6px 16px rgb(0 0 0 / 0.16);
 		}
 	}
 
 	.avatar[data-pinned] .avatar__photo {
-		box-shadow: 0 0 0 2px var(--color-accent);
+		box-shadow: 0 0 0 2px var(--ink);
 	}
 
 	.avatar__button:focus-visible {
-		outline: none;
-		box-shadow: 0 0 0 3px var(--color-focus-ring);
+		outline: 2px solid var(--ink);
+		outline-offset: 3px;
 	}
 
 	.avatar__button:active .avatar__photo {
@@ -177,38 +175,33 @@ const card = audit.about;
 		transition-duration: var(--duration-instant);
 	}
 
-	/* Same crop as the footer avatar */
 	.avatar__photo {
-		position: relative;
 		display: block;
-		width: 40px;
-		height: 40px;
-		border-radius: 12px;
+		width: 48px;
+		height: 48px;
+		border: 3px solid var(--grey-100);
+		border-radius: 50%;
 		overflow: hidden;
-		box-shadow: 0 0 0 1px rgba(24, 26, 27, 0.08);
+		box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
 	}
 
 	.avatar__photo img {
-		position: absolute;
-		left: 50%;
-		top: -29px;
-		width: 40px;
-		height: 91px;
-		max-width: none;
-		transform: translateX(-50%);
+		width: 100%;
+		height: 100%;
 		object-fit: cover;
+		object-position: 50% 42%;
 	}
 
 	.avatar__photo--lg {
 		width: 64px;
 		height: 64px;
-		border-radius: var(--radius-lg);
 	}
 
-	.avatar__photo--lg img {
-		top: -46px;
-		width: 64px;
-		height: 145px;
+	@media (max-width: 47.99rem) {
+		.avatar__button .avatar__photo {
+			width: 44px;
+			height: 44px;
+		}
 	}
 
 	@keyframes sway {
@@ -237,9 +230,9 @@ const card = audit.about;
 		left: 0;
 		z-index: 50;
 		width: 22rem;
-		padding: var(--space-5);
-		border-radius: var(--radius-lg);
-		background: var(--color-surface-solid);
+		padding: 24px;
+		border-radius: var(--round-card);
+		background: var(--grey-100);
 		box-shadow:
 			0 16px 40px rgba(24, 26, 27, 0.14),
 			0 0 0 1px rgba(24, 26, 27, 0.06);
@@ -299,14 +292,15 @@ const card = audit.about;
 	}
 
 	.bio__name {
-		font-size: var(--text-body-lg);
-		line-height: var(--leading-snug);
+		font-size: 24px;
+		font-weight: 500;
+		line-height: 30px;
 	}
 
 	.bio__text {
-		font-size: var(--text-small);
-		line-height: var(--leading-body);
-		color: var(--color-text-secondary);
+		font-size: var(--size-ui);
+		line-height: 26px;
+		color: var(--grey-36);
 	}
 
 	.bio__proof {
@@ -319,12 +313,12 @@ const card = audit.about;
 	}
 
 	.bio__proof li {
-		padding: 4px 10px;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-pill);
-		background: var(--color-bg);
-		font-size: var(--text-caption);
-		line-height: 1.5;
+		padding: 7px 13px;
+		border: 1px solid #e2e2df;
+		border-radius: var(--round-pill);
+		background: var(--grey-100);
+		font-size: var(--size-small);
+		line-height: 20px;
 	}
 
 	/* ---------- Mobile action sheet ---------- */
@@ -335,7 +329,7 @@ const card = audit.about;
 		padding: 0;
 		border: 0;
 		background: transparent;
-		color: var(--color-text);
+		color: var(--ink);
 		overflow: visible;
 	}
 
@@ -353,8 +347,8 @@ const card = audit.about;
 		flex-direction: column;
 		gap: var(--space-4);
 		padding: var(--space-5) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
-		border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-		background: var(--color-bg);
+		border-radius: var(--round-card) var(--round-card) 0 0;
+		background: #f3f3f1;
 		animation: sheet-up 380ms var(--ease-out);
 	}
 
@@ -371,21 +365,18 @@ const card = audit.about;
 	.avatar__close {
 		display: grid;
 		place-content: center;
-		width: 40px;
-		height: 40px;
+		width: 44px;
+		height: 44px;
+		padding: 0;
 		border: 0;
 		border-radius: 50%;
-		background: var(--color-bg-subtle);
-		color: var(--color-text);
+		background: var(--grey-100);
+		color: var(--ink);
 		cursor: pointer;
 	}
 
 	.avatar__close:active {
 		transform: scale(0.94);
-	}
-
-	.avatar__sheet .bio__proof li {
-		background: var(--color-surface-solid);
 	}
 
 	@keyframes sheet-up {

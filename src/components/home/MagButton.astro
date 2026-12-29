@@ -1,6 +1,7 @@
 ---
 type Props = {
-	href: string;
+	/** Without it, this is a real button (a form's send button, one that opens a sheet). */
+	href?: string;
 	label: string;
 	variant: 'dark' | 'light' | 'outline-dark';
 	arrow?: '↓' | '→' | '↗';
@@ -9,18 +10,21 @@ type Props = {
 	download?: string;
 	/** Read out after the label, like "opens in a new tab". */
 	note?: string;
+	[attribute: string]: unknown;
 };
 
-const { href, label, variant, arrow, download, note, class: className } = Astro.props;
-const external = href.startsWith('http');
+const { href, label, variant, arrow, download, note, class: className, ...rest } = Astro.props;
+const external = href?.startsWith('http');
+const Tag = href ? 'a' : 'button';
 ---
 
-<a
+<Tag
 	class:list={['btn', `btn--${variant}`, className]}
 	href={href}
 	data-magnetic="pill"
 	download={download}
 	{...external ? { target: '_blank', rel: 'noopener' } : {}}
+	{...rest}
 >
 	<span class="fill" aria-hidden="true"></span>
 	<span class="btn__label" data-mag-inner>
@@ -30,4 +34,4 @@ const external = href.startsWith('http');
 		</span>
 	</span>
 	{note && <span class="sr-only">, {note}</span>}
-</a>
+</Tag>

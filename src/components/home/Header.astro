@@ -1,9 +1,13 @@
 ---
 import { links, nav } from '../../data/home';
 import MagButton from './MagButton.astro';
+
+/** minimal: only the logo and whatever is put beside it. No links, no menu. */
+type Props = { minimal?: boolean };
+const { minimal = false } = Astro.props;
 ---
 
-<header class="hd">
+<header class:list={['hd', { 'hd--minimal': minimal }]}>
 	<a class="logo" href="/" aria-label="faruqso. — home" data-logo>
 		<svg class="logo__line" width="48.76" height="42.31" viewBox="0 0 48.7579 42.3079" fill="none" aria-hidden="true">
 			<path
@@ -25,40 +29,51 @@ import MagButton from './MagButton.astro';
 		</span>
 		<span class="logo__dot" aria-hidden="true"></span>
 	</a>
-	<nav aria-label="Primary" class="hd__nav">
-		{nav.map((item) => <a href={item.href}>{item.label}</a>)}
-	</nav>
+	{minimal && <slot />}
+	{
+		!minimal && (
+			<nav aria-label="Primary" class="hd__nav">
+				{nav.map((item) => <a href={item.href}>{item.label}</a>)}
+			</nav>
+		)
+	}
 </header>
 
-<button class="mbtn" type="button" aria-expanded="false" aria-controls="menu" data-magnetic="round" data-menu-button>
-	<span class="fill" aria-hidden="true"></span>
-	<span class="mbtn__icon" data-mag-inner aria-hidden="true"><i></i><i></i></span>
-	<span class="sr-only">Menu</span>
-</button>
+{
+	!minimal && (
+		<>
+			<button class="mbtn" type="button" aria-expanded="false" aria-controls="menu" data-magnetic="round" data-menu-button>
+				<span class="fill" aria-hidden="true"></span>
+				<span class="mbtn__icon" data-mag-inner aria-hidden="true"><i></i><i></i></span>
+				<span class="sr-only">Menu</span>
+			</button>
 
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
-	<div class="menu__dim" data-menu-close></div>
-	<a class="menu__brand" href="/" aria-label="faruqso. — home">faruq<span>so</span>.</a>
-	<div class="menu__panel">
-		<svg class="menu__bow" aria-hidden="true" preserveAspectRatio="none"><path></path></svg>
-		<div class="menu__body">
-			<p class="menu__kicker">NAVIGATION</p>
-			<nav aria-label="Menu">
-				{nav.map((item, i) => (
-					<a class="menu__link menu__in" style={`--i:${i}`} href={item.href} data-menu-close>
-						{item.label}
-					</a>
-				))}
-			</nav>
-			{/* The wrapper slides in; the button inside stays free to follow the pointer. */}
-			<div class="menu__cta menu__in" style="--i:3">
-				<MagButton href={links.bookCall} label="Book a call" variant="light" />
+			<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+				<div class="menu__dim" data-menu-close></div>
+				<a class="menu__brand" href="/" aria-label="faruqso. — home">faruq<span>so</span>.</a>
+				<div class="menu__panel">
+					<svg class="menu__bow" aria-hidden="true" preserveAspectRatio="none"><path></path></svg>
+					<div class="menu__body">
+						<p class="menu__kicker">NAVIGATION</p>
+						<nav aria-label="Menu">
+							{nav.map((item, i) => (
+								<a class="menu__link menu__in" style={`--i:${i}`} href={item.href} data-menu-close>
+									{item.label}
+								</a>
+							))}
+						</nav>
+						{/* The wrapper slides in; the button inside stays free to follow the pointer. */}
+						<div class="menu__cta menu__in" style="--i:3">
+							<MagButton href={links.bookCall} label="Book a call" variant="light" />
+						</div>
+						<ul class="menu__socials menu__in" style="--i:4">
+							{links.socials.map((s) => (
+								<li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
+							))}
+						</ul>
+					</div>
+				</div>
 			</div>
-			<ul class="menu__socials menu__in" style="--i:4">
-				{links.socials.map((s) => (
-					<li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
-				))}
-			</ul>
-		</div>
-	</div>
-</div>
+		</>
+	)
+}

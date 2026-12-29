@@ -1,51 +1,74 @@
 ---
+/** Page not found (Figma page "Page not found", Dev spec 00 to 02). */
+import '@fontsource-variable/dm-sans/opsz.css';
+import '@fontsource/dm-mono/500.css';
+import '../styles/home.css';
+import '../styles/lead.css';
+import '../styles/not-found.css';
 import Layout from '../layouts/Layout.astro';
-import Button from '../components/Button.astro';
-import { navItems, site } from '../data/site';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import MagButton from '../components/home/MagButton.astro';
+import { works } from '../data/all-work';
+import { site } from '../data/site';
+import { twoTone } from '../lib/two-tone';
 import { webPageJsonLd, absoluteUrl } from '../lib/seo';
 
 const title = 'Page not found';
 const description = 'That page does not exist. Head back to the homepage or start a project.';
+const [first, second] = twoTone('This page is not here.', 'This page');
 
-const jsonLd = webPageJsonLd({
-	title,
-	description,
-	url: absoluteUrl('/404'),
-});
+/** Where each card's centre sits from the missing card's centre, and how far it is turned. */
+const cards = [
+	{ id: 'tape', x: -460, y: 56, turn: -14 },
+	{ id: 'quillo-app', x: -240, y: 16, turn: -7 },
+	{ id: 'luxora-hotel', x: 240, y: 16, turn: 7 },
+	{ id: 'clay-eats', x: 460, y: 56, turn: 14 },
+].map((c) => ({ ...c, cover: `${works.find((w) => w.id === c.id)!.cover}-720.webp` }));
 ---
 
 <Layout
 	title={title}
 	description={description}
-	navItems={navItems}
+	chrome={false}
 	noindex
-	jsonLd={jsonLd}
+	jsonLd={webPageJsonLd({ title, description, url: absoluteUrl('/404') })}
 >
-	<div class="container not-found">
-		<p class="eyebrow">404</p>
-		<h1 class="text-display">This page is not here.</h1>
-		<p class="text-lead">The link may be outdated. Try the homepage or reach out if you need something specific.</p>
-		<div class="not-found__actions">
-			<Button href="/">{site.name} homepage</Button>
-			<Button href="/#contact" variant="secondary">Contact</Button>
-		</div>
+	<div class="home ld nf">
+		<script is:inline>
+			document.documentElement.classList.add('js');
+		</script>
+		<Header />
+
+		<section class="nf__top">
+			{/* Decoration: the cards lead nowhere, so screen readers skip them. */}
+			<div class="nf-fan" aria-hidden="true">
+				{
+					cards.map((c, i) => (
+						<div class="nf-card" style={`--x:${c.x};--y:${c.y};--turn:${c.turn}deg;--i:${i}`} data-card>
+							<div class="nf-card__in">
+								<img src={c.cover} alt="" width="720" height="463" draggable="false" />
+							</div>
+						</div>
+					))
+				}
+				<div class="nf-missing" data-missing><span>404</span></div>
+			</div>
+
+			<h1 class="ld-rise" style="--i:1">{first} <br class="nf-br" /><span>{second}</span></h1>
+			<p class="ld-lead ld-rise" style="--i:2">
+				The link may be outdated. Try the homepage or reach out if you need something specific.
+			</p>
+			<div class="nf__actions ld-rise" style="--i:3">
+				<MagButton href="/" label={`${site.name} homepage`} variant="dark" class="ld-btn" />
+				<MagButton href="/#contact" label="Contact" variant="light" class="ld-btn" />
+			</div>
+		</section>
+
+		<Footer />
 	</div>
 </Layout>
 
-<style>
-	.not-found {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--space-4);
-		padding-block: var(--space-10);
-		max-width: 36rem;
-	}
-
-	.not-found__actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-3);
-		margin-top: var(--space-2);
-	}
-</style>
+<script>
+	import '../scripts/not-found';
+</script>

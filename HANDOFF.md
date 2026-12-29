@@ -11,6 +11,7 @@ For whoever continues the build. Facts to check, not permissions.
 - Magnetic buttons on every new page (`src/scripts/shared.ts`).
 - See all work (`/work`), Book a call (`/book`), Résumé (`/resume`).
 - Case studies, desktop and phone: Quillo website, Quillo app, Tape, MightyOcto app, MightyOcto website, Clay Eats, Luxora Hotel, Photora, Power Craft, Plumbify, Kujera.
+- Audit (`/audit`, with the checklist sheet), Checklist (`/checklist`), Sprint (`/sprint`) and Page not found (`404`).
 - Shared colours, type and spacing: `src/styles/system.css`.
 
 ## Called off by Faruq (29 Dec, 10:23 UTC)
@@ -18,25 +19,22 @@ For whoever continues the build. Facts to check, not permissions.
 - Tafiya. It was built, then removed. Its code is still in commit `bedc0aa`.
 
 ## Left to build
-Nothing of these is written yet. Figma file `2hlaEJZRfkcYgS2NbW4HTn`.
-1. Audit: page 322:1938. Desktop 322:1939 (sent 322:2078, not sent 322:2220, checklist open 322:2383), phone 322:5941 and 322:6058.
-2. Checklist: page 322:6219. Desktop 322:6221, 322:6425, 322:6640, 322:6799, printed sheet 322:6981, phone 322:7058 and 322:7205.
-3. Sprint: page 322:7268. Desktop 322:7269, phone 323:1954 and 323:2226. The call button keeps opening the contact form until Faruq answers.
-4. Page not found: page 323:2269. Desktop 323:2273, 323:2313, 323:2353, phone 323:2427.
-5. Split of real work and explorations, maybe a Lab page: its design is coming from Faruq's Faruq So Brand project, so wait for it. Real work: Tape, Quillo, MightyOcto. Explorations: Clay Eats, Luxora, Photora, Power Craft, Plumbify, Kujera.
-
-Notes for each page (layout, motion, states) stand as "Dev spec" cards left of the frames in Figma. For 1 to 4, words and behaviour stay as in `src/data/leads.ts`, `src/scripts/forms.ts`, `src/components/Checklist.astro` and the current pages. Only the look changes.
+Figma file `2hlaEJZRfkcYgS2NbW4HTn`.
+1. Split of real work and explorations, maybe a Lab page: its design is coming from Faruq's Faruq So Brand project, so wait for it. Real work: Tape, Quillo, MightyOcto. Explorations: Clay Eats, Luxora, Photora, Power Craft, Plumbify, Kujera.
 
 ## How the pages are put together
 - Case study parts: `src/components/case/`, `src/styles/case.css` (`cp-` names), `src/scripts/case.ts`. One page, one stylesheet, one data file, one script.
 - `src/data/studies.ts` holds the list of case studies. `built` there decides which ones may be linked. The all work list is `src/data/all-work.ts`.
 - Art is placed with Figma numbers: `.cp-at` with `--x --y --w --h --r`, and `--mx --my --mw --mh --mr` for phones, scaled by `--u`.
 - Page stylesheets start with `@import './case.css';`. Resets in `home.css` beat single class names, so start selectors with the page's own class.
-- `book.css` and `resume.css` are the closest examples for the four pages left: they use the home header, footer and buttons.
+- Audit, Checklist, Sprint and 404 share `src/styles/lead.css` (`ld-` names). Each has its own stylesheet and script beside it. Words are in `src/data/leads.ts`.
+- `src/components/Checklist.astro` is only the list. `src/scripts/checklist.ts` counts and saves the ticks for any `[data-checklist]` part, so the page and the audit's sheet stay the same.
+- `src/scripts/forms.ts` sends the form and fires an `enquiry` event (`sending`, `sent`, `failed`). The audit page draws those states.
 
 ## Checked and not checked
-- Checked: builds pass, script tests pass on desktop and phone sizes, layouts compared by eye with Figma from a simple renderer.
-- Not checked: any page in a real browser, how the motion plays, tablet widths by eye, Safari, Android, sending a real form.
+- Checked: builds pass. Case studies: script tests on desktop and phone sizes, compared by eye with Figma from a simple renderer.
+- Checked in Chromium for the audit, checklist, sprint and 404 pages: 1440, 1100, 768, 390 and 320 wide, ticks and saving, one A4 page from both PDF buttons, form states with a pretend server, the sheet, questions, price bar and the 404 drag.
+- Not checked: the case studies in a real browser, Safari, Android, real phones, sending a real form.
 
 ## Still open with Faruq
 - Publishing. Nothing goes live without his yes.

@@ -1,9 +1,17 @@
 ---
+/** Launch Website Sprint (Figma page "Sprint", Dev spec 00 to 04). */
+import '@fontsource-variable/dm-sans/opsz.css';
+import '@fontsource/dm-mono/500.css';
+import '../styles/home.css';
+import '../styles/lead.css';
+import '../styles/sprint.css';
 import Layout from '../layouts/Layout.astro';
-import PageIntro from '../components/PageIntro.astro';
-import Button from '../components/Button.astro';
-import { subpageNavItems, testimonials } from '../data/site';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import MagButton from '../components/home/MagButton.astro';
+import { testimonials } from '../data/site';
 import { bookingUrl, sprint } from '../data/leads';
+import { twoTone } from '../lib/two-tone';
 import { absoluteUrl, webPageJsonLd } from '../lib/seo';
 
 const pageTitle = 'Launch Website Sprint — your startup site, designed and live in about 2 weeks';
@@ -12,64 +20,178 @@ const pageDescription =
 
 // Until the Zeeg link is set, "Book a call" goes to the contact form.
 const callHref = bookingUrl || '/#contact';
-const callAttrs = bookingUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 // The quote about designing and building landing pages.
 const quote = testimonials.items[1];
+const photo = '/images/hero/card-3.webp';
+const [first, second] = twoTone(sprint.title, 'Your startup website,');
+const [price, time] = sprint.price.split(' · ');
+
+/** "Days 3–7" covers days 3 to 7. */
+const steps = sprint.timeline.steps.map((step) => {
+	const [from, to] = step.number.match(/\d+/g)!.map(Number);
+	return { ...step, days: Array.from({ length: to - from + 1 }, (_, i) => from + i) };
+});
+const total = steps.at(-1)!.days.at(-1)!;
+
+/** A drawn shape: place, size, corner and colour, in Figma numbers. */
+const at = (x: number, y: number, w: number, h: number, r = 0, c = '') =>
+	`--x:${x};--y:${y};--w:${w};--h:${h};--r:${r}` + (c && `;background:${c}`);
+const dark = 'var(--ink)';
+const mid = 'var(--shape-dark)';
+const pale = 'var(--line)';
 ---
 
 <Layout
 	title={pageTitle}
 	description={pageDescription}
-	navItems={subpageNavItems}
+	chrome={false}
 	jsonLd={webPageJsonLd({ title: pageTitle, description: pageDescription, url: absoluteUrl('/sprint') })}
 >
-	<div class="container page">
-		<PageIntro eyebrow={sprint.eyebrow} title={sprint.title} lead={sprint.lead}>
-			<a class="call ds-button ds-button--primary" href={callHref} {...callAttrs}>
-				<span>{sprint.callLabel}</span>
-				<img src="/icons/arrow-up-right-white.svg" alt="" width="24" height="24" />
-			</a>
-			<Button href="/audit" variant="secondary">{sprint.auditLabel}</Button>
-			<p class="price">{sprint.price}</p>
-		</PageIntro>
+	<div class="home ld sp">
+		<script is:inline>
+			document.documentElement.classList.add('js');
+		</script>
+		<Header />
 
-		<section class="block" aria-labelledby="included-heading">
-			<h2 id="included-heading" class="block__title">{sprint.included.title}</h2>
-			<ul class="cards">
+		<div class="sp__top">
+			<header>
+				<p class="ld-label ld-rise">{sprint.eyebrow}</p>
+				<h1 class="ld-rise" style="--i:1">{first} <span>{second}</span></h1>
+				<p class="ld-lead ld-rise" style="--i:2">{sprint.lead}</p>
+			</header>
+			<div class="sp-ticket" data-ticket>
+				<div class="sp-ticket__who">
+					<img class="ld-face" src={photo} alt="" width="400" height="560" />
+					<p><strong>{sprint.eyebrow}</strong><span>with Faruq</span></p>
+				</div>
+				<p class="sp-ticket__price"><strong>{price}</strong><span>{time}</span></p>
+				<div class="sp-ticket__stub">
+					<MagButton href={callHref} label={sprint.callLabel} variant="light" class="ld-btn" />
+					<MagButton href="/audit" label={sprint.auditLabel} variant="outline-dark" class="ld-btn" />
+				</div>
+			</div>
+		</div>
+
+		<section class="sp-get" aria-labelledby="included-heading">
+			<h2 id="included-heading" class="ld-text">{sprint.included.title}</h2>
+			<ul class="ld-panel">
 				{
-					sprint.included.items.map((item) => (
-						<li class="card">
-							<h3 class="card__title">{item.title}</h3>
-							<p class="card__description">{item.description}</p>
+					sprint.included.items.map((item, i) => (
+						<li>
+							{/* Drawings of what the words say. */}
+							<div class="sp-pic" aria-hidden="true">
+								<div class="sp-pic__in">
+									{i === 0 && (
+										<div class="ld-at sp-sheet" style={at(190, 32, 314, 260, 16)}>
+											<b class="ld-at" style={at(24, 18, 200, 34)}>Headline</b>
+											{['Problem', 'How it works', 'Proof', 'Pricing'].map((row, n) => (
+												<span class="ld-at sp-row" style={`${at(24, 66 + 36 * n, 266, 28, 8)};--i:${n}`}>{row}</span>
+											))}
+											<span class="ld-at sp-row sp-row--dark" style={`${at(24, 214, 120, 32, 16)};--i:4`}>One action</span>
+										</div>
+									)}
+									{i === 1 && (
+										<>
+											<div class="ld-at sp-sheet" style={at(48, 40, 440, 260, 12)}>
+												<i class="ld-at" style={at(24, 24, 60, 8, 4, mid)} />
+												<i class="ld-at" style={at(24, 64, 260, 22, 6, dark)} />
+												<i class="ld-at" style={at(24, 96, 200, 22, 6, mid)} />
+												<i class="ld-at" style={at(24, 140, 96, 30, 15, dark)} />
+												<i class="ld-at" style={at(24, 192, 190, 100, 10, pale)} />
+												<i class="ld-at" style={at(226, 192, 190, 100, 10, pale)} />
+											</div>
+											<div class="ld-at sp-phone" style={at(510, 64, 136, 270, 22)}>
+												<i class="ld-at" style={at(16, 28, 104, 14, 4, dark)} />
+												<i class="ld-at" style={at(16, 50, 76, 14, 4, mid)} />
+												<i class="ld-at" style={at(16, 82, 104, 90, 10, pale)} />
+												<i class="ld-at" style={at(16, 190, 104, 28, 14, dark)} />
+											</div>
+										</>
+									)}
+									{i === 2 && (
+										<div class="ld-at sp-sheet" style={at(48, 40, 598, 260, 14)}>
+											{[18, 34, 50].map((x) => <i class="ld-at" style={at(x, 18, 9, 9, 5, '#dcdcd9')} />)}
+											<span class="ld-at sp-url" style={at(180, 9, 240, 27, 13)}>yourstartup.com</span>
+											<i class="ld-at" style={at(0, 46, 598, 1, 0, pale)} />
+											<i class="ld-at" style={at(32, 80, 300, 24, 6, dark)} />
+											<i class="ld-at" style={at(32, 114, 220, 24, 6, mid)} />
+											<i class="ld-at" style={at(360, 72, 206, 120, 12, pale)} />
+											{(
+												[
+													['Page titles', 32, 111],
+													['Link previews', 151, 130],
+													['Analytics', 289, 104],
+												] as const
+											).map(([label, x, w], n) => (
+												<span class="ld-at sp-chip" style={`${at(x, 208, w, 34, 17)};--i:${n}`}>
+													<svg viewBox="0 0 16 16" stroke-width="1.33"><path d="M3 8.4l3 3 6.4-6.6" pathLength="1" /></svg>
+													{label}
+												</span>
+											))}
+										</div>
+									)}
+									{i === 3 && (
+										<div class="ld-at sp-sheet sp-sheet--dark" style={at(48, 40, 598, 260, 14)}>
+											<div class="ld-at" style={at(24, 24, 550, 172, 10, '#dcdcd9')}>
+												<b class="ld-at sp-edit" style={at(16, 34, 300, 46)}>Edit this headline</b>
+												<i class="ld-at" style={at(24, 92, 230, 10, 5, mid)} />
+												<span class="ld-at sp-play" style={at(239, 56, 64, 64, 32)}>
+													<svg viewBox="0 0 26 26" stroke-width="2.17"><path d="M10 7v12l9-6z" /></svg>
+												</span>
+												<img class="ld-at sp-face" style={at(466, 88, 72, 72, 36)} src={photo} alt="" width="400" height="560" loading="lazy" />
+											</div>
+											<i class="ld-at" style={at(24, 224, 550, 4, 2, '#333')} />
+											<i class="ld-at" style={at(24, 224, 180, 4, 2, 'var(--grey-100)')} />
+										</div>
+									)}
+								</div>
+							</div>
+							<div class="sp-get__text">
+								<span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+								<h3>{item.title}</h3>
+								<p>{item.description}</p>
+							</div>
 						</li>
 					))
 				}
 			</ul>
 		</section>
 
-		<section class="block" aria-labelledby="timeline-heading">
-			<h2 id="timeline-heading" class="block__title">{sprint.timeline.title}</h2>
-			<ol class="timeline">
+		<section class="sp-weeks ld-panel" aria-labelledby="timeline-heading" data-dark>
+			<h2 id="timeline-heading">{sprint.timeline.title}</h2>
+			<ol data-weeks>
 				{
-					sprint.timeline.steps.map((step) => (
-						<li class="timeline__step">
-							<span class="timeline__when">{step.number}</span>
-							<h3 class="card__title">{step.title}</h3>
-							<p class="card__description">{step.description}</p>
+					steps.map((step, i) => (
+						<li style={`--days:${step.days.length}`} class:list={{ 'is-now': i === 0 }} data-step>
+							<div class="sp-days" aria-hidden="true">
+								{step.days.map((day) => (
+									<i class:list={{ 'is-full': day <= 2 }} data-day={day}><span>{day}</span></i>
+								))}
+							</div>
+							<div class="sp-step">
+								<p class="ld-label">{step.number}</p>
+								<h3>{step.title}</h3>
+								<p>{step.description}</p>
+							</div>
 						</li>
 					))
 				}
 			</ol>
 		</section>
 
-		<section class="fit" aria-label="Who the Sprint is for">
+		<section class="sp-fit ld-panel" aria-label="Who the Sprint is for">
 			{
 				[sprint.fit.good, sprint.fit.bad].map((group, i) => (
-					<div class:list={['fit__group', i === 1 && 'fit__group--muted']}>
-						<h2 class="fit__title">{group.title}</h2>
-						<ul class="fit__list">
+					<div class:list={{ 'is-bad': i === 1 }}>
+						<h2>{group.title}</h2>
+						<ul>
 							{group.items.map((item) => (
-								<li>{item}</li>
+								<li>
+									<span class="ld-tick" aria-hidden="true">
+										<svg viewBox="0 0 18 18" stroke-width="1.5"><path d={i ? 'M4.5 9h9' : 'M3.8 9.4l3.2 3.2 7.2-7.4'} /></svg>
+									</span>
+									{item}
+								</li>
 							))}
 						</ul>
 					</div>
@@ -77,328 +199,64 @@ const quote = testimonials.items[1];
 			}
 		</section>
 
-		<section class="proof" aria-label="Proof">
-			<figure class="proof__quote">
+		<section class="sp-proof" aria-label="Proof">
+			<figure>
 				<blockquote>“{quote.quote}”</blockquote>
 				<figcaption>{quote.source}</figcaption>
 			</figure>
-			<p class="proof__example">
-				<span class="eyebrow">{sprint.example.label}</span>
-				<span>{sprint.example.text}</span>
-				<a href={sprint.example.href}>{sprint.example.linkLabel} →</a>
-			</p>
+			<div class="sp-example">
+				<img src="/images/work/all/mightyocto-website-1400.webp" alt="" width="1400" height="900" loading="lazy" />
+				<p class="ld-label">{sprint.example.label}</p>
+				<p>{sprint.example.text}</p>
+				<a href={sprint.example.href}>{sprint.example.linkLabel} <span aria-hidden="true">→</span></a>
+			</div>
 		</section>
 
-		<section class="block" aria-labelledby="faq-heading">
-			<h2 id="faq-heading" class="block__title">Questions</h2>
-			<dl class="faqs">
+		<section class="sp-faq" aria-labelledby="faq-heading">
+			<h2 id="faq-heading">Questions</h2>
+			<div data-faq>
 				{
-					sprint.faqs.map((faq) => (
-						<div class="faq">
-							<dt class="card__title">{faq.q}</dt>
-							<dd class="card__description">{faq.a}</dd>
+					sprint.faqs.map((faq, i) => (
+						<div class:list={['sp-q', { 'is-open': i === 0 }]}>
+							<h3>
+								<button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`answer-${i}`}>
+									{faq.q}
+									<i aria-hidden="true" />
+								</button>
+							</h3>
+							<div class="sp-q__answer" id={`answer-${i}`}>
+								<p>{faq.a}</p>
+							</div>
 						</div>
 					))
 				}
-			</dl>
+			</div>
 		</section>
 
-		<aside class="closing">
-			<h2 class="closing__title">{sprint.closing.title}</h2>
-			<p class="closing__description">{sprint.closing.description}</p>
-			<div class="closing__actions">
-				<a class="call ds-button ds-button--primary" href={callHref} {...callAttrs}>
-					<span>{sprint.callLabel}</span>
-					<img src="/icons/arrow-up-right-white.svg" alt="" width="24" height="24" />
-				</a>
-				<a class="closing__link" href="/audit">{sprint.auditLabel} →</a>
+		<section class="sp-end ld-panel" data-dark data-end>
+			<div>
+				<h2>{sprint.closing.title}</h2>
+				<p class="ld-lead">{sprint.closing.description}</p>
+				<div class="sp-end__buttons">
+					<MagButton href={callHref} label={sprint.callLabel} variant="light" class="ld-btn" />
+					<MagButton href="/audit" label={sprint.auditLabel} variant="outline-dark" class="ld-btn" />
+				</div>
 			</div>
-		</aside>
+			<div class="sp-two" aria-hidden="true" data-two>
+				<p class="ld-label">{time}</p>
+				<div>{Array.from({ length: total }, (_, i) => <i style={`--i:${i}`}>{i + 1}</i>)}</div>
+			</div>
+		</section>
+
+		<div class="sp-bar" data-bar>
+			<p><strong>{price}</strong><span>{time}</span></p>
+			<a href={callHref} {...(bookingUrl ? { target: '_blank', rel: 'noopener' } : {})}>{sprint.callLabel}</a>
+		</div>
+
+		<Footer />
 	</div>
 </Layout>
 
-<style>
-	.page {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-9);
-		padding-block: 88px var(--space-10);
-	}
-
-	/* Mirrors Button.astro's primary style; a plain <a> so it can open Zeeg in a new tab. */
-	.call {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-2);
-		height: 56px;
-		min-width: 195px;
-		padding: 16px 18px 16px 24px;
-		border: 1px solid var(--color-accent-border);
-		border-radius: var(--radius-md);
-		background: var(--color-accent);
-		color: #ffffff;
-		font-size: var(--text-button);
-		line-height: normal;
-		white-space: nowrap;
-		transition:
-			background-color var(--duration-fast) var(--ease-out),
-			transform var(--duration-instant) var(--ease-out);
-	}
-
-	.call img {
-		transition: transform var(--duration-fast) var(--ease-out);
-	}
-
-	@media (min-width: 48rem) {
-		.call:hover {
-			background: var(--color-accent-hover);
-		}
-
-		.call:hover img {
-			transform: translate(2px, -2px);
-		}
-	}
-
-	.call:active {
-		transform: scale(0.97);
-	}
-
-	.price {
-		font-size: var(--text-small);
-		color: var(--color-text-secondary);
-	}
-
-	.block {
-		display: grid;
-		grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-		gap: var(--space-6);
-		padding-top: var(--space-6);
-		border-top: 1px solid var(--color-border);
-	}
-
-	.block__title {
-		font-size: var(--text-service);
-		line-height: var(--leading-snug);
-		letter-spacing: var(--tracking-title);
-	}
-
-	.cards,
-	.timeline {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-5);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.card,
-	.timeline__step {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-2);
-		padding: var(--space-5);
-		border-radius: var(--radius-lg);
-		background: var(--color-bg-subtle);
-	}
-
-	.timeline__when {
-		font-size: var(--text-caption);
-		letter-spacing: var(--tracking-eyebrow);
-		text-transform: uppercase;
-		color: var(--color-accent);
-	}
-
-	.card__title {
-		margin: 0;
-		font-size: var(--text-body-lg);
-		font-weight: 400;
-		line-height: var(--leading-snug);
-	}
-
-	.card__description {
-		margin: 0;
-		font-size: var(--text-small);
-		line-height: var(--leading-body);
-		color: var(--color-text-secondary);
-	}
-
-	.fit {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-5);
-	}
-
-	.fit__group {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-4);
-		padding: var(--space-6);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface-inverse);
-		color: #ffffff;
-	}
-
-	.fit__group--muted {
-		background: var(--color-bg-subtle);
-		color: var(--color-text);
-	}
-
-	.fit__title {
-		font-size: var(--text-service);
-		line-height: var(--leading-snug);
-		letter-spacing: var(--tracking-title);
-	}
-
-	.fit__list {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3);
-		margin: 0;
-		padding-left: 1.1em;
-		font-size: var(--text-body);
-		line-height: var(--leading-body);
-		color: var(--color-text-on-inverse);
-	}
-
-	.fit__group--muted .fit__list {
-		color: var(--color-text-secondary);
-	}
-
-	.proof {
-		display: grid;
-		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-		gap: var(--space-5);
-	}
-
-	.proof__quote {
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		gap: var(--space-5);
-		margin: 0;
-		padding: var(--space-6);
-		border: 1px solid var(--color-border-warm);
-		border-radius: var(--radius-lg);
-		background: var(--color-surface-warm);
-	}
-
-	.proof__quote blockquote {
-		margin: 0;
-		font-size: var(--text-quote);
-		line-height: var(--leading-snug);
-		letter-spacing: -0.01em;
-	}
-
-	.proof__quote figcaption {
-		font-size: var(--text-small);
-		color: var(--color-text-warm);
-	}
-
-	.proof__example {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3);
-		padding: var(--space-6);
-		border-radius: var(--radius-lg);
-		background: var(--color-bg-subtle);
-		font-size: var(--text-body);
-		line-height: var(--leading-body);
-	}
-
-	.proof__example a,
-	.closing__link {
-		color: var(--color-accent);
-		font-size: var(--text-small);
-	}
-
-	@media (min-width: 48rem) {
-		.proof__example a:hover,
-		.closing__link:hover {
-			text-decoration: underline;
-			text-underline-offset: 3px;
-		}
-	}
-
-	.faqs {
-		display: flex;
-		flex-direction: column;
-		margin: 0;
-	}
-
-	.faq {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-2);
-		padding-block: var(--space-4);
-		border-bottom: 1px solid var(--color-border);
-	}
-
-	.faq:first-child {
-		padding-top: 0;
-	}
-
-	.faq:last-child {
-		border-bottom: 0;
-	}
-
-	.closing {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--space-5);
-		padding: var(--space-8);
-		border-radius: var(--radius-xl);
-		background: var(--color-bg-subtle);
-	}
-
-	.closing__title {
-		font-size: var(--text-display);
-		line-height: var(--leading-display);
-		letter-spacing: var(--tracking-display);
-	}
-
-	.closing__description {
-		max-width: 36rem;
-		font-size: var(--text-lead);
-		line-height: var(--leading-body);
-		color: var(--color-text-secondary);
-	}
-
-	.closing__actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-5);
-	}
-
-	@media (max-width: 64rem) {
-		.block,
-		.proof {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	@media (max-width: 47.99rem) {
-		.page {
-			gap: var(--space-8);
-			padding-top: var(--space-7);
-		}
-
-		.cards,
-		.timeline,
-		.fit {
-			grid-template-columns: 1fr;
-		}
-
-		.closing {
-			padding: var(--space-6);
-		}
-
-		.call,
-		.closing__actions {
-			width: 100%;
-		}
-	}
-</style>
+<script>
+	import '../scripts/sprint';
+</script>
