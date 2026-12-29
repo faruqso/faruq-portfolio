@@ -1,6 +1,6 @@
 /**
  * The launch checklist's ticks: saved in this browser, counted, printed and cleared.
- * Everything it drives sits inside a `[data-checklist]`. The page and the audit sheet share one storage key.
+ * Everything it drives sits inside a `[data-checklist]`.
  */
 import { $, $$, reduced } from './shared';
 
@@ -38,7 +38,6 @@ function setUp(root: HTMLElement) {
 	const boxes = $$<HTMLInputElement>('input[data-check]', root);
 	const numbers = $$('[data-count]', root);
 	const said = $('[data-said]', root);
-	const fill = $('[data-fill]', root);
 	const parts = [...new Set(boxes.map((b) => b.dataset.in!))].map((part) => ({
 		boxes: boxes.filter((b) => b.dataset.in === part),
 		label: $(`[data-part-count="${part}"]`, root),
@@ -53,7 +52,6 @@ function setUp(root: HTMLElement) {
 			if (moving && done === boxes.length && !reduced.matches)
 				n.animate({ scale: ['1', '1.03', '1'] }, { duration: 300, delay: 150, easing: 'ease-out' });
 		}
-		if (fill) fill.style.scale = `${done / boxes.length} 1`;
 		for (const part of parts) {
 			const n = part.boxes.filter((b) => b.checked).length;
 			if (part.label) part.label.textContent = `${n}/${part.boxes.length}`;
@@ -89,9 +87,8 @@ function setUp(root: HTMLElement) {
 			save();
 			render(true);
 		});
-	// Ticked in another tab, or before the sheet was opened.
+	// Ticked in another tab.
 	addEventListener('storage', (e) => e.key === KEY && load());
-	root.addEventListener('checklist:refresh', load);
 	load();
 }
 

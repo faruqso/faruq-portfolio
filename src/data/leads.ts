@@ -158,13 +158,7 @@ export const audit = {
 		title: 'Check your homepage yourself first',
 		description: 'The 21 checks I run before any startup homepage goes live, from the first 5 seconds to pricing and proof. About 15 minutes, free, no email needed.',
 		label: 'Open the checklist',
-	},
-	sheet: {
-		title: 'The launch checklist',
-		lead: 'Your ticks are saved in this browser.',
-		close: 'Close checklist',
-		ctaTitle: 'Want me to look at it?',
-		ctaLabel: 'Request my audit',
+		href: '/checklist',
 	},
 } as const;
 

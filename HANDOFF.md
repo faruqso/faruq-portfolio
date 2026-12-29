@@ -11,7 +11,7 @@ For whoever continues the build. Facts to check, not permissions.
 - Magnetic buttons on every new page (`src/scripts/shared.ts`).
 - See all work (`/work`), Book a call (`/book`), Résumé (`/resume`).
 - Case studies, desktop and phone: Quillo website, Quillo app, Tape, MightyOcto app, MightyOcto website, Clay Eats, Luxora Hotel, Photora, Power Craft, Plumbify, Kujera.
-- Audit (`/audit`, with the checklist sheet), Checklist (`/checklist`), Sprint (`/sprint`) and Page not found (`404`).
+- Audit (`/audit`), Checklist (`/checklist`), Sprint (`/sprint`) and Page not found (`404`).
 - One design system: `DESIGN_SYSTEM.md` has the rules and the component list. The same header, menu and footer are on every page.
 - `/book` opens from every call button, Sprint included. "See all work" is on the home page on desktop and phones.
 
@@ -29,12 +29,12 @@ Figma file `2hlaEJZRfkcYgS2NbW4HTn`.
 - Art is placed with Figma numbers: `.at` with `--x --y --w --h --r`, and `--mx --my --mw --mh --mr` for phones, scaled by `--u`.
 - In a page, import the layout first and the page's stylesheet last. `node scripts/check-styles.mjs` tests it after a build. Resets in `site.css` beat single class names, so start selectors with the page's own class.
 - Audit, Checklist, Sprint and 404 share `src/styles/lead.css` (`ld-` names). Each has its own stylesheet and script beside it. Words are in `src/data/leads.ts`.
-- `src/components/Checklist.astro` is only the list. `src/scripts/checklist.ts` counts and saves the ticks for any `[data-checklist]` part, so the page and the audit's sheet stay the same.
+- `src/components/Checklist.astro` is only the list. `src/scripts/checklist.ts` counts and saves the ticks for any `[data-checklist]` part. The audit page links to `/checklist`; its pop-up was removed on 29 Dec.
 - `src/scripts/forms.ts` sends the form and fires an `enquiry` event (`sending`, `sent`, `failed`). The audit page draws those states.
 
 ## Checked and not checked
 - Checked: builds pass. Case studies: script tests on desktop and phone sizes, compared by eye with Figma from a simple renderer.
-- Checked in Chromium for the audit, checklist, sprint and 404 pages: 1440, 1100, 768, 390 and 320 wide, ticks and saving, one A4 page from both PDF buttons, form states with a pretend server, the sheet, questions, price bar and the 404 drag.
+- Checked in Chromium for the audit, checklist, sprint and 404 pages: 1440, 1100, 768, 390 and 320 wide, ticks and saving, one A4 page from the PDF button, form states with a pretend server, questions, price bar and the 404 drag.
 - Not checked: the case studies in a real browser, Safari, Android, real phones, sending a real form.
 
 ## Still open with Faruq

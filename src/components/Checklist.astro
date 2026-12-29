@@ -2,20 +2,15 @@
 /**
  * The launch checklist's 21 checks. Ticks are saved in this browser by scripts/checklist.ts,
  * which also runs the counts, bars and buttons around the list (anything inside `[data-checklist]`).
- * `page` = /checklist; `sheet` = the narrow version inside the audit page. Both print the same A4 sheet.
+ * Printing the page gives one A4 sheet.
  */
-import '../styles/checklist.css';
 import { checklist } from '../data/leads';
 import { site } from '../data/site';
 
-type Props = { variant?: 'page' | 'sheet' };
-const { variant = 'page' } = Astro.props;
-
-const prefix = variant === 'sheet' ? 'sheet-' : '';
 let index = 0;
 ---
 
-<div class:list={['cl', `cl--${variant}`]}>
+<div class="cl">
 	<div class="cl-print cl-print--head">
 		<p>f.&ensp;{site.wordmark}</p>
 		<p class="cl-print__title">{checklist.title}</p>
@@ -23,15 +18,15 @@ let index = 0;
 
 	{
 		checklist.sections.map((section, part) => (
-			<section class="cl-part" aria-labelledby={`${prefix}section-${part}`}>
+			<section class="cl-part" aria-labelledby={`section-${part}`}>
 				<div class="cl-part__head">
 					<span aria-hidden="true">{String(part + 1).padStart(2, '0')}</span>
-					<h2 id={`${prefix}section-${part}`}>{section.title}</h2>
+					<h2 id={`section-${part}`}>{section.title}</h2>
 				</div>
 				<ul>
 					{section.items.map((item) => {
 						const n = ++index;
-						const id = `${prefix}check-${n}`;
+						const id = `check-${n}`;
 						return (
 							<li>
 								<label class="cl-item" for={id}>

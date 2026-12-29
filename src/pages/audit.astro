@@ -1,12 +1,11 @@
 ---
-/** Free homepage audit (Figma page "Audit", Dev spec 00 to 04). */
+/** Free homepage audit (Figma page "Audit", Dev spec 00 to 03). */
 import Layout from '../layouts/Layout.astro';
 import Field from '../components/Field.astro';
 import Portrait from '../components/Portrait.astro';
-import Checklist from '../components/Checklist.astro';
 import MagButton from '../components/home/MagButton.astro';
 import { email, formAccessKey, site } from '../data/site';
-import { audit, checklist } from '../data/leads';
+import { audit } from '../data/leads';
 import { twoTone } from '../lib/two-tone';
 import { absoluteUrl, webPageJsonLd } from '../lib/seo';
 import '../styles/lead.css';
@@ -16,7 +15,6 @@ const pageTitle = 'Free 5-minute homepage audit';
 const pageDescription =
 	"Send your startup homepage and get a 5-minute Loom within 48 hours: what a first-time visitor understands, where they'd leave, and the one change to make first.";
 
-const total = checklist.sections.reduce((sum, section) => sum + section.items.length, 0);
 const [first, second] = twoTone(audit.title, 'A 5-minute video audit');
 const [terms, termsRest] = twoTone(audit.terms, 'I do 3 audits a week, first come first served.');
 const [sent, sentRest] = twoTone(audit.form.success, 'Got it.');
@@ -149,38 +147,13 @@ const tag = (title: string) => {
 			<p>{audit.checklistCard.description}</p>
 		</div>
 		<MagButton
-			type="button"
+			href={audit.checklistCard.href}
 			label={audit.checklistCard.label}
 			arrow="→"
 			variant="light"
 			class="ld-btn"
-			data-sheet-open
-			aria-haspopup="dialog"
 		/>
 	</section>
-
-	<dialog class="au-sheet" aria-labelledby="sheet-title" data-sheet data-checklist>
-		<div class="au-sheet__panel">
-			<header>
-				<h2 id="sheet-title">{audit.sheet.title}</h2>
-				<p>{audit.sheet.lead}</p>
-				<button type="button" class="au-sheet__close" data-sheet-close aria-label={audit.sheet.close}>
-					<svg viewBox="0 0 20 20" width="20" height="20" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg>
-				</button>
-				<div class="au-sheet__tools">
-					<i aria-hidden="true"><b data-fill></b></i>
-					<span role="status"><b class="au-roll" data-count><span>0</span></b> of {total} done</span>
-					<button type="button" data-print>Save as PDF</button>
-					<button type="button" data-reset>Clear ticks</button>
-				</div>
-			</header>
-			<div class="au-sheet__body" tabindex="-1" data-sheet-body><Checklist variant="sheet" /></div>
-			<div class="au-sheet__ask">
-				<p>{audit.sheet.ctaTitle}</p>
-				<button type="button" data-sheet-to-form>{audit.sheet.ctaLabel}</button>
-			</div>
-		</div>
-	</dialog>
 </Layout>
 
 <script>

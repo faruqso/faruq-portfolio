@@ -1,4 +1,4 @@
-/* The 21 checks, on the checklist page and in the audit page's sheet, and the A4 sheet both print. */
+/* The 21 checks on the checklist page, and the A4 page they print. */
 
 .cl {
 	display: grid;
@@ -162,62 +162,6 @@
 	}
 }
 
-/* ---------- In the sheet: the same at every width ---------- */
-
-.cl--sheet {
-	gap: 8px;
-}
-
-.cl--sheet .cl-part {
-	padding: 16px 20px 0;
-	border-radius: 24px;
-}
-
-.cl--sheet .cl-part__head {
-	display: flex;
-	padding-bottom: 19px;
-}
-
-.cl--sheet .cl-part__head span {
-	flex-basis: 32px;
-	margin: 0;
-}
-
-.ld .cl--sheet .cl-part__head h2 {
-	font-size: var(--size-lead);
-	line-height: 25px;
-	letter-spacing: 0;
-}
-
-.cl--sheet .cl-item {
-	grid-template-columns: 24px minmax(0, 1fr);
-	column-gap: 16px;
-	row-gap: 4px;
-	padding: 15px 0 16px;
-}
-
-.cl--sheet .cl-item input {
-	width: 24px;
-	height: 24px;
-	border-radius: 7px;
-}
-
-.cl--sheet .cl-item__mark {
-	left: 5px;
-	top: 22px;
-}
-
-.cl--sheet .cl-item__check {
-	font-size: var(--size-ui);
-	line-height: 22px;
-	letter-spacing: 0;
-}
-
-.cl--sheet .cl-item__why {
-	font-size: 13px;
-	line-height: 20px;
-}
-
 /* ---------- Saved as PDF: one A4 page (Dev spec 03) ---------- */
 
 @media print {
@@ -230,8 +174,7 @@
 		background: var(--grey-100);
 	}
 
-	.cl,
-	.cl--sheet {
+	.cl {
 		display: block;
 	}
 

@@ -1,5 +1,4 @@
-/** Free homepage audit: the form's states, the drawn video and the checklist sheet (Dev spec 02 to 04). */
-import { setUpChecklists } from './checklist';
+/** Free homepage audit: the form's states and the drawn video (Dev spec 02 and 03). */
 import { wireForms } from './forms';
 import { $, $$, clamp, reduced, setUpFrame, setUpMagnets } from './shared';
 
@@ -87,64 +86,11 @@ function setUpVideo() {
 	});
 }
 
-/* ---------- Checklist sheet (Dev spec 04) ---------- */
-
-function setUpSheet() {
-	const sheet = $<HTMLDialogElement>('[data-sheet]')!;
-	const root = document.documentElement;
-	let opener: HTMLElement | null = null;
-	let closing = false;
-
-	const open = (from: HTMLElement) => {
-		if (sheet.open) return;
-		opener = from;
-		sheet.dispatchEvent(new Event('checklist:refresh'));
-		sheet.showModal();
-		root.classList.add('sheet-open');
-		$('[data-sheet-body]', sheet)!.scrollTo(0, 0);
-	};
-
-	const close = (after?: () => void) => {
-		if (!sheet.open || closing) return;
-		closing = true;
-		sheet.classList.add('is-closing');
-		const finish = () => {
-			sheet.close();
-			sheet.classList.remove('is-closing');
-			root.classList.remove('sheet-open');
-			closing = false;
-			if (after) after();
-			else opener?.focus();
-		};
-		if (reduced.matches) finish();
-		else setTimeout(finish, 160);
-	};
-
-	for (const b of $$('[data-sheet-open]')) b.addEventListener('click', () => open(b));
-	$('[data-sheet-close]', sheet)!.addEventListener('click', () => close());
-	sheet.addEventListener('cancel', (e) => {
-		e.preventDefault();
-		close();
-	});
-	// Outside the panel is the dialog itself.
-	sheet.addEventListener('click', (e) => e.target === sheet && close());
-	$('[data-sheet-to-form]', sheet)!.addEventListener('click', () =>
-		close(() => {
-			const form = $('#request')!;
-			form.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
-			const field = $('[data-first-field]', form)!;
-			(field.checkVisibility() ? field : $('[data-sent]', form)!).focus({ preventScroll: true });
-		}),
-	);
-}
-
 /* ---------- Start ---------- */
 
 wireForms();
 setUpForm();
 setUpVideo();
-setUpChecklists();
-setUpSheet();
 setUpFrame();
 setUpMagnets();
 new IntersectionObserver(
