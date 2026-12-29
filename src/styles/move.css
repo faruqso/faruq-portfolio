@@ -1,12 +1,9 @@
 /*
  * The move from one page to the next (Dev spec 13). The browser holds a picture of the old page over the new one
- * (View Transitions), and these rules move both. `data-leave` is on <html> of the page you leave, `data-arrive` on the
- * page you reach: `move`, `menu` (from the open phone menu), `hold` (the page was slow) or `fade` (reduced motion).
+ * (View Transitions, turned on in components/Arrive.astro), and these rules move both. `data-leave` is on <html> of the
+ * page you leave, `data-arrive` on the page you reach: `move`, `menu` (from the open phone menu), `hold` (the page was
+ * slow) or `fade` (reduced motion). `data-band` on both is the curve's colour.
  */
-
-@view-transition {
-	navigation: auto;
-}
 
 :root {
 	--dome: 170px;
@@ -16,6 +13,23 @@
 	:root {
 		--dome: 110px;
 	}
+}
+
+/* The curve is the opposite of the page you leave: the new page's own colour, or ink and white when both are alike. */
+html[data-band='dark'] {
+	--band: var(--panel);
+}
+
+html[data-band='ink'] {
+	--band: var(--ink);
+}
+
+html[data-band='grey'] {
+	--band: var(--grey-93);
+}
+
+html[data-band='white'] {
+	--band: var(--grey-100);
 }
 
 html[data-leave] {
@@ -70,7 +84,7 @@ html[data-leave='menu'] .mbtn {
 
 @keyframes move-dim {
 	to {
-		opacity: 0.5;
+		filter: brightness(0.5);
 	}
 }
 
@@ -88,7 +102,7 @@ html[data-leave='menu'] .mbtn {
 }
 
 html[data-arrive]::view-transition {
-	background: #121212;
+	background: var(--band);
 }
 
 html[data-arrive]::view-transition-old(*),
@@ -107,10 +121,10 @@ html[data-arrive]::view-transition-old(page-old) {
 		move-dim 0.8s var(--ease-curve) both;
 }
 
-/* The dark curve is the frame the new page travels in, 0 to 0.85s. */
+/* The curve is the frame the new page travels in, 0 to 0.85s. */
 html[data-arrive]::view-transition-group(page-new) {
 	z-index: 2;
-	background: #121212;
+	background: var(--band);
 	animation: move-curve 0.85s var(--ease-curve) both;
 }
 
@@ -118,17 +132,18 @@ html[data-arrive]::view-transition-new(page-new) {
 	animation: move-in 0.9s var(--ease-curve) 0.1s both;
 }
 
-/* The menu, or the dark screen of a slow page, is already the dark layer: the new page rises straight over it. */
+/* The menu stays still under the curve; only its links leave. */
 html:is([data-arrive='menu'], [data-arrive='hold'])::view-transition-old(page-old) {
 	animation: none;
 }
 
-html:is([data-arrive='menu'], [data-arrive='hold'])::view-transition-group(page-new) {
+/* A slow page's curve is already up, so the page rises straight over it. */
+html[data-arrive='hold']::view-transition-group(page-new) {
 	background: none;
 	animation: none;
 }
 
-html:is([data-arrive='menu'], [data-arrive='hold'])::view-transition-new(page-new) {
+html[data-arrive='hold']::view-transition-new(page-new) {
 	animation-delay: 0s;
 }
 
@@ -177,10 +192,14 @@ html[data-arrive='plain'] .home {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: #121212;
-	color: #fff;
+	background: var(--band);
+	color: var(--ink);
 	font-family: var(--sans);
 	animation: move-curve 0.85s var(--ease-curve) both;
+}
+
+html:is([data-band='dark'], [data-band='ink']) .move {
+	color: var(--grey-100);
 }
 
 .move[hidden] {

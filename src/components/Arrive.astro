@@ -5,20 +5,29 @@
  */
 ---
 
+<!-- In the page itself: from a style file, phones could show the page before reading it and skip the move. -->
+<style is:inline>
+	@view-transition {
+		navigation: auto;
+	}
+</style>
+
 <script is:inline>
 	(() => {
 		const page = document.documentElement;
 		let kind;
+		let curve;
 		try {
-			const [name, time] = (sessionStorage.getItem('move') || '').split(' ');
+			const [name, time, colour] = (sessionStorage.getItem('move') || '').split(' ');
 			sessionStorage.removeItem('move');
-			if (name && Date.now() - time < 15000) kind = name;
+			if (name && Date.now() - time < 15000) [kind, curve] = [name, colour];
 			// Reaching Home from another page counts as having seen the hello loader.
 			if (kind) sessionStorage.setItem('hello', '1');
 		} catch {}
 		if (!kind) return;
 		const moves = 'onpagereveal' in window;
 		page.dataset.arrive = moves ? kind : 'plain';
+		page.dataset.band = curve;
 		if (!moves) return addEventListener('load', () => setTimeout(() => delete page.dataset.arrive, 300));
 
 		// Where the browser can, the first paint waits for the whole page, so everything is there to rise.
@@ -58,7 +67,7 @@
 			// A block inside another one moves with it.
 			blocks = blocks.filter((el) => seen(el) && !blocks.some((other) => other !== el && other.contains(el)));
 			const late = performance.now() - start;
-			const delay = kind === 'move' ? 300 : 200;
+			const delay = kind === 'hold' ? 200 : 300;
 			blocks.forEach((el, i) => {
 				const tall = el.offsetHeight > 400;
 				const timing = { delay: delay + Math.min(i, 4) * 50 - late, fill: 'backwards' };
@@ -69,13 +78,18 @@
 
 		addEventListener('pagereveal', (e) => {
 			const move = e.viewTransition;
-			if (!move) return delete page.dataset.arrive;
+			if (!move) {
+				delete page.dataset.arrive;
+				delete page.dataset.band;
+				return;
+			}
 			start = performance.now();
 			const settle = () => {
 				for (const animation of held) animation.play();
 				held.clear();
 				document.removeEventListener('animationstart', holdAll, true);
 				delete page.dataset.arrive;
+				delete page.dataset.band;
 				const heading = document.querySelector('.home h1');
 				if (heading && !location.hash && document.activeElement === document.body) {
 					heading.tabIndex = -1;
