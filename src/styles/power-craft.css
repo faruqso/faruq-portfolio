@@ -954,6 +954,7 @@
 		width: 100%;
 		padding: calc(48 * var(--k1)) 0 0 calc(33 * var(--k1));
 		overflow-x: auto;
+		overflow-y: hidden;
 		overscroll-behavior-x: contain;
 		scrollbar-width: none;
 	}
@@ -1005,6 +1006,7 @@
 		gap: calc(14 * var(--u));
 		padding-inline: 16px;
 		overflow-x: auto;
+		overflow-y: hidden;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x mandatory;
 		scroll-padding-inline: 16px;

@@ -1159,13 +1159,15 @@ body:has(.cp) {
 		letter-spacing: -0.02em;
 	}
 
-	/* Rows that swipe sideways (note 12). The row reaches both screen edges. */
+	/* Rows that swipe sideways (note 12). The row reaches both screen edges.
+	   Cards still waiting off to the side sit 24px low, so without overflow-y the row also scrolls up and down. */
 	.cp-swipe {
 		display: flex;
 		gap: 12px;
 		width: 100%;
 		padding-inline: 20px !important;
 		overflow-x: auto;
+		overflow-y: hidden;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x mandatory;
 		scroll-padding-inline: 20px;
