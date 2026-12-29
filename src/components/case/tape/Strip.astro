@@ -1,0 +1,7 @@
+---
+/** A strip of tape. tape.ts moves what is on it with the scroll (TP 02), the same way everywhere. */
+type Props = { class?: string; style?: string; ideas?: boolean };
+const { class: className, style, ideas = false } = Astro.props;
+---
+
+<span class:list={['tp-strip', className, { 'tp-strip--ideas': ideas }]} style={style} aria-hidden="true"><i data-strip={ideas ? 1220 / 97 : 393.6 / 72}></i></span>

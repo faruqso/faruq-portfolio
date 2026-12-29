@@ -1,34 +1,390 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import { subpageNavItems } from '../../data/site';
+/**
+ * Tape case study. Figma "Faruq Portfolio V Xn", page "Case studies":
+ * desktop 210:346466, phone 289:19797. One strip of tape runs through the page.
+ */
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import '@fontsource-variable/caveat/index.css';
+import '@fontsource-variable/google-sans-flex/index.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
+import '../../styles/tape.css';
+import Opening from '../../components/case/Opening.astro';
+import Facts from '../../components/case/Facts.astro';
+import InShort from '../../components/case/InShort.astro';
+import PartHead from '../../components/case/PartHead.astro';
+import Choice from '../../components/case/Choice.astro';
+import Phone from '../../components/case/tape/Phone.astro';
+import Reel from '../../components/case/tape/Reel.astro';
+import Spine from '../../components/case/tape/Spine.astro';
+import Strip from '../../components/case/tape/Strip.astro';
+import Cassette from '../../components/case/tape/Cassette.astro';
+import Fixes from '../../components/case/tape/Fixes.astro';
+import { looks, pieces, planning, reels, said, screens, ten, tested, toTest, updates, waysIn, waysOut } from '../../data/tape-case';
+
+const line = 'Tape is an Android app that catches a thought by voice, photo or text, then helps me plan a month of posts from what it caught.';
+const two = (n: number) => String(n).padStart(2, '0');
+const linesIn = [0, 130, 260, 390, 520].map((y, i) => `M0 ${y}C60 ${y} 35 ${181.6 + 39.3 * i} 101 ${181.6 + 39.3 * i}`);
+const linesOut = [65, 195, 325, 455].map((y, i) => `M480 ${201.2 + 39.3 * i}C546 ${201.2 + 39.3 * i} 520 ${y} 581 ${y}`);
 ---
 
-<Layout title="Tape — case study" description="Catch ideas on the go (working name)." navItems={subpageNavItems} noindex>
-	<div class="container tape">
-		<a href="/#about">← Back to home</a>
-		<p class="eyebrow">Case study · Placeholder</p>
-		<h1 class="text-display">Tape</h1>
-		<p class="text-lead">Catch ideas on the go (working name).</p>
-		<div class="tape__cover">Cover image</div>
-	</div>
-</Layout>
+<CaseLayout
+	name="Tape"
+	description={line}
+	path="/work/tape"
+	image="/images/work/all/tape-1400.webp"
+	more={['quillo', 'clay-eats']}
+	class="tp"
+	theme="--tint:#d63a25;--tint-label:rgb(255 255 255 / 0.85);--tint-text:rgb(255 255 255 / 0.92);--accent:#f2d98b;--accent-ink:#122036"
+>
+	<Opening label="Case study · Android app · In progress" title="A pocket tape recorder for raw ideas" line={line} dark>
+		<div class="tp-open">
+			<Strip class="cp-at m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:0;--my:424;--mw:374;--mh:52" />
+			<Phone
+				src="recording"
+				reel="big"
+				alt="Tape while it records: a red screen, a turning reel, and tape with the shape of my voice"
+				eager
+				class="cp-at"
+				style="--x:915;--y:65;--w:430;--h:935;--mx:22;--my:556;--mw:330;--mh:717"
+			/>
+			<Strip class="cp-at" style="--x:0;--y:614;--w:1177;--h:72;--mx:0;--my:978;--mw:221;--mh:55" />
+			<div class="cp-at tp-taped tp-open__photo" style="--x:560;--y:577;--w:266;--h:235;--mx:189;--my:374;--mw:177;--mh:154;--tilt:-3.6deg;--i:1">
+				<img src="/images/work/tape/notebook.webp" width="560" height="480" alt="A photo of my notebook, taped on" />
+			</div>
+			<p class="cp-at tp-taped tp-open__typed" style="--x:70;--y:748;--w:330;--h:119;--mx:25;--my:391;--mw:151;--mh:118;--tilt:2.6deg;--i:2">
+				<span>Show the step number at the top.</span>
+			</p>
+		</div>
+	</Opening>
 
-<style>
-	.tape {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--space-4);
-		padding-block: var(--space-7) var(--space-10);
-	}
+	<Facts
+		cols="repeat(4, 330fr)"
+		items={[
+			['Project for', 'My own LinkedIn ideas'],
+			['My role', 'Idea, product decisions and design direction'],
+			['Built with', 'Claude for the drawing, Claude Code for the app'],
+			['Status', 'Started December 2026, in testing on my phone'],
+		]}
+	/>
+	<InShort
+		lines={[
+			'I wanted to say an idea out loud and have it saved, with nothing to fill in first.',
+			'Every idea lands on one page that holds words, voice and photos, and adding to it never stops a recording.',
+			'On the 1st, an AI tool sorts the month’s ideas into posting days. It sorts my words and never rewrites them.',
+		]}
+	/>
 
-	.tape__cover {
-		display: grid;
-		place-items: center;
-		width: 100%;
-		aspect-ratio: 16 / 7;
-		border-radius: var(--radius-lg);
-		background: var(--color-bg-subtle);
-		font-size: var(--text-caption);
-	}
-</style>
+	<section class="cp-part" aria-labelledby="idea">
+		<PartHead id="idea" heading="I wanted something I could just turn on and talk to.">
+			<Spine slot="label" name="The idea" n="01" />
+			The tool I post with has a board for ideas, but I wanted something simpler: one rough place to drop every thought I have for LinkedIn.
+		</PartHead>
+		<div class="tp-month cp-panel" data-rise>
+			<ol>
+				{
+					reels.map((r, i) => (
+						<li style={`--k:${i}`}>
+							<Reel full={r.full} />
+							<strong class="tp-hand">{r.when}</strong>
+							{r.what}
+						</li>
+					))
+				}
+				<li class="tp-month__next">
+					<svg class="tp-arrow d-only" viewBox="0 0 24 24" fill="none" stroke="#4f5d75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 7l5.1 5-5.1 5" /></svg>
+					<Cassette />
+					<strong class="tp-hand">1 January</strong>
+					Plan the month
+				</li>
+			</ol>
+			<Strip ideas />
+		</div>
+		<figure class="tp-quote cp-panel" data-rise>
+			<blockquote class="tp-hand">“a walking tape recorder”</blockquote>
+			<figcaption>In the words of Tobi Oluwole, a LinkedIn creator</figcaption>
+			<p>Tobi saves ideas all month, then writes 20 posts in one two-hour sitting on the 1st. Tape is built around that rhythm.</p>
+		</figure>
+	</section>
+
+	<section class="cp-part" aria-labelledby="scope">
+		<PartHead id="scope" heading="Eighteen screens became ten.">
+			<Spine slot="label" name="Scope" n="02" />
+			Every screen had to pass one question: does it help catch an idea, or plan the month on the 1st?
+		</PartHead>
+		<div class="tp-scope cp-panel" data-rise>
+			<ul>
+				<li class="cp-label m-only is-title">Ten made version one</li>
+				<li class="cp-label m-only is-title is-title--out">Eight moved or wait</li>
+				{
+					screens.map((s, i) => (
+						<li class:list={{ 'is-out': s.now }} style={`--k:${screens.slice(0, i).filter((o) => o.now).length}`}>
+							{s.now && (
+								<span class="tp-scope__out">
+									<strong>{s.name}</strong>
+									{s.now}
+									<i>{two(i + 1)}</i>
+								</span>
+							)}
+							<Spine name={s.name} n={two(i + 1)} hidden={!!s.now} />
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<Choice
+			items={[
+				['What I weighed', 'Eighteen screens, and four of them came before you could save a single idea.'],
+				['What I chose', 'Ten. Onboarding became the empty home screen, and past months became a shelf of tapes.'],
+				['What it costs', 'Search waits. I kept sharing into Tape, which nearly went, because some ideas start with somebody else’s post.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" aria-labelledby="look" data-pin-part>
+		<PartHead id="look" heading="I liked something in all three looks, so I asked for a fourth.">
+			<Spine slot="label" name="The look" n="03" />
+			The fourth one, Mixtape, takes the best piece of each. Red has one job in it: when the screen is red, Tape is recording.
+		</PartHead>
+		<p class="cp-label cp-wrap m-only tp-hint">Three looks · Swipe</p>
+		<ul class="tp-looks cp-wrap cp-swipe" data-group tabindex="0" aria-label="Three looks">
+			{
+				looks.map((l) => (
+					<li data-rise style={`background:${l.bg};color:${l.ink}`}>
+						<h3>{l.name}</h3>
+						<p>{l.text}</p>
+						<Phone src={l.src} alt={l.alt} />
+					</li>
+				))
+			}
+		</ul>
+		<div class="tp-mix cp-panel" data-rise data-pins>
+			<Strip />
+			<div class="tp-mix__words">
+				<p class="cp-label">The fourth look · Mixtape</p>
+				<h3>Three looks, one tape</h3>
+				<ol>
+					{
+						pieces.map((p, i) => (
+							<li data-pin-for={i + 1} style={`--o:${i < 2 ? 1 : 3}`}>
+								<span class="cp-pin" aria-hidden="true">{i + 1}</span>
+								<strong>{p.name}</strong>
+								{p.text}
+							</li>
+						))
+					}
+				</ol>
+			</div>
+			<Phone src="home" alt="Mixtape’s home screen: December’s label with 23 ideas, over a big reel with a red button" class="tp-mix__home">
+				{[[1, 63.5, 37.9], [2, 88.6, 17.1], [2, 6.6, 67.4]].map(([n, x, y], k) => (
+					<span class="cp-pin tp-dot" style={`--x:${x}%;--y:${y}%;--k:${k}`} data-pin={n} aria-hidden="true">{n}</span>
+				))}
+			</Phone>
+			<div class="tp-mix__note">
+				<Phone src="note" alt="Mixtape’s note: ruled paper, a voice clip and a photo stuck on with tape">
+					{[[93.3, 19.2], [92.5, 47.5]].map(([x, y], k) => (
+						<span class="cp-pin tp-dot" style={`--x:${x}%;--y:${y}%;--k:${k + 3}`} data-pin="3" aria-hidden="true">3</span>
+					))}
+				</Phone>
+			</div>
+		</div>
+		<Choice
+			items={[
+				['What I weighed', 'Pick one of the three, or ask for a look that joins them.'],
+				['What I chose', 'Mixtape: the reel to record with, the label and chunky keys, and paper for the notes.'],
+				['What it costs', 'Speed. The plain reel would have been quicker to build, and Mixtape needs more drawing and more motion.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" aria-labelledby="capture">
+		<PartHead id="capture" heading={'However I start,\nit’s one idea on one page.'}>
+			<Spine slot="label" name="Capture" n="04" />
+			Looking at the typing screen, I kept asking what happens next. So the screens stopped until every way in and every way out was mapped in grey boxes.
+		</PartHead>
+		<div class="tp-asks" data-rise>
+			<Strip />
+			<ul>
+				{
+					['What if I start typing, then want to record?', 'What if I’m recording and want to add a photo?', 'What happens when this happens?'].map((q, i) => (
+						<li class="tp-taped tp-hand" style={`--tilt:${[-3, 2, -2][i]}deg;--i:${i}`}><span>{q}</span></li>
+					))
+				}
+			</ul>
+		</div>
+		<div class="tp-map cp-panel" data-rise data-map>
+			<svg class="tp-map__lines d-only" viewBox="0 0 581 520.5" fill="none" stroke="#141b26" stroke-width="8" aria-hidden="true">
+				{linesIn.map((d) => <path d={d} pathLength="1" />)}
+				{linesOut.map((d) => <path class="is-out" d={d} pathLength="1" />)}
+			</svg>
+			<i class="tp-map__line m-only"></i>
+			<div class="tp-map__in">
+				<h3 class="cp-label">Five ways in</h3>
+				<ul>{waysIn.map(([name, text]) => <li><strong>{name}</strong>{text}</li>)}</ul>
+			</div>
+			<Phone src="note" alt="The note: one page with typed words, a voice clip and a photo" />
+			<div class="tp-map__out">
+				<h3 class="cp-label">Four ways out</h3>
+				<ul>{waysOut.map(([name, text]) => <li><strong>{name}</strong>{text}</li>)}</ul>
+			</div>
+		</div>
+		<div class="tp-one cp-panel" data-rise data-dark>
+			<h3>Photo and Text never stop a recording, so the clock keeps running.</h3>
+			<p class="cp-label m-only">One recording · Swipe</p>
+			<div class="tp-one__row cp-swipe" tabindex="0" role="group" aria-label="One recording, three screens">
+				<div>
+					<Strip />
+					<ol>
+						<li style="--k:0">
+							<p><strong>0:42</strong> I start talking</p>
+							<Phone src="recording" reel="big" strip alt="The red screen at 42 seconds" />
+						</li>
+						<li style="--k:1">
+							<p><strong>0:51</strong> A photo is pinned<span class="d-only"> to that moment</span></p>
+							<Phone src="recording-photo" reel="big" alt="At 51 seconds, a small photo sits on the tape" />
+						</li>
+						<li style="--k:2">
+							<p><strong>0:58</strong> I type<span class="d-only"> a line</span>, still recording</p>
+							<Phone src="note-typing" alt="The keyboard is up and the clock reads 58 seconds" />
+						</li>
+					</ol>
+				</div>
+			</div>
+		</div>
+		<div class="tp-saves cp-panel" data-group>
+			<div data-rise style="background:#d5e1f1">
+				<h3>No Save button</h3>
+				<p>The screen says it in words instead: “Add to it now, or put your phone away.”</p>
+				<div class="tp-saves__crop" style="--top:61.2%"><Phone src="saved" alt="The home screen with a card: “Saved. Writing out your words. Add to it now, or put your phone away.”" /></div>
+			</div>
+			<div data-rise style="background:#efe6d2">
+				<h3>Delete, then undo</h3>
+				<p>A deleted note can still come back for a few seconds.</p>
+				<div class="tp-saves__crop tp-saves__crop--low" style="--top:69.4%"><Phone src="deleted" alt="December’s list with a dark bar at the bottom: “Note deleted”, and Undo" /></div>
+			</div>
+		</div>
+		<Choice
+			items={[
+				['What I weighed', 'A Save button, or a note that saves itself.'],
+				['What I chose', 'One note that holds words, voice clips and photos in any order. Everything saves by itself.'],
+				['What it costs', 'The Save button itself. The words on the screen have to do that job instead.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" aria-labelledby="planning">
+		<PartHead id="planning" heading={'Ideas come on any day.\nPosts go out on mine.'}>
+			<Spine slot="label" name="Any day" n="05" />
+			The first Plan page put a type on every weekday. I read it and got confused: did I have to know an idea was for Monday while I was recording it?
+		</PartHead>
+		<p class="cp-label cp-wrap m-only tp-hint">Plan my month · Swipe</p>
+		<div class="tp-plan cp-panel" data-rise>
+			<div class="tp-plan__bands" aria-hidden="true">{['#7b61f0', '#14a3b2', '#3b78f0', '#27a85e', '#efa02e'].map((c, i) => <i style={`background:${c};--k:${i}`} />)}</div>
+			<ol class="cp-swipe" tabindex="0" aria-label="Plan my month in three steps">
+				{
+					planning.map((s, i) => (
+						<li style={`--k:${i}`}>
+							<h3>{s.name}</h3>
+							<p>{s.text}</p>
+							<Phone src={s.src} alt={s.alt} />
+						</li>
+					))
+				}
+			</ol>
+		</div>
+		<Choice
+			items={[
+				['What I weighed', 'Ask for a day and a type while I capture, or only when I plan.'],
+				['What I chose', 'Only on the 1st. I choose my posting days and what goes on each one.'],
+				['What it costs', 'Ready-made posts. The ideas come back sorted in my own words, and the writing is still mine to do.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" aria-labelledby="fixes">
+		<PartHead id="fixes" heading="The last fixes were the small ones.">
+			<Spine slot="label" name="Small fixes" n="06" />
+			With Tape on my own phone, I tapped the Saved card and nothing opened. “Writing out your words” sat still, as if it had stopped.
+		</PartHead>
+		<Fixes />
+		<div class="tp-live cp-panel" data-rise>
+			<div class="tp-live__words">
+				<p class="tp-live__tag cp-label">Later release</p>
+				<h3>Seeing my words while I speak</h3>
+				<p>I asked for this and it worked, but each update took about six to eight seconds. It’s designed, and it waits for a later release.</p>
+			</div>
+			<Strip />
+			<ol>
+				{
+					updates.map((u, i) => (
+						<li style={`--k:${i}`}>
+							<span>+6 to 8 s</span>
+							<p>{u}</p>
+						</li>
+					))
+				}
+			</ol>
+			<Phone src="recording-live" reel="small" strip alt="The red screen with my words under the tape as I speak">
+				<p slot="screen" class="tp-live__said" data-said>{said.map((words) => <span>{words} </span>)}</p>
+			</Phone>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="now">
+		<PartHead id="now" heading={'It works on my phone,\nand it isn’t finished.'}>
+			<Spine slot="label" name="Where it is now" n="07" />
+			When Tape was closed in the middle of a recording, the clip was still there. The app is now catching up with the newest design changes.
+		</PartHead>
+		<div class="tp-ten cp-panel" data-rise data-dark>
+			<p class="cp-label m-only">The ten screens · Swipe</p>
+			<ol class="cp-swipe" tabindex="0" aria-label="The ten screens" data-ten>
+				{
+					ten.map((s) => (
+						<li>
+							<h3><span>{s.n}</span> {s.name}</h3>
+							<Phone src={s.src} alt={s.alt} />
+						</li>
+					))
+				}
+			</ol>
+			<p class="tp-ten__bars m-only" aria-hidden="true">{ten.map((_, i) => <i class:list={{ 'is-on': i === 0 }} />)}</p>
+		</div>
+		<div class="tp-tests cp-panel" data-group>
+			<div data-rise style="background:#e8ecf1">
+				<h3>Tested on the phone</h3>
+				<ul>
+					{tested.map((t, i) => (
+						<li style={`--k:${i}`}>
+							<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#1f3f6b" /><path d="M8.5 14.3L12.3 18L19.5 10.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+							{t}
+						</li>
+					))}
+				</ul>
+			</div>
+			<div data-rise style="background:#fbf3dc">
+				<h3>Still to test</h3>
+				<ul class="is-open">
+					{toTest.map((t) => (
+						<li>
+							<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#8a7437" stroke-width="2" stroke-dasharray="4 4.17" /></svg>
+							{t}
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="tp-learned cp-panel" aria-labelledby="learned" data-rise>
+		<Strip />
+		<div>
+			<p class="cp-label">What I learned</p>
+			<h2 id="learned" data-lines>Work out what happens next before drawing the screen.</h2>
+			<p>Mapping every way in and every way out took two screens away before they were ever built.</p>
+		</div>
+		<Reel full={0.96} turns />
+	</section>
+</CaseLayout>
+
+<script>
+	import '../../scripts/tape';
+</script>

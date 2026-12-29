@@ -1,0 +1,20 @@
+---
+/**
+ * A phone with one of Tape's screens. `reel` lays the turning reel over a recording screen;
+ * `strip` also lays the moving tape over the one in the picture.
+ */
+import Reel from './Reel.astro';
+import Strip from './Strip.astro';
+type Props = { src: string; alt: string; reel?: 'big' | 'small'; strip?: boolean; eager?: boolean; class?: string; style?: string };
+const { src, alt, reel, strip = false, eager = false, class: className, style } = Astro.props;
+---
+
+<div class:list={['tp-phone', className]} style={style}>
+	<div class:list={['tp-phone__screen', reel && `tp-phone__screen--${reel}`]}>
+		<img src={`/images/work/tape/${src}.webp`} width="760" height="1692" alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+		{reel && <Reel over turns />}
+		{strip && <Strip />}
+		<slot name="screen" />
+	</div>
+	<slot />
+</div>

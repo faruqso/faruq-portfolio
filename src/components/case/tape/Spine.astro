@@ -1,0 +1,7 @@
+---
+/** The cassette spine: a handwritten name and a number. It labels each part (TP 01) and the ten screens Tape kept (TP 04). */
+type Props = { name: string; n: string; hidden?: boolean };
+const { name, n, hidden = false } = Astro.props;
+---
+
+<span class="tp-spine" aria-hidden={hidden ? 'true' : undefined}><span>{name}</span><i>{n}</i></span>
