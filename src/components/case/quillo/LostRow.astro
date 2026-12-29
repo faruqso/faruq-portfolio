@@ -1,0 +1,344 @@
+---
+/**
+ * Quillo's comparison table as a real table, with the outline that walks down to the row it loses (QW 07).
+ * Sizes are Figma numbers times --u, so the whole table scales with its panel.
+ */
+import { compare } from '../../../data/quillo-landing';
+
+const word = { x: 'No', p: 'Partly', y: 'Yes' } as const;
+const mark = { x: 'M8 8l8 8M16 8l-8 8', p: 'M7.5 12h9', y: 'M7 12.5l3.4 3.3L17 9' } as const;
+const heads = [
+	['Studio on a laptop', 'Great at a desk', 'Laptop'],
+	['Mobile browser', 'Pinch, zoom, pray', 'Browser'],
+];
+---
+
+<div class="cp-at lost" style="--x:104;--y:0;--w:1200;--h:856;--r:36;--mx:16;--my:0;--mw:342;--mh:436;--mr:22">
+	<div class="lost__fit">
+		<span class="lost__column" aria-hidden="true"></span>
+		<table>
+			<caption class="sr-only">What a laptop, a mobile browser and Quillo can each do</caption>
+			<thead>
+				<tr>
+					<td></td>
+					{
+						heads.map(([long, line, short]) => (
+							<th scope="col">
+								<span class="d-only">{long}</span>
+								<small class="d-only">{line}</small>
+								<span class="m-only">{short}</span>
+							</th>
+						))
+					}
+					<th scope="col" class="is-quillo">
+						<span class="lost__brand">
+							<img class="d-only" src="/images/work/quillo-website/icon.webp" alt="" width="480" height="480" loading="lazy" />Quillo
+						</span>
+						<small class="d-only">Built for your phone</small>
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					compare.map((r) => (
+						<tr>
+							<th scope="row">
+								<span class="d-only">{r.row}</span>
+								<span class="m-only">{r.short}</span>
+							</th>
+							{r.v.map((v, i) => (
+								<td class:list={[{ 'is-quillo': i === 2 }]}>
+									<span class:list={['lost__mark', `lost__mark--${v}`]}>
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d={mark[v as keyof typeof mark]}></path>
+										</svg>
+										<span class="sr-only">{word[v as keyof typeof word]}</span>
+									</span>
+								</td>
+							))}
+						</tr>
+					))
+				}
+				<tr class="d-only">
+					<th scope="row">Setup for your developer</th>
+					<td class="lost__none"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+					<td class="lost__none"><span aria-hidden="true">—</span><span class="sr-only">None</span></td>
+					<td class="is-quillo">5-min plugin</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<p class="lost__note">Partial: Quillo shows custom plugin fields as a clean read-only preview.</p>
+</div>
+<div class="lost__outline" aria-hidden="true" data-lost-row></div>
+
+<style is:global>
+	.lost {
+		--row-h: calc(77.8 * var(--u));
+		background: #fff;
+		box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgb(11 30 85 / 0.16);
+		font-family: 'Plus Jakarta Sans', var(--sans);
+		font-size: calc(17.6 * var(--u));
+	}
+
+	.lost__fit {
+		position: relative;
+		width: calc(1080 * var(--u));
+		height: calc(674 * var(--u));
+		margin: calc(56 * var(--u)) auto 0;
+	}
+
+	.lost__column {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 20%;
+		border-radius: calc(28 * var(--u));
+		background: linear-gradient(#5ea5ff, #2f5bff);
+	}
+
+	.lost table {
+		position: relative;
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+	}
+
+	.lost thead td {
+		width: 40%;
+	}
+
+	.lost thead tr {
+		height: calc(104 * var(--u));
+	}
+
+	.lost tbody tr {
+		height: var(--row-h);
+	}
+
+	.lost :is(th, td) {
+		padding: 0;
+		font-weight: 500;
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+		text-align: center;
+		vertical-align: middle;
+	}
+
+	.lost tbody th {
+		padding-left: calc(9 * var(--u));
+		text-align: left;
+	}
+
+	.lost tbody :is(th, td):not(.is-quillo) {
+		border-top: 1px solid #e8eaf1;
+	}
+
+	.lost small {
+		display: block;
+		margin-top: calc(4 * var(--u));
+		font-size: 0.8em;
+		font-weight: 400;
+		color: #6b7391;
+	}
+
+	.lost .is-quillo {
+		color: #fff;
+	}
+
+	.lost .is-quillo small {
+		color: rgb(255 255 255 / 0.8);
+	}
+
+	.lost__brand {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(9 * var(--u));
+		font-size: calc(21 * var(--u));
+		font-weight: 700;
+	}
+
+	.lost__brand img {
+		width: calc(31 * var(--u));
+		height: calc(31 * var(--u));
+		border-radius: 24%;
+	}
+
+	.lost__mark {
+		display: inline-block;
+		width: calc(32 * var(--u));
+		height: calc(32 * var(--u));
+		border-radius: 50%;
+		vertical-align: middle;
+	}
+
+	.lost__mark svg {
+		width: 100%;
+		height: 100%;
+	}
+
+	.lost__mark--x {
+		background: #edeff4;
+		color: #a1a8bd;
+	}
+
+	.lost__mark--p {
+		background: #fff0dc;
+		color: #f5a524;
+	}
+
+	.lost__mark--y {
+		background: #ddf5e8;
+		color: #1fb86a;
+	}
+
+	.is-quillo .lost__mark--y {
+		background: #fff;
+		color: #2f5bff;
+	}
+
+	.is-quillo .lost__mark--p {
+		background: rgb(255 255 255 / 0.25);
+		color: #fff;
+	}
+
+	.lost__none {
+		color: #a1a8bd;
+	}
+
+	.lost__note {
+		margin-top: calc(40 * var(--u)) !important;
+		font-size: max(12px, calc(15 * var(--u)));
+		line-height: 1.45;
+		text-align: center;
+		color: #6b7391;
+	}
+
+	/* Rests on the lost row. The script starts it on the first one and walks it down. */
+	.lost__outline {
+		--rows-up: 0;
+		position: absolute;
+		left: calc(124 * var(--u));
+		top: calc(541 * var(--u));
+		width: calc(1160 * var(--u));
+		height: calc(93 * var(--u));
+		border: calc(3 * var(--u)) solid #0b1020;
+		border-radius: calc(20 * var(--u));
+		box-shadow: 0 calc(16 * var(--u)) calc(40 * var(--u)) rgb(11 30 85 / 0.22);
+		transform: translateY(calc(var(--rows-up) * -77.8 * var(--u)));
+		transition:
+			transform 0.18s var(--ease-curve),
+			opacity 0.18s;
+	}
+
+	.lost__outline.is-off {
+		opacity: 0;
+	}
+
+	.lost__outline.is-landing {
+		transition: transform 0.35s var(--ease-pop);
+	}
+
+	.has-landed .lost tbody tr:nth-child(6) .is-quillo .lost__mark {
+		animation: lost-half 0.5s var(--ease-soft);
+	}
+
+	@keyframes lost-half {
+		45% {
+			scale: 1.2;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.lost {
+			--row-h: calc(48.7 * var(--u));
+			background: #f6f8fc;
+			box-shadow: none;
+			font-size: calc(13.4 * var(--u));
+		}
+
+		.lost__fit {
+			width: calc(323 * var(--u));
+			height: calc(344 * var(--u));
+			margin: 0 calc(6 * var(--u)) 0 calc(13 * var(--u));
+		}
+
+		.lost__column {
+			display: none;
+		}
+
+		.lost thead tr {
+			height: calc(52 * var(--u));
+		}
+
+		.lost thead td {
+			width: 45%;
+		}
+
+		.lost tbody th {
+			padding-left: 0;
+		}
+
+		.lost thead th {
+			font-size: calc(11.4 * var(--u));
+			color: #5f6780;
+		}
+
+		.lost tbody :is(th, td).is-quillo {
+			border-top: 1px solid #e8eaf1;
+		}
+
+		.lost thead .is-quillo {
+			color: #fff;
+		}
+
+		.lost__brand {
+			justify-content: center;
+			width: calc(62 * var(--u));
+			height: calc(27 * var(--u));
+			border-radius: 99px;
+			background: #2f5bff;
+			font-size: calc(11.4 * var(--u));
+			font-weight: 500;
+		}
+
+		.lost__mark {
+			width: calc(23 * var(--u));
+			height: calc(23 * var(--u));
+		}
+
+		.is-quillo .lost__mark--y {
+			background: #2f5bff;
+			color: #fff;
+		}
+
+		.is-quillo .lost__mark--p {
+			background: #f6ebdb;
+			color: #f5a524;
+		}
+
+		.lost__note {
+			margin: calc(24 * var(--u)) calc(18 * var(--u)) 0 !important;
+			font: 400 15px/22px var(--sans);
+			text-align: left;
+			color: #5f6780;
+		}
+
+		.lost__outline {
+			left: calc(6 * var(--u));
+			top: calc(294 * var(--u));
+			width: calc(362 * var(--u));
+			height: calc(52 * var(--u));
+			border-width: 2.5px;
+			border-radius: calc(14 * var(--u));
+			transform: translateY(calc(var(--rows-up) * -48.7 * var(--u)));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.lost__outline,
+		.lost__mark {
+			transition: none;
+			animation: none !important;
+		}
+	}
+</style>

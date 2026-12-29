@@ -1,0 +1,15 @@
+---
+type Props = { items: [label: string, value: string][]; cols?: string };
+const { items, cols } = Astro.props;
+---
+
+<dl class="cp-facts cp-wrap" style={cols && `--cols:${cols}`} data-rise>
+	{
+		items.map(([label, value]) => (
+			<div>
+				<dt>{label}</dt>
+				<dd>{value}</dd>
+			</div>
+		))
+	}
+</dl>

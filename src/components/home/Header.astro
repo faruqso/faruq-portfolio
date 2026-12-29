@@ -1,5 +1,6 @@
 ---
 import { links, nav } from '../../data/home';
+import MagButton from './MagButton.astro';
 ---
 
 <header class="hd">
@@ -49,12 +50,10 @@ import { links, nav } from '../../data/home';
 					</a>
 				))}
 			</nav>
-			<a class="menu__cta menu__in btn btn--light" style="--i:3" href={links.bookCall} data-magnetic="pill">
-				<span class="fill" aria-hidden="true"></span>
-				<span class="btn__label" data-mag-inner>
-					<span class="btn__roll"><span>Book a call</span><span aria-hidden="true">Book a call</span></span>
-				</span>
-			</a>
+			{/* The wrapper slides in; the button inside stays free to follow the pointer. */}
+			<div class="menu__cta menu__in" style="--i:3">
+				<MagButton href={links.bookCall} label="Book a call" variant="light" />
+			</div>
 			<ul class="menu__socials menu__in" style="--i:4">
 				{links.socials.map((s) => (
 					<li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>

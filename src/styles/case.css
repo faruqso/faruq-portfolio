@@ -1,0 +1,962 @@
+/*
+ * Case studies. One set of parts for all of them, from the Figma components and "Shared note 00 to 16".
+ * The page stays white and grey; a project's own colours only appear inside its panels.
+ * home.css is loaded first: header, menu, footer and buttons come from there.
+ */
+
+body:has(.cp) {
+	background: #fff;
+}
+
+.cp {
+	--body: #4a5358;
+	--soft: #6f7679;
+	--line: #e6e6e6;
+	--card: #f5f5f5;
+	--gap: 16px;
+	--edge: 16px;
+	--round: 40px;
+	--round-card: 32px;
+	--round-small: 28px;
+	--type-title: 68px;
+	--type-title-lh: 1.09;
+	--type-title-ls: -0.03em;
+	color: var(--ink);
+}
+
+.cp__story {
+	/* The header sits over this space and scrolls away with the page. */
+	padding-top: 108px;
+}
+
+/* Two classes, so it also wins over the list reset in home.css. */
+.cp .cp-wrap {
+	width: min(100% - 2 * var(--pad), 1280px);
+	margin-inline: auto;
+}
+
+.cp :where(h1, h2, h3, strong) {
+	font-weight: 500;
+}
+
+.cp-label {
+	font: 500 13px/20px var(--mono);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--soft);
+}
+
+/* ---------- Panels ---------- */
+
+.cp-panel {
+	position: relative;
+	width: min(100% - 2 * var(--edge), 1680px);
+	margin-inline: auto;
+	overflow: hidden;
+	border-radius: var(--round);
+	container-type: inline-size;
+}
+
+.cp-panel + .cp-panel,
+.cp-panel + .cp-pair {
+	margin-top: var(--gap);
+}
+
+/*
+ * Artwork inside a panel is placed with the numbers from Figma: --x --y --w --h --r are the desktop
+ * frame's (panel 1408 wide), --mx --my --mw --mh --mr the phone's (panel 374 wide). --u scales them.
+ */
+.cp-art {
+	--u: calc(100cqi / 1408);
+	position: relative;
+	height: calc(var(--h) * var(--u));
+}
+
+.cp-at {
+	position: absolute;
+	left: calc(var(--x) * var(--u));
+	top: calc(var(--y) * var(--u));
+	width: calc(var(--w) * var(--u));
+	height: calc(var(--h) * var(--u));
+	border-radius: calc(var(--r, 0) * var(--u));
+}
+
+.cp-shot,
+.cp-shot img {
+	display: block;
+}
+
+.cp-shot img {
+	width: 100%;
+	height: auto;
+}
+
+/* A shot that fills the box it is placed in, lined up from the top. */
+.cp-shot--fill {
+	overflow: hidden;
+}
+
+.cp-shot--fill img {
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 0;
+}
+
+/* A phone: the rim is drawn outside the screen, as in Figma. */
+.cp-phone {
+	overflow: hidden;
+	background: #fff;
+	box-shadow:
+		0 0 0 calc(var(--rim, 9) * var(--u)) var(--rim-color, #0b1020),
+		0 calc(24 * var(--u)) calc(50 * var(--u)) rgb(11 30 85 / 0.3);
+}
+
+/* ---------- Opening (note 07) ---------- */
+
+.cp-open {
+	background: var(--tint, #ececeb);
+}
+
+.cp-open__copy {
+	padding: 64px 64px 76px;
+}
+
+.cp-open .cp-label {
+	color: var(--tint-label, var(--soft));
+}
+
+.cp .cp-open__title {
+	max-width: 1000px;
+	margin-top: 16px;
+	font-size: var(--type-title);
+	line-height: var(--type-title-lh);
+	letter-spacing: var(--type-title-ls);
+	text-wrap: pretty;
+}
+
+.cp-open__line {
+	max-width: 640px;
+	margin-top: 24px !important;
+	font-size: 22px;
+	line-height: 34px;
+	color: var(--tint-text, var(--body));
+}
+
+/* On load: copy rises line by line, then the artwork. CSS only, so nothing waits for the script. */
+@keyframes cp-rise {
+	from {
+		opacity: 0;
+		transform: translateY(var(--from, 24px));
+	}
+}
+
+.cp-load {
+	animation: cp-rise 0.6s var(--ease-soft) calc(var(--i, 0) * 60ms) backwards;
+}
+
+.cp-open__art {
+	--from: 40px;
+	animation: cp-rise 0.8s var(--ease-soft) 0.21s backwards;
+}
+
+/* ---------- Facts and In short ---------- */
+
+.cp .cp-facts {
+	display: grid;
+	grid-template-columns: var(--cols, repeat(auto-fit, minmax(200px, 1fr)));
+	margin-top: 48px;
+}
+
+.cp-facts dt {
+	font-size: 15px;
+	line-height: 22px;
+	color: var(--soft);
+}
+
+.cp-facts dd {
+	margin-top: 6px !important;
+	padding-right: 30px !important;
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 26px;
+}
+
+.cp-short {
+	display: grid;
+	grid-template-columns: 360px minmax(0, 1fr);
+	margin-top: 124px;
+}
+
+.cp-short ol {
+	display: grid;
+	gap: 18px;
+}
+
+.cp-short li {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr);
+	font-size: 24px;
+	line-height: 34px;
+}
+
+.cp-short li .cp-label {
+	line-height: 34px;
+}
+
+/* ---------- A part of the story ---------- */
+
+.cp-part {
+	padding: 100px 0 60px;
+}
+
+.cp-head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 380px;
+	gap: 0 40px;
+	margin-bottom: 80px;
+}
+
+.cp .cp-head h2 {
+	max-width: 800px;
+	margin-top: 16px;
+	font-size: 52px;
+	line-height: 60px;
+	letter-spacing: -0.025em;
+	text-wrap: pretty;
+}
+
+.cp-head__intro {
+	padding-top: 46px;
+	font-size: 18px;
+	line-height: 28px;
+	color: var(--body);
+}
+
+.cp-sub {
+	margin-block: 96px 28px !important;
+	font-size: 34px;
+	line-height: 42px;
+	letter-spacing: -0.015em;
+}
+
+/* Picture on top, short title, one line. */
+.cp-trio {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--gap);
+}
+
+.cp-trio li {
+	position: relative;
+}
+
+.cp-trio .cp-shot {
+	overflow: hidden;
+	border-radius: 20px;
+	box-shadow: 0 12px 30px rgb(11 30 85 / 0.14);
+}
+
+.cp-trio h3 {
+	margin-top: 23px;
+	font-size: 20px;
+	line-height: 28px;
+}
+
+.cp-trio p {
+	max-width: 380px;
+	margin-top: 4px;
+	font-size: 17px;
+	line-height: 26px;
+	color: var(--body);
+}
+
+.cp-tag {
+	display: inline-flex;
+	align-items: center;
+	height: 44px;
+	padding: 0 18px;
+	border-radius: 22px;
+	background: var(--accent, #fff);
+	font-size: 17px;
+	font-weight: 500;
+	color: var(--accent-ink, var(--ink));
+}
+
+.cp .cp-notes {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px var(--gap);
+	margin-top: 36px;
+}
+
+.cp-notes li {
+	display: flex;
+	gap: 16px;
+}
+
+.cp-notes h3 {
+	font-size: 20px;
+	line-height: 28px;
+}
+
+.cp-notes--pins h3 {
+	padding-top: 6px;
+}
+
+.cp-notes p {
+	max-width: 360px;
+	margin-top: 4px;
+	padding-right: 16px;
+	font-size: 17px;
+	line-height: 26px;
+	color: var(--body);
+}
+
+/* ---------- Pins (note 09) ---------- */
+
+.cp-pin {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--accent, #121212);
+	box-shadow: 0 4px 12px rgb(11 30 85 / 0.25);
+	font-size: 17px;
+	font-weight: 500;
+	line-height: 1;
+	color: var(--accent-ink, #fff);
+	transition:
+		scale 0.25s var(--ease-soft),
+		opacity 0.25s var(--ease-soft);
+}
+
+.cp-pin.cp-at {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+}
+
+.cp-ready [data-pins]:not(.is-in) .cp-pin.cp-at {
+	opacity: 0;
+}
+
+.cp-ready [data-pins].is-in .cp-pin.cp-at {
+	animation: cp-pop 0.35s var(--ease-pop) calc(0.5s + var(--k, 0) * var(--pin-gap, 80ms)) backwards;
+}
+
+@keyframes cp-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+}
+
+.has-active .cp-pin {
+	opacity: 0.4;
+}
+
+.has-active .is-active.cp-pin,
+.has-active .is-active .cp-pin {
+	opacity: 1;
+	scale: 1.15;
+}
+
+/* ---------- Choice card, number cards, statement (note 10) ---------- */
+
+.cp-choice {
+	display: grid;
+	grid-template-columns: 184px repeat(3, minmax(0, 1fr));
+	gap: 24px 40px;
+	margin-top: 24px;
+	padding: 32px 36px 36px;
+	border-radius: var(--round-small);
+	background: var(--card);
+}
+
+.cp-choice .cp-label {
+	padding-top: 3px;
+}
+
+.cp-choice h3 {
+	font-size: 18px;
+	line-height: 26px;
+}
+
+.cp-choice div p {
+	margin-top: 8px;
+	font-size: 17px;
+	line-height: 26px;
+	color: var(--body);
+}
+
+.cp-aside {
+	display: grid;
+	grid-template-columns: minmax(0, 560px) minmax(0, 440px);
+	gap: 16px 160px;
+	align-items: center;
+	margin-top: 32px;
+	padding: 33px 40px;
+	border-radius: var(--round-small);
+	background: var(--card);
+}
+
+.cp-aside h3 {
+	font-size: 34px;
+	line-height: 42px;
+	letter-spacing: -0.015em;
+}
+
+.cp-aside p {
+	font-size: 18px;
+	line-height: 28px;
+	color: var(--body);
+}
+
+.cp .cp-numbers {
+	display: grid;
+	grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+	gap: var(--gap);
+	margin-top: 32px;
+}
+
+.cp-numbers li {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	min-height: 250px;
+	padding: 24px 28px 56px;
+	border-radius: var(--round-card);
+	font-size: 18px;
+	line-height: 26px;
+}
+
+.cp-numbers__value {
+	font-size: 88px;
+	font-weight: 500;
+	line-height: 100px;
+	letter-spacing: -0.04em;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-say {
+	margin-top: 32px !important;
+	padding: 64px;
+	background: var(--deep, #0b0b0b);
+	color: #fff;
+}
+
+.cp-say .cp-label {
+	color: var(--deep-label, #999);
+}
+
+.cp .cp-say h2,
+.cp-say__text {
+	max-width: 1080px;
+	margin-top: 24px !important;
+	font-size: 56px;
+	font-weight: 500;
+	line-height: 66px;
+	letter-spacing: -0.025em;
+	text-wrap: pretty;
+}
+
+/* ---------- More projects (note 13) ---------- */
+
+.cp__end {
+	position: relative;
+	padding: 100px 0 160px;
+	background: #fff;
+}
+
+.cp-more__row {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	width: min(100% - 2 * var(--pad), 1280px);
+	margin: 32px auto 0 !important;
+}
+
+.cp-card {
+	display: block;
+	height: 100%;
+	padding: 24px 24px 28px;
+	border-radius: 24px;
+	background: var(--card);
+	transition: translate 0.25s ease-out;
+}
+
+.cp-card__cover {
+	display: block;
+	overflow: hidden;
+	border-radius: 16px;
+	background: #ececeb;
+}
+
+.cp-card__cover img,
+.cp-card__tiles {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 365 / 240;
+	object-fit: cover;
+	transition: scale 0.25s ease-out;
+}
+
+.cp-card__tiles {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+	padding: 28px;
+	background: #1c1c1e;
+}
+
+.cp-card__tiles i {
+	border-radius: 10px;
+}
+
+.cp-card strong {
+	display: block;
+	margin-top: 8px;
+	font-size: 28px;
+	line-height: 36px;
+}
+
+.cp-card__line {
+	display: block;
+	margin-top: 8px;
+	font-size: 15px;
+	line-height: 20px;
+	color: #6b6b6b;
+}
+
+.cp-card--all {
+	background: #121212;
+	color: #fff;
+}
+
+.cp-card--all .cp-card__line {
+	color: #b3b3b3;
+}
+
+@media (hover: hover) {
+	.cp-card:hover {
+		translate: 0 -8px;
+	}
+
+	.cp-card:hover :is(img, .cp-card__tiles) {
+		scale: 1.04;
+	}
+}
+
+/* ---------- Things appearing on scroll (note 08) ---------- */
+
+/* case.ts adds .is-waiting only to blocks still below the screen, so nothing is hidden without it. */
+[data-rise],
+[data-rise-in] {
+	transition:
+		opacity 0.6s var(--ease-soft) calc(var(--d, 0) * 60ms),
+		transform 0.6s var(--ease-soft) calc(var(--d, 0) * 60ms);
+}
+
+[data-rise-in] {
+	transition-duration: 0.8s;
+	transition-delay: calc(100ms + var(--d, 0) * 60ms);
+}
+
+[data-rise].is-waiting {
+	opacity: 0;
+	transform: translateY(24px);
+}
+
+.is-waiting [data-rise-in] {
+	opacity: 0;
+	transform: translateY(40px);
+}
+
+/* Large lines that come in one after the other. case.ts wraps the words and numbers the lines. */
+[data-lines] .l {
+	display: inline-block;
+	transition:
+		opacity 0.6s var(--ease-soft) calc(0.15s + var(--line, 0) * 90ms),
+		transform 0.6s var(--ease-soft) calc(0.15s + var(--line, 0) * 90ms);
+}
+
+.is-waiting [data-lines] .l {
+	opacity: 0;
+	transform: translateY(24px);
+}
+
+/* ---------- 768 to 1023px: the desktop layout, tightened ---------- */
+
+@media (max-width: 1279px) {
+	.cp {
+		--type-title: clamp(48px, 6.1vw, 68px);
+	}
+
+	.cp .cp-head h2,
+	.cp .cp-say h2,
+	.cp-say__text {
+		font-size: 44px;
+		line-height: 52px;
+	}
+
+	.cp-head {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+	}
+
+	.cp .cp-facts {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 24px 0;
+	}
+
+	.cp-short {
+		grid-template-columns: 180px minmax(0, 1fr);
+	}
+
+	.cp-choice {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.cp-choice .cp-label {
+		grid-column: 1 / -1;
+	}
+
+	.cp-aside {
+		column-gap: 40px;
+	}
+
+	.cp-numbers__value {
+		font-size: 72px;
+		line-height: 84px;
+	}
+}
+
+/* ---------- Phones (drawn at 390) ---------- */
+
+@media (max-width: 767px) {
+	body:has(.cp) {
+		--pad: 20px;
+	}
+
+	.home.cp span.m-only {
+		display: inline;
+	}
+
+	.home.cp div.m-only {
+		display: block;
+	}
+
+	.cp {
+		--gap: 8px;
+		--edge: 8px;
+		--round: 28px;
+		--round-card: 24px;
+		--round-small: 24px;
+		--type-title: 42px;
+		--type-title-lh: 1.095;
+	}
+
+	.cp__story {
+		padding-top: 84px;
+	}
+
+	.cp-label,
+	.cp-short li .cp-label {
+		font-size: 12px;
+		line-height: 18px;
+	}
+
+	.cp-art {
+		--u: calc(100cqi / 374);
+		height: calc(var(--mh, var(--h)) * var(--u));
+	}
+
+	.cp-at {
+		left: calc(var(--mx, var(--x)) * var(--u));
+		top: calc(var(--my, var(--y)) * var(--u));
+		width: calc(var(--mw, var(--w)) * var(--u));
+		height: calc(var(--mh, var(--h)) * var(--u));
+		border-radius: calc(var(--mr, var(--r, 0)) * var(--u));
+	}
+
+	.cp-open__copy {
+		padding: 28px 20px;
+	}
+
+	.cp .cp-open__title {
+		margin-top: 12px;
+	}
+
+	.cp-open__line {
+		margin-top: 14px !important;
+		font-size: 18px;
+		line-height: 28px;
+	}
+
+	.cp .cp-facts {
+		display: block;
+		margin-top: 20px;
+	}
+
+	.cp-facts div {
+		display: grid;
+		grid-template-columns: 114px minmax(0, 1fr);
+		padding: 15px 0 13px;
+	}
+
+	.cp-facts div + div {
+		border-top: 1px solid var(--line);
+	}
+
+	.cp-facts dd {
+		margin-top: 0 !important;
+		padding-right: 0 !important;
+		font-size: 17px;
+		line-height: 24px;
+	}
+
+	.cp-short {
+		display: block;
+		margin-top: 72px;
+	}
+
+	.cp-short ol {
+		gap: 20px;
+		margin-top: 18px;
+	}
+
+	.cp-short li {
+		grid-template-columns: 36px minmax(0, 1fr);
+		font-size: 19px;
+		line-height: 29px;
+	}
+
+	.cp-short li .cp-label {
+		line-height: 28px;
+	}
+
+	.cp-part {
+		padding: 80px 0 8px;
+	}
+
+	.cp-head {
+		display: block;
+		margin-bottom: 28px;
+	}
+
+	.cp .cp-head h2 {
+		margin-top: 12px;
+		font-size: 32px;
+		line-height: 37px;
+	}
+
+	.cp-head__intro {
+		padding-top: 14px;
+		font-size: 17px;
+		line-height: 27px;
+	}
+
+	.cp-sub {
+		margin-block: 48px 20px !important;
+		font-size: 26px;
+		line-height: 33px;
+	}
+
+	.cp-trio {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+
+	.cp-trio .cp-shot {
+		border-radius: 22px;
+		box-shadow: none;
+	}
+
+	.cp-trio h3 {
+		margin-top: 16px;
+	}
+
+	.cp-trio p,
+	.cp-notes p,
+	.cp-choice div p {
+		margin-top: 2px;
+		font-size: 16px;
+		line-height: 25px;
+	}
+
+	.cp .cp-notes {
+		grid-template-columns: 1fr;
+		gap: 18px;
+		margin-top: 24px;
+	}
+
+	.cp-notes--pins h3 {
+		padding-top: 2px;
+	}
+
+	.cp-pin,
+	.cp-pin.cp-at {
+		width: 32px;
+		height: 32px;
+		box-shadow: none;
+	}
+
+	.cp-choice {
+		display: block;
+		margin-top: 12px;
+		padding: 24px;
+	}
+
+	.cp-choice div {
+		margin-top: 20px;
+	}
+
+	.cp-choice div + div {
+		margin-top: 24px;
+	}
+
+	.cp-choice h3 {
+		font-size: 17px;
+		line-height: 24px;
+	}
+
+	.cp-aside {
+		display: block;
+		margin-top: 12px;
+		padding: 26px 24px;
+	}
+
+	.cp-aside h3 {
+		font-size: 26px;
+		line-height: 33px;
+	}
+
+	.cp-aside p {
+		margin-top: 10px;
+		font-size: 17px;
+		line-height: 27px;
+	}
+
+	.cp .cp-numbers {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin-top: 12px;
+	}
+
+	.cp-numbers li {
+		min-height: 172px;
+		padding: 14px 18px 28px;
+		font-size: 17px;
+		line-height: 24px;
+	}
+
+	.cp-numbers li:last-child:nth-child(odd) {
+		grid-column: span 2;
+		min-height: 150px;
+	}
+
+	.cp-numbers__value {
+		font-size: 56px;
+		line-height: 64px;
+	}
+
+	.cp-say {
+		margin-top: 12px !important;
+		padding: 32px 20px 36px;
+	}
+
+	.cp .cp-say h2,
+	.cp-say__text {
+		margin-top: 14px !important;
+		font-size: 30px;
+		line-height: 38px;
+		letter-spacing: -0.02em;
+	}
+
+	/* Rows that swipe sideways (note 12). The row reaches both screen edges. */
+	.cp-swipe {
+		display: flex;
+		gap: 12px;
+		width: 100%;
+		padding-inline: 20px !important;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: 20px;
+		scrollbar-width: none;
+	}
+
+	.cp-swipe::-webkit-scrollbar {
+		display: none;
+	}
+
+	.cp-swipe > * {
+		flex: none;
+		scroll-snap-align: start;
+	}
+
+	.cp__end {
+		padding: 72px 0 96px;
+	}
+
+	.cp-more__row {
+		margin-top: 16px !important;
+	}
+
+	.cp-more__row > li {
+		width: min(284px, 78vw);
+	}
+
+	.cp-card {
+		padding: 14px 14px 26px;
+	}
+
+	.cp-card__cover {
+		border-radius: 14px;
+	}
+
+	.cp-card__tiles {
+		padding: 20px;
+		gap: 8px;
+	}
+
+	.cp-card strong {
+		margin: 12px 2px 0;
+		font-size: 21px;
+		line-height: 28px;
+	}
+
+	.cp-card__line {
+		margin: 4px 2px 0;
+		line-height: 22px;
+	}
+}
+
+/* ---------- Reduced motion (note 14): everything is simply there ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.cp-load,
+	.cp-open__art,
+	.cp .cp-pin.cp-at {
+		animation: none !important;
+	}
+
+	[data-rise],
+	[data-rise-in],
+	[data-lines] .l {
+		opacity: 1 !important;
+		transform: none !important;
+		transition: none !important;
+	}
+
+	.cp-ready [data-pins] .cp-pin.cp-at {
+		opacity: 1;
+	}
+
+	.cp-card,
+	.cp-card__cover img,
+	.cp-card__tiles {
+		transition: none;
+	}
+}

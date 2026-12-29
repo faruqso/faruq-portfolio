@@ -50,6 +50,13 @@ const pathname = Astro.url.pathname;
 			<slot />
 		</main>
 		{chrome && <SiteFooter minimal={minimal} />}
+		{chrome && (
+			<script>
+				// Pages with their own header (home, case studies) set this up in their own script.
+				import { setUpMagnets } from '../scripts/shared';
+				setUpMagnets('.ds-button, [data-magnetic]');
+			</script>
+		)}
 	</body>
 </html>
 

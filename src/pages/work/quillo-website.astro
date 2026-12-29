@@ -1,0 +1,1144 @@
+---
+/**
+ * Quillo website case study. Figma "Faruq Portfolio V Xn", page "Case studies":
+ * desktop 210:337057, phone 285:25082. Pictures are Quillo's own design files.
+ */
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import Opening from '../../components/case/Opening.astro';
+import Facts from '../../components/case/Facts.astro';
+import InShort from '../../components/case/InShort.astro';
+import PartHead from '../../components/case/PartHead.astro';
+import Shot from '../../components/case/Shot.astro';
+import Choice from '../../components/case/Choice.astro';
+import Notes from '../../components/case/Notes.astro';
+import Numbers from '../../components/case/Numbers.astro';
+import Pocket from '../../components/case/quillo/Pocket.astro';
+import LostRow from '../../components/case/quillo/LostRow.astro';
+
+const img = (name: string) => `/images/work/quillo-website/${name}.webp`;
+const line = 'The landing page for my own startup. It has to explain a new kind of app in one scroll.';
+
+/** The four strips of the landing page, each with the questions its sections answer. */
+const strips = [
+	{ x: 64, h: 620.8, size: [720, 1510], pins: [96, 296.9, 499.8], questions: ['What is this?', 'Will it work with mine?', 'What does it look like?'] },
+	{ x: 392, h: 562, size: [720, 1367], pins: [86, 409.1], questions: ['What can I do with it?', 'How hard is it to set up?'] },
+	{ x: 720, h: 590.2, size: [720, 1436], pins: [86, 277, 458.5], questions: ['Is it for someone like me?', 'What if I run an agency?', 'Why not keep what I have?'] },
+	{ x: 1048, h: 509.8, size: [720, 1240], pins: [86, 259.5, 394.7], questions: ['What does it cost?', 'What’s the catch?', 'How do I get it?'] },
+];
+let count = 0;
+const columns = strips.map((s) => ({ ...s, items: s.questions.map((q, i) => ({ q, y: s.pins[i], n: ++count })) }));
+const questions = columns.flatMap((c) => c.items);
+
+const takes = [
+	{ title: 'The editor in the middle', text: 'A photo goes in on the left, a page comes out on the right.' },
+	{ title: 'Stickers in the sky', text: 'A camera and a quill float over the home screen.' },
+	{ title: 'The one on the page', text: 'No stickers up here. The home screen gets a card for each job around it.', kept: true },
+];
+
+const phones = [
+	{ name: 'cta-phone', alt: 'The last section on a phone: “Your website is one tap away”', w: 600, h: 966, at: [440, 400, 300, 640, 36], order: 3 },
+	{ name: 'picker-phone', alt: 'The CMS picker on a phone, as a simple list', w: 684, h: 1142, at: [766, 264, 300, 640, 36], order: 2 },
+	{ name: 'hero-phone', alt: 'The first screen of the landing page on a phone', w: 620, h: 1380, at: [1092, 84, 280, 623, 33.6], order: 1 },
+];
+
+const stickers = ['quill', 'check', 'camera', 'bell'];
+const colours = [
+	['Blue', '#2f5bff', '#fff', 245.6],
+	['Lime', '#c8f25a', '#0b1020', 147.3],
+	['Ink', '#0b1020', '#fff', 147.3],
+	['Sky', '#8ec5ff', '#0b1020', 163.7],
+] as const;
+---
+
+<CaseLayout
+	name="Quillo website"
+	description={line}
+	path="/work/quillo-website"
+	image="/images/og/quillo.png"
+	more={['quillo', 'mightyocto', 'clay-eats']}
+	class="qw"
+	theme="--ink:#0b1020;--tint:linear-gradient(#dcebff,#8ec5ff);--tint-label:#1f40db;--tint-text:#2a3a5e;--accent:#c8f25a;--accent-ink:#0b1020;--deep:#0b1020;--deep-label:#8ec5ff"
+>
+	<Opening label="Quillo · Website" title="One page that sells a CMS for your pocket" line={line}>
+		<div class="cp-art" style="--h:818;--mh:634">
+			<Shot
+				class="cp-at cp-shot--fill qw-page d-only"
+				style="--x:64;--y:0;--w:1060;--h:760;--r:30"
+				src={img('hero')}
+				w={2120}
+				h={1521}
+				alt="The first screen of the Quillo landing page: “Your website, edited right from your pocket”"
+				eager
+			/>
+			<div class="cp-at cp-phone qw-rider" style="--x:1036;--y:108;--w:300;--h:500.8;--r:34;--mx:44;--my:0;--mw:286;--mh:636;--mr:34">
+				<Shot
+					src={img('picker-phone')}
+					w={684}
+					h={1142}
+					phone={{ src: img('hero-phone'), w: 620, h: 1380 }}
+					alt="The same landing page on a phone, sliding out of a pocket"
+					eager
+				/>
+			</div>
+			<Pocket class="cp-at" style="--x:976;--y:448;--w:416;--h:500;--mx:8.1;--my:398;--mw:357.8;--mh:430" />
+		</div>
+	</Opening>
+
+	<Facts
+		cols="250fr 270fr 300fr 240fr 220fr"
+		items={[
+			['Project for', 'Quillo, my own startup'],
+			['My role', 'Founder and designer, brand to code'],
+			['Worked with', 'On my own, with AI tools for the build'],
+			['Timeline', 'November 2026'],
+			['Status', 'Not launched yet'],
+		]}
+	/>
+
+	<InShort
+		lines={[
+			'Changing a word on a modern website still means opening a laptop. Quillo moves the small jobs to a phone.',
+			'The page leads with the job, then answers “will it work with my site?” before any feature.',
+			'It’s designed for desktop and phone, and rebuilt in code. The waitlist isn’t open yet.',
+		]}
+	/>
+
+	<section class="cp-part" aria-labelledby="whole" data-pin-part>
+		<PartHead id="whole" label="The whole page" heading="Eleven sections, one question each">
+			The headline says what you get. After that, every section answers the next thing a visitor would ask.
+		</PartHead>
+		<div class="cp-panel qw-sky" style="--pin-gap:60ms" data-rise data-pins data-dark>
+			<div class="cp-art d-only" style="--h:800">
+				{
+					columns.map((c, i) => (
+						<>
+							<Shot
+								class="cp-at cp-shot--fill qw-strip"
+								style={`--x:${c.x};--y:72;--w:296;--h:${c.h};--r:18`}
+								src={img(`page-${i + 1}`)}
+								w={c.size[0]}
+								h={c.size[1]}
+								alt={`The landing page, part ${i + 1} of 4`}
+							/>
+							{c.items.map(({ y, n }) => (
+								<span class="cp-pin cp-at" style={`--x:${c.x - 20};--y:${y};--w:40;--h:40;--k:${n - 1}`} data-pin={n} aria-hidden="true">
+									{n}
+								</span>
+							))}
+						</>
+					))
+				}
+			</div>
+			<div class="m-only qw-swipe">
+				<p class="cp-label">Swipe</p>
+				<ol class="cp-swipe" tabindex="0" aria-label="The eleven sections of the landing page">
+					{
+						questions.map(({ q, n }) => (
+							<li>
+								<img src={img(`section-${n}`)} alt={`Section ${n} on a phone. ${q}`} width="640" height="958" loading="lazy" decoding="async" />
+								<span class="cp-pin" aria-hidden="true">
+									{n}
+								</span>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</div>
+		<div class="qw-questions cp-wrap" data-rise>
+			{
+				columns.map((c) => (
+					<ol start={c.items[0].n}>
+						{c.items.map(({ q, n }) => (
+							<li data-pin-for={n}>
+								<span class="cp-label" aria-hidden="true">
+									{String(n).padStart(2, '0')}
+								</span>
+								{q}
+							</li>
+						))}
+					</ol>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="headline" data-pin-part>
+		<PartHead id="headline" label="The headline" heading="It sells the job, not the technology">
+			A café owner with a new menu doesn’t need to know what a headless CMS is. They need the menu changed.
+		</PartHead>
+		<div class="cp-panel" data-rise data-pins data-dark>
+			<div class="cp-art" style="--h:540;--mh:444">
+				<Shot
+					class="cp-shot--fill qw-fill"
+					src={img('headline')}
+					w={2000}
+					h={767}
+					phone={{ src: img('headline-m'), w: 935, h: 1110 }}
+					alt="“Your website, edited right from your pocket.” Below it, one line about the app and two buttons: Join the beta waitlist, and Watch the 60s demo"
+				/>
+				<span class="cp-pin cp-at" style="--x:104;--y:74;--w:40;--h:40;--mx:12;--my:84;--k:0" data-pin="1" aria-hidden="true">1</span>
+				<span class="cp-pin cp-at" style="--x:104;--y:286;--w:40;--h:40;--mx:42;--my:272;--k:1" data-pin="2" aria-hidden="true">2</span>
+				<span class="cp-pin cp-at" style="--x:366;--y:418;--w:40;--h:40;--mx:6;--my:349;--k:2" data-pin="3" aria-hidden="true">3</span>
+			</div>
+		</div>
+		<Notes
+			pins
+			items={[
+				['The job comes first', 'Your website, your pocket. No terms to know.'],
+				['The technology comes second', '“Headless CMS” and “Sanity” wait for the smaller type.'],
+				['Two ways to go on', 'Join the list, or watch a minute of it first.'],
+			]}
+		/>
+		<div class="cp-wrap">
+			<h3 class="cp-sub" data-rise>Three takes on the same promise</h3>
+			<ul class="cp-trio" data-group>
+				{
+					takes.map((t, i) => (
+						<li data-rise>
+							<div class="qw-take">
+								<Shot
+									src={img(`take-${i + 1}`)}
+									w={900}
+									h={633}
+									phone={{ src: img(`take-${i + 1}-m`), w: 760, h: 658 }}
+									alt={`First screen, take ${i + 1}. ${t.title}`}
+								/>
+								{t.kept && <span class="cp-tag qw-once">Kept</span>}
+							</div>
+							<h3>{t.title}</h3>
+							<p>{t.text}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="first-question">
+		<PartHead id="first-question" label="The first question" heading="“Will it work with mine?” comes before any feature">
+			So the CMS picker sits straight under the first screen, ahead of the demo and the features.
+		</PartHead>
+		<div class="cp-panel qw-mist" data-rise>
+			<div class="cp-art" style="--h:1010;--mh:624">
+				<div class="cp-at qw-window" style="--x:84;--y:60;--w:1240;--h:890;--r:28;--mx:16;--my:16;--mw:342;--mh:592;--mr:22" data-rise-in>
+					<Shot
+						src={img('picker')}
+						w={2200}
+						h={1508}
+						phone={{ src: img('picker-phone'), w: 684, h: 1142 }}
+						alt="“Which CMS runs your website?” A grid of eight: Sanity, Contentful, Strapi, Storyblok, Payload, Prismic, Hygraph and WordPress. Each card says where its support stands"
+					/>
+				</div>
+			</div>
+		</div>
+		<ul class="qw-closeups cp-wrap" data-group>
+			<li data-rise>
+				<div>
+					<img src={img('card-1')} alt="The Sanity card ends in a blue arrow button" width="979" height="504" loading="lazy" decoding="async" />
+					<svg viewBox="0 0 979 504" fill="none" aria-hidden="true">
+						<circle cx="846" cy="371" r="58" fill="#2f5bff"></circle>
+						<path class="qw-once qw-arrow" d="M832 371H863M850 356L865 371L850 386" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+					</svg>
+				</div>
+				<h3>The first one gets an arrow</h3>
+			</li>
+			<li data-rise>
+				<div>
+					<img src={img('card-2')} alt="The Contentful card ends in a grey bell button" width="980" height="497" loading="lazy" decoding="async" />
+					<svg viewBox="0 0 980 497" fill="none" aria-hidden="true">
+						<circle cx="850" cy="367" r="58" fill="#eef2fc"></circle>
+						<g class="qw-once qw-bell" stroke="#2b3145" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M831 379C837 374 838 368 838 359.5A12.5 12.5 0 0 1 863 359.5C863 368 864 374 870 379Z"></path>
+							<path d="M847 388.5Q850.5 391 854 388.5"></path>
+						</g>
+					</svg>
+				</div>
+				<h3>The other seven get a bell</h3>
+			</li>
+		</ul>
+		<Choice
+			items={[
+				['The problem', 'Someone with a Sanity or WordPress site has one question before anything else.'],
+				['What I chose', 'The list goes first, and every card shows where support stands.'],
+				['What it costs', 'Only one CMS of the eight comes first, and visitors learn that before they’ve seen a single feature.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" aria-labelledby="two-readers">
+		<PartHead id="two-readers" label="Two readers" heading="Two people read this page, so it has two ways in">
+			An editor wants to change a photo. Their developer has to add a plugin first. The setup section speaks to each of them.
+		</PartHead>
+		<div class="cp-panel qw-blue" data-rise data-dark>
+			<div class="cp-art" style="--h:930;--mh:848">
+				<span class="cp-tag qw-reader">For the editor</span>
+				<div class="cp-at qw-window" style="--x:114;--y:124;--w:1180;--h:771;--r:40;--mx:16;--my:80;--mw:342;--mh:752;--mr:22" data-rise-in>
+					<Shot
+						src={img('steps')}
+						w={2200}
+						h={1437}
+						phone={{ src: img('steps-m'), w: 935, h: 2020 }}
+						alt="“Up and running in three steps.” Connect your CMS, Quillo maps your content, edit and publish anywhere. Beside the steps, two phones show the app"
+					/>
+				</div>
+			</div>
+		</div>
+		<div class="cp-panel qw-dev" data-rise data-dark style="--d:2.5">
+			<div class="qw-dev__box">
+				<div>
+					<p class="qw-dev__chip">For developers</p>
+					<h3>5-minute setup<span>, then hand it off</span></h3>
+					<p>Install the Studio plugin and deploy your schema. Your editors connect by scanning a QR code, with no account setup for you.</p>
+				</div>
+				<pre tabindex="0"><code><i># 1. Add the plugin</i><span>npm install sanity-plugin-quillo</span><b>// sanity.config.ts → plugins: [quillo()]</b><i># 2. Share your content model</i><em>npx sanity schema deploy</em></code></pre>
+			</div>
+		</div>
+		<Choice
+			items={[
+				['The problem', 'One reader will never open a terminal. The other wants the commands and nothing else.'],
+				[
+					'What I chose',
+					'Three plain steps on top, then one dark strip. “Join the waitlist” is the main button everywhere, and only agencies can book a demo.',
+				],
+				['What it costs', 'People who will never open a terminal still scroll past some code, so I kept it to one strip.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part qw-honest" aria-labelledby="honesty">
+		<div class="cp-panel qw-lime" data-rise>
+			<PartHead inPanel id="honesty" label="Honesty" heading="I let Quillo lose a row in its own table">
+				Quillo is a companion to the desktop studio, not a copy of it. Deep setup and custom plugins are better on a laptop, so Quillo only gets half a
+				mark there.
+			</PartHead>
+			<div class="cp-art" style="--h:920;--mh:452">
+				<LostRow />
+			</div>
+		</div>
+		<div class="cp-aside cp-wrap" data-rise>
+			<h3>No customer logos, user numbers or testimonials either.</h3>
+			<p>Quillo doesn’t have users yet, so the page doesn’t pretend.</p>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="look">
+		<PartHead id="look" label="The look" heading="Something you reach for, not a tool you dread">
+			Soft skies, glass cards, small 3D stickers and one lime spark. Two references set the direction: the Wavy eSIM page by Omar Yassir and the Cashbud
+			hero.
+		</PartHead>
+		<ul class="qw-look" data-group>
+			<li class="qw-look__icon qw-sky" data-rise>
+				<img src={img('icon')} alt="The Quillo app icon: a white quill and a lime spark on blue" width="480" height="480" loading="lazy" decoding="async" data-rise-in />
+			</li>
+			<li class="qw-look__stickers" data-rise>
+				<div>
+					{stickers.map((s, i) => <img class="qw-once" style={`--k:${i}`} src={img(s)} alt="" width="264" height="264" loading="lazy" decoding="async" />)}
+				</div>
+				<h3>Stickers</h3>
+			</li>
+			<li class="qw-look__type" data-rise>
+				<span aria-hidden="true">Aa</span>
+				<div>
+					<h3>Plus Jakarta Sans</h3>
+					<p>For titles and everything you read</p>
+				</div>
+			</li>
+			<li class="qw-look__glass" data-rise>
+				<img src={img('glass')} alt="A glass card over the sky: “Uploading a photo, straight from your camera roll”" width="744" height="346" loading="lazy" decoding="async" />
+				<span class="qw-upload" aria-hidden="true"><i class="qw-once"></i></span>
+			</li>
+			<li class="qw-look__colours qw-once" data-rise>
+				{
+					colours.map(([name, fill, ink, w]) => (
+						<span style={`flex-grow:${w};background:${fill};color:${ink}`}>{name}</span>
+					))
+				}
+			</li>
+		</ul>
+	</section>
+
+	<section class="cp-part" aria-labelledby="build">
+		<PartHead id="build" label="The build" heading="A short version wasn’t enough, so I rebuilt all of it">
+			For my portfolio I first had a trimmed demo. It wasn’t the design I’d made, so I threw it out and rebuilt the full page in code from the Figma file.
+		</PartHead>
+		<div class="cp-panel qw-deep" data-rise data-dark>
+			<div class="cp-art" style="--h:840;--mh:808">
+				<Shot
+					class="cp-at cp-shot--fill qw-desk"
+					style="--x:64;--y:72;--w:820;--h:588;--r:24;--mx:16;--my:16;--mw:342;--mh:245;--mr:16"
+					src={img('hero')}
+					w={2120}
+					h={1521}
+					phone={{ src: img('hero-sm'), w: 1040, h: 746 }}
+					alt="The landing page on desktop"
+				/>
+				<p class="cp-label qw-hint m-only">Swipe</p>
+				<ul class="qw-phones cp-swipe" aria-label="The landing page on a phone">
+					{
+						phones.map((p) => (
+							<li class="cp-at cp-phone" style={`--x:${p.at[0]};--y:${p.at[1]};--w:${p.at[2]};--h:${p.at[3]};--r:${p.at[4]};--o:${p.order};--d:${3 + p.order * 1.67}`} data-rise-in>
+								<img src={img(p.name)} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+		<Notes
+			items={[
+				['Desktop', 'The full page, eleven sections and a footer.'],
+				['Phone', 'The picker becomes a simple list, with four CMSs first and the rest one tap away.'],
+				['Where it runs', 'As a demo in my portfolio today.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" aria-labelledby="stands">
+		<PartHead id="stands" label="Where it stands" heading="Designed and coded. The waitlist comes next.">
+			The live version, with a real waitlist and its own domain, is still ahead.
+		</PartHead>
+		<div class="cp-panel" data-rise data-dark>
+			<div class="cp-art" style="--h:600;--mh:620">
+				<Shot
+					class="cp-shot--fill qw-fill"
+					src={img('last')}
+					w={2400}
+					h={1023}
+					phone={{ src: img('last-m'), w: 935, h: 1550 }}
+					alt="The last section of the landing page: “Your website is one tap away”, a waitlist form and a phone saying “It’s live!”"
+				/>
+			</div>
+		</div>
+		<Numbers
+			items={[
+				{ value: 12, label: 'sections, first screen to footer', fill: '#dcebff', ink: '#1f40db' },
+				{ value: 2, label: 'layouts, desktop and phone', fill: '#c8f25a', ink: '#3f5208' },
+				{ value: 8, label: 'CMSs on the roadmap, Sanity first', fill: '#eef4ff', ink: '#2f5bff' },
+			]}
+		/>
+		<div class="cp-say cp-panel" data-rise data-dark>
+			<p class="cp-label">What I can’t design for</p>
+			<p class="cp-say__text" data-lines>When the waitlist opens, this page gets the real answer to one question: will people sign up?</p>
+		</div>
+	</section>
+</CaseLayout>
+
+<script>
+	import { $, $$, phone, reduced } from '../../scripts/shared';
+
+	/* The outline looks down the table, row by row, and stops on the one Quillo loses. Once. */
+	const outline = $('[data-lost-row]');
+	if (outline && !reduced.matches && outline.getBoundingClientRect().top > innerHeight) {
+		const table = outline.previousElementSibling as HTMLElement;
+		const last = 5;
+		outline.classList.add('is-off');
+		outline.style.setProperty('--rows-up', String(last));
+		const watch = new IntersectionObserver(
+			([entry]) => {
+				if (!entry.isIntersecting) return;
+				watch.disconnect();
+				outline.classList.remove('is-off');
+				let row = 0;
+				const step = () => {
+					row++;
+					outline.classList.toggle('is-landing', row === last);
+					outline.style.setProperty('--rows-up', String(last - row));
+					if (row < last) setTimeout(step, 180);
+					else setTimeout(() => outline.parentElement!.classList.add('has-landed'), 250);
+				};
+				setTimeout(step, 420);
+			},
+			{ threshold: 0.5 },
+		);
+		watch.observe(table);
+	}
+
+	/* Phones: the question under the row darkens as its card snaps in. */
+	const row = $('.qw-swipe .cp-swipe');
+	const questions = $$('.qw-questions li');
+	if (row && phone.matches) {
+		const mark = () => {
+			const cards = [...row.children] as HTMLElement[];
+			const at = row.scrollLeft + 20;
+			const end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+			const near = end
+				? cards.length - 1
+				: cards.reduce((best, c, i) => (Math.abs(c.offsetLeft - at) < Math.abs(cards[best].offsetLeft - at) ? i : best), 0);
+			questions.forEach((q, i) => q.classList.toggle('is-current', i === near));
+		};
+		row.addEventListener('scroll', mark, { passive: true });
+		mark();
+	}
+</script>
+
+<style is:global>
+	.qw {
+		--type-title: 88px;
+		--type-title-lh: 1.045;
+		--type-title-ls: -0.04em;
+	}
+
+	.qw-page {
+		box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgb(15 26 64 / 0.28);
+	}
+
+	/* The phone drops into the pocket once the page behind it has risen. */
+	.qw-rider {
+		--rim: 8.5;
+		animation: qw-drop 0.7s var(--ease-curve) 0.5s backwards;
+	}
+
+	@keyframes qw-drop {
+		from {
+			transform: translateY(-120px);
+		}
+	}
+
+	.qw-sky {
+		background: #3f95f2 url('/images/work/quillo-website/sky.webp') center / cover;
+	}
+
+	.qw-strip {
+		box-shadow: 0 calc(20 * var(--u)) calc(40 * var(--u)) rgb(11 30 85 / 0.25);
+	}
+
+	.qw-questions {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 20px 16px;
+		margin-top: 32px;
+	}
+
+	.qw-questions ol {
+		display: grid;
+		align-content: start;
+		gap: 20px;
+	}
+
+	.qw-questions li {
+		display: grid;
+		grid-template-columns: 36px minmax(0, 1fr);
+		align-items: baseline;
+		font-size: 18px;
+		font-weight: 500;
+		line-height: 26px;
+		transition: opacity 0.25s var(--ease-soft);
+	}
+
+	.qw-questions .cp-label {
+		color: #2f5bff;
+	}
+
+	.qw-fill,
+	.qw-fill img {
+		height: 100%;
+	}
+
+	.qw-take {
+		position: relative;
+	}
+
+	.qw-take .cp-tag {
+		position: absolute;
+		right: 0;
+		bottom: -52px;
+	}
+
+	.is-in > .qw-take .cp-tag {
+		animation: cp-pop 0.35s var(--ease-pop) 1s backwards;
+	}
+
+	.qw-mist {
+		background: linear-gradient(#eef4ff, #bcd9ff);
+	}
+
+	.qw-window {
+		overflow: hidden;
+		background: #fff;
+		box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgb(11 30 85 / 0.2);
+	}
+
+	.home .qw-closeups {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+		margin-top: 16px;
+	}
+
+	.qw-closeups li {
+		padding: 0 36px 46px;
+		border-radius: 32px;
+		background: #eef4ff;
+	}
+
+	.qw-closeups div {
+		position: relative;
+		overflow: hidden;
+		border-radius: 0 0 9% 9% / 0 0 17% 17%;
+	}
+
+	.qw-closeups img {
+		width: 100%;
+		height: auto;
+	}
+
+	.qw-closeups svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.is-in .qw-arrow {
+		animation: qw-nudge 0.4s var(--ease-soft) 0.6s;
+	}
+
+	.is-in .qw-bell {
+		transform-origin: 850px 345px;
+		animation: qw-swing 0.4s ease-in-out 0.7s;
+	}
+
+	@keyframes qw-nudge {
+		50% {
+			translate: 8px 0;
+		}
+	}
+
+	@keyframes qw-swing {
+		25% {
+			rotate: 14deg;
+		}
+
+		70% {
+			rotate: -10deg;
+		}
+	}
+
+	.qw-closeups h3 {
+		margin-top: 36px;
+		font-size: 22px;
+		line-height: 30px;
+	}
+
+	.qw-blue {
+		background: linear-gradient(#3f6bff, #8ec5ff);
+	}
+
+	.qw-reader {
+		--accent: #fff;
+		position: absolute;
+		left: calc(114 * var(--u));
+		top: calc(56 * var(--u));
+	}
+
+	.qw-dev {
+		padding: 61px 64px;
+		background: #070c1b;
+		color: #fff;
+	}
+
+	.qw-dev__box {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 712px);
+		align-items: center;
+		gap: 32px 40px;
+		padding: 34px 35px 34px 43px;
+		border-radius: 46px;
+		background: #0b1020;
+		font-family: 'Plus Jakarta Sans', var(--sans);
+	}
+
+	.qw-dev__chip {
+		display: inline-block;
+		padding: 3px 11px 4px;
+		border-radius: 99px;
+		background: #1f2635;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 19px;
+		color: #c8f25a;
+	}
+
+	.qw-dev h3 {
+		margin-top: 9px;
+		font-size: 25px;
+		line-height: 34px;
+		letter-spacing: -0.03em;
+	}
+
+	.qw-dev__chip ~ p {
+		max-width: 420px;
+		margin-top: 8px;
+		font-size: 16px;
+		line-height: 24.5px;
+		color: #a4abbd;
+	}
+
+	.qw-dev pre {
+		margin: 0;
+		padding: 21px 26px;
+		overflow-x: auto;
+		border: 1px solid #2f3645;
+		border-radius: 24px;
+		background: #181e2b;
+		font: 500 14.5px/30px var(--mono);
+	}
+
+	.qw-dev code {
+		font: inherit;
+	}
+
+	.qw-dev code > * {
+		display: block;
+		font-style: normal;
+		font-weight: inherit;
+	}
+
+	.qw-dev i {
+		color: #737b92;
+	}
+
+	.qw-dev b {
+		color: #8ec5ff;
+	}
+
+	.qw-dev em {
+		color: #c8f25a;
+	}
+
+	.qw-lime {
+		background: #c8f25a;
+	}
+
+	.qw-lime .cp-head {
+		margin: 0;
+		padding: 64px 64px 98px;
+	}
+
+	.qw-lime .cp-head h2 {
+		max-width: 560px;
+	}
+
+	.qw-lime .cp-label {
+		color: #4d6310;
+	}
+
+	.qw-lime .cp-head__intro {
+		color: #2f3d0a;
+	}
+
+	.home .qw-look {
+		display: grid;
+		grid-template-columns: 688fr 344fr 344fr;
+		gap: 16px;
+		width: min(100% - 2 * var(--edge), 1680px);
+		margin-inline: auto;
+	}
+
+	.qw-look li {
+		position: relative;
+		overflow: hidden;
+		min-height: 520px;
+		border-radius: var(--round);
+	}
+
+	.qw-look h3 {
+		font-size: 22px;
+		line-height: 30px;
+		letter-spacing: -0.005em;
+	}
+
+	.qw-look__icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.qw-look__icon img {
+		flex: none;
+		width: 240px;
+		height: 240px;
+		border-radius: 54px;
+		box-shadow: 0 24px 50px rgb(11 30 85 / 0.35);
+	}
+
+	.qw-look__stickers {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 96px 32px 54px;
+		background: #eef4ff;
+	}
+
+	.qw-look__stickers div {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 16px;
+	}
+
+	.qw-look__stickers img {
+		width: 100%;
+		height: auto;
+		border-radius: 24%;
+		box-shadow: 0 10px 24px rgb(11 30 85 / 0.14);
+	}
+
+	.qw-look__type {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 60px 32px 56px;
+		background: #0b1020;
+		color: #fff;
+	}
+
+	.qw-look__type span {
+		font: 700 150px/180px 'Plus Jakarta Sans', sans-serif;
+		letter-spacing: -0.05em;
+	}
+
+	.qw-look__type p {
+		margin-top: 4px;
+		font-size: 16px;
+		line-height: 24px;
+		color: #b9c4dd;
+	}
+
+	.is-in.qw-look__stickers img {
+		animation: qw-stick 0.35s var(--ease-pop) calc(0.4s + var(--k) * 80ms) backwards;
+	}
+
+	@keyframes qw-stick {
+		from {
+			opacity: 0;
+			transform: scale(0.6) rotate(-6deg);
+		}
+	}
+
+	.home .qw-look__glass,
+	.home .qw-look__colours {
+		min-height: 0;
+	}
+
+	.home .qw-look__glass {
+		align-self: start;
+	}
+
+	.qw-look__glass img {
+		width: 100%;
+		height: auto;
+	}
+
+	/* The upload bar sits exactly over the one in the picture, so it can fill once. */
+	.qw-upload {
+		position: absolute;
+		left: 8.6%;
+		top: 71.6%;
+		width: 82.6%;
+		height: 3.8%;
+		overflow: hidden;
+		border-radius: 99px;
+		background: #e3e8f2;
+	}
+
+	.qw-upload i {
+		display: block;
+		width: 58.7%;
+		height: 100%;
+		border-radius: 99px;
+		background: linear-gradient(90deg, #5ea5ff, #2f5bff);
+		transform-origin: 0 0;
+	}
+
+	.is-in .qw-upload i {
+		animation: qw-fill 0.8s var(--ease-soft) 0.5s backwards;
+	}
+
+	@keyframes qw-fill {
+		from {
+			transform: scaleX(0);
+		}
+	}
+
+	.is-in.qw-look__colours {
+		animation: qw-colours 0.5s var(--ease-curve) 0.2s backwards;
+	}
+
+	@keyframes qw-colours {
+		from {
+			clip-path: inset(0 100% 0 0);
+		}
+	}
+
+	.qw-look__colours {
+		display: flex;
+		grid-column: span 2;
+	}
+
+	.qw-look__colours span {
+		display: flex;
+		flex: 1 1 0;
+		align-items: flex-end;
+		padding: 0 24px 28px;
+		font-size: 22px;
+		font-weight: 500;
+		line-height: 30px;
+	}
+
+	.qw-deep {
+		background: linear-gradient(#1f40db, #5b9bff);
+	}
+
+	.qw-desk {
+		box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgb(11 30 85 / 0.35);
+	}
+
+	.qw-phones img {
+		width: 100%;
+		height: auto;
+	}
+
+	@media (max-width: 1279px) {
+		.qw {
+			--type-title: clamp(56px, 6.1vw, 78px);
+		}
+
+		.qw-questions {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.home .qw-look {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.qw-look__icon,
+		.qw-look__glass {
+			grid-column: span 2;
+		}
+
+		.qw-look__type span {
+			font-size: 120px;
+			line-height: 144px;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.qw {
+			--type-title: 42px;
+			--type-title-lh: 1.095;
+			--type-title-ls: -0.03em;
+		}
+
+		.qw-rider {
+			--rim: 9.2;
+		}
+
+		.home .qw-swipe {
+			display: block;
+			padding: 24px 0 56px;
+		}
+
+		.qw-swipe .cp-label,
+		.qw-hint {
+			padding-left: 20px;
+			color: #fff !important;
+		}
+
+		.qw-swipe .cp-swipe {
+			gap: 14px;
+			padding-top: 30px;
+		}
+
+		.qw-swipe li {
+			position: relative;
+			width: min(284px, 76vw);
+		}
+
+		.qw-swipe li img {
+			width: 100%;
+			height: auto;
+			border-radius: 22px;
+		}
+
+		.qw-swipe .cp-pin {
+			position: absolute;
+			left: -10px;
+			top: -16px;
+			width: 40px;
+			height: 40px;
+		}
+
+		.qw-questions {
+			grid-template-columns: 1fr;
+			gap: 12px;
+			margin-top: 24px;
+		}
+
+		.qw-questions ol {
+			gap: 12px;
+		}
+
+		.qw-questions li {
+			font-size: 17px;
+			line-height: 24px;
+			transition: color 0.25s;
+		}
+
+		.js .qw-questions:has(.is-current) li:not(.is-current) {
+			color: var(--soft);
+		}
+
+		.qw-take .cp-tag {
+			right: 14px;
+			bottom: -22px;
+		}
+
+		.home .qw-closeups {
+			grid-template-columns: 1fr;
+			gap: 12px;
+			margin-top: 12px;
+		}
+
+		.qw-closeups li {
+			padding: 0 20px 20px;
+			border-radius: 24px;
+			box-shadow: inset 0 0 0 1px #dfe7f7;
+			background: #fff;
+		}
+
+		.qw-closeups h3 {
+			margin-top: 16px;
+			font-size: 20px;
+			line-height: 28px;
+		}
+
+		.qw-reader {
+			left: 20px;
+			top: 20px;
+		}
+
+		.qw-dev {
+			margin-top: 12px !important;
+			padding: 38px 26px;
+			background: #0b1020;
+		}
+
+		.qw-dev__box {
+			display: block;
+			padding: 0;
+			border-radius: 0;
+		}
+
+		.qw-dev h3 {
+			font-size: 20px;
+			line-height: 28px;
+		}
+
+		.qw-dev h3 span,
+		.qw-dev__chip ~ p,
+		.qw-dev code :is(i, b) {
+			display: none;
+		}
+
+		.qw-dev pre {
+			margin-top: 12px;
+			padding: 12px 14px;
+			border: 0;
+			border-radius: 14px;
+			font-size: 13px;
+			line-height: 26px;
+		}
+
+		.qw-honest {
+			padding-top: 64px;
+		}
+
+		.qw-lime .cp-head {
+			padding: 32px 20px 24px;
+		}
+
+		.home .qw-look {
+			grid-template-columns: 1fr;
+			gap: 8px;
+		}
+
+		.home .qw-look li {
+			grid-column: auto;
+			min-height: 0;
+		}
+
+		.home .qw-look__icon {
+			height: 300px;
+		}
+
+		.qw-look__icon img {
+			width: 160px;
+			height: 160px;
+			border-radius: 36px;
+		}
+
+		.qw-look__stickers {
+			gap: 24px;
+			padding: 24px 20px;
+		}
+
+		.qw-look__stickers div {
+			grid-template-columns: repeat(4, 1fr);
+			gap: 10px;
+		}
+
+		.qw-look__type {
+			padding: 16px 20px 25px;
+		}
+
+		.qw-look__type span {
+			font-size: 108px;
+			line-height: 130px;
+		}
+
+		.home .qw-look__colours {
+			height: 150px;
+		}
+
+		.qw-look__colours span {
+			padding: 0 18px 14px;
+			font-size: 17px;
+			line-height: 24px;
+		}
+
+		.home .qw-hint {
+			position: absolute;
+			left: 0;
+			top: calc(284 * var(--u));
+		}
+
+		.home .qw-phones {
+			position: absolute;
+			inset: calc(306 * var(--u)) 0 0;
+			gap: 14px;
+			padding-top: 8px;
+			padding-left: 27px !important;
+			scroll-padding-inline: 27px;
+		}
+
+		.qw-phones > li {
+			position: static;
+			order: var(--o);
+			width: calc(236 * var(--u));
+			height: calc(524 * var(--u));
+			border-radius: calc(28 * var(--u));
+			--rim: 7;
+			margin-right: 7px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.qw-rider,
+		.qw-once {
+			animation: none !important;
+		}
+	}
+</style>

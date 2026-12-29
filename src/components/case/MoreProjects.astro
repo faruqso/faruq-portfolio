@@ -1,0 +1,38 @@
+---
+/** Two related projects, then See all work. A swipe row on phones (Shared notes 12, 13). */
+import { allWork, relatedStudies } from '../../data/studies';
+
+type Props = { slugs: string[] };
+const cards = relatedStudies(Astro.props.slugs);
+const tiles = ['#0e1626', '#d9b36a', '#12c9b0', '#3188ff', '#cda200', '#df6951'];
+---
+
+<section class="cp-more" aria-labelledby="more-projects">
+	<h2 class="cp-label cp-wrap" id="more-projects" data-rise>More projects</h2>
+	<ul class="cp-more__row cp-swipe" tabindex="0" aria-label="More projects" data-group>
+		{
+			cards.map((s) => (
+				<li data-rise>
+					<a class="cp-card" href={s.href}>
+						<span class="cp-card__cover">
+							<img src={s.cover} alt="" width="730" height="480" loading="lazy" decoding="async" />
+						</span>
+						<strong>{s.title}</strong>
+						<span class="cp-card__line">{s.line}</span>
+					</a>
+				</li>
+			))
+		}
+		<li data-rise>
+			<a class="cp-card cp-card--all" href={allWork.href}>
+				<span class="cp-card__cover">
+					<span class="cp-card__tiles" aria-hidden="true">
+						{tiles.map((c) => <i style={`background:${c}`} />)}
+					</span>
+				</span>
+				<strong>{allWork.title}</strong>
+				<span class="cp-card__line">{allWork.line}</span>
+			</a>
+		</li>
+	</ul>
+</section>

@@ -1,0 +1,24 @@
+---
+/** A row of short titles with one line each, under a panel. With `pins`, each is tied to a pin on the picture. */
+type Props = { items: [title: string, text: string][]; pins?: boolean };
+const { items, pins = false } = Astro.props;
+const Tag = pins ? 'ol' : 'ul';
+---
+
+<Tag class:list={['cp-notes', 'cp-wrap', { 'cp-notes--pins': pins }]} data-group>
+	{
+		items.map(([title, text], i) => (
+			<li data-rise data-pin-for={pins ? i + 1 : undefined}>
+				{pins && (
+					<span class="cp-pin" aria-hidden="true">
+						{i + 1}
+					</span>
+				)}
+				<div>
+					<h3>{title}</h3>
+					<p>{text}</p>
+				</div>
+			</li>
+		))
+	}
+</Tag>

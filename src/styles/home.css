@@ -568,6 +568,9 @@ body:has(.home) {
 .menu__cta {
 	margin-top: 36px;
 	flex: none;
+}
+
+.menu__cta .btn {
 	min-width: 160px;
 }
 
