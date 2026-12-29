@@ -1,0 +1,34 @@
+---
+/**
+ * The app's own step tracker (Clay Eats note 03). It opens each part of the page: `step` is where the
+ * order is, `from` is the number it counts down from. clay-eats.ts plays it; without the script it is simply there.
+ */
+type Props = { step: 0 | 1 | 2 | 3; left: string; unit: string; from?: number; ticks?: boolean };
+const { step, left, unit, from, ticks = false } = Astro.props;
+const names = ['Cooking', 'Picked up', 'On the way', 'At gate'];
+// One wave is 16 units wide. The path is long enough to roll one wave to the left and still fill its place.
+const wave = `M-16 12${Array.from({ length: 21 }, () => 'q4 -9 8 0t8 0').join('')}`;
+---
+
+<div class="ce-track cp-wrap" style={`--step:${step}`} data-track data-from={from} data-to={ticks ? undefined : left} data-ticks={ticks ? '' : undefined}>
+	<p class="sr-only">{`Step ${step + 1} of 4: ${names[step]}. ${left === '1:59' ? 'One minute 59 seconds left' : `${left} minutes left`}.`}</p>
+	<ol aria-hidden="true">
+		{
+			names.map((name, i) => (
+				<li class:list={{ 'is-done': i < step, 'is-now': i === step }} style={`--k:${i}`}>
+					{i === step ? (
+						<svg viewBox="0 0 270 24" fill="none" preserveAspectRatio="xMinYMid slice">
+							<path d={wave} stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+						</svg>
+					) : (
+						<i />
+					)}
+					{name}
+				</li>
+			))
+		}
+	</ol>
+	<p class="ce-track__left" aria-hidden="true">
+		<strong data-track-number>{left}</strong> {unit}
+	</p>
+</div>

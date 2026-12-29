@@ -1,0 +1,267 @@
+---
+/**
+ * Clay Eats case study. Figma "Faruq Portfolio V Xn", page "Case studies":
+ * desktop 210:327611, phone 287:19688. Screens and scenes come from the running app.
+ * "Watch one order" (note 02) is left out until the video exists.
+ */
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import '../../styles/clay-eats.css';
+import Opening from '../../components/case/Opening.astro';
+import Facts from '../../components/case/Facts.astro';
+import PartHead from '../../components/case/PartHead.astro';
+import Tracker from '../../components/case/clay/Tracker.astro';
+import { facts, made, numbers, stages, steps } from '../../data/clay-eats';
+
+const img = (name: string) => `/images/work/clay-eats/${name}.webp`;
+const line = 'An Android demo that turns the wait for a delivery into a live 3D scene. I designed it, then built it with Claude Code.';
+---
+
+<CaseLayout
+	name="Clay Eats"
+	description={line}
+	path="/work/clay-eats"
+	image="/images/work/all/clay-eats-1400.webp"
+	more={['quillo', 'tape', 'mightyocto']}
+	class="ce"
+	theme="--ink:#1c1b1a;--tint:#f1e6d8;--tint-label:#7a4a1c;--tint-text:#4d443b;--accent:#ff7a1a;--accent-ink:#fff"
+>
+	<div class="ce-over ce-open">
+		<Opening label="Clay Eats · Android app · Side project" title="Watching your food cross a tiny clay city" line={line}>
+			<div class="cp-open__behind" slot="behind">
+				<img class="cp-at ce-open__city" style="--x:-144;--y:0;--w:1552;--h:1164;--mx:-307;--my:120;--mw:1040;--mh:780" src={img('scene-street')} width="1200" height="900" alt="A clay street in warm light. A rider on a scooter comes towards you with an orange box" fetchpriority="high" />
+				<i class="ce-open__light"></i>
+				<svg class="cp-at d-only" style="--x:634;--y:907;--w:228;--h:257" viewBox="0 0 228 257" aria-hidden="true"><path d="M0 5C6 -2 18 -2 24 5L228 257H108Z" fill="#f9a90a" /></svg>
+				<svg class="cp-at m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:214;--my:728;--mw:138;--mh:172" viewBox="0 0 138 172" aria-hidden="true"><path d="M0 4C4 -1 12 -1 16 4L138 172H58Z" fill="#f9a90a" /></svg>
+				<p class="cp-at ce-pin" style="--x:480;--y:572;--w:252;--h:56;--mx:94;--my:512;--mw:202;--mh:45">Tunde has your order</p>
+			</div>
+		</Opening>
+		<picture class="ce-over__phone cp-load" style="--from:40px;--i:5">
+			<img src={img('home')} width="784" height="2009" alt="Clay Eats’ home screen: “What are you craving today?” over a clay city, with a kitchen nearby" fetchpriority="high" />
+		</picture>
+	</div>
+
+	<Facts
+		cols="repeat(4, 320fr)"
+		items={[
+			['Project for', 'Myself, a side project'],
+			['My role', 'Idea, design and build, with Claude Code'],
+			['Inspired by', 'Kingsley Orji’s clay ride app on iOS'],
+			['Timeline', 'About two days, December 2026'],
+		]}
+	/>
+
+	<section class="cp-part" aria-labelledby="idea">
+		<Tracker step={0} left="22" unit="min" />
+		<PartHead id="idea" label="Cooking · The idea" heading="A ride app made me look at the food wait again.">
+			In December, Kingsley Orji shared an iOS app where you follow your ride through a small white clay city. I couldn’t stop thinking about it.
+		</PartHead>
+		<ul class="ce-waits cp-wrap" data-group>
+			<li data-rise>
+				<div>
+					<h3>Bank transfer</h3>
+					<p>The money leaves, and the screen says processing.</p>
+				</div>
+				<span class="ce-wait ce-wait--bar" aria-hidden="true">Processing…<i></i></span>
+			</li>
+			<li data-rise>
+				<div>
+					<h3>AI answer</h3>
+					<p>You watch it think.</p>
+				</div>
+				<span class="ce-wait ce-wait--dots" aria-hidden="true"><i></i><i></i><i></i></span>
+			</li>
+			<li data-rise>
+				<div>
+					<h3>Parcel</h3>
+					<p>A list of places it has been.</p>
+				</div>
+				<span class="ce-wait ce-wait--list" aria-hidden="true"><i></i><i></i><i></i></span>
+			</li>
+			<li class="ce-waits__picked" data-rise>
+				<div>
+					<h3>Food delivery</h3>
+					<p>The one I liked. I use Android, so I set out to reach Kingsley’s level of detail with Android tools.</p>
+					<span class="ce-tag">Picked</span>
+				</div>
+				<img src={img('tunde')} width="700" height="1115" alt="Tunde, a clay rider, leaving a kitchen with an orange box" loading="lazy" decoding="async" />
+			</li>
+		</ul>
+		<div class="ce-rounds cp-panel" data-rise>
+			<div class="ce-rounds__left">
+				<h3>It took three rounds to find the shape</h3>
+				<p>This is the same moment, the rider on the way, in each one.</p>
+				<div class="ce-rounds__two cp-swipe" tabindex="0" role="group" aria-label="Rounds one and two">
+					<figure style="--k:0">
+						<figcaption><strong>Round 1</strong>Five screens. A picture made with AI stands in for the city.</figcaption>
+						<img src={img('round-1')} width="600" height="1336" alt="The first version: a grey clay street behind the sheet" loading="lazy" decoding="async" />
+					</figure>
+					<figure style="--k:1">
+						<figcaption><strong>Round 2</strong>Nine screens, redrawn for the narrow cover screen of my phone.</figcaption>
+						<img src={img('round-2')} width="600" height="1538" alt="The second version: the same street, with a smaller sheet" loading="lazy" decoding="async" />
+					</figure>
+				</div>
+			</div>
+			<figure class="ce-rounds__three" style="--k:2">
+				<figcaption><strong>Round 3</strong>The real app. The city is live.</figcaption>
+				<img src={img('on-the-way')} width="784" height="2009" alt="The app itself: the camera follows Tunde along an amber route, six minutes left" loading="lazy" decoding="async" />
+			</figure>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="city">
+		<Tracker step={1} left="9" unit="min" from={22} />
+		<PartHead id="city" label="Picked up · One city" heading="The city became the app, not a picture inside it.">
+			The camera goes to your kitchen, and one sheet changes on top of it, from menu to checkout to tracking. The city never reloads.
+		</PartHead>
+		<div class="ce-route cp-panel" data-rise data-route>
+			<p class="cp-label m-only">Five steps · Swipe</p>
+			<div class="ce-route__row cp-swipe" tabindex="0" role="group" aria-label="Five steps in one city">
+				<svg class="ce-route__line d-only" viewBox="0 0 1408 900" fill="none" aria-hidden="true">
+					<path pathLength="1" d="M0 560H250C276.7 560 290 546.7 290 520V420C290 393.3 303.3 380 330 380H520C546.7 380 560 393.3 560 420V640C560 666.7 573.3 680 600 680H800C826.7 680 840 666.7 840 640V330C840 303.3 853.3 290 880 290H1070C1096.7 290 1110 303.3 1110 330V540C1110 566.7 1123.3 580 1150 580H1408" stroke="#f9a90a" stroke-width="22"></path>
+				</svg>
+				<svg class="ce-route__line m-only" viewBox="0 0 1470 160" fill="none" aria-hidden="true">
+					<path d="M0 60H274C288.7 20 296 13.3 296 40V120C296 146.7 303.3 160 318 160H562C576.7 160 584 146.7 584 120V40C584 13.3 591.3 0 606 0H850C864.7 0 872 13.3 872 40V120C872 146.7 879.3 160 894 160H1138C1152.7 160 1160 146.7 1160 120V40C1160 13.3 1167.3 0 1182 0H1470" stroke="#f9a90a" stroke-width="16"></path>
+				</svg>
+				<ol>
+					{
+						steps.map((s, i) => (
+							<li style={`--x:${s.x};--y:${s.y}`} data-stop={((s.x + 118) / 1408).toFixed(3)}>
+								<p><span class="m-only">{i + 1}. </span>{s.name}</p>
+								<img src={img(s.src)} width="528" height="1353" alt={s.alt} loading="lazy" decoding="async" />
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</div>
+		<div class="ce-pair cp-wrap" data-group>
+			<div data-rise>
+				<h3>What it took</h3>
+				<p>The camera needed rules. It never sits inside or behind a building, and it lifts until the kitchen or the rider is clear.</p>
+			</div>
+			<div data-rise>
+				<h3>If motion is turned off</h3>
+				<p>When someone switches animations off on their phone, the camera skips its big moves.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="wait" data-pin-part>
+		<Tracker step={2} left="6" unit="min" from={9} />
+		<PartHead id="wait" label="On the way · The wait" heading="The wait is the part you watch.">
+			Once you order, the sheet shrinks and the city takes over. The kitchen steams while your jollof cooks, then Tunde rides out and the camera follows him through traffic.
+		</PartHead>
+		<ol class="ce-stages cp-wrap" data-group>
+			{
+				stages.map((s, i) => (
+					<li data-rise style={`--d:${i * 1.5}`}>
+						<img src={img(s.src)} width="610" height="1041" alt={s.alt} loading="lazy" decoding="async" />
+						<p>
+							{s.name}
+							<strong>{s.left}</strong>
+						</p>
+					</li>
+				))
+			}
+		</ol>
+		<div class="ce-facts cp-panel" data-rise data-pins>
+			<h3>The plain facts stay on the sheet</h3>
+			<div class="ce-facts__pic">
+				<img class="ce-facts__scene" src={img('sheet-scene')} width="904" height="917" alt="" loading="lazy" decoding="async" />
+				<div class="ce-facts__sheet">
+					<img src={img('sheet')} width="1400" height="940" alt="The tracking sheet: on the way, arriving 3:44 pm, six minutes, and Tunde Adeyemi with a message and a call button" loading="lazy" decoding="async" />
+					{[['101.2%', '14%'], ['50.8%', '34.2%'], ['0%', '71.7%']].map(([x, y], i) => (
+						<span class="cp-pin" style={`--px:${x};--py:${y};--k:${i}`} data-pin={i + 1} aria-hidden="true">{i + 1}</span>
+					))}
+				</div>
+			</div>
+			<ol>
+				{
+					facts.map((f, i) => (
+						<li data-pin-for={i + 1}>
+							<span class="cp-pin" aria-hidden="true">{i + 1}</span>
+							{f}
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="traffic">
+		<PartHead id="traffic" label="On the way · Traffic" heading="I asked why a food app needed cars.">
+			The plan had small cars driving around, and I wasn’t sure why. The answer was that a city where only one rider moves looks empty and staged. So the cars stayed.
+		</PartHead>
+		<div class="ce-traffic cp-wrap" data-group>
+			<img class="ce-traffic__pic" src={img('traffic')} width="904" height="1091" alt="Tunde from behind on the amber route, with a green car coming the other way" loading="lazy" decoding="async" data-rise />
+			<div class="ce-traffic__small" data-rise>
+				<h3>Small things that make it feel alive</h3>
+				<p>I added steam from the kitchen, trees that sway and other riders. Orange marks what belongs to your order: the food box, Tunde’s jacket, the route and your door.</p>
+			</div>
+			<div class="ce-traffic__twice" data-rise>
+				<figure>
+					<img src={img('target')} width="562" height="680" alt="A rider in an orange jacket on a white scooter, in realistic detail" loading="lazy" decoding="async" />
+					<figcaption>The target, a picture made with AI</figcaption>
+				</figure>
+				<figure>
+					<img src={img('model')} width="562" height="680" alt="The same rider as a simple clay model" loading="lazy" decoding="async" />
+					<figcaption>The model in Blender, from a free scooter rider recoloured to clay</figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="gate">
+		<Tracker step={3} left="1:59" unit="left" ticks />
+		<PartHead id="gate" label="At gate · The handover" heading="The last two minutes happen at your gate.">
+			When Tunde arrives, the camera moves in close and a two minute countdown starts. Kingsley’s app does this when the driver arrives. I kept the idea and moved it to the gate.
+		</PartHead>
+		<div class="ce-over ce-gate" data-rise>
+			<div class="ce-gate__scene cp-panel">
+				<img src={img('scene-gate')} width="1200" height="900" alt="A row of clay houses. Tunde waits in front of an orange door" loading="lazy" decoding="async" />
+			</div>
+			<picture class="ce-over__phone">
+				<img src={img('gate')} width="744" height="1906" alt="“Tunde is at your gate. He’ll wait 2 minutes for you”, with a button that says I’m coming out" loading="lazy" decoding="async" />
+			</picture>
+		</div>
+	</section>
+
+	<section class="cp-part ce-made" aria-labelledby="delivered">
+		<PartHead id="delivered" label="Delivered · What came out of it" heading="From Figma to an app on my phone in about two days.">
+			I built it with Claude Code and tested it on the emulator and on my own phone. The city is made from free Kenney kits, recoloured to clay.
+		</PartHead>
+		<ol class="ce-made__steps cp-wrap" data-group>
+			{
+				made.map((m, i) => (
+					<li data-rise>
+						<span class="cp-label" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+						<h3>{m.name}</h3>
+						<p>{m.text}</p>
+					</li>
+				))
+			}
+		</ol>
+		<ul class="ce-made__numbers cp-wrap" data-group>
+			{
+				numbers.map((n) => (
+					<li data-rise>
+						<p><span data-count-to={n.value}>{n.value}</span>{n.suffix}</p>
+						{n.label}
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="ce-ask" aria-labelledby="ask" data-dark data-rise>
+		<div class="cp-wrap">
+			<p class="cp-label">What I asked when I shared it</p>
+			<h2 id="ask" data-lines>Would you rather watch your food arrive like this, or keep the 2D map you’re used to?</h2>
+			<p>Kingsley Orji, thank you for the spark.</p>
+		</div>
+	</section>
+</CaseLayout>
+
+<script>
+	import '../../scripts/clay-eats';
+</script>
