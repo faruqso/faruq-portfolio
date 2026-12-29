@@ -8,8 +8,8 @@ const social = (label: string) => socialLinks.find((l) => l.label === label)!;
 
 export const links = {
 	email,
-	/** No booking calendar yet — swap this for a Cal.com / Calendly URL when there is one. */
-	bookCall: `mailto:${email}?subject=${encodeURIComponent('Book a call')}`,
+	/** Every “Book a call” button. Hours and wording live in booking.ts. */
+	bookCall: '/book',
 	upwork: social('Upwork').href,
 	/** Every “See all work” link. */
 	allWork: '/work',

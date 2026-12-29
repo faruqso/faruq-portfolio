@@ -2,21 +2,32 @@
 import { links, nav } from '../../data/home';
 import MagButton from './MagButton.astro';
 
-type Props = { next?: { label: string; href: string } };
-const { next = { label: 'Work', href: links.allWork } } = Astro.props;
+type Props = {
+	next?: { label: string; href: string };
+	/** The big question, one string for each line on desktop. */
+	ask?: { question: [string, string]; answer: string; cta: { label: string; href: string } };
+};
+const {
+	next = { label: 'Work', href: links.allWork },
+	ask = {
+		question: ['Got an AI product', 'that confuses people?'],
+		answer: 'Book a call.',
+		cta: { label: 'Book a call', href: links.bookCall },
+	},
+} = Astro.props;
 ---
 
 <footer class="ft" id="contact" data-footer>
 	<div class="ft__card">
 		<h2 class="ft__title">
-			Got an AI product<br class="d-only" /> that confuses people?<br /><span>Book a call.</span>
+			{ask.question[0]}<br class="d-only" /> {ask.question[1]}<br /><span>{ask.answer}</span>
 		</h2>
 		<div class="ft__next">
 			<a class="ft__page d-only" href={next.href}>
 				<small>NEXT PAGE</small>
 				<span>{next.label}</span>
 			</a>
-			<MagButton href={links.bookCall} label="Book a call" variant="light" class="ft__cta" />
+			<MagButton href={ask.cta.href} label={ask.cta.label} variant="light" class="ft__cta" />
 		</div>
 		<div class="ft__info">
 			<div class="ft__sitemap">
