@@ -2,7 +2,6 @@
  * The résumé page (/resume). Two ways to read it: product designer or design engineer.
  * Dates and contract counts were checked on Faruq's Upwork account on 29 Dec 2026.
  */
-import { showHeld } from './studies';
 
 export type Lens = 'designer' | 'engineer';
 
@@ -108,9 +107,8 @@ export const clients: Client[] = [
 			'Designed the web app for the client’s developers, then designed and built the website in Framer.',
 			'Asked back to plan version 1.5 of the web app and the landing page.',
 		],
-		// The mascot and the case study wait for the client's OK, like the MightyOcto pages.
-		picture: showHeld ? '/images/held/octopus.webp' : undefined,
-		study: showHeld ? '/work/mightyocto' : undefined,
+		picture: '/images/resume/octopus.webp',
+		study: '/work/mightyocto',
 	},
 	{
 		name: 'DotTut',

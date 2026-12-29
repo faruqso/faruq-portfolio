@@ -5,6 +5,7 @@ const { label, title, line, dark = false } = Astro.props;
 ---
 
 <header class="cp-open cp-panel" data-dark={dark ? '' : undefined}>
+	<slot name="behind" />
 	<div class="cp-open__copy">
 		<p class="cp-label cp-load" style="--i:0">{label}</p>
 		<h1 class="cp-open__title cp-load" style="--i:1">{title}</h1>

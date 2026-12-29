@@ -1,0 +1,51 @@
+---
+/** The octopus with a label at the end of each arm (spec MO 06, 14). The labels are links to the eight parts. */
+import Icon from './Icon.astro';
+import { parts } from '../../../data/mightyocto';
+
+/** Path from the mark to the label, in the panel's own coordinates. Left and right take turns, from the top. */
+const wide = ['M545.8 426L544.3 426.4C481.2 442.5 466.1 440 414 440', 'M862.2 426L863.7 426.4C926.8 442.5 941.9 440 994 440', 'M558.4 468.3L555.7 469.6C485.4 503.1 484.9 552 414 552', 'M849.6 468.3L852.3 469.6C922.6 503.1 923.1 552 994 552', 'M589.6 519.1L588.5 520C512.6 578.8 509.9 664 414 664', 'M818.4 519.1L819.5 520C895.4 578.8 898 664 994 664', 'M641.9 555.2L640.1 557.6C558.4 665.9 538.4 776 414 776', 'M766.1 555.2L767.9 557.6C849.6 665.9 869.7 776 994 776'];
+const tall = ['M93.5 352L92.1 352.3C45.6 364.2 40 408 40 478V500', 'M280.5 352L281.9 352.3C328.4 364.2 334 408 334 478V500', 'M100.5 378.1L99.1 378.7C75.7 389.9 74 408 74 478V588', 'M273.5 378.1L274.9 378.7C298.3 389.9 300 408 300 478V588', 'M119.3 407.1L118.1 408C107.1 416.6 108 434 108 478V676', 'M254.7 407.1L255.9 408C266.9 416.6 266 434 266 478V676', 'M150.3 429.7L149.4 430.9C141 442.1 142 454 142 478V764', 'M223.7 429.7L224.6 430.9C233 442.1 232 454 232 478V764'];
+/** Which part sits at the end of path 0 to 7: 1, 5, 2, 6, 3, 7, 4, 8. */
+const at = (path: number) => (path % 2 ? 4 : 0) + Math.floor(path / 2);
+const end = (d: string) => {
+	const m = d.match(/(?:([\d.]+) )?V?([\d.]+)$/)!;
+	return m;
+};
+const dots = { wide: wide.map((d) => end(d).slice(1).map(Number)), tall: [40, 334, 74, 300, 108, 266, 142, 232].map((x, i) => [x, 500 + 88 * Math.floor(i / 2)]) };
+---
+
+<div class="cp-art mo-arms" style="--h:930;--mh:868" data-arms>
+	{
+		([['wide', '0 0 1408 930', wide, 9], ['tall', '0 0 374 868', tall, 6]] as const).map(([kind, box, paths, r]) => (
+			<svg class={`mo-arms__svg mo-arms__svg--${kind} ${kind === 'wide' ? 'd-only' : 'm-only'}`} viewBox={box} fill="none" aria-hidden="true">
+				{paths.map((d, i) => (
+					<g data-arm={at(i)} style={`--k:${Math.floor(i / 2)}`}>
+						<path d={d} pathLength="1" />
+						<circle cx={dots[kind][i][0]} cy={dots[kind][i][1]} r={r} />
+					</g>
+				))}
+			</svg>
+		))
+	}
+	<Icon name="octo" class="cp-at mo-arms__mark" style="--x:544;--y:250;--w:320;--h:320;--mx:92;--my:248;--mw:190;--mh:190" />
+	<ol>
+		{
+			parts.map((p, i) => {
+				const row = i % 4;
+				const right = i > 3;
+				return (
+					<li
+						class="cp-at"
+						style={`--x:${right ? 994 : 64};--y:${406 + 112 * row};--w:350;--h:68;--mx:${right ? 195 : 12};--my:${500 + 88 * row};--mw:167;--mh:66;--k:${row}`}
+					>
+						<a href={`#${p.id}`} data-arm={i}>
+							<span class="mo-arms__icon"><Icon name={p.icon} /></span>
+							<span>{p.name}<small>{String(i + 1).padStart(2, '0')}</small></span>
+						</a>
+					</li>
+				);
+			})
+		}
+	</ol>
+</div>

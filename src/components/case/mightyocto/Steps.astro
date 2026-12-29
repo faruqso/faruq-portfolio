@@ -1,0 +1,27 @@
+---
+/** Numbered cards with a screen cut by the card's right and bottom edge. */
+type Step = { title: string; text: string; tone: string; pic: string; size: [number, number]; phone: [number, number]; alt: string };
+type Props = { steps: Step[]; arrows?: boolean };
+const { steps, arrows } = Astro.props;
+---
+
+<ol class:list={['mo-steps cp-wrap', { 'mo-steps--arrows': arrows }]} data-group>
+	{
+		steps.map((s, i) => (
+			<li style={`--tone:var(--${s.tone})`} data-rise>
+				<p class="mo-steps__n">{i + 1}</p>
+				<h3>{s.title}</h3>
+				<p class="mo-steps__text">{s.text}</p>
+				<picture class="mo-steps__pic">
+					<source media="(max-width: 767px)" srcset={`/images/work/mightyocto/${s.pic}-m.webp`} width={s.phone[0]} height={s.phone[1]} />
+					<img src={`/images/work/mightyocto/${s.pic}.webp`} width={s.size[0]} height={s.size[1]} alt={s.alt} loading="lazy" decoding="async" />
+				</picture>
+				{arrows && i < steps.length - 1 && (
+					<svg class="mo-steps__arrow" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+						<path d="M3 12H28M21 5L28 12L21 19" pathLength="1" />
+					</svg>
+				)}
+			</li>
+		))
+	}
+</ol>

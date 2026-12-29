@@ -12,8 +12,6 @@ export type Study = {
 	line: string;
 	/** 730 × 480 cover in /public. */
 	cover: string;
-	/** Waiting for the client's OK: no links, cards or sitemap entry until this is removed. */
-	held?: boolean;
 };
 
 const cover = (name: string) => `/images/work/covers/${name}.webp`;
@@ -39,7 +37,6 @@ export const studies: Study[] = [
 		title: 'MightyOcto',
 		line: 'Web app · Dashboard and approval workflow',
 		cover: cover('mightyocto'),
-		held: true,
 	},
 	{
 		slug: 'clay-eats',
@@ -48,19 +45,23 @@ export const studies: Study[] = [
 		line: 'Android app · Watch your food arrive in 3D',
 		cover: cover('clay-eats'),
 	},
+	{
+		slug: 'tape',
+		href: '/work/tape',
+		title: 'Tape',
+		line: 'Android app · Save a thought by voice, photo or text',
+		cover: '/images/work/all/tape-720.webp',
+	},
 ];
 
 /** Case studies that already have a page. Links only go to these. */
-export const built = new Set(['quillo-website', 'quillo', 'tape']);
-
-/** `PUBLIC_SHOW_HELD=1 npm run build` makes a private preview that includes the held projects. */
-export const showHeld = import.meta.env.PUBLIC_SHOW_HELD === '1';
+export const built = new Set(['quillo-website', 'quillo', 'tape', 'mightyocto']);
 
 /** The first two of `slugs` that may be shown. List a spare or two after the pair drawn in Figma. */
 export function relatedStudies(slugs: string[]): Study[] {
 	return slugs
 		.map((slug) => studies.find((s) => s.slug === slug)!)
-		.filter((s) => built.has(s.slug) && (showHeld || !s.held))
+		.filter((s) => built.has(s.slug))
 		.slice(0, 2);
 }
 

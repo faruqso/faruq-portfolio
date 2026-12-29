@@ -39,5 +39,3 @@ scripts/resume/.out/
 # Two-way sync folder with claude.ai (contains private context; repo is public)
 claude-sync/
 
-# Client work waiting for approval: only in private previews
-public/images/held/

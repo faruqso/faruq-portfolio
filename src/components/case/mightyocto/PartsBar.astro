@@ -1,0 +1,30 @@
+---
+/** Bar at the bottom of the screen while the eight parts go by (spec MO 07, 15). On phones it opens a sheet. */
+import Icon from './Icon.astro';
+import { parts } from '../../../data/mightyocto';
+---
+
+<nav class="mo-bar" aria-label="The eight parts" data-parts-bar inert>
+	<div class="mo-bar__shade m-only" data-parts-shade></div>
+	<div class="mo-bar__body">
+		<button type="button" class="mo-bar__now m-only" aria-expanded="false" aria-controls="mo-parts" data-parts-open>
+			<span class="mo-bar__icons">{parts.map((p, i) => <Icon name={p.icon} class={i ? undefined : 'is-on'} />)}</span>
+			<span class="mo-bar__name"><small><span data-parts-n>1</span> of {parts.length}</small><strong data-parts-name>{parts[0].name}</strong></span>
+			<span class="mo-bar__dots" aria-hidden="true">{parts.map((_, i) => <i class={i ? undefined : 'is-past is-on'} />)}</span>
+		</button>
+		<Icon name="octo" class="mo-bar__mark d-only" />
+		<ol id="mo-parts">
+			<i class="mo-bar__marker" aria-hidden="true" data-parts-marker></i>
+			{
+				parts.map((p, i) => (
+					<li>
+						<a href={`#${p.id}`} aria-current={i ? undefined : 'true'}>
+							<span class="mo-bar__row m-only"><Icon name={p.icon} />{p.name}</span>
+							<span class="d-only">{p.short}</span>
+						</a>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</nav>

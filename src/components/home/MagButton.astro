@@ -7,9 +7,11 @@ type Props = {
 	class?: string;
 	/** Saves the file under this name instead of opening it. */
 	download?: string;
+	/** Read out after the label, like "opens in a new tab". */
+	note?: string;
 };
 
-const { href, label, variant, arrow, download, class: className } = Astro.props;
+const { href, label, variant, arrow, download, note, class: className } = Astro.props;
 const external = href.startsWith('http');
 ---
 
@@ -27,4 +29,5 @@ const external = href.startsWith('http');
 			<span aria-hidden="true">{label}{arrow && <i>{arrow}</i>}</span>
 		</span>
 	</span>
+	{note && <span class="sr-only">, {note}</span>}
 </a>

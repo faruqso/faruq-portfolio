@@ -1,0 +1,11 @@
+---
+/** The coloured label above each of the eight parts: "01 · Dashboard" with its icon. */
+import Icon, { type IconName } from './Icon.astro';
+type Props = { icon: IconName; n: number; name: string; tone: string };
+const { icon, n, name, tone } = Astro.props;
+---
+
+<p class="mo-pill" style={`--tone:var(--${tone});--tone-ink:var(--${tone}-ink)`}>
+	<Icon name={icon} />
+	{String(n).padStart(2, '0')} · {name}
+</p>

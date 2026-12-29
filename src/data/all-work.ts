@@ -2,7 +2,7 @@
  * The all work page (/work). Newest first, by the month the work finished, or started if it is still going.
  * Contractors Hub joins this list when its case study is ready.
  */
-import { built, showHeld } from './studies';
+import { built } from './studies';
 
 export type Show = 'everything' | 'apps' | 'websites' | '3d' | 'client' | 'side';
 
@@ -21,18 +21,16 @@ export type Work = {
 	href: string;
 	/** Cover file without its width. The subject sits in the middle 840 of 1400. */
 	cover: string;
-	/** Waiting for the client's OK. */
-	held?: boolean;
 };
 
 const work = (id: string, slug: string, rest: Omit<Work, 'id' | 'href' | 'cover'>): Work => ({
 	id,
 	href: `/work/${slug}`,
-	cover: `/images/${rest.held ? 'held' : 'work/all'}/${id}`,
+	cover: `/images/work/all/${id}`,
 	...rest,
 });
 
-const all: Work[] = [
+export const works: Work[] = [
 	work('tape', 'tape', {
 		name: 'Tape',
 		type: 'Android app',
@@ -123,7 +121,6 @@ const all: Work[] = [
 		date: 'Oct 2025',
 		madeFor: 'Client work',
 		shows: ['websites', 'client'],
-		held: true,
 	}),
 	work('mightyocto-app', 'mightyocto', {
 		name: 'MightyOcto app',
@@ -132,11 +129,8 @@ const all: Work[] = [
 		date: 'Jul 2025',
 		madeFor: 'Client work',
 		shows: ['apps', 'client'],
-		held: true,
 	}),
 ];
-
-export const works = all.filter((w) => showHeld || !w.held);
 
 /** Work without a finished page still shows, but isn't a link yet. */
 export const hasPage = (w: Work) => built.has(w.href.slice('/work/'.length));
@@ -158,6 +152,4 @@ export const filters = choices
 	}))
 	.filter((c) => c.count > 0);
 
-export const intro = works.some((w) => w.madeFor === 'Client work')
-	? 'Client products, my own startup and side projects, newest first.'
-	: 'My own startup, personal apps and side projects, newest first.';
+export const intro = 'Client products, my own startup and side projects, newest first.';

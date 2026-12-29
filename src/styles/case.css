@@ -113,8 +113,25 @@ body:has(.cp) {
 	background: var(--tint, var(--grey-93));
 }
 
+/* A big pale drawing behind the words. */
+.cp-open__behind {
+	--u: calc(100cqi / 1408);
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
 .cp-open__copy {
+	position: relative;
+	z-index: 1;
 	padding: 64px 64px 76px;
+}
+
+.cp-open__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 32px;
 }
 
 .cp-open .cp-label {
@@ -459,6 +476,90 @@ body:has(.cp) {
 	text-wrap: pretty;
 }
 
+/* ---------- See it live (note 11) ---------- */
+
+.cp-live {
+	--u: calc(100cqi / 1408);
+	background: var(--tint, var(--grey-93));
+}
+
+.cp-panel.cp-live {
+	margin-block: 0 40px;
+}
+
+.cp-live__words {
+	max-width: 564px;
+	min-height: 600px;
+	padding: 64px 0 64px 64px;
+}
+
+.cp .cp-live h2 {
+	margin: 20px 0;
+	font-size: 52px;
+	line-height: 60px;
+	letter-spacing: -0.025em;
+}
+
+.cp-live__text {
+	margin-bottom: 32px;
+	font-size: var(--size-lead);
+	line-height: 28px;
+}
+
+.cp-live .cp-label,
+.cp-live__text,
+.cp-live__address {
+	color: var(--ink);
+}
+
+.cp-live__address {
+	margin-top: 18px;
+	font: 500 14px/20px var(--mono);
+}
+
+.cp-live__window {
+	position: absolute;
+	left: calc(672 * var(--u));
+	top: calc(37 * var(--u));
+	width: calc(696 * var(--u));
+}
+
+.cp-live__window div {
+	position: relative;
+	padding-top: 44px;
+	border-radius: var(--round-box);
+	overflow: hidden;
+	background: var(--grey-100);
+	box-shadow: 0 20px 50px rgb(0 0 0 / 0.18);
+	transition: translate var(--calm) var(--ease-soft);
+}
+
+.cp-live__window div::before {
+	content: '';
+	position: absolute;
+	left: 20px;
+	top: 17px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #d5d3ce;
+	box-shadow:
+		16px 0 #d5d3ce,
+		32px 0 #d5d3ce;
+}
+
+.cp-live__window img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.cp-live:has(.btn:hover) .cp-live__window div {
+		translate: 0 -8px;
+	}
+}
+
 /* ---------- More projects (note 13) ---------- */
 
 .cp__end {
@@ -685,6 +786,10 @@ body:has(.cp) {
 		margin-top: 12px;
 	}
 
+	.cp-open__buttons {
+		margin-top: 16px;
+	}
+
 	.cp-open__line {
 		margin-top: 14px !important;
 		font-size: var(--size-lead);
@@ -855,6 +960,61 @@ body:has(.cp) {
 	.cp-numbers__value {
 		font-size: var(--size-title);
 		line-height: 64px;
+	}
+
+	.cp-open__behind {
+		--u: calc(100cqi / 374);
+	}
+
+	.cp-live {
+		--u: calc(100cqi / 374);
+	}
+
+	.cp-panel.cp-live {
+		margin-bottom: 0;
+	}
+
+	.cp-live__words {
+		min-height: 0;
+		padding: 28px 20px 30px;
+	}
+
+	.cp .cp-live h2 {
+		margin: 16px 0 14px;
+		font-size: 32px;
+		line-height: 37px;
+	}
+
+	.cp-live__text {
+		margin-bottom: 24px;
+		font-size: var(--size-body);
+		line-height: 26px;
+	}
+
+	.cp-live__address {
+		margin-top: 14px;
+		font-size: 13px;
+	}
+
+	.cp-live__window {
+		position: static;
+		width: auto;
+		margin: 0 16px 16px;
+	}
+
+	.cp-live__window div {
+		padding-top: 32px;
+		border-radius: 16px;
+	}
+
+	.cp-live__window div::before {
+		left: 14px;
+		top: 12px;
+		width: 8px;
+		height: 8px;
+		box-shadow:
+			14px 0 #d5d3ce,
+			28px 0 #d5d3ce;
 	}
 
 	.cp-say {

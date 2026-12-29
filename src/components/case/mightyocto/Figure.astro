@@ -1,0 +1,39 @@
+---
+/**
+ * One big screen on the part's colour, then details under it (spec MO 09, 16).
+ * On phones the colour holds everything: the whole screen small, then close-ups with their words.
+ */
+type Pic = { src: string; w: number; h: number; alt: string };
+export type Detail = { title: string; text: string; pic?: Pic; phone?: Pic };
+type Props = { tone: string; screen: Pic & { small?: string }; closeUps?: Pic[]; details?: Detail[] };
+const { tone, screen, closeUps = [], details = [] } = Astro.props;
+const smallHeight = Math.round((screen.h * 760) / screen.w);
+---
+
+<div class="mo-fig" style={`--tone:${tone}`}>
+	<div class="mo-fig__screen cp-panel" data-rise>
+		<picture class="mo-shot" data-rise-in>
+			{screen.small && <source media="(max-width: 767px)" srcset={screen.small} width="760" height={smallHeight} />}
+			<img src={screen.src} width={screen.w} height={screen.h} alt={screen.alt} loading="lazy" decoding="async" />
+		</picture>
+	</div>
+	{closeUps.map((p) => <img class="mo-close m-only" src={p.src} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" data-rise />)}
+	{
+		details.length > 0 && (
+			<ul class:list={['mo-details cp-wrap', { 'mo-details--pics': details[0].pic }]} style={`--n:${details.length}`} data-group>
+				{details.map((d) => (
+					<li data-rise>
+						{(d.pic || d.phone) && (
+							<picture class:list={['mo-shot', { 'm-only': !d.pic }]}>
+								{d.phone && <source media="(max-width: 767px)" srcset={d.phone.src} width={d.phone.w} height={d.phone.h} />}
+								<img src={(d.pic ?? d.phone)!.src} width={(d.pic ?? d.phone)!.w} height={(d.pic ?? d.phone)!.h} alt={(d.pic ?? d.phone)!.alt} loading="lazy" decoding="async" />
+							</picture>
+						)}
+						<h3>{d.title}</h3>
+						<p>{d.text}</p>
+					</li>
+				))}
+			</ul>
+		)
+	}
+</div>
