@@ -60,7 +60,7 @@ These have different sizes in the designs, so they were left as they are. Merge 
 - The small buttons on the checklist, `ck-btn`.
 - The caption on the MightyOcto website page, `mw-caption`.
 
-## Older pages
-Contractors Hub, Ishasplace, Padel Peer and Reedo use the shared frame around their earlier look. That look is `CaseStudyPage.astro`, `Button.astro`, `tokens.css` and `global.css`. Do not use these for new pages.
+## Base styles
+`global.css` and `tokens.css` hold the reset and a few older values the skip link and the unused Quillo demo still read. New work uses `system.css`.
 
 `src/components/quillo/` is kept for later (see `docs/quillo-context.md`). No page uses it.

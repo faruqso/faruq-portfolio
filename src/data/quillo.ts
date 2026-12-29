@@ -90,5 +90,4 @@ export const quillo = {
 		note: 'Self-initiated concept. There are no users, stats or testimonials yet, so none are shown here.',
 	},
 
-	next: { slug: 'ishasplace', name: 'Ishasplace', line: 'Spa & beauty · Brand, ecommerce and appointment booking' },
 } as const;

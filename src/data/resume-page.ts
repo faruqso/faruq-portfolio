@@ -12,7 +12,7 @@ export const lenses: Record<Lens, { label: string; subline: string; quote: strin
 		label: 'Product designer',
 		subline: 'Product designer with a computer engineering degree. I take AI and SaaS products from brand and user flows to finished screens.',
 		quote: 'His combination of design excellence and development capability is rare and valuable.',
-		// These two files are already on the site. Replace them here when new versions are ready.
+		// Both files come from scripts/resume. After building them, update the page counts and the sheet pictures here.
 		file: '/resume/faruq-so-resume-product-designer.pdf',
 		saveAs: 'Faruq-Soremekun-Product-Designer.pdf',
 		pages: 1,
@@ -141,8 +141,11 @@ export const clients: Client[] = [
 	},
 ];
 
-export const also =
-	'A newspaper games site for Arkadium, a loyalty rewards iOS app, a padel club website in Belgium, and the shop, booking website and admin dashboards for Ishasplace, a spa in Lagos.';
+export const also = {
+	text: 'A newspaper games site for Arkadium, a loyalty rewards iOS app, and the shop, booking website and admin dashboards for ',
+	link: { label: 'Ishasplace', href: 'https://ishasplace.ng' },
+	end: ', a spa in Lagos.',
+};
 
 export const toolbox = {
 	designer: 'I start in Figma with user flows, wireframes and prototypes, then shape the brand around them.',

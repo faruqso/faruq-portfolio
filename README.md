@@ -46,11 +46,6 @@ config in `wrangler.jsonc`).
      then paste the token when asked.
   4. Re-run the last workflow: `gh workflow run deploy.yml --repo faruqso/faruq-portfolio`.
 
-## Next steps
-
-1. Write the remaining **case studies** in `src/data/caseStudies.ts` (only MightyOcto is complete).
-2. Add real **case-study imagery** under `public/images/case/`.
-
 Design reference: [My Portfolio (Figma)](https://www.figma.com/design/vhlLgMolyG4hGXv8VqLcl0/My-Portfolio?node-id=4042-185337)
 
 ## Commands

@@ -39,7 +39,7 @@ export type WorkCard = {
 	description: string;
 	href: string;
 	/** Card visual in /public/images/home, and the edge to keep when it is cropped. */
-	image?: { src: string; position: string };
+	image: { src: string; position: string };
 	/** Only what is known — nothing here is filled in by guesswork. */
 	meta: { label: string; value: string }[];
 };
@@ -92,13 +92,6 @@ export const work: WorkCard[] = [
 			{ label: 'YEAR', value: '2026' },
 			{ label: 'STAGE', value: 'Concept' },
 		],
-	},
-	{
-		title: 'Contractors Hub',
-		tag: 'Team project',
-		description: 'A product I worked on as part of a team. The full story is being written.',
-		href: '/work/contractors-hub',
-		meta: [{ label: 'ROLE', value: 'Team project' }],
 	},
 ];
 

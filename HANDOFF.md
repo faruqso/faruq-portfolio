@@ -16,7 +16,7 @@ For whoever continues the build. Facts to check, not permissions.
 - `/book` opens from every call button, Sprint included. "See all work" is on the home page on desktop and phones.
 
 ## Called off by Faruq (29 Dec, 10:23 UTC)
-- New designs of Contractors Hub, Ishasplace, Padel Peer and Reedo. Their pages keep their earlier look inside the shared header and footer.
+- Contractors Hub, Ishasplace, Padel Peer and Reedo. Their pages are gone and the old links go to `/work` (`public/_redirects`). Ishasplace stays on the résumé as client work.
 - Tafiya. It was built, then removed. Its code is still in commit `bedc0aa`.
 
 ## Left to build
@@ -39,5 +39,5 @@ Figma file `2hlaEJZRfkcYgS2NbW4HTn`.
 
 ## Still open with Faruq
 - Publishing. Nothing goes live without his yes.
-- The résumé PDFs: whether the current two files are fine to share.
+- The résumé PDFs were rebuilt on 29 Dec from `scripts/resume`. Faruq checks them before they go live.
 - Two video buttons are left out until the videos exist ("Walk through it with me" on the MightyOcto app, "Watch one order" on Clay Eats).

@@ -1,6 +1,5 @@
 /**
  * The all work page (/work). Newest first, by the month the work finished, or started if it is still going.
- * Contractors Hub joins this list when its case study is ready.
  */
 import { built } from './studies';
 

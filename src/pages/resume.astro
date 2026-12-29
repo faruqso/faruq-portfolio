@@ -145,7 +145,9 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
 
 			<div class="rs-also">
 				<h3>Also</h3>
-				<p>{also}</p>
+				<p>
+					{also.text}<a href={also.link.href} target="_blank" rel="noopener">{also.link.label}<span class="sr-only">, opens in a new tab</span></a>{also.end}
+				</p>
 			</div>
 		</div>
 		<div class="dome dome--bottom dome--work" aria-hidden="true" data-dome="b"></div>

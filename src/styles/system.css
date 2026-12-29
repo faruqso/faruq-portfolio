@@ -1,7 +1,6 @@
 /*
  * One set of values for the whole site: greys, type, corners, space and motion.
  * Every page takes its values from here. Change one here and it changes everywhere.
- * (tokens.css only serves the four older case studies in CaseStudyPage.astro.)
  */
 
 :root {

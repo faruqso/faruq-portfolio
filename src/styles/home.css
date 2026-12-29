@@ -392,20 +392,17 @@
 	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
 }
 
+/* Keeps the visual’s own shape, so its sides are never cut off. */
 .screen {
 	position: relative;
 	flex: 1;
+	align-self: center;
 	min-width: 0;
+	max-height: 100%;
+	aspect-ratio: 750 / 558;
 	overflow: hidden;
 	border-radius: 18px;
 	background: var(--grey-15);
-}
-
-/* Image cards keep the visual’s own shape, so its sides are never cut off. */
-.screen--img {
-	align-self: center;
-	aspect-ratio: 750 / 558;
-	max-height: 100%;
 }
 
 .screen img {
@@ -414,67 +411,6 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-}
-
-.screen__bar {
-	position: absolute;
-	inset: 0 0 auto;
-	display: flex;
-	gap: 6px;
-	padding: 12px 14px;
-	background: var(--grey-17);
-}
-
-.screen__bar i {
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: var(--grey-29);
-}
-
-.screen__side {
-	position: absolute;
-	left: 12px;
-	top: 44px;
-	bottom: 12px;
-	width: 20%;
-	border-radius: 10px;
-	background: var(--grey-17);
-}
-
-.screen__hero {
-	position: absolute;
-	left: calc(20% + 24px);
-	right: 10px;
-	top: 44px;
-	height: 40%;
-	border-radius: 10px;
-	background: var(--grey-17);
-}
-
-.screen__line {
-	position: absolute;
-	left: calc(20% + 24px);
-	width: calc(var(--w) * 0.7);
-	height: 10px;
-	border-radius: 5px;
-	background: var(--grey-23);
-}
-
-.screen__line:nth-of-type(3) {
-	top: calc(44px + 40% + 18px);
-}
-
-.screen__line:nth-of-type(4) {
-	top: calc(44px + 40% + 40px);
-}
-
-.screen__line:nth-of-type(5) {
-	top: calc(44px + 40% + 62px);
-}
-
-.screen__line:nth-of-type(6) {
-	top: calc(44px + 40% + 84px);
 }
 
 /* Side projects */
@@ -1173,18 +1109,14 @@
 	}
 
 	.screen {
-		flex: 1 1 0;
+		flex: 0 1 auto;
+		align-self: stretch;
 		min-height: 0;
 		border-radius: 12px;
 	}
 
-	.screen--img {
-		flex: 0 1 auto;
-		align-self: stretch;
-	}
-
 	/* Spare height goes above the button, as in the mobile card design. */
-	.case:has(.screen--img) .case__copy {
+	.case__copy {
 		flex: 1 0 auto;
 	}
 

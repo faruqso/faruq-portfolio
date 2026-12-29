@@ -726,6 +726,18 @@ html:not(.js) .rs-did__pic {
 	color: var(--grey-64);
 }
 
+.rs .rs-also a {
+	color: var(--grey-100);
+	text-decoration: underline;
+	text-decoration-color: var(--grey-47);
+	text-underline-offset: 4px;
+	transition: text-decoration-color var(--fast);
+}
+
+.rs .rs-also a:hover {
+	text-decoration-color: currentColor;
+}
+
 /* ---------- Toolbox and quote (R5) ---------- */
 
 .rs-tools {
