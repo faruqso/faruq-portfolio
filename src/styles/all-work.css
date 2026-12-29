@@ -1,6 +1,6 @@
 /*
  * All work (Figma page "All work"). The page has no colour of its own: every project waits in grey.
- * home.css is loaded first: header, menu, footer, buttons and the curve come from there.
+ * site.css is loaded first: header, menu, footer, buttons and the curve come from there.
  */
 
 body:has(.aw) {

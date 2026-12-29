@@ -1,18 +1,13 @@
 ---
 /** Page not found (Figma page "Page not found", Dev spec 00 to 02). */
-import '@fontsource-variable/dm-sans/opsz.css';
-import '@fontsource/dm-mono/500.css';
-import '../styles/home.css';
-import '../styles/lead.css';
-import '../styles/not-found.css';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/home/Header.astro';
-import Footer from '../components/home/Footer.astro';
 import MagButton from '../components/home/MagButton.astro';
 import { works } from '../data/all-work';
 import { site } from '../data/site';
 import { twoTone } from '../lib/two-tone';
 import { webPageJsonLd, absoluteUrl } from '../lib/seo';
+import '../styles/lead.css';
+import '../styles/not-found.css';
 
 const title = 'Page not found';
 const description = 'That page does not exist. Head back to the homepage or start a project.';
@@ -30,43 +25,34 @@ const cards = [
 <Layout
 	title={title}
 	description={description}
-	chrome={false}
 	noindex
 	jsonLd={webPageJsonLd({ title, description, url: absoluteUrl('/404') })}
+	class="ld nf"
 >
-	<div class="home ld nf">
-		<script is:inline>
-			document.documentElement.classList.add('js');
-		</script>
-		<Header />
-
-		<section class="nf__top">
-			{/* Decoration: the cards lead nowhere, so screen readers skip them. */}
-			<div class="nf-fan" aria-hidden="true">
-				{
-					cards.map((c, i) => (
-						<div class="nf-card" style={`--x:${c.x};--y:${c.y};--turn:${c.turn}deg;--i:${i}`} data-card>
-							<div class="nf-card__in">
-								<img src={c.cover} alt="" width="720" height="463" draggable="false" />
-							</div>
+	<section class="nf__top">
+		{/* Decoration: the cards lead nowhere, so screen readers skip them. */}
+		<div class="nf-fan" aria-hidden="true">
+			{
+				cards.map((c, i) => (
+					<div class="nf-card" style={`--x:${c.x};--y:${c.y};--turn:${c.turn}deg;--i:${i}`} data-card>
+						<div class="nf-card__in">
+							<img src={c.cover} alt="" width="720" height="463" draggable="false" />
 						</div>
-					))
-				}
-				<div class="nf-missing" data-missing><span>404</span></div>
-			</div>
+					</div>
+				))
+			}
+			<div class="nf-missing" data-missing><span>404</span></div>
+		</div>
 
-			<h1 class="ld-rise" style="--i:1">{first} <br class="nf-br" /><span>{second}</span></h1>
-			<p class="ld-lead ld-rise" style="--i:2">
-				The link may be outdated. Try the homepage or reach out if you need something specific.
-			</p>
-			<div class="nf__actions ld-rise" style="--i:3">
-				<MagButton href="/" label={`${site.name} homepage`} variant="dark" class="ld-btn" />
-				<MagButton href="/#contact" label="Contact" variant="light" class="ld-btn" />
-			</div>
-		</section>
-
-		<Footer />
-	</div>
+		<h1 class="ld-rise" style="--i:1">{first} <br class="nf-br" /><span>{second}</span></h1>
+		<p class="ld-lead ld-rise" style="--i:2">
+			The link may be outdated. Try the homepage or reach out if you need something specific.
+		</p>
+		<div class="nf__actions ld-rise" style="--i:3">
+			<MagButton href="/" label={`${site.name} homepage`} variant="dark" class="ld-btn" />
+			<MagButton href="/#contact" label="Contact" variant="light" class="ld-btn" />
+		</div>
+	</section>
 </Layout>
 
 <script>

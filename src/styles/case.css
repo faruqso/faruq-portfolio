@@ -1,7 +1,7 @@
 /*
  * Case studies. One set of parts for all of them, from the Figma components and "Shared note 00 to 16".
  * The page stays white and grey; a project's own colours only appear inside its panels.
- * home.css is loaded first: header, menu, footer and buttons come from there.
+ * site.css is loaded first: header, menu, footer and buttons come from there.
  */
 
 body:has(.cp) {
@@ -25,7 +25,7 @@ body:has(.cp) {
 	padding-top: 108px;
 }
 
-/* Two classes, so it also wins over the list reset in home.css. */
+/* Two classes, so it also wins over the list reset in site.css. */
 .cp .cp-wrap {
 	width: min(100% - 2 * var(--pad), 1280px);
 	margin-inline: auto;
@@ -66,15 +66,6 @@ body:has(.cp) {
 	--u: calc(100cqi / 1408);
 	position: relative;
 	height: calc(var(--h) * var(--u));
-}
-
-.cp-at {
-	position: absolute;
-	left: calc(var(--x) * var(--u));
-	top: calc(var(--y) * var(--u));
-	width: calc(var(--w) * var(--u));
-	height: calc(var(--h) * var(--u));
-	border-radius: calc(var(--r, 0) * var(--u));
 }
 
 .cp-shot,
@@ -156,20 +147,13 @@ body:has(.cp) {
 }
 
 /* On load: copy rises line by line, then the artwork. CSS only, so nothing waits for the script. */
-@keyframes cp-rise {
-	from {
-		opacity: 0;
-		transform: translateY(var(--from, 24px));
-	}
-}
-
 .cp-load {
-	animation: cp-rise 0.6s var(--ease-soft) calc(var(--i, 0) * 60ms) backwards;
+	animation: rise-in 0.6s var(--ease-soft) calc(var(--i, 0) * 60ms) backwards;
 }
 
 .cp-open__art {
 	--from: 40px;
-	animation: cp-rise var(--slow) var(--ease-soft) 0.21s backwards;
+	animation: rise-in var(--slow) var(--ease-soft) 0.21s backwards;
 }
 
 /* ---------- Facts and In short ---------- */
@@ -325,6 +309,14 @@ body:has(.cp) {
 	color: var(--body);
 }
 
+/* The small line under a picture: what is real and what is redrawn. */
+.cp .cp-caption {
+	margin-top: 28px !important;
+	font-size: var(--size-body);
+	line-height: 26px;
+	color: var(--soft);
+}
+
 /* ---------- Pins (note 09) ---------- */
 
 .cp-pin {
@@ -346,17 +338,17 @@ body:has(.cp) {
 		opacity 0.25s var(--ease-soft);
 }
 
-.cp-pin.cp-at {
+.cp-pin.at {
 	width: 40px;
 	height: 40px;
 	border-radius: 50%;
 }
 
-.cp-ready [data-pins]:not(.is-in) .cp-pin.cp-at {
+.cp-ready [data-pins]:not(.is-in) .cp-pin.at {
 	opacity: 0;
 }
 
-.cp-ready [data-pins].is-in .cp-pin.cp-at {
+.cp-ready [data-pins].is-in .cp-pin.at {
 	animation: cp-pop 0.35s var(--ease-pop) calc(0.5s + var(--k, 0) * var(--pin-gap, 80ms)) backwards;
 }
 
@@ -754,6 +746,12 @@ body:has(.cp) {
 /* ---------- Phones (drawn at 390) ---------- */
 
 @media (max-width: 767px) {
+	.cp .cp-caption {
+		margin-top: 16px !important;
+		font-size: var(--size-small);
+		line-height: 21px;
+	}
+
 	body:has(.cp) {
 		--pad: 20px;
 	}
@@ -791,7 +789,7 @@ body:has(.cp) {
 		height: calc(var(--mh, var(--h)) * var(--u));
 	}
 
-	.cp-at {
+	.at {
 		left: calc(var(--mx, var(--x)) * var(--u));
 		top: calc(var(--my, var(--y)) * var(--u));
 		width: calc(var(--mw, var(--w)) * var(--u));
@@ -933,7 +931,7 @@ body:has(.cp) {
 	}
 
 	.cp-pin,
-	.cp-pin.cp-at {
+	.cp-pin.at {
 		width: 32px;
 		height: 32px;
 		box-shadow: none;
@@ -1134,7 +1132,7 @@ body:has(.cp) {
 @media (prefers-reduced-motion: reduce) {
 	.cp-load,
 	.cp-open__art,
-	.cp .cp-pin.cp-at {
+	.cp .cp-pin.at {
 		animation: none !important;
 	}
 
@@ -1146,7 +1144,7 @@ body:has(.cp) {
 		transition: none !important;
 	}
 
-	.cp-ready [data-pins] .cp-pin.cp-at {
+	.cp-ready [data-pins] .cp-pin.at {
 		opacity: 1;
 	}
 

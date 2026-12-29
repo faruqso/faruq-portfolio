@@ -3,12 +3,6 @@
  * Edit wording here; the pages only lay it out.
  */
 
-/**
- * Zeeg "Book a call" link for the Sprint discovery call (e.g. https://zeeg.me/faruq/sprint-call).
- * While empty, the Sprint page's call button goes to the contact form instead.
- */
-export const bookingUrl = '';
-
 export const checklist = {
 	eyebrow: 'Free checklist',
 	title: 'Before you launch your AI startup homepage',

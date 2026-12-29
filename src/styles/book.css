@@ -1,13 +1,13 @@
 /*
  * Book a call (Figma page "Book a call"). Desktop numbers are for 1440, phone numbers for 390.
  * The phone layout starts below 1024, centred and at most 560 wide.
- * home.css is loaded first: header, menu, footer and buttons come from there.
+ * site.css is loaded first: header, menu, footer and buttons come from there.
  */
 
 .bk {
 	--day: var(--grey-86);
 	--soft: var(--grey-42);
-	--line: #e2e2df;
+	--line: var(--warm-88);
 	--fill: var(--grey-95);
 	background: var(--light-bg);
 	letter-spacing: -0.02em;
@@ -89,12 +89,6 @@
 
 .bk-photo {
 	position: absolute;
-	width: 168px;
-	height: 235px;
-	padding: 5px;
-	border-radius: 12px;
-	background: var(--grey-100);
-	box-shadow: -3px 6px 24px rgb(0 0 0 / 0.12);
 	transition:
 		translate 0.7s var(--ease-pop),
 		rotate 0.7s var(--ease-pop);
@@ -126,12 +120,6 @@
 	height: 100%;
 	border-radius: var(--round-small);
 	overflow: hidden;
-}
-
-.bk-photo__in img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
 }
 
 /* The guest card turns over once there is a name on it. */
@@ -412,7 +400,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 /* Dark text on the light part of the day. */
 .bk-bar__strip span:is([data-hour='8'], [data-hour='12'], [data-hour='16']) {
-	color: #333;
+	color: var(--grey-20);
 }
 
 .bk-slots i {
@@ -778,20 +766,11 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	letter-spacing: -0.04em;
 }
 
-.bk-field {
+.bk .field {
 	position: relative;
 	margin-top: 40px;
 }
 
-.bk-field label {
-	display: flex;
-	align-items: baseline;
-	font-size: var(--size-body);
-	font-weight: 500;
-	line-height: 22px;
-}
-
-.bk-field small,
 .bk-sent ol small {
 	flex: 0 0 32px;
 	font: 500 13px/17px var(--mono);
@@ -799,43 +778,11 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	color: var(--soft);
 }
 
-.bk-field :is(input, textarea) {
-	display: block;
-	width: 100%;
-	height: 51px;
-	max-height: 200px;
-	padding: 14px 0 14px;
-	border: 0;
-	border-radius: 0;
-	border-bottom: 1px solid #d0d0cc;
-	/* The thicker line draws from the left on focus. */
-	background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 2px no-repeat;
-	font: 500 28px/36px var(--sans);
-	letter-spacing: -0.03em;
-	color: var(--ink);
-	resize: none;
-	transition: background-size 0.35s var(--ease-soft);
-}
-
-.bk-field textarea {
-	min-height: 65px;
-}
-
-.bk-field input {
-	height: 65px;
-}
-
-.bk-field :is(input, textarea):focus,
-.bk-field [aria-invalid='true'] {
-	outline: 0;
-	background-size: 100% 2px;
-}
-
-.bk-field p:empty {
+.bk .field p:empty {
 	display: none;
 }
 
-.bk-field p,
+.bk .field p,
 .bk-note.is-error {
 	margin-top: 14px !important;
 	font-size: var(--size-note);
@@ -950,9 +897,6 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 .bk-ticket__who img {
 	width: 48px;
 	height: 48px;
-	border-radius: 50%;
-	object-fit: cover;
-	object-position: 50% 42%;
 }
 
 .bk-ticket__who strong {
@@ -997,7 +941,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	justify-content: space-between;
 	gap: 12px;
 	height: 56px;
-	border-top: 1px solid #333;
+	border-top: 1px solid var(--grey-20);
 	white-space: nowrap;
 }
 
@@ -1578,12 +1522,8 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		line-height: 40px;
 	}
 
-	.bk-field {
+	.bk .field {
 		margin-top: 32px;
-	}
-
-	.bk-field small {
-		flex-basis: 32px;
 	}
 
 	/* Sent: the ticket comes first */

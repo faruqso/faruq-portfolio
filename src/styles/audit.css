@@ -3,7 +3,6 @@
 .au {
 	display: flex;
 	flex-direction: column;
-	padding-bottom: 47px;
 }
 
 .au-trap {
@@ -66,60 +65,21 @@
 	margin-top: 30px;
 }
 
-.au-field {
-	display: block;
-}
-
-.au-field > span {
-	display: flex;
-	align-items: baseline;
-	font-size: var(--size-body);
-	font-weight: 500;
-	line-height: 22px;
+.au .field label {
 	letter-spacing: -0.02em;
 }
 
-.au-field small {
-	flex: 0 0 32px;
-	font: 500 13px/17px var(--mono);
-	letter-spacing: 0;
-	color: var(--soft);
-}
-
-.au-field :is(input, textarea) {
-	display: block;
-	width: 100%;
-	height: 65px;
-	padding: 14px 0;
-	border: 0;
-	border-bottom: 1px solid #d0d0cc;
-	border-radius: 0;
-	/* The thicker line draws from the left on focus. */
-	background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 2px no-repeat;
-	font: 500 28px/36px var(--sans);
-	letter-spacing: -0.03em;
-	color: var(--ink);
-	resize: none;
-	overflow: hidden;
-	transition: background-size 0.35s var(--ease-soft);
-}
-
-.au-field textarea {
-	max-height: 200px;
+.au .field textarea {
 	font-size: var(--size-lead);
+	overflow: hidden;
 }
 
-.au-field ::placeholder {
+.au .field ::placeholder {
 	color: var(--grey-54);
 	opacity: 1;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
-}
-
-.au-field :is(input, textarea):focus {
-	outline: 0;
-	background-size: 100% 2px;
 }
 
 .au-form .btn {
@@ -196,7 +156,7 @@
 	column-gap: 48px;
 }
 
-.au-about .ld-photo {
+.au-about .print {
 	grid-row: 1 / span 3;
 	margin-right: 0;
 	rotate: -5deg;
@@ -334,9 +294,6 @@
 	width: calc(120 * var(--u));
 	height: calc(120 * var(--u));
 	border: 4px solid var(--grey-100);
-	border-radius: 50%;
-	object-fit: cover;
-	object-position: 50% 42%;
 }
 
 /* The dashed box: headline, main button, both, camera bubble. */
@@ -460,7 +417,7 @@
 	height: 4px;
 	margin-bottom: 10px;
 	border-radius: 2px;
-	background: #333;
+	background: var(--grey-20);
 }
 
 .au-time__line i {
@@ -502,7 +459,7 @@
 	align-items: baseline;
 	padding: 13px 20px 24px;
 	border-radius: var(--round-box);
-	background: #1e1e1e;
+	background: var(--grey-11);
 	transition:
 		background-color var(--quick),
 		color var(--quick);
@@ -595,6 +552,7 @@
 	align-items: center;
 	min-height: 264px;
 	margin-top: 118px;
+	margin-bottom: 80px;
 	padding: 56px 64px;
 	background: var(--grey-100);
 }
@@ -650,39 +608,6 @@ html:not(.js) .au-card__icon path {
 
 .au-card .btn {
 	min-width: 256px;
-}
-
-.au-foot {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 11px 32px;
-	margin-top: 80px;
-	padding-top: 31px;
-	border-top: 1px solid var(--line);
-	font-size: var(--size-note);
-	line-height: 21px;
-}
-
-.au-foot p {
-	color: var(--grey-36);
-}
-
-.au .au-foot ul {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px 32px;
-}
-
-.au-foot a:hover {
-	text-decoration: underline;
-	text-underline-offset: 4px;
-}
-
-.au-foot small {
-	flex: 0 0 100%;
-	font: 500 12px/17px var(--mono);
-	color: var(--soft);
 }
 
 /* ---------- Checklist sheet ---------- */
@@ -909,7 +834,7 @@ html.sheet-open {
 		padding: 32px;
 	}
 
-	.au-field input {
+	.au .field input {
 		font-size: 24px;
 	}
 
@@ -943,10 +868,6 @@ html.sheet-open {
 /* ---------- Phones ---------- */
 
 @media (max-width: 1023px) {
-	.au {
-		padding-bottom: 35px;
-	}
-
 	.au__top {
 		display: block;
 		width: min(100% - 16px, var(--col));
@@ -991,11 +912,11 @@ html.sheet-open {
 		margin-top: 16px;
 	}
 
-	.au-field input {
+	.au .field input {
 		font-size: 22px;
 	}
 
-	.au-field textarea {
+	.au .field textarea {
 		font-size: var(--size-body);
 	}
 
@@ -1174,7 +1095,7 @@ html.sheet-open {
 		margin: 65px auto 0;
 	}
 
-	.au-about .ld-photo {
+	.au-about .print {
 		grid-row: auto;
 		width: 104px;
 		height: 146px;
@@ -1183,7 +1104,7 @@ html.sheet-open {
 		rotate: -4deg;
 	}
 
-	.au-about .ld-photo img {
+	.au-about .print img {
 		border-radius: 5px;
 	}
 
@@ -1209,6 +1130,7 @@ html.sheet-open {
 		display: block;
 		min-height: 0;
 		margin-top: 48px;
+		margin-bottom: 56px;
 		padding: 24px 16px 16px;
 	}
 
@@ -1232,16 +1154,6 @@ html.sheet-open {
 		margin-top: 20px;
 	}
 
-	.au-foot {
-		display: block;
-		margin-top: 56px;
-		padding-top: 23px;
-	}
-
-	.au .au-foot ul {
-		gap: 4px 24px;
-		margin: 15px 0 19px;
-	}
 }
 
 @media (max-width: 767px) {

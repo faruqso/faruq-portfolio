@@ -1,7 +1,7 @@
 /** Free homepage audit: the form's states, the drawn video and the checklist sheet (Dev spec 02 to 04). */
 import { setUpChecklists } from './checklist';
 import { wireForms } from './forms';
-import { $, $$, clamp, reduced, setUpLogo, setUpMagnets } from './shared';
+import { $, $$, clamp, reduced, setUpFrame, setUpMagnets } from './shared';
 
 /* ---------- Form (Dev spec 03) ---------- */
 
@@ -145,8 +145,8 @@ setUpForm();
 setUpVideo();
 setUpChecklists();
 setUpSheet();
+setUpFrame();
 setUpMagnets();
-document.fonts.ready.then(setUpLogo);
 new IntersectionObserver(
 	([entry], watcher) => {
 		if (!entry.isIntersecting) return;

@@ -166,7 +166,7 @@
 	box-shadow: 0 26px 50px -10px rgb(11 16 24 / 0.32);
 }
 
-.tp-phone.cp-at {
+.tp-phone.at {
 	position: absolute;
 }
 
@@ -278,10 +278,10 @@
 .tp-open .tp-phone {
 	height: auto;
 	border-radius: 10.8% / 4.97%;
-	animation: cp-rise var(--slow) var(--ease-soft) 0.21s backwards;
+	animation: rise-in var(--slow) var(--ease-soft) 0.21s backwards;
 }
 
-.tp-strip.cp-at {
+.tp-strip.at {
 	width: calc(var(--w) * var(--u));
 	border-radius: 0;
 }
@@ -1469,7 +1469,7 @@
 		display: none;
 	}
 
-	.tp-strip.cp-at {
+	.tp-strip.at {
 		width: calc(var(--mw) * var(--u));
 	}
 

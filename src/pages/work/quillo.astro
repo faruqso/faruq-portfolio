@@ -4,7 +4,6 @@
  * desktop 210:346924, phone 287:19799. Screens are Quillo's own design files.
  */
 import CaseLayout from '../../components/case/CaseLayout.astro';
-import '../../styles/quillo-case.css';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
 import PartHead from '../../components/case/PartHead.astro';
@@ -14,6 +13,7 @@ import Shot from '../../components/case/Shot.astro';
 import Flap from '../../components/case/quillo/Flap.astro';
 import JobPocket from '../../components/case/quillo/JobPocket.astro';
 import { desk, jobs, loop, moments, next, people, roles, rule, works } from '../../data/quillo-app';
+import '../../styles/quillo-case.css';
 
 const img = (name: string) => `/images/work/quillo-app/${name}.webp`;
 const line = 'My own startup. I shaped the product, the brand and the app, and the riskiest parts already work on a real phone.';
@@ -31,13 +31,13 @@ const screens = Array.from({ length: 24 }, (_, i) => img(`screen-${String(i + 1)
 >
 	<Opening label="Quillo · Mobile app" title={'A CMS that fits\nin your pocket'} line={line}>
 		<div class="cp-art" style="--h:800;--mh:558">
-			<Shot class="cp-at cp-phone qa-open__side" style="--x:300;--y:90;--w:262;--h:568;--r:36;--mx:22;--my:56;--mw:158;--mh:343;--mr:22" src={img('camera')} w={560} h={1214} alt="Quillo’s camera" eager />
-			<Shot class="cp-at cp-phone qa-open__side" style="--x:846;--y:90;--w:262;--h:568;--r:36;--mx:194;--my:56;--mw:158;--mh:343;--mr:22" src={img('live')} w={560} h={1214} alt="“It’s live!”" eager />
-			<Shot class="cp-at cp-phone qa-open__home" style="--x:554;--y:0;--w:300;--h:650;--r:41;--mx:77;--my:0;--mw:220;--mh:477;--mr:30" src={img('home')} w={600} h={1301} alt="Quillo’s home screen on a phone, standing in a blue pocket" eager />
-			<div class="cp-at qa-open__pocket d-only" style="--x:234;--y:495;--w:940;--h:560">
+			<Shot class="at cp-phone qa-open__side" style="--x:300;--y:90;--w:262;--h:568;--r:36;--mx:22;--my:56;--mw:158;--mh:343;--mr:22" src={img('camera')} w={560} h={1214} alt="Quillo’s camera" eager />
+			<Shot class="at cp-phone qa-open__side" style="--x:846;--y:90;--w:262;--h:568;--r:36;--mx:194;--my:56;--mw:158;--mh:343;--mr:22" src={img('live')} w={560} h={1214} alt="“It’s live!”" eager />
+			<Shot class="at cp-phone qa-open__home" style="--x:554;--y:0;--w:300;--h:650;--r:41;--mx:77;--my:0;--mw:220;--mh:477;--mr:30" src={img('home')} w={600} h={1301} alt="Quillo’s home screen on a phone, standing in a blue pocket" eager />
+			<div class="at qa-open__pocket d-only" style="--x:234;--y:495;--w:940;--h:560">
 				<Flap id="open" w={940} h={560} hem={54} r={36} inset={28} side={18} top={66} logoY={104} logo={1.377} sideHeight={472} draw />
 			</div>
-			<div class="cp-at qa-open__pocket m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:8;--my:322;--mw:358;--mh:404">
+			<div class="at qa-open__pocket m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:8;--my:322;--mw:358;--mh:404">
 				<Flap id="open-m" w={416} h={470} hem={54} r={36} inset={28} side={18} top={66} logoY={170} sideHeight={382} draw />
 			</div>
 		</div>
@@ -116,10 +116,10 @@ const screens = Array.from({ length: 24 }, (_, i) => img(`screen-${String(i + 1)
 		</PartHead>
 		<div class="cp-panel qa-way" data-rise>
 			<div class="cp-art" style="--h:760;--mh:883">
-				<div class="cp-at qa-way__studio" style="--x:64;--y:72;--w:1180;--h:531;--r:20;--mx:16;--my:16;--mw:342;--mh:335;--mr:18">
+				<div class="at qa-way__studio" style="--x:64;--y:72;--w:1180;--h:531;--r:20;--mx:16;--my:16;--mw:342;--mh:335;--mr:18">
 					<Shot src={img('studio')} w={2360} h={1062} phone={{ src: img('studio-sm'), w: 1520, h: 684 }} alt="The Quillo plugin in Sanity’s studio: “Put Crumb & Co. on your phone”, with a code to scan and the phones that are connected" />
 				</div>
-				<div class="cp-at cp-phone qa-way__phone" style="--x:1040;--y:84;--w:290;--h:629;--r:40;--mx:65;--my:326;--mw:244;--mh:529;--mr:33">
+				<div class="at cp-phone qa-way__phone" style="--x:1040;--y:84;--w:290;--h:629;--r:40;--mx:65;--my:326;--mw:244;--mh:529;--mr:33">
 					<Shot src={img('scan')} w={580} h={1257} alt="Scan to connect: the phone has found Crumb & Co. Bakery" />
 				</div>
 			</div>

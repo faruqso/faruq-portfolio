@@ -21,13 +21,6 @@
 	--u: calc(100cqi / 1408);
 }
 
-.kj .kj-caption {
-	margin-top: 28px !important;
-	font-size: 17px;
-	line-height: 26px;
-	color: var(--soft);
-}
-
 .kj :is(.kj-amber, .kj-live .btn),
 .kj :is(.kj-amber, .kj-live .btn).is-in {
 	background: var(--amber);
@@ -959,12 +952,6 @@
 
 	.kj .cp-panel {
 		--u: calc(100cqi / 374);
-	}
-
-	.kj .kj-caption {
-		margin-top: 16px !important;
-		font-size: 14px;
-		line-height: 21px;
 	}
 
 	.kj .cp-open {

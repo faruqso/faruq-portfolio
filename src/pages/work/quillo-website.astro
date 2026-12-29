@@ -4,9 +4,6 @@
  * desktop 210:337057, phone 285:25082. Pictures are Quillo's own design files.
  */
 import CaseLayout from '../../components/case/CaseLayout.astro';
-import '../../styles/case.css';
-import '@fontsource/plus-jakarta-sans/700.css';
-import '@fontsource/plus-jakarta-sans/500.css';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
 import InShort from '../../components/case/InShort.astro';
@@ -17,6 +14,9 @@ import Notes from '../../components/case/Notes.astro';
 import Numbers from '../../components/case/Numbers.astro';
 import Pocket from '../../components/case/quillo/Pocket.astro';
 import LostRow from '../../components/case/quillo/LostRow.astro';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '../../styles/case.css';
 
 const img = (name: string) => `/images/work/quillo-website/${name}.webp`;
 const line = 'The landing page for my own startup. It has to explain a new kind of app in one scroll.';
@@ -65,7 +65,7 @@ const colours = [
 	<Opening label="Quillo · Website" title="One page that sells a CMS for your pocket" line={line}>
 		<div class="cp-art" style="--h:818;--mh:634">
 			<Shot
-				class="cp-at cp-shot--fill qw-page d-only"
+				class="at cp-shot--fill qw-page d-only"
 				style="--x:64;--y:0;--w:1060;--h:760;--r:30"
 				src={img('hero')}
 				w={2120}
@@ -73,7 +73,7 @@ const colours = [
 				alt="The first screen of the Quillo landing page: “Your website, edited right from your pocket”"
 				eager
 			/>
-			<div class="cp-at cp-phone qw-rider" style="--x:1036;--y:108;--w:300;--h:500.8;--r:34;--mx:44;--my:0;--mw:286;--mh:636;--mr:34">
+			<div class="at cp-phone qw-rider" style="--x:1036;--y:108;--w:300;--h:500.8;--r:34;--mx:44;--my:0;--mw:286;--mh:636;--mr:34">
 				<Shot
 					src={img('picker-phone')}
 					w={684}
@@ -83,7 +83,7 @@ const colours = [
 					eager
 				/>
 			</div>
-			<Pocket class="cp-at" style="--x:976;--y:448;--w:416;--h:500;--mx:8.1;--my:398;--mw:357.8;--mh:430" />
+			<Pocket class="at" style="--x:976;--y:448;--w:416;--h:500;--mx:8.1;--my:398;--mw:357.8;--mh:430" />
 		</div>
 	</Opening>
 
@@ -116,7 +116,7 @@ const colours = [
 					columns.map((c, i) => (
 						<>
 							<Shot
-								class="cp-at cp-shot--fill qw-strip"
+								class="at cp-shot--fill qw-strip"
 								style={`--x:${c.x};--y:72;--w:296;--h:${c.h};--r:18`}
 								src={img(`page-${i + 1}`)}
 								w={c.size[0]}
@@ -124,7 +124,7 @@ const colours = [
 								alt={`The landing page, part ${i + 1} of 4`}
 							/>
 							{c.items.map(({ y, n }) => (
-								<span class="cp-pin cp-at" style={`--x:${c.x - 20};--y:${y};--w:40;--h:40;--k:${n - 1}`} data-pin={n} aria-hidden="true">
+								<span class="cp-pin at" style={`--x:${c.x - 20};--y:${y};--w:40;--h:40;--k:${n - 1}`} data-pin={n} aria-hidden="true">
 									{n}
 								</span>
 							))}
@@ -180,9 +180,9 @@ const colours = [
 					phone={{ src: img('headline-m'), w: 935, h: 1110 }}
 					alt="“Your website, edited right from your pocket.” Below it, one line about the app and two buttons: Join the beta waitlist, and Watch the 60s demo"
 				/>
-				<span class="cp-pin cp-at" style="--x:104;--y:74;--w:40;--h:40;--mx:12;--my:84;--k:0" data-pin="1" aria-hidden="true">1</span>
-				<span class="cp-pin cp-at" style="--x:104;--y:286;--w:40;--h:40;--mx:42;--my:272;--k:1" data-pin="2" aria-hidden="true">2</span>
-				<span class="cp-pin cp-at" style="--x:366;--y:418;--w:40;--h:40;--mx:6;--my:349;--k:2" data-pin="3" aria-hidden="true">3</span>
+				<span class="cp-pin at" style="--x:104;--y:74;--w:40;--h:40;--mx:12;--my:84;--k:0" data-pin="1" aria-hidden="true">1</span>
+				<span class="cp-pin at" style="--x:104;--y:286;--w:40;--h:40;--mx:42;--my:272;--k:1" data-pin="2" aria-hidden="true">2</span>
+				<span class="cp-pin at" style="--x:366;--y:418;--w:40;--h:40;--mx:6;--my:349;--k:2" data-pin="3" aria-hidden="true">3</span>
 			</div>
 		</div>
 		<Notes
@@ -224,7 +224,7 @@ const colours = [
 		</PartHead>
 		<div class="cp-panel qw-mist" data-rise>
 			<div class="cp-art" style="--h:1010;--mh:624">
-				<div class="cp-at qw-window" style="--x:84;--y:60;--w:1240;--h:890;--r:28;--mx:16;--my:16;--mw:342;--mh:592;--mr:22" data-rise-in>
+				<div class="at qw-window" style="--x:84;--y:60;--w:1240;--h:890;--r:28;--mx:16;--my:16;--mw:342;--mh:592;--mr:22" data-rise-in>
 					<Shot
 						src={img('picker')}
 						w={2200}
@@ -276,7 +276,7 @@ const colours = [
 		<div class="cp-panel qw-blue" data-rise data-dark>
 			<div class="cp-art" style="--h:930;--mh:848">
 				<span class="cp-tag qw-reader">For the editor</span>
-				<div class="cp-at qw-window" style="--x:114;--y:124;--w:1180;--h:771;--r:40;--mx:16;--my:80;--mw:342;--mh:752;--mr:22" data-rise-in>
+				<div class="at qw-window" style="--x:114;--y:124;--w:1180;--h:771;--r:40;--mx:16;--my:80;--mw:342;--mh:752;--mr:22" data-rise-in>
 					<Shot
 						src={img('steps')}
 						w={2200}
@@ -368,7 +368,7 @@ const colours = [
 		<div class="cp-panel qw-deep" data-rise data-dark>
 			<div class="cp-art" style="--h:840;--mh:808">
 				<Shot
-					class="cp-at cp-shot--fill qw-desk"
+					class="at cp-shot--fill qw-desk"
 					style="--x:64;--y:72;--w:820;--h:588;--r:24;--mx:16;--my:16;--mw:342;--mh:245;--mr:16"
 					src={img('hero')}
 					w={2120}
@@ -380,7 +380,7 @@ const colours = [
 				<ul class="qw-phones cp-swipe" aria-label="The landing page on a phone">
 					{
 						phones.map((p) => (
-							<li class="cp-at cp-phone" style={`--x:${p.at[0]};--y:${p.at[1]};--w:${p.at[2]};--h:${p.at[3]};--r:${p.at[4]};--o:${p.order};--d:${3 + p.order * 1.67}`} data-rise-in>
+							<li class="at cp-phone" style={`--x:${p.at[0]};--y:${p.at[1]};--w:${p.at[2]};--h:${p.at[3]};--r:${p.at[4]};--o:${p.order};--d:${3 + p.order * 1.67}`} data-rise-in>
 								<img src={img(p.name)} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
 							</li>
 						))

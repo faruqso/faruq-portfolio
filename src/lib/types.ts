@@ -1,18 +1,6 @@
-export type NavItem = {
-	label: string;
-	href: string;
-};
-
 export type SocialLink = {
 	label: string;
 	href: string;
-};
-
-export type ClientLogo = {
-	name: string;
-	src: string;
-	width: number;
-	height: number;
 };
 
 export type Project = {
@@ -27,19 +15,6 @@ export type Project = {
 	imageMobile: string;
 	/** Standalone case-study page. When set, the card links here instead of opening the sheet. */
 	href?: string;
-};
-
-export type Service = {
-	title: string;
-	description: string;
-	note: string;
-	href: string;
-};
-
-export type ProcessStep = {
-	number: string;
-	title: string;
-	description: string;
 };
 
 export type Testimonial = {

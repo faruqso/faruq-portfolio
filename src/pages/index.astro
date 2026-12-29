@@ -1,32 +1,21 @@
 ---
-import '@fontsource-variable/dm-sans/opsz.css';
-import '@fontsource/dm-mono/500.css';
-import '../styles/home.css';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/home/Header.astro';
 import Hero from '../components/home/Hero.astro';
 import Work from '../components/home/Work.astro';
 import KindWords from '../components/home/KindWords.astro';
 import About from '../components/home/About.astro';
-import Footer from '../components/home/Footer.astro';
 import { site } from '../data/site';
 import { homeJsonLd } from '../lib/seo';
+import '../styles/home.css';
 ---
 
-<Layout title={site.title} description={site.description} jsonLd={homeJsonLd()} chrome={false}>
-	<div class="home">
-		<script is:inline>
-			document.documentElement.classList.add('js');
-		</script>
-		<Header />
-		<div class="pin">
-			<Hero />
-		</div>
-		<Work />
-		<KindWords />
-		<About />
-		<Footer />
+<Layout title={site.title} description={site.description} jsonLd={homeJsonLd()}>
+	<div class="pin">
+		<Hero />
 	</div>
+	<Work />
+	<KindWords />
+	<About />
 </Layout>
 
 <script>

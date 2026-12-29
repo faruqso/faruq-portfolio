@@ -36,13 +36,6 @@
 	box-shadow: none;
 }
 
-.ph .ph-caption {
-	margin-top: 28px !important;
-	font-size: 17px;
-	line-height: 26px;
-	color: var(--soft);
-}
-
 .ph-tag {
 	position: absolute;
 	left: calc(64 * var(--u));
@@ -112,7 +105,7 @@
 
 .ph-screen {
 	box-shadow: 0 30px 70px rgb(0 0 0 / 0.45);
-	animation: cp-rise 0.8s var(--ease-soft) 0.8s backwards;
+	animation: rise-in 0.8s var(--ease-soft) 0.8s backwards;
 	--from: 60px;
 }
 
@@ -708,12 +701,6 @@
 		padding: 6px 14px;
 		font-size: 15px;
 		line-height: 22px;
-	}
-
-	.ph .ph-caption {
-		margin-top: 16px !important;
-		font-size: 14px;
-		line-height: 21px;
 	}
 
 	.ph .cp-open {

@@ -12,10 +12,11 @@ For whoever continues the build. Facts to check, not permissions.
 - See all work (`/work`), Book a call (`/book`), Résumé (`/resume`).
 - Case studies, desktop and phone: Quillo website, Quillo app, Tape, MightyOcto app, MightyOcto website, Clay Eats, Luxora Hotel, Photora, Power Craft, Plumbify, Kujera.
 - Audit (`/audit`, with the checklist sheet), Checklist (`/checklist`), Sprint (`/sprint`) and Page not found (`404`).
-- Shared colours, type and spacing: `src/styles/system.css`.
+- One design system: `DESIGN_SYSTEM.md` has the rules and the component list. The same header, menu and footer are on every page.
+- `/book` opens from every call button, Sprint included. "See all work" is on the home page on desktop and phones.
 
 ## Called off by Faruq (29 Dec, 10:23 UTC)
-- New designs of Contractors Hub, Ishasplace, Padel Peer and Reedo. Their current live pages stay as they are.
+- New designs of Contractors Hub, Ishasplace, Padel Peer and Reedo. Their pages keep their earlier look inside the shared header and footer.
 - Tafiya. It was built, then removed. Its code is still in commit `bedc0aa`.
 
 ## Left to build
@@ -25,8 +26,8 @@ Figma file `2hlaEJZRfkcYgS2NbW4HTn`.
 ## How the pages are put together
 - Case study parts: `src/components/case/`, `src/styles/case.css` (`cp-` names), `src/scripts/case.ts`. One page, one stylesheet, one data file, one script.
 - `src/data/studies.ts` holds the list of case studies. `built` there decides which ones may be linked. The all work list is `src/data/all-work.ts`.
-- Art is placed with Figma numbers: `.cp-at` with `--x --y --w --h --r`, and `--mx --my --mw --mh --mr` for phones, scaled by `--u`.
-- Page stylesheets start with `@import './case.css';`. Resets in `home.css` beat single class names, so start selectors with the page's own class.
+- Art is placed with Figma numbers: `.at` with `--x --y --w --h --r`, and `--mx --my --mw --mh --mr` for phones, scaled by `--u`.
+- In a page, import the layout first and the page's stylesheet last. `node scripts/check-styles.mjs` tests it after a build. Resets in `site.css` beat single class names, so start selectors with the page's own class.
 - Audit, Checklist, Sprint and 404 share `src/styles/lead.css` (`ld-` names). Each has its own stylesheet and script beside it. Words are in `src/data/leads.ts`.
 - `src/components/Checklist.astro` is only the list. `src/scripts/checklist.ts` counts and saves the ticks for any `[data-checklist]` part, so the page and the audit's sheet stay the same.
 - `src/scripts/forms.ts` sends the form and fires an `enquiry` event (`sending`, `sent`, `failed`). The audit page draws those states.
@@ -38,6 +39,5 @@ Figma file `2hlaEJZRfkcYgS2NbW4HTn`.
 
 ## Still open with Faruq
 - Publishing. Nothing goes live without his yes.
-- A number shown in the MightyOcto website pictures, and what the résumé PDFs may show (no new PDFs are on this branch).
-- "See all work" on the phone home page, and whether Sprint's button opens Book a call.
-- Two video buttons are left out until the videos exist (MightyOcto app, Clay Eats).
+- The résumé PDFs: whether the current two files are fine to share.
+- Two video buttons are left out until the videos exist ("Walk through it with me" on the MightyOcto app, "Watch one order" on Clay Eats).

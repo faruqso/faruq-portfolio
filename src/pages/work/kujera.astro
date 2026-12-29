@@ -4,10 +4,6 @@
  * desktop 218:15471, phone 293:20148. Pictures come from the live shop; its products and prices are sample content.
  */
 import CaseLayout from '../../components/case/CaseLayout.astro';
-import '@fontsource/poppins/latin-400.css';
-import '@fontsource/poppins/latin-500.css';
-import '@fontsource/poppins/latin-600.css';
-import '../../styles/kujera.css';
 import MagButton from '../../components/home/MagButton.astro';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
@@ -16,6 +12,10 @@ import Numbers from '../../components/case/Numbers.astro';
 import SeeItLive from '../../components/case/SeeItLive.astro';
 import MiniShop from '../../components/case/kujera/MiniShop.astro';
 import { file, labels, mixed, products, settings, tokens } from '../../data/kujera';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
+import '../../styles/kujera.css';
 
 const site = 'https://kujera-furniture-starter.vercel.app';
 const line = 'An open-source shop I took from a free Figma template to a live website, with product pictures made to match each other.';
@@ -97,7 +97,7 @@ const request = 'A black mushroom table lamp, soft light, same style as the room
 				</picture>
 			</div>
 		</div>
-		<p class="kj-caption cp-wrap"><span class="d-only">Left, a sketch. Right, the live shop.</span><span class="m-only">First, a sketch. Then, the live shop on a phone.</span></p>
+		<p class="cp-caption cp-wrap"><span class="d-only">Left, a sketch. Right, the live shop.</span><span class="m-only">First, a sketch. Then, the live shop on a phone.</span></p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="pictures">
@@ -129,7 +129,7 @@ const request = 'A black mushroom table lamp, soft light, same style as the room
 				{products.map((name, i) => <li style={`--k:${i}`}><img src={file(name)} width="220" height="190" alt="" loading="lazy" decoding="async" /><p>{name}</p></li>)}
 			</ul>
 		</div>
-		<p class="kj-caption cp-wrap">Below, the shop’s own pictures. Above, an example of a mixed set, made with chairs from the shop.</p>
+		<p class="cp-caption cp-wrap">Below, the shop’s own pictures. Above, an example of a mixed set, made with chairs from the shop.</p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="made">
@@ -164,7 +164,7 @@ const request = 'A black mushroom table lamp, soft light, same style as the room
 				</li>
 			</ol>
 		</div>
-		<p class="kj-caption cp-wrap">The shop’s lamp. The wording of the request is an example.</p>
+		<p class="cp-caption cp-wrap">The shop’s lamp. The wording of the request is an example.</p>
 	</section>
 
 	<section class="cp-part kj-by" aria-label="What changed for me">
@@ -212,7 +212,7 @@ const request = 'A black mushroom table lamp, soft light, same style as the room
 			<li data-rise style="background:#ececea"><h3>settings.json</h3><p>The shop’s name, menu and currency.</p></li>
 			<li data-rise style="background:#e9ebe0"><h3>The admin page</h3><p>Products, edited without code.</p></li>
 		</ul>
-		<p class="kj-caption cp-wrap"><span class="d-only">The big shop is the live site. The green and red ones are examples.</span><span class="m-only">The first shop is the live site. The green and red ones are examples.</span></p>
+		<p class="cp-caption cp-wrap"><span class="d-only">The big shop is the live site. The green and red ones are examples.</span><span class="m-only">The first shop is the live site. The green and red ones are examples.</span></p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="now">

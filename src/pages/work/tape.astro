@@ -4,10 +4,6 @@
  * desktop 210:346466, phone 289:19797. One strip of tape runs through the page.
  */
 import CaseLayout from '../../components/case/CaseLayout.astro';
-import '@fontsource-variable/caveat/index.css';
-import '@fontsource-variable/google-sans-flex/index.css';
-import '@fontsource-variable/jetbrains-mono/index.css';
-import '../../styles/tape.css';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
 import InShort from '../../components/case/InShort.astro';
@@ -20,6 +16,10 @@ import Strip from '../../components/case/tape/Strip.astro';
 import Cassette from '../../components/case/tape/Cassette.astro';
 import Fixes from '../../components/case/tape/Fixes.astro';
 import { looks, pieces, planning, reels, said, screens, ten, tested, toTest, updates, waysIn, waysOut } from '../../data/tape-case';
+import '@fontsource-variable/caveat/index.css';
+import '@fontsource-variable/google-sans-flex/index.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
+import '../../styles/tape.css';
 
 const line = 'Tape is an Android app that catches a thought by voice, photo or text, then helps me plan a month of posts from what it caught.';
 const two = (n: number) => String(n).padStart(2, '0');
@@ -38,20 +38,20 @@ const linesOut = [65, 195, 325, 455].map((y, i) => `M480 ${201.2 + 39.3 * i}C546
 >
 	<Opening label="Case study · Android app · In progress" title="A pocket tape recorder for raw ideas" line={line} dark>
 		<div class="tp-open">
-			<Strip class="cp-at m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:0;--my:424;--mw:374;--mh:52" />
+			<Strip class="at m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:0;--my:424;--mw:374;--mh:52" />
 			<Phone
 				src="recording"
 				reel="big"
 				alt="Tape while it records: a red screen, a turning reel, and tape with the shape of my voice"
 				eager
-				class="cp-at"
+				class="at"
 				style="--x:915;--y:65;--w:430;--h:935;--mx:22;--my:556;--mw:330;--mh:717"
 			/>
-			<Strip class="cp-at" style="--x:0;--y:614;--w:1177;--h:72;--mx:0;--my:978;--mw:221;--mh:55" />
-			<div class="cp-at tp-taped tp-open__photo" style="--x:560;--y:577;--w:266;--h:235;--mx:189;--my:374;--mw:177;--mh:154;--tilt:-3.6deg;--i:1">
+			<Strip class="at" style="--x:0;--y:614;--w:1177;--h:72;--mx:0;--my:978;--mw:221;--mh:55" />
+			<div class="at tp-taped tp-open__photo" style="--x:560;--y:577;--w:266;--h:235;--mx:189;--my:374;--mw:177;--mh:154;--tilt:-3.6deg;--i:1">
 				<img src="/images/work/tape/notebook.webp" width="560" height="480" alt="A photo of my notebook, taped on" />
 			</div>
-			<p class="cp-at tp-taped tp-open__typed" style="--x:70;--y:748;--w:330;--h:119;--mx:25;--my:391;--mw:151;--mh:118;--tilt:2.6deg;--i:2">
+			<p class="at tp-taped tp-open__typed" style="--x:70;--y:748;--w:330;--h:119;--mx:25;--my:391;--mw:151;--mh:118;--tilt:2.6deg;--i:2">
 				<span>Show the step number at the top.</span>
 			</p>
 		</div>

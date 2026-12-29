@@ -25,13 +25,6 @@
 	--u: calc(100cqi / 1408);
 }
 
-.pc .pc-caption {
-	margin-top: 28px !important;
-	font-size: 17px;
-	line-height: 26px;
-	color: var(--soft);
-}
-
 .pc-bank {
 	overflow: visible;
 	filter: drop-shadow(0 30px 25px rgb(0 0 0 / 0.24));
@@ -750,12 +743,6 @@
 
 	.pc .cp-panel {
 		--u: calc(100cqi / 374);
-	}
-
-	.pc .pc-caption {
-		margin-top: 16px !important;
-		font-size: 14px;
-		line-height: 21px;
 	}
 
 	.pc .cp-open {

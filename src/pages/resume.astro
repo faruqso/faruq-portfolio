@@ -1,17 +1,12 @@
 ---
 /** Résumé (Figma page "Résumé", specs R0 to R7). One page, two ways to read it. */
-import '@fontsource-variable/dm-sans/opsz.css';
-import '@fontsource/dm-mono/500.css';
-import '../styles/home.css';
-import '../styles/resume.css';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/home/Header.astro';
-import Footer from '../components/home/Footer.astro';
 import MagButton from '../components/home/MagButton.astro';
 import { hasPage, works } from '../data/all-work';
 import { links } from '../data/home';
 import { also, clients, lenses, more, proof, start, started, toolbox, updated, type Lens } from '../data/resume-page';
 import { absoluteUrl, webPageJsonLd } from '../lib/seo';
+import '../styles/resume.css';
 
 const title = 'Résumé';
 const description =
@@ -28,249 +23,241 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
 <Layout
 	title={title}
 	description={description}
-	chrome={false}
 	jsonLd={webPageJsonLd({ title, description, url: absoluteUrl('/resume') })}
+	class="rs" data-resume data-as="designer" style={`--total:${total.toFixed(3)}`}
 >
-	<div class="home rs" data-resume data-as="designer" style={`--total:${total.toFixed(3)}`}>
-		<script is:inline>
-			document.documentElement.classList.add('js');
-		</script>
-		<Header />
-
-		<div class="rs-pin">
-			<section class="rs-hero" data-hero>
-				<div class="rs-hero__copy">
-					<p class="rs-label">Résumé · Updated {updated}</p>
-					<h1><span data-line="designer">I design the product,</span> <span data-line="engineer">then I build it.</span></h1>
-					<div class="rs-sub">{both.map(([lens, l]) => <p data-for={lens}>{l.subline}</p>)}</div>
-					<fieldset class="rs-switch">
-						<legend class="rs-label">Read it as a</legend>
-						<div class="rs-switch__track">
-							{
-								both.map(([lens, l]) => (
-									<label>
-										<input type="radio" name="lens" value={lens} checked={lens === 'designer'} />
-										<span>{l.label}</span>
-									</label>
-								))
-							}
-						</div>
-					</fieldset>
-					<div class="rs-hero__ctas">
+	<div class="rs-pin">
+		<section class="rs-hero" data-hero>
+			<div class="rs-hero__copy">
+				<p class="rs-label">Résumé · Updated {updated}</p>
+				<h1><span data-line="designer">I design the product,</span> <span data-line="engineer">then I build it.</span></h1>
+				<div class="rs-sub">{both.map(([lens, l]) => <p data-for={lens}>{l.subline}</p>)}</div>
+				<fieldset class="rs-switch">
+					<legend class="rs-label">Read it as a</legend>
+					<div class="rs-switch__track">
 						{
 							both.map(([lens, l]) => (
-								<div data-for={lens}>
-									<MagButton href={l.file} download={l.saveAs} label="Download résumé" arrow="↓" variant="dark" />
-								</div>
+								<label>
+									<input type="radio" name="lens" value={lens} checked={lens === 'designer'} />
+									<span>{l.label}</span>
+								</label>
 							))
 						}
-						<MagButton href={links.bookCall} label="Book a call" variant="light" />
 					</div>
-				</div>
-				{/* The switch does the same, so these stay out of the tab order. */}
-				<div class="rs-sheets" aria-hidden="true" data-sheets>
+				</fieldset>
+				<div class="rs-hero__ctas">
 					{
 						both.map(([lens, l]) => (
-							<button type="button" class="rs-sheet" tabindex="-1" data-sheet={lens} data-tag-text={`${l.label} · ${pages(l.pages)}`}>
-								<img src={l.sheet} alt="" width="1323" height="1871" fetchpriority="high" />
-							</button>
-						))
-					}
-				</div>
-				<ul class="rs-proof">{proof.map((p) => <li>{p}</li>)}</ul>
-				<div class="hero__dim" aria-hidden="true"></div>
-			</section>
-		</div>
-
-		<section class="rs-ex" aria-labelledby="rs-clients" data-dark data-ex>
-			<div class="dome dome--top" aria-hidden="true" data-dome="a"></div>
-			<div class="rs-wrap">
-				<header class="rs-head">
-					<h2 id="rs-clients">Clients come back <sup aria-hidden="true">({two(clients.length)})</sup></h2>
-					<p>29 of my 42 Upwork contracts are with clients who hired me more than once.</p>
-				</header>
-
-				<div class="rs-time" data-time-line>
-					<div class="rs-axis" aria-hidden="true">
-						<span style="--a:0" class="rs-wide">Sept {start.year}</span>
-						{years.map((y) => <span style={`--a:${january(y)}`}>{y}</span>)}
-						<span class="rs-axis__now">Now</span>
-					</div>
-					<p class="rs-own"><span>On my own, through Upwork</span><i aria-hidden="true"></i></p>
-
-					<ol class="rs-rows">
-						{
-							clients.map((c, i) => {
-								const open = c.name === 'MightyOcto';
-								return (
-									<li
-										class:list={['rs-row', { 'is-open': open }]}
-										style={`--a:${c.from};--b:${c.to ?? 'var(--total)'};--k:${i}`}
-										data-row
-										data-from={c.from}
-										data-to={c.to}
-										data-before={c.before?.map((b) => b.join('-')).join(' ')}
-										data-lit={c.lit.join(' ')}
-									>
-										<h3>
-											<button type="button" aria-expanded={open ? 'true' : 'false'} aria-controls={`rs-did-${i}`}>
-												<span class="rs-row__name">{c.name}</span>
-												<span class="rs-row__what">{c.what}</span>
-												<i class="rs-row__sign" aria-hidden="true" />
-											</button>
-										</h3>
-										<div class="rs-track">
-											{years.map((y) => <i class="rs-year" style={`--a:${january(y)}`} aria-hidden="true" />)}
-											{c.before?.map(([a, b]) => <i class="rs-bar rs-bar--before" style={`--a:${a};--b:${b}`} aria-hidden="true" />)}
-											<i class="rs-bar" aria-hidden="true" />
-											<p
-												class:list={['rs-dates', { 'rs-dates--out': c.outside, 'rs-dates--split': c.before }]}
-												style={c.before && `--first:${c.before[c.before.length - 1][0]}`}
-											>
-												<span>
-													{c.inBar && <span class="rs-wide">{c.inBar}</span>}
-													<span class={c.inBar && 'rs-narrow'}>{c.dates}</span>
-												</span>
-												<span class="rs-dates__n">{c.contracts} contracts</span>
-											</p>
-										</div>
-										<div class="rs-did" id={`rs-did-${i}`} data-did>
-											<div>
-												<div class="rs-did__card">
-													<p class="rs-label rs-wide">What I did</p>
-													<div class="rs-did__text">
-														{c.did.map((d) => <p>{d}</p>)}
-														{c.study && <MagButton href={c.study} label="View case study" arrow="→" variant="light" />}
-													</div>
-													{c.picture && <img class="rs-did__pic" src={c.picture} alt="" width="708" height="1070" loading="lazy" />}
-												</div>
-											</div>
-										</div>
-									</li>
-								);
-							})
-						}
-					</ol>
-					<div class="rs-playhead" aria-hidden="true" data-playhead><i></i><span></span></div>
-				</div>
-
-				<div class="rs-also">
-					<h3>Also</h3>
-					<p>{also}</p>
-				</div>
-			</div>
-			<div class="dome dome--bottom dome--work" aria-hidden="true" data-dome="b"></div>
-		</section>
-
-		<section class="rs-tools" aria-labelledby="rs-toolbox" data-tools>
-			<div class="rs-wrap">
-				<div class="rs-tools__top">
-					<div>
-						<h2 id="rs-toolbox">Toolbox</h2>
-						<p class="rs-label">Design · Build · AI</p>
-					</div>
-					<p class="rs-say" data-say>
-						{
-							both.map(([lens]) => (
-								<span data-half={lens}>
-									{toolbox[lens].split(' ').map((w) => (
-										<>
-											<span class="w">{w}</span>{' '}
-										</>
-									))}
-								</span>
-							))
-						}
-					</p>
-				</div>
-				<div class="rs-lists">
-					{
-						toolbox.lists.map((l) => (
-							<div>
-								<h3 class="rs-label">{l.title}</h3>
-								<ul>
-									{l.items.map((item) => (
-										<li>{item}</li>
-									))}
-								</ul>
+							<div data-for={lens}>
+								<MagButton href={l.file} download={l.saveAs} label="Download résumé" arrow="↓" variant="dark" />
 							</div>
 						))
 					}
+					<MagButton href={links.bookCall} label="Book a call" variant="light" />
 				</div>
-				<figure class="rs-quote">
-					<i aria-hidden="true">“</i>
-					<div>
-						{both.map(([lens, l]) => <blockquote data-for={lens}>{l.quote}</blockquote>)}
-						<figcaption><strong>Founder, MightyOcto</strong><span class="rs-label">Upwork review</span></figcaption>
-					</div>
-				</figure>
 			</div>
-		</section>
-
-		<section class="rs-started rs-wrap" aria-labelledby="rs-own-things">
-			<header class="rs-head">
-				<h2 id="rs-own-things">Things I started <sup aria-hidden="true">({two(started.length)})</sup></h2>
-				<p>All made in 2026, each with its own case study.</p>
-			</header>
-			<ul data-started>
+			{/* The switch does the same, so these stay out of the tab order. */}
+			<div class="rs-sheets" aria-hidden="true" data-sheets>
 				{
-					started.map((s) => {
-						const w = works.find((x) => x.id === s.work)!;
-						return (
-							<li>
-								<a href={hasPage(w) ? w.href : undefined} data-cover={`${w.cover}-720.webp`}>
-									<strong>{s.name}</strong>
-									<span class="rs-started__line">{s.line}</span>
-									<span class="rs-label rs-started__type">{s.type}</span>
-									<i aria-hidden="true">→</i>
-								</a>
-							</li>
-						);
-					})
+					both.map(([lens, l]) => (
+						<button type="button" class="rs-sheet" tabindex="-1" data-sheet={lens} data-tag-text={`${l.label} · ${pages(l.pages)}`}>
+							<img src={l.sheet} alt="" width="1323" height="1871" fetchpriority="high" />
+						</button>
+					))
 				}
-			</ul>
-			<div class="rs-peek" aria-hidden="true" data-peek></div>
-		</section>
-
-		<section class="rs-more rs-wrap" aria-label="Education, languages and more">
-			{
-				more.map((m) => (
-					<div>
-						<h2 class="rs-label">{m.label}</h2>
-						<p class="rs-more__title">{m.title}</p>
-						<p>{m.text}</p>
-					</div>
-				))
-			}
-		</section>
-
-		<section class="rs-print" aria-labelledby="rs-copy" data-dark>
-			<div class="rs-print__copy">
-				<h2 id="rs-copy">Take a copy</h2>
-				<p>Two versions of the same person. Pick the one your role needs.</p>
-				<p class="rs-label rs-wide">Updated {updated}</p>
 			</div>
-			{
-				both.map(([lens, l]) => (
-					<div class="rs-slot" data-slot={lens}>
-						<div class="rs-slot__window" aria-hidden="true">
-							<img src={l.sheet} alt="" width="1323" height="1871" loading="lazy" />
-						</div>
-						<i class="rs-slot__mouth" aria-hidden="true" />
-						<h3>{l.label}</h3>
-						<p class="rs-label">PDF · {pages(l.pages)}</p>
-						<MagButton href={l.file} download={l.saveAs} label="Download" arrow="↓" variant="light" class="rs-slot__btn" />
-						<a class="rs-slot__link" href={l.file} download={l.saveAs}>
-							{l.label}, {pages(l.pages)} <span aria-hidden="true">↓</span>
-						</a>
-					</div>
-				))
-			}
+			<ul class="rs-proof">{proof.map((p) => <li>{p}</li>)}</ul>
+			<div class="hero__dim" aria-hidden="true"></div>
 		</section>
-		<p class="sr-only" role="status" data-said></p>
-		<div class="ptag" aria-hidden="true" data-tag><span></span></div>
-		<Footer />
 	</div>
+
+	<section class="rs-ex" aria-labelledby="rs-clients" data-dark data-ex>
+		<div class="dome dome--top" aria-hidden="true" data-dome="a"></div>
+		<div class="rs-wrap">
+			<header class="rs-head">
+				<h2 id="rs-clients">Clients come back <sup aria-hidden="true">({two(clients.length)})</sup></h2>
+				<p>29 of my 42 Upwork contracts are with clients who hired me more than once.</p>
+			</header>
+
+			<div class="rs-time" data-time-line>
+				<div class="rs-axis" aria-hidden="true">
+					<span style="--a:0" class="rs-wide">Sept {start.year}</span>
+					{years.map((y) => <span style={`--a:${january(y)}`}>{y}</span>)}
+					<span class="rs-axis__now">Now</span>
+				</div>
+				<p class="rs-own"><span>On my own, through Upwork</span><i aria-hidden="true"></i></p>
+
+				<ol class="rs-rows">
+					{
+						clients.map((c, i) => {
+							const open = c.name === 'MightyOcto';
+							return (
+								<li
+									class:list={['rs-row', { 'is-open': open }]}
+									style={`--a:${c.from};--b:${c.to ?? 'var(--total)'};--k:${i}`}
+									data-row
+									data-from={c.from}
+									data-to={c.to}
+									data-before={c.before?.map((b) => b.join('-')).join(' ')}
+									data-lit={c.lit.join(' ')}
+								>
+									<h3>
+										<button type="button" aria-expanded={open ? 'true' : 'false'} aria-controls={`rs-did-${i}`}>
+											<span class="rs-row__name">{c.name}</span>
+											<span class="rs-row__what">{c.what}</span>
+											<i class="rs-row__sign" aria-hidden="true" />
+										</button>
+									</h3>
+									<div class="rs-track">
+										{years.map((y) => <i class="rs-year" style={`--a:${january(y)}`} aria-hidden="true" />)}
+										{c.before?.map(([a, b]) => <i class="rs-bar rs-bar--before" style={`--a:${a};--b:${b}`} aria-hidden="true" />)}
+										<i class="rs-bar" aria-hidden="true" />
+										<p
+											class:list={['rs-dates', { 'rs-dates--out': c.outside, 'rs-dates--split': c.before }]}
+											style={c.before && `--first:${c.before[c.before.length - 1][0]}`}
+										>
+											<span>
+												{c.inBar && <span class="rs-wide">{c.inBar}</span>}
+												<span class={c.inBar && 'rs-narrow'}>{c.dates}</span>
+											</span>
+											<span class="rs-dates__n">{c.contracts} contracts</span>
+										</p>
+									</div>
+									<div class="rs-did" id={`rs-did-${i}`} data-did>
+										<div>
+											<div class="rs-did__card">
+												<p class="rs-label rs-wide">What I did</p>
+												<div class="rs-did__text">
+													{c.did.map((d) => <p>{d}</p>)}
+													{c.study && <MagButton href={c.study} label="View case study" arrow="→" variant="light" />}
+												</div>
+												{c.picture && <img class="rs-did__pic" src={c.picture} alt="" width="708" height="1070" loading="lazy" />}
+											</div>
+										</div>
+									</div>
+								</li>
+							);
+						})
+					}
+				</ol>
+				<div class="rs-playhead" aria-hidden="true" data-playhead><i></i><span></span></div>
+			</div>
+
+			<div class="rs-also">
+				<h3>Also</h3>
+				<p>{also}</p>
+			</div>
+		</div>
+		<div class="dome dome--bottom dome--work" aria-hidden="true" data-dome="b"></div>
+	</section>
+
+	<section class="rs-tools" aria-labelledby="rs-toolbox" data-tools>
+		<div class="rs-wrap">
+			<div class="rs-tools__top">
+				<div>
+					<h2 id="rs-toolbox">Toolbox</h2>
+					<p class="rs-label">Design · Build · AI</p>
+				</div>
+				<p class="rs-say" data-say>
+					{
+						both.map(([lens]) => (
+							<span data-half={lens}>
+								{toolbox[lens].split(' ').map((w) => (
+									<>
+										<span class="w">{w}</span>{' '}
+									</>
+								))}
+							</span>
+						))
+					}
+				</p>
+			</div>
+			<div class="rs-lists">
+				{
+					toolbox.lists.map((l) => (
+						<div>
+							<h3 class="rs-label">{l.title}</h3>
+							<ul>
+								{l.items.map((item) => (
+									<li>{item}</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</div>
+			<figure class="rs-quote">
+				<i aria-hidden="true">“</i>
+				<div>
+					{both.map(([lens, l]) => <blockquote data-for={lens}>{l.quote}</blockquote>)}
+					<figcaption><strong>Founder, MightyOcto</strong><span class="rs-label">Upwork review</span></figcaption>
+				</div>
+			</figure>
+		</div>
+	</section>
+
+	<section class="rs-started rs-wrap" aria-labelledby="rs-own-things">
+		<header class="rs-head">
+			<h2 id="rs-own-things">Things I started <sup aria-hidden="true">({two(started.length)})</sup></h2>
+			<p>All made in 2026, each with its own case study.</p>
+		</header>
+		<ul data-started>
+			{
+				started.map((s) => {
+					const w = works.find((x) => x.id === s.work)!;
+					return (
+						<li>
+							<a href={hasPage(w) ? w.href : undefined} data-cover={`${w.cover}-720.webp`}>
+								<strong>{s.name}</strong>
+								<span class="rs-started__line">{s.line}</span>
+								<span class="rs-label rs-started__type">{s.type}</span>
+								<i aria-hidden="true">→</i>
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+		<div class="rs-peek" aria-hidden="true" data-peek></div>
+	</section>
+
+	<section class="rs-more rs-wrap" aria-label="Education, languages and more">
+		{
+			more.map((m) => (
+				<div>
+					<h2 class="rs-label">{m.label}</h2>
+					<p class="rs-more__title">{m.title}</p>
+					<p>{m.text}</p>
+				</div>
+			))
+		}
+	</section>
+
+	<section class="rs-print" aria-labelledby="rs-copy" data-dark>
+		<div class="rs-print__copy">
+			<h2 id="rs-copy">Take a copy</h2>
+			<p>Two versions of the same person. Pick the one your role needs.</p>
+			<p class="rs-label rs-wide">Updated {updated}</p>
+		</div>
+		{
+			both.map(([lens, l]) => (
+				<div class="rs-slot" data-slot={lens}>
+					<div class="rs-slot__window" aria-hidden="true">
+						<img src={l.sheet} alt="" width="1323" height="1871" loading="lazy" />
+					</div>
+					<i class="rs-slot__mouth" aria-hidden="true" />
+					<h3>{l.label}</h3>
+					<p class="rs-label">PDF · {pages(l.pages)}</p>
+					<MagButton href={l.file} download={l.saveAs} label="Download" arrow="↓" variant="light" class="rs-slot__btn" />
+					<a class="rs-slot__link" href={l.file} download={l.saveAs}>
+						{l.label}, {pages(l.pages)} <span aria-hidden="true">↓</span>
+					</a>
+				</div>
+			))
+		}
+	</section>
+	<p class="sr-only" role="status" data-said></p>
+	<div class="ptag" aria-hidden="true" data-tag><span></span></div>
 </Layout>
 
 <script>

@@ -17,13 +17,6 @@
 	--u: calc(100cqi / 1408);
 }
 
-.lx .lx-caption {
-	margin-top: 28px !important;
-	font-size: 17px;
-	line-height: 26px;
-	color: var(--soft);
-}
-
 .lx-mono {
 	font: 500 0.86em/1.35 var(--mono);
 	letter-spacing: 0.04em;
@@ -75,7 +68,7 @@
 }
 
 .lx-night {
-	animation: cp-rise 0.8s var(--ease-soft) 0.1s backwards;
+	animation: rise-in 0.8s var(--ease-soft) 0.1s backwards;
 }
 
 .lx-night__light {
@@ -864,12 +857,6 @@
 @media (max-width: 767px) {
 	.lx .cp-panel {
 		--u: calc(100cqi / 374);
-	}
-
-	.lx .lx-caption {
-		margin-top: 16px !important;
-		font-size: 14px;
-		line-height: 21px;
 	}
 
 	.lx .cp-open {

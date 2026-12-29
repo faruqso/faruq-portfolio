@@ -1,14 +1,9 @@
 ---
 /** All work (Figma page "All work", notes 00 to 08). Every project waits in grey until you point at it. */
-import '@fontsource-variable/dm-sans/opsz.css';
-import '@fontsource/dm-mono/500.css';
-import '../../styles/home.css';
-import '../../styles/all-work.css';
 import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/home/Header.astro';
-import Footer from '../../components/home/Footer.astro';
 import { filters, hasPage, intro, works } from '../../data/all-work';
 import { sizes } from '../../scripts/wall';
+import '../../styles/all-work.css';
 
 const size = sizes(works.length);
 const two = (n: number) => String(n).padStart(2, '0');
@@ -17,105 +12,101 @@ const two = (n: number) => String(n).padStart(2, '0');
 <Layout
 	title="All work"
 	description="Every project by Faruq So, newest first: apps, websites, 3D work and side projects."
-	chrome={false}
+	footer={{ next: { label: 'About', href: '/#about' } }}
+	class="aw"
 >
-	<div class="home aw">
-		<script is:inline>
-			document.documentElement.classList.add('js');
-			// Set by “See all work” on the home page: the cards deal themselves out (note 06).
-			try {
-				if (sessionStorage.getItem('deal') && !location.search && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-					document.documentElement.classList.add('aw-deal');
-				sessionStorage.removeItem('deal');
-			} catch {}
-		</script>
-		<Header />
-		<section class="aw__room" data-dark data-room data-as="pictures">
-			<div class="aw__head">
-				<h1>All work <sup aria-hidden="true">(<span data-count>{works.length}</span>)</sup></h1>
-				<p class="aw__intro">
-					{intro}{' '}
-					<span class="aw__hint d-only">Point at one and it gets its colour back.</span>
-					<span class="aw__hint m-only">Each one gets its colour as it reaches the middle of your screen.</span>
-				</p>
-				<div class="aw__say">
-					<div class="aw__bit">
-						<span>Show me</span>
-						<div class="aw__pick">
-							<button class="aw__choice" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="aw-menu" data-what>
-								<span class="aw__word"><span>everything</span></span>
-								<svg class="aw__chevron" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 8.5l6 6 6-6"></path></svg>
-							</button>
-							<div class="aw__dim" data-menu-dim></div>
-							<div class="aw__menu" id="aw-menu" role="menu" aria-label="Show me" data-filter hidden>
-								<p aria-hidden="true">SHOW ME</p>
-								{
-									filters.map((f) => (
-										<button type="button" role="menuitemradio" aria-checked={f.show === 'everything' ? 'true' : 'false'} tabindex="-1" data-show={f.show}>
-											<span>{f.label}</span>
-											<small>{f.count}</small>
-										</button>
-									))
-								}
-							</div>
+	<script is:inline>
+		// Set by “See all work” on the home page: the cards deal themselves out (note 06).
+		try {
+			if (sessionStorage.getItem('deal') && !location.search && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+				document.documentElement.classList.add('aw-deal');
+			sessionStorage.removeItem('deal');
+		} catch {}
+	</script>
+	<section class="aw__room" data-dark data-room data-as="pictures">
+		<div class="aw__head">
+			<h1>All work <sup aria-hidden="true">(<span data-count>{works.length}</span>)</sup></h1>
+			<p class="aw__intro">
+				{intro}{' '}
+				<span class="aw__hint d-only">Point at one and it gets its colour back.</span>
+				<span class="aw__hint m-only">Each one gets its colour as it reaches the middle of your screen.</span>
+			</p>
+			<div class="aw__say">
+				<div class="aw__bit">
+					<span>Show me</span>
+					<div class="aw__pick">
+						<button class="aw__choice" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="aw-menu" data-what>
+							<span class="aw__word"><span>everything</span></span>
+							<svg class="aw__chevron" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 8.5l6 6 6-6"></path></svg>
+						</button>
+						<div class="aw__dim" data-menu-dim></div>
+						<div class="aw__menu" id="aw-menu" role="menu" aria-label="Show me" data-filter hidden>
+							<p aria-hidden="true">SHOW ME</p>
+							{
+								filters.map((f) => (
+									<button type="button" role="menuitemradio" aria-checked={f.show === 'everything' ? 'true' : 'false'} tabindex="-1" data-show={f.show}>
+										<span>{f.label}</span>
+										<small>{f.count}</small>
+									</button>
+								))
+							}
 						</div>
 					</div>
-					<div class="aw__bit">
-						<span>as</span>
-						<button class="aw__choice" type="button" aria-label="pictures, switch to a list" data-view>
-							<span class="aw__word"><span>pictures</span></span>
-							<svg class="aw__swap" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 5v12M3.5 8.5L7 5l3.5 3.5M15 17V5M11.500 13.5L15 17l3.5-3.5"></path></svg>
-						</button>
-					</div>
 				</div>
-				<p class="sr-only" role="status" data-said></p>
+				<div class="aw__bit">
+					<span>as</span>
+					<button class="aw__choice" type="button" aria-label="pictures, switch to a list" data-view>
+						<span class="aw__word"><span>pictures</span></span>
+						<svg class="aw__swap" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 5v12M3.5 8.5L7 5l3.5 3.5M15 17V5M11.500 13.5L15 17l3.5-3.5"></path></svg>
+					</button>
+				</div>
 			</div>
+			<p class="sr-only" role="status" data-said></p>
+		</div>
 
-			<div class="aw__stage" data-stage>
-				<ul class="aw__wall" data-wall>
-					{
-						works.map((w, i) => (
-							<li class="aw-item" data-item data-shows={w.shows.join(' ')} data-d={size[i].d} data-m={size[i].m} style={`--i:${i}`}>
-								<a class="aw-link" href={hasPage(w) ? w.href : undefined}>
-									<span class="aw-cover">
-										<span class="aw-frame" data-frame>
-											<img
-												src={`${w.cover}-1400.webp`}
-												srcset={`${w.cover}-720.webp 720w, ${w.cover}-1400.webp 1400w`}
-												sizes={`(max-width: 767px) ${size[i].m === 'big' ? '100vw' : '75vw'}, ${size[i].d === 'wide' ? '62vw' : '56vw'}`}
-												alt=""
-												width="1400"
-												height="900"
-												loading={i < 5 ? 'eager' : 'lazy'}
-												decoding="async"
-											/>
-											<svg class="aw-arrow" viewBox="0 0 56 56" aria-hidden="true"><path d="M20 28h16M29 21l7 7-7 7"></path></svg>
-										</span>
+		<div class="aw__stage" data-stage>
+			<ul class="aw__wall" data-wall>
+				{
+					works.map((w, i) => (
+						<li class="aw-item" data-item data-shows={w.shows.join(' ')} data-d={size[i].d} data-m={size[i].m} style={`--i:${i}`}>
+							<a class="aw-link" href={hasPage(w) ? w.href : undefined}>
+								<span class="aw-cover">
+									<span class="aw-frame" data-frame>
+										<img
+											src={`${w.cover}-1400.webp`}
+											srcset={`${w.cover}-720.webp 720w, ${w.cover}-1400.webp 1400w`}
+											sizes={`(max-width: 767px) ${size[i].m === 'big' ? '100vw' : '75vw'}, ${size[i].d === 'wide' ? '62vw' : '56vw'}`}
+											alt=""
+											width="1400"
+											height="900"
+											loading={i < 5 ? 'eager' : 'lazy'}
+											decoding="async"
+										/>
+										<svg class="aw-arrow" viewBox="0 0 56 56" aria-hidden="true"><path d="M20 28h16M29 21l7 7-7 7"></path></svg>
 									</span>
-									<span class="aw-num" aria-hidden="true">{two(works.length - i)}</span>
-									<strong class="aw-name">{w.name}</strong>
-									<span class="aw-line">
-										<span class={w.short && 'aw-long'}>{w.type} · {w.line}</span>
-										{w.short && <span class="aw-short">{w.short}</span>}
-									</span>
-									<span class="aw-type">{w.type}</span>
-									<span class="aw-for">{w.madeFor}</span>
-									<span class="aw-date">{w.date}</span>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-				<p class="aw__away" data-away hidden>
-					<span data-away-count></span>
-					<button type="button" data-back>Bring them back</button>
-				</p>
-				<div class="aw__float" aria-hidden="true" data-float></div>
-			</div>
-			<div class="dome dome--bottom dome--work" aria-hidden="true" data-dome="end"></div>
-		</section>
-		<Footer next={{ label: 'About', href: '/#about' }} />
-	</div>
+								</span>
+								<span class="aw-num" aria-hidden="true">{two(works.length - i)}</span>
+								<strong class="aw-name">{w.name}</strong>
+								<span class="aw-line">
+									<span class={w.short && 'aw-long'}>{w.type} · {w.line}</span>
+									{w.short && <span class="aw-short">{w.short}</span>}
+								</span>
+								<span class="aw-type">{w.type}</span>
+								<span class="aw-for">{w.madeFor}</span>
+								<span class="aw-date">{w.date}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+			<p class="aw__away" data-away hidden>
+				<span data-away-count></span>
+				<button type="button" data-back>Bring them back</button>
+			</p>
+			<div class="aw__float" aria-hidden="true" data-float></div>
+		</div>
+		<div class="dome dome--bottom dome--work" aria-hidden="true" data-dome="end"></div>
+	</section>
 </Layout>
 
 <script>

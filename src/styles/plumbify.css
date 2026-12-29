@@ -25,13 +25,6 @@
 	--u: calc(100cqi / 1408);
 }
 
-.pl .pl-caption {
-	margin-top: 28px !important;
-	font-size: 17px;
-	line-height: 26px;
-	color: var(--soft);
-}
-
 .pl .pl-dark {
 	background: var(--ink);
 }
@@ -46,7 +39,7 @@
 	box-shadow: none;
 }
 
-.pl .cp-at {
+.pl .at {
 	max-width: none;
 }
 
@@ -697,12 +690,6 @@
 
 	.pl .cp-panel {
 		--u: calc(100cqi / 374);
-	}
-
-	.pl .pl-caption {
-		margin-top: 16px !important;
-		font-size: 14px;
-		line-height: 21px;
 	}
 
 	.pl .cp-open {

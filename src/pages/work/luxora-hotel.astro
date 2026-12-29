@@ -4,8 +4,6 @@
  * desktop 210:337749, phone 297:24259. The hotel is the site's own model; the panels are redrawn in HTML.
  */
 import CaseLayout from '../../components/case/CaseLayout.astro';
-import '@fontsource-variable/playfair-display/index.css';
-import '../../styles/luxora.css';
 import MagButton from '../../components/home/MagButton.astro';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
@@ -15,6 +13,8 @@ import Numbers from '../../components/case/Numbers.astro';
 import SeeItLive from '../../components/case/SeeItLive.astro';
 import Hours from '../../components/case/luxora/Hours.astro';
 import { bill, marks, options, rooms, sides, weather } from '../../data/luxora';
+import '@fontsource-variable/playfair-display/index.css';
+import '../../styles/luxora.css';
 
 const img = (name: string) => `/images/work/luxora-hotel/${name}.webp`;
 const site = 'https://3d-hotel-booking.vercel.app';
@@ -40,11 +40,11 @@ const cloud = 'M9 33a11 11 0 0 1 0-22 17 17 0 0 1 31-2 12 12 0 0 1 2 24Z';
 			<svg class="lx-stars" viewBox="0 0 1408 1000" preserveAspectRatio="xMidYMin slice" fill="#fff" aria-hidden="true">
 				{stars.map(([x, y, r]) => <circle cx={x} cy={y} r={r / 2} />)}
 			</svg>
-			<div class="cp-at lx-night" style="--x:330;--y:120;--w:1140;--h:904;--mx:-190;--my:422;--mw:680;--mh:539">
+			<div class="at lx-night" style="--x:330;--y:120;--w:1140;--h:904;--mx:-190;--my:422;--mw:680;--mh:539">
 				<img src={img('model-off')} width="1262" height="1001" alt="A small 3D hotel at midnight, with warm light in its windows" fetchpriority="high" />
 				{[0, 1, 2, 3].map((i) => <img class="lx-night__light" style={`--k:${i}`} src={img('lights')} width="1262" height="1001" alt="" />)}
 			</div>
-			<div class="cp-at lx-time" style="--x:64;--y:858;--w:300;--h:78;--mx:37;--my:868;--mw:300;--mh:78">
+			<div class="at lx-time" style="--x:64;--y:858;--w:300;--h:78;--mx:37;--my:868;--mw:300;--mh:78">
 				<p><span>12:00 AM</span> Night</p>
 				<i></i>
 			</div>
@@ -89,7 +89,7 @@ const cloud = 'M9 33a11 11 0 0 1 0-22 17 17 0 0 1 31-2 12 12 0 0 1 2 24Z';
 				))}
 			</ul>
 		</div>
-		<p class="lx-caption cp-wrap">Test renders of the real model, from while I was building it.</p>
+		<p class="cp-caption cp-wrap">Test renders of the real model, from while I was building it.</p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="light">
@@ -117,7 +117,7 @@ const cloud = 'M9 33a11 11 0 0 1 0-22 17 17 0 0 1 31-2 12 12 0 0 1 2 24Z';
 				['What it costs', 'Too many controls at first. I spent much of 10 August folding them into one small rail.'],
 			]}
 		/>
-		<p class="lx-caption cp-wrap">Noon is a real render. Dusk and midnight are the same render, recoloured to show what the slider does.</p>
+		<p class="cp-caption cp-wrap">Noon is a real render. Dusk and midnight are the same render, recoloured to show what the slider does.</p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="rooms">
@@ -164,7 +164,7 @@ const cloud = 'M9 33a11 11 0 0 1 0-22 17 17 0 0 1 31-2 12 12 0 0 1 2 24Z';
 				['What it costs', 'You have to click a window to learn its number, so filters for floor, view and price sit beside it.'],
 			]}
 		/>
-		<p class="lx-caption cp-wrap">The model and room pictures are from the site. The panels are redrawn.</p>
+		<p class="cp-caption cp-wrap">The model and room pictures are from the site. The panels are redrawn.</p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="stay">
@@ -201,7 +201,7 @@ const cloud = 'M9 33a11 11 0 0 1 0-22 17 17 0 0 1 31-2 12 12 0 0 1 2 24Z';
 				<span class="lx-press">Continue</span>
 			</div>
 		</div>
-		<p class="lx-caption cp-wrap">Redrawn from the site’s booking steps.</p>
+		<p class="cp-caption cp-wrap">Redrawn from the site’s booking steps.</p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="next">

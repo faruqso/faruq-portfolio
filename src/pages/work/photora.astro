@@ -4,9 +4,6 @@
  * desktop 210:348505, phone 296:20739. The portraits come from the live site; people and projects there are sample content.
  */
 import CaseLayout from '../../components/case/CaseLayout.astro';
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
-import '../../styles/photora.css';
 import MagButton from '../../components/home/MagButton.astro';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
@@ -15,6 +12,9 @@ import Choice from '../../components/case/Choice.astro';
 import Numbers from '../../components/case/Numbers.astro';
 import SeeItLive from '../../components/case/SeeItLive.astro';
 import { edges, photos } from '../../data/photora';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../../styles/photora.css';
 
 const img = (name: string) => `/images/work/photora/${name}.webp`;
 const face = (n: number) => img(`face-${n}`);
@@ -48,7 +48,7 @@ const line = 'A concept portfolio for a portrait photographer. I wanted to see h
 					/>
 				))
 			}
-			<img class="cp-at ph-screen" style="--x:94;--y:492;--w:1220;--h:763;--mx:16;--my:678;--mw:342;--mh:214;--mr:16;--r:28" src={img('screen')} width="1366" height="853" alt="The site’s first screen: “I capture visual stories.” over the word PORTFOLIO, spelled in tiny portraits" fetchpriority="high" />
+			<img class="at ph-screen" style="--x:94;--y:492;--w:1220;--h:763;--mx:16;--my:678;--mw:342;--mh:214;--mr:16;--r:28" src={img('screen')} width="1366" height="853" alt="The site’s first screen: “I capture visual stories.” over the word PORTFOLIO, spelled in tiny portraits" fetchpriority="high" />
 		</div>
 	</Opening>
 
@@ -150,7 +150,7 @@ const line = 'A concept portfolio for a portrait photographer. I wanted to see h
 				</div>
 			</div>
 		</div>
-		<p class="ph-caption cp-wrap">The portrait is from the site, the panel is redrawn. People and projects are sample content.</p>
+		<p class="cp-caption cp-wrap">The portrait is from the site, the panel is redrawn. People and projects are sample content.</p>
 	</section>
 
 	<section class="cp-part ph-broke" aria-labelledby="broke">

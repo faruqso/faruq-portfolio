@@ -5,12 +5,12 @@
  * "Watch one order" (note 02) is left out until the video exists.
  */
 import CaseLayout from '../../components/case/CaseLayout.astro';
-import '../../styles/clay-eats.css';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
 import PartHead from '../../components/case/PartHead.astro';
 import Tracker from '../../components/case/clay/Tracker.astro';
 import { facts, made, numbers, stages, steps } from '../../data/clay-eats';
+import '../../styles/clay-eats.css';
 
 const img = (name: string) => `/images/work/clay-eats/${name}.webp`;
 const line = 'An Android demo that turns the wait for a delivery into a live 3D scene. I designed it, then built it with Claude Code.';
@@ -28,11 +28,11 @@ const line = 'An Android demo that turns the wait for a delivery into a live 3D 
 	<div class="ce-over ce-open">
 		<Opening label="Clay Eats · Android app · Side project" title="Watching your food cross a tiny clay city" line={line}>
 			<div class="cp-open__behind" slot="behind">
-				<img class="cp-at ce-open__city" style="--x:-144;--y:0;--w:1552;--h:1164;--mx:-307;--my:120;--mw:1040;--mh:780" src={img('scene-street')} width="1200" height="900" alt="A clay street in warm light. A rider on a scooter comes towards you with an orange box" fetchpriority="high" />
+				<img class="at ce-open__city" style="--x:-144;--y:0;--w:1552;--h:1164;--mx:-307;--my:120;--mw:1040;--mh:780" src={img('scene-street')} width="1200" height="900" alt="A clay street in warm light. A rider on a scooter comes towards you with an orange box" fetchpriority="high" />
 				<i class="ce-open__light"></i>
-				<svg class="cp-at d-only" style="--x:634;--y:907;--w:228;--h:257" viewBox="0 0 228 257" aria-hidden="true"><path d="M0 5C6 -2 18 -2 24 5L228 257H108Z" fill="#f9a90a" /></svg>
-				<svg class="cp-at m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:214;--my:728;--mw:138;--mh:172" viewBox="0 0 138 172" aria-hidden="true"><path d="M0 4C4 -1 12 -1 16 4L138 172H58Z" fill="#f9a90a" /></svg>
-				<p class="cp-at ce-pin" style="--x:480;--y:572;--w:252;--h:56;--mx:94;--my:512;--mw:202;--mh:45">Tunde has your order</p>
+				<svg class="at d-only" style="--x:634;--y:907;--w:228;--h:257" viewBox="0 0 228 257" aria-hidden="true"><path d="M0 5C6 -2 18 -2 24 5L228 257H108Z" fill="#f9a90a" /></svg>
+				<svg class="at m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:214;--my:728;--mw:138;--mh:172" viewBox="0 0 138 172" aria-hidden="true"><path d="M0 4C4 -1 12 -1 16 4L138 172H58Z" fill="#f9a90a" /></svg>
+				<p class="at ce-pin" style="--x:480;--y:572;--w:252;--h:56;--mx:94;--my:512;--mw:202;--mh:45">Tunde has your order</p>
 			</div>
 		</Opening>
 		<picture class="ce-over__phone cp-load" style="--from:40px;--i:5">

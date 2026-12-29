@@ -1,6 +1,6 @@
 /*
  * Résumé (Figma page "Résumé"). Desktop numbers are for 1440, phone numbers for 390.
- * home.css is loaded first: header, menu, footer, buttons and curves come from there.
+ * site.css is loaded first: header, menu, footer, buttons and curves come from there.
  */
 
 body:has(.rs) {

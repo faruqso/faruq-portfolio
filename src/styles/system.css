@@ -1,7 +1,7 @@
 /*
  * One set of values for the whole site: greys, type, corners, space and motion.
- * Every new page takes its values from here. Change one here and it changes everywhere.
- * (tokens.css belongs to the older pages and goes when they move to this look.)
+ * Every page takes its values from here. Change one here and it changes everywhere.
+ * (tokens.css only serves the four older case studies in CaseStudyPage.astro.)
  */
 
 :root {
@@ -27,9 +27,18 @@
 	--grey-15: #262626; /* lines on dark */
 	--grey-12: #1f1f1f;
 	--grey-8: #151515;
+	--grey-20: #333; /* tracks and marks on dark */
+	--grey-11: #1e1e1e; /* cards on dark */
 	--ink: #121212;
 	--panel: #0b0b0b; /* dark sections */
 	--black: #0a0a0a; /* dark buttons and headlines */
+
+	/* The warmer greys of cards and drawings */
+	--warm-95: #f3f3f1;
+	--warm-88: #e2e2df;
+	--warm-81: #d0d0cc; /* the line under a form field */
+	--warm-80: #cfcfcb;
+	--warm-73: #bdbdb9;
 
 	/* Letters */
 	--sans: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;

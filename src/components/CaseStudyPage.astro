@@ -191,8 +191,17 @@ const { study, project, next } = Astro.props;
 </article>
 
 <style>
+	/* An older look, kept as it was: its own letters and values from tokens.css. New case studies use CaseLayout. */
 	.cs {
-		padding-bottom: 40px;
+		padding: 108px 0 40px;
+		background: var(--color-bg);
+		font-family: var(--font-sans);
+		font-variation-settings: normal;
+		color: var(--color-text);
+	}
+
+	.cs :is(h1, h2, h3) {
+		font-weight: 400;
 	}
 
 	.cs-intro {

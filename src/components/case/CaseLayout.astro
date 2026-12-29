@@ -3,12 +3,7 @@
  * Frame for every case study: header, menu, footer and script (Shared notes 01, 05, 13).
  * Each page's own stylesheet starts with `@import './case.css'`, so the page's rules always come after the shared ones.
  */
-import '@fontsource-variable/dm-sans/opsz.css';
-import '@fontsource/dm-mono/500.css';
-import '../../styles/home.css';
 import Layout from '../../layouts/Layout.astro';
-import Header from '../home/Header.astro';
-import Footer from '../home/Footer.astro';
 import MoreProjects from './MoreProjects.astro';
 import { absoluteUrl, articleJsonLd } from '../../lib/seo';
 
@@ -38,22 +33,15 @@ const title = name;
 	type="article"
 	image={image}
 	noindex={held}
-	chrome={false}
 	jsonLd={articleJsonLd({ title, description, url: absoluteUrl(path), image: absoluteUrl(image) })}
+	class:list={['cp', className]} style={theme}
 >
-	<div class:list={['home', 'cp', className]} style={theme}>
-		<script is:inline>
-			document.documentElement.classList.add('js');
-		</script>
-		<Header />
-		<article class="cp__story">
-			<slot />
-		</article>
-		<div class="cp__end">
-			<MoreProjects slugs={more} />
-			<div class="dome dome--bottom dome--white" aria-hidden="true" data-dome="end"></div>
-		</div>
-		<Footer />
+	<article class="cp__story">
+		<slot />
+	</article>
+	<div class="cp__end">
+		<MoreProjects slugs={more} />
+		<div class="dome dome--bottom dome--white" aria-hidden="true" data-dome="end"></div>
 	</div>
 </Layout>
 

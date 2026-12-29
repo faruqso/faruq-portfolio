@@ -5,7 +5,6 @@
  * Rule for the whole page: the plumber never moves by himself, only things around him do (PL 01).
  */
 import CaseLayout from '../../components/case/CaseLayout.astro';
-import '../../styles/plumbify.css';
 import MagButton from '../../components/home/MagButton.astro';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
@@ -15,6 +14,7 @@ import Numbers from '../../components/case/Numbers.astro';
 import SeeItLive from '../../components/case/SeeItLive.astro';
 import SiteMap from '../../components/case/plumbify/SiteMap.astro';
 import { faces, scenes } from '../../data/plumbify';
+import '../../styles/plumbify.css';
 
 const img = (name: string) => `/images/work/plumbify/${name}.webp`;
 const site = 'https://plumbify-starter.vercel.app';
@@ -35,12 +35,12 @@ const line = 'A website for a plumbing company that doesn’t exist. I built it 
 			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" class="pl-dark" />
 		</div>
 		<div class="cp-open__behind" slot="behind">
-			<i class="cp-at pl-q pl-q--bl" style="--x:1008;--y:0;--w:400;--h:400;--mx:214;--my:0;--mw:160;--mh:160;--k:0;background:#5a9bff"></i>
-			<i class="cp-at pl-q pl-q--tl d-only" style="--x:608;--y:620;--w:400;--h:400;--k:1;background:#1c5fd0"></i>
-			<i class="cp-at pl-q pl-q--tr m-only" style="--mx:0;--my:640;--mw:220;--mh:220;--k:1;background:#1c5fd0"></i>
-			<i class="cp-at pl-base" style="--x:1008;--y:799;--w:400;--h:221;--mx:174;--my:679;--mw:200;--mh:181;background:#f2673a"></i>
-			<i class="cp-at pl-q pl-q--tl" style="--x:1008;--y:400;--w:400;--h:400;--mx:174;--my:480;--mw:200;--mh:200;--k:2;background:#f2673a"></i>
-			<img class="cp-at" style="--x:560;--y:276;--w:862;--h:744;--mx:-68;--my:430;--mw:498;--mh:430" src={img('plumber')} width="503" height="434" alt="The Plumbify plumber: shaved head, full beard, navy uniform and a big wrench" fetchpriority="high" />
+			<i class="at pl-q pl-q--bl" style="--x:1008;--y:0;--w:400;--h:400;--mx:214;--my:0;--mw:160;--mh:160;--k:0;background:#5a9bff"></i>
+			<i class="at pl-q pl-q--tl d-only" style="--x:608;--y:620;--w:400;--h:400;--k:1;background:#1c5fd0"></i>
+			<i class="at pl-q pl-q--tr m-only" style="--mx:0;--my:640;--mw:220;--mh:220;--k:1;background:#1c5fd0"></i>
+			<i class="at pl-base" style="--x:1008;--y:799;--w:400;--h:221;--mx:174;--my:679;--mw:200;--mh:181;background:#f2673a"></i>
+			<i class="at pl-q pl-q--tl" style="--x:1008;--y:400;--w:400;--h:400;--mx:174;--my:480;--mw:200;--mh:200;--k:2;background:#f2673a"></i>
+			<img class="at" style="--x:560;--y:276;--w:862;--h:744;--mx:-68;--my:430;--mw:498;--mh:430" src={img('plumber')} width="503" height="434" alt="The Plumbify plumber: shaved head, full beard, navy uniform and a big wrench" fetchpriority="high" />
 		</div>
 	</Opening>
 
@@ -63,7 +63,7 @@ const line = 'A website for a plumbing company that doesn’t exist. I built it 
 		<ul class="pl-scenes cp-panel">
 			{scenes.map((alt, i) => <li data-rise style={`--d:${i % 4}`}><img src={img(`scene-${i + 1}`)} width="560" height="560" alt={`The plumber ${alt}`} loading="lazy" decoding="async" /></li>)}
 		</ul>
-		<p class="pl-caption cp-wrap">Twelve pictures from the site. All of them are AI-made, and all of them are him.</p>
+		<p class="cp-caption cp-wrap">Twelve pictures from the site. All of them are AI-made, and all of them are him.</p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="character">
@@ -71,8 +71,8 @@ const line = 'A website for a plumbing company that doesn’t exist. I built it 
 			One good AI picture is easy. The hard part is the second one, when the face or the shirt quietly changes.
 		</PartHead>
 		<div class="pl-same cp-panel">
-			<i class="cp-at pl-q pl-q--tr pl-still" style="--x:0;--y:240;--w:400;--h:400;--mx:0;--my:64;--mw:260;--mh:260;background:#cfe1fb"></i>
-			<img class="cp-at" style="--x:56;--y:97;--w:630;--h:543;--mx:-4;--my:24;--mw:374;--mh:323" src={img('plumber')} width="503" height="434" alt="The plumber, facing you" loading="lazy" decoding="async" />
+			<i class="at pl-q pl-q--tr pl-still" style="--x:0;--y:240;--w:400;--h:400;--mx:0;--my:64;--mw:260;--mh:260;background:#cfe1fb"></i>
+			<img class="at" style="--x:56;--y:97;--w:630;--h:543;--mx:-4;--my:24;--mw:374;--mh:323" src={img('plumber')} width="503" height="434" alt="The plumber, facing you" loading="lazy" decoding="async" />
 			<div class="pl-same__words">
 				<h3>What had to stay the same</h3>
 				<ol class="pl-keep" data-rise>
@@ -85,7 +85,7 @@ const line = 'A website for a plumbing company that doesn’t exist. I built it 
 		<ul class="pl-faces cp-wrap" data-group>
 			{faces.map(([name, label]) => <li data-rise><img src={img(`face-${name}`)} width="472" height="472" alt="" loading="lazy" decoding="async" /><p>{label}</p></li>)}
 		</ul>
-		<p class="pl-caption cp-wrap">The same face, zoomed in on four of the site’s pictures. I started from a few reference images, then used ChatGPT and Gemini.</p>
+		<p class="cp-caption cp-wrap">The same face, zoomed in on four of the site’s pictures. I started from a few reference images, then used ChatGPT and Gemini.</p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="workflow">
@@ -121,11 +121,11 @@ const line = 'A website for a plumbing company that doesn’t exist. I built it 
 			</ol>
 		</div>
 		<div class="pl-project cp-panel" data-rise data-dark>
-			<i class="cp-at pl-q pl-q--tl" style="--x:1008;--y:500;--w:400;--h:400;--mx:214;--my:270;--mw:160;--mh:160;--k:0;background:#5a9bff"></i>
-			<i class="cp-at pl-q pl-q--br" style="--x:0;--y:0;--w:300;--h:300;--mx:0;--my:0;--mw:140;--mh:140;--k:1;background:#1c5fd0"></i>
-			<img class="cp-at pl-window" style="--x:104;--y:80;--w:1200;--h:831;--mx:24;--my:40;--mw:506;--mh:350;--r:28;--mr:16" src={img('project')} width="1312" height="908" alt="A project page on the live site: Commercial Pipe Upgrade" loading="lazy" decoding="async" />
+			<i class="at pl-q pl-q--tl" style="--x:1008;--y:500;--w:400;--h:400;--mx:214;--my:270;--mw:160;--mh:160;--k:0;background:#5a9bff"></i>
+			<i class="at pl-q pl-q--br" style="--x:0;--y:0;--w:300;--h:300;--mx:0;--my:0;--mw:140;--mh:140;--k:1;background:#1c5fd0"></i>
+			<img class="at pl-window" style="--x:104;--y:80;--w:1200;--h:831;--mx:24;--my:40;--mw:506;--mh:350;--r:28;--mr:16" src={img('project')} width="1312" height="908" alt="A project page on the live site: Commercial Pipe Upgrade" loading="lazy" decoding="async" />
 		</div>
-		<p class="pl-caption cp-wrap">A project page from the live site. The wording of the request above is an example.</p>
+		<p class="cp-caption cp-wrap">A project page from the live site. The wording of the request above is an example.</p>
 	</section>
 
 	<section class="cp-part pl-stay" aria-label="The line">
@@ -140,14 +140,14 @@ const line = 'A website for a plumbing company that doesn’t exist. I built it 
 			He stands in the middle with the services beside him. Corners are quarter circles, like a bend in a pipe, on every page.
 		</PartHead>
 		<div class="pl-home cp-panel" data-rise>
-			<i class="cp-at pl-q pl-q--br" style="--x:0;--y:0;--w:360;--h:360;--mx:0;--my:0;--mw:130;--mh:130;--k:0;background:#f2673a"></i>
-			<i class="cp-at pl-q pl-q--tl" style="--x:1008;--y:560;--w:400;--h:400;--mx:214;--my:560;--mw:160;--mh:160;--k:1;background:#2f7cf6"></i>
-			<i class="cp-at pl-base m-only" style="--mx:214;--my:719;--mw:160;--mh:181;background:#2f7cf6"></i>
-			<img class="cp-at pl-window d-only" style="--x:94;--y:70;--w:1220;--h:844;--r:28" src={img('home')} width="1312" height="908" alt="The home page: “Your Reliable Plumber Partner with Plumbify”, with the plumber in the middle" loading="lazy" decoding="async" />
-			<img class="cp-at pl-window m-only" style="--mx:16;--my:24;--mw:342;--mh:400;--mr:20" src={img('home-close')} width="614" height="718" alt="The plumber on the home page, up close" loading="lazy" decoding="async" />
-			<img class="cp-at pl-window m-only" style="--mx:62;--my:448;--mw:250;--mh:428;--mr:20" src={img('home-phone')} width="805" height="1378" alt="The home page on a phone: “Your Reliable Plumber Partner with Plumbify”" loading="lazy" decoding="async" />
+			<i class="at pl-q pl-q--br" style="--x:0;--y:0;--w:360;--h:360;--mx:0;--my:0;--mw:130;--mh:130;--k:0;background:#f2673a"></i>
+			<i class="at pl-q pl-q--tl" style="--x:1008;--y:560;--w:400;--h:400;--mx:214;--my:560;--mw:160;--mh:160;--k:1;background:#2f7cf6"></i>
+			<i class="at pl-base m-only" style="--mx:214;--my:719;--mw:160;--mh:181;background:#2f7cf6"></i>
+			<img class="at pl-window d-only" style="--x:94;--y:70;--w:1220;--h:844;--r:28" src={img('home')} width="1312" height="908" alt="The home page: “Your Reliable Plumber Partner with Plumbify”, with the plumber in the middle" loading="lazy" decoding="async" />
+			<img class="at pl-window m-only" style="--mx:16;--my:24;--mw:342;--mh:400;--mr:20" src={img('home-close')} width="614" height="718" alt="The plumber on the home page, up close" loading="lazy" decoding="async" />
+			<img class="at pl-window m-only" style="--mx:62;--my:448;--mw:250;--mh:428;--mr:20" src={img('home-phone')} width="805" height="1378" alt="The home page on a phone: “Your Reliable Plumber Partner with Plumbify”" loading="lazy" decoding="async" />
 		</div>
-		<p class="pl-caption cp-wrap m-only">The live home page: up close on a computer, then on a phone.</p>
+		<p class="cp-caption cp-wrap m-only">The live home page: up close on a computer, then on a phone.</p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="scope">

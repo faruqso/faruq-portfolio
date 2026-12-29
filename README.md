@@ -13,11 +13,11 @@ Open the URL shown in the terminal (usually `http://localhost:4321`).
 
 ## Project structure
 
-- `src/styles/tokens.css` — design tokens (map from Figma variables here).
-- `src/styles/global.css` — base styles and utilities.
-- `src/data/site.ts` — site copy, nav, projects.
+- `src/styles/system.css` — shared colours, type, spacing and timing.
+- `src/styles/site.css` — the header, menu, footer and buttons every page shares.
+- `src/data/site.ts` — site details, links, projects.
 - `src/components/` — reusable UI.
-- `docs/design-system.md` — how tokens, Figma, and extension fit together.
+- `DESIGN_SYSTEM.md` — the design rules and the list of components. Read it before changing a page.
 
 ## Contact form
 

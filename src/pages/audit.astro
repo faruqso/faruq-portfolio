@@ -1,25 +1,21 @@
 ---
 /** Free homepage audit (Figma page "Audit", Dev spec 00 to 04). */
-import '@fontsource-variable/dm-sans/opsz.css';
-import '@fontsource/dm-mono/500.css';
-import '../styles/home.css';
-import '../styles/lead.css';
-import '../styles/audit.css';
 import Layout from '../layouts/Layout.astro';
-import AboutAvatar from '../components/AboutAvatar.astro';
+import Field from '../components/Field.astro';
+import Portrait from '../components/Portrait.astro';
 import Checklist from '../components/Checklist.astro';
-import Header from '../components/home/Header.astro';
 import MagButton from '../components/home/MagButton.astro';
-import { email, formAccessKey, site, socialLinks } from '../data/site';
+import { email, formAccessKey, site } from '../data/site';
 import { audit, checklist } from '../data/leads';
 import { twoTone } from '../lib/two-tone';
 import { absoluteUrl, webPageJsonLd } from '../lib/seo';
+import '../styles/lead.css';
+import '../styles/audit.css';
 
 const pageTitle = 'Free 5-minute homepage audit';
 const pageDescription =
 	"Send your startup homepage and get a 5-minute Loom within 48 hours: what a first-time visitor understands, where they'd leave, and the one change to make first.";
 
-const photo = '/images/hero/card-3.webp';
 const total = checklist.sections.reduce((sum, section) => sum + section.items.length, 0);
 const [first, second] = twoTone(audit.title, 'A 5-minute video audit');
 const [terms, termsRest] = twoTone(audit.terms, 'I do 3 audits a week, first come first served.');
@@ -34,192 +30,157 @@ const tag = (title: string) => {
 <Layout
 	title={pageTitle}
 	description={pageDescription}
-	chrome={false}
 	jsonLd={webPageJsonLd({ title: pageTitle, description: pageDescription, url: absoluteUrl('/audit') })}
+	class="ld au"
 >
-	<div class="home ld au">
-		<script is:inline>
-			document.documentElement.classList.add('js');
-		</script>
-		<Header minimal><AboutAvatar /></Header>
+	<div class="au__top">
+		<header class="au__intro ld-rise">
+			<p class="ld-label">{audit.eyebrow}</p>
+			<h1>{first} <span>{second}</span></h1>
+			<p class="ld-lead">{audit.lead}</p>
+		</header>
 
-		<div class="au__top">
-			<header class="au__intro ld-rise">
-				<p class="ld-label">{audit.eyebrow}</p>
-				<h1>{first} <span>{second}</span></h1>
-				<p class="ld-lead">{audit.lead}</p>
-			</header>
-
-			<form
-				class="au-form ld-rise"
-				style="--i:1"
-				method={formAccessKey ? 'POST' : undefined}
-				action={formAccessKey ? 'https://api.web3forms.com/submit' : undefined}
-				data-enquiry-form
-				data-email={email}
-				data-sending={audit.form.sending}
-				data-success={audit.form.success}
-				data-error={audit.form.error}
-				data-mail-subject="Homepage audit request"
-				id="request"
-			>
-				{
-					formAccessKey && (
-						<>
-							<input type="hidden" name="access_key" value={formAccessKey} />
-							<input type="hidden" name="from_name" value={`${site.name} — audit request`} />
-							<input type="hidden" name="subject" value="New homepage audit request" />
-							<input type="checkbox" name="botcheck" class="au-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
-						</>
-					)
-				}
-				<h2>{audit.form.title}</h2>
-				<div class="au-form__fields" data-fields>
-					<label class="au-field">
-						<span><small aria-hidden="true">01</small>Name</span>
-						<input type="text" name="name" placeholder="Your name" autocomplete="name" required data-first-field />
-					</label>
-					<label class="au-field">
-						<span><small aria-hidden="true">02</small>Email</span>
-						<input type="email" name="email" placeholder="you@company.com" autocomplete="email" autocapitalize="off" required />
-					</label>
-					<label class="au-field">
-						<span><small aria-hidden="true">03</small>Homepage URL</span>
-						<input type="text" inputmode="url" name="homepage" placeholder="yourstartup.com" autocomplete="url" autocapitalize="off" required />
-					</label>
-					<label class="au-field au-field--long">
-						<span><small aria-hidden="true">04</small>{audit.form.buyerLabel}</span>
-						<textarea name="buyer" placeholder={audit.form.buyerPlaceholder} rows="1" required></textarea>
-					</label>
-					<MagButton type="submit" label={audit.form.submit} variant="dark" class="ld-btn" data-send />
-				</div>
-				<div class="au-sent" tabindex="-1" data-sent hidden>
-					<span class="ld-tick" aria-hidden="true">
-						<svg viewBox="0 0 24 24" width="24" height="24" stroke-width="2.4"><path d="M5 12.5l4.6 4.6L19 7.5" pathLength="1" /></svg>
-					</span>
-					<p>{sent} <span>{sentRest}</span></p>
-				</div>
-				<p class="au-form__note" role="status" data-enquiry-status></p>
-			</form>
-		</div>
-
-		<section class="au-video ld-panel" aria-label="What the video covers" data-video data-now="0">
-			{/* A drawing of the video, not the video. The four chapters say the same in words. */}
-			<div class="au-screen" aria-hidden="true">
-				<div class="au-screen__in">
-					<div class="au-bar"><i></i><i></i><i></i><span>yourstartup.com</span></div>
-					<div class="au-page"></div>
-					<i class="au-shape au-d" style="--x:120;--y:112;--w:96;--h:14;--r:7;--c:var(--shape-dark)"></i>
-					{[940, 1020, 1100].map((x) => <i class="au-shape au-d" style={`--x:${x};--y:114;--w:56;--h:10;--r:5`} />)}
-					<i class="au-shape au-d" style="--x:760;--y:172;--w:400;--h:268;--r:16;--c:var(--line)"></i>
-					<b class="au-headline">Your headline goes here</b>
-					<i class="au-shape" style="--x:120;--y:264;--w:520;--h:14;--r:7;--mx:38;--my:92;--mw:180;--mh:8;--mr:4"></i>
-					<i class="au-shape" style="--x:120;--y:290;--w:420;--h:14;--r:7;--mx:38;--my:108;--mw:140;--mh:8;--mr:4"></i>
-					<i class="au-shape" style="--x:120;--y:336;--w:168;--h:48;--r:24;--c:var(--shape-dark);--mx:38;--my:128;--mw:76;--mh:26;--mr:13"></i>
-					<img class="au-bubble" src={photo} alt="" width="400" height="560" />
-					<div class="au-spot">
-						<svg><rect x="1" y="1" /></svg>
-						{audit.steps.map((step, i) => <span data-tag={i}>{tag(step.title)}</span>)}
-					</div>
-					<svg class="au-cursor au-d" viewBox="0 0 28 32"><path d="M3 2.5v23l6-5.6 4.2 9.3 4.2-1.9-4.2-9.1h8.3z" /></svg>
-				</div>
+		<form
+			class="au-form ld-rise"
+			style="--i:1"
+			method={formAccessKey ? 'POST' : undefined}
+			action={formAccessKey ? 'https://api.web3forms.com/submit' : undefined}
+			data-enquiry-form
+			data-email={email}
+			data-sending={audit.form.sending}
+			data-success={audit.form.success}
+			data-error={audit.form.error}
+			data-mail-subject="Homepage audit request"
+			id="request"
+		>
+			{
+				formAccessKey && (
+					<>
+						<input type="hidden" name="access_key" value={formAccessKey} />
+						<input type="hidden" name="from_name" value={`${site.name} — audit request`} />
+						<input type="hidden" name="subject" value="New homepage audit request" />
+						<input type="checkbox" name="botcheck" class="au-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+					</>
+				)
+			}
+			<h2>{audit.form.title}</h2>
+			<div class="au-form__fields" data-fields>
+				<Field id="au-name" number="01" label="Name" type="text" name="name" placeholder="Your name" autocomplete="name" required data-first-field />
+				<Field id="au-email" number="02" label="Email" type="email" name="email" placeholder="you@company.com" autocomplete="email" autocapitalize="off" required />
+				<Field id="au-homepage" number="03" label="Homepage URL" type="text" inputmode="url" name="homepage" placeholder="yourstartup.com" autocomplete="url" autocapitalize="off" required />
+				<Field id="au-buyer" number="04" label={audit.form.buyerLabel} name="buyer" placeholder={audit.form.buyerPlaceholder} required long />
+				<MagButton type="submit" label={audit.form.submit} variant="dark" class="ld-btn" data-send />
 			</div>
-			<div class="au-time" aria-hidden="true">
-				<div class="au-time__line"><i></i><b></b></div>
-				<span>0:00</span><span>5:00</span>
+			<div class="au-sent" tabindex="-1" data-sent hidden>
+				<span class="ld-tick" aria-hidden="true">
+					<svg viewBox="0 0 24 24" width="24" height="24" stroke-width="2.4"><path d="M5 12.5l4.6 4.6L19 7.5" pathLength="1" /></svg>
+				</span>
+				<p>{sent} <span>{sentRest}</span></p>
 			</div>
-			<ol>
-				{
-					audit.steps.map((step, i) => (
-						<li data-chapter={i}>
-							<small aria-hidden="true">{String(i + 1).padStart(2, '0')}</small>
-							<h2>{step.title}</h2>
-							<p>{step.description}</p>
-						</li>
-					))
-				}
-			</ol>
-		</section>
-
-		<section class="au-terms ld-text" aria-label="How many I do">
-			<p>{terms} <span>{termsRest}</span></p>
-			<ul aria-hidden="true">
-				{[1, 2, 3].map((n) => <li><small class="ld-label">Audit</small>{n}</li>)}
-			</ul>
-		</section>
-
-		<section class="au-about" aria-labelledby="about-faruq">
-			<div class="ld-photo"><img src={photo} alt={audit.about.photoAlt} width="400" height="560" /></div>
-			<h2 id="about-faruq">{audit.about.name}</h2>
-			<p>{audit.about.text}</p>
-			<ul>{audit.about.proof.map((item) => <li>{item}</li>)}</ul>
-		</section>
-
-		<section class="au-card ld-panel" aria-labelledby="checklist-card-title">
-			<span class="au-card__icon" aria-hidden="true" data-icon>
-				<svg viewBox="0 0 22 22" width="32" height="32" stroke-width="1.5">
-					<rect x="3" y="2.5" width="16" height="17" rx="3"></rect>
-					<path pathLength="1" d="M7 8l1.5 1.5L11 7"></path>
-					<path pathLength="1" d="M13 8.5h2.5"></path>
-					<path pathLength="1" d="M7 13.5l1.5 1.5L11 12.5"></path>
-					<path pathLength="1" d="M13 14h2.5"></path>
-				</svg>
-			</span>
-			<div>
-				<p class="ld-label">{audit.checklistCard.eyebrow}</p>
-				<h2 id="checklist-card-title">{audit.checklistCard.title}</h2>
-				<p>{audit.checklistCard.description}</p>
-			</div>
-			<MagButton
-				type="button"
-				label={audit.checklistCard.label}
-				arrow="→"
-				variant="light"
-				class="ld-btn"
-				data-sheet-open
-				aria-haspopup="dialog"
-			/>
-		</section>
-
-		<footer class="au-foot ld-text">
-			<p>{site.tagline}</p>
-			<ul>
-				{
-					socialLinks.map((link) => (
-						<li>
-							<a href={link.href} {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-								{link.label}
-							</a>
-						</li>
-					))
-				}
-			</ul>
-			<small>© {new Date().getFullYear()} {site.name}</small>
-		</footer>
-
-		<dialog class="au-sheet" aria-labelledby="sheet-title" data-sheet data-checklist>
-			<div class="au-sheet__panel">
-				<header>
-					<h2 id="sheet-title">{audit.sheet.title}</h2>
-					<p>{audit.sheet.lead}</p>
-					<button type="button" class="au-sheet__close" data-sheet-close aria-label={audit.sheet.close}>
-						<svg viewBox="0 0 20 20" width="20" height="20" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg>
-					</button>
-					<div class="au-sheet__tools">
-						<i aria-hidden="true"><b data-fill></b></i>
-						<span role="status"><b class="au-roll" data-count><span>0</span></b> of {total} done</span>
-						<button type="button" data-print>Save as PDF</button>
-						<button type="button" data-reset>Clear ticks</button>
-					</div>
-				</header>
-				<div class="au-sheet__body" tabindex="-1" data-sheet-body><Checklist variant="sheet" /></div>
-				<div class="au-sheet__ask">
-					<p>{audit.sheet.ctaTitle}</p>
-					<button type="button" data-sheet-to-form>{audit.sheet.ctaLabel}</button>
-				</div>
-			</div>
-		</dialog>
+			<p class="au-form__note" role="status" data-enquiry-status></p>
+		</form>
 	</div>
+
+	<section class="au-video ld-panel" aria-label="What the video covers" data-video data-now="0">
+		{/* A drawing of the video, not the video. The four chapters say the same in words. */}
+		<div class="au-screen" aria-hidden="true">
+			<div class="au-screen__in">
+				<div class="au-bar"><i></i><i></i><i></i><span>yourstartup.com</span></div>
+				<div class="au-page"></div>
+				<i class="au-shape au-d" style="--x:120;--y:112;--w:96;--h:14;--r:7;--c:var(--shape-dark)"></i>
+				{[940, 1020, 1100].map((x) => <i class="au-shape au-d" style={`--x:${x};--y:114;--w:56;--h:10;--r:5`} />)}
+				<i class="au-shape au-d" style="--x:760;--y:172;--w:400;--h:268;--r:16;--c:var(--line)"></i>
+				<b class="au-headline">Your headline goes here</b>
+				<i class="au-shape" style="--x:120;--y:264;--w:520;--h:14;--r:7;--mx:38;--my:92;--mw:180;--mh:8;--mr:4"></i>
+				<i class="au-shape" style="--x:120;--y:290;--w:420;--h:14;--r:7;--mx:38;--my:108;--mw:140;--mh:8;--mr:4"></i>
+				<i class="au-shape" style="--x:120;--y:336;--w:168;--h:48;--r:24;--c:var(--shape-dark);--mx:38;--my:128;--mw:76;--mh:26;--mr:13"></i>
+				<Portrait class="face au-bubble" />
+				<div class="au-spot">
+					<svg><rect x="1" y="1" /></svg>
+					{audit.steps.map((step, i) => <span data-tag={i}>{tag(step.title)}</span>)}
+				</div>
+				<svg class="au-cursor au-d" viewBox="0 0 28 32"><path d="M3 2.5v23l6-5.6 4.2 9.3 4.2-1.9-4.2-9.1h8.3z" /></svg>
+			</div>
+		</div>
+		<div class="au-time" aria-hidden="true">
+			<div class="au-time__line"><i></i><b></b></div>
+			<span>0:00</span><span>5:00</span>
+		</div>
+		<ol>
+			{
+				audit.steps.map((step, i) => (
+					<li data-chapter={i}>
+						<small aria-hidden="true">{String(i + 1).padStart(2, '0')}</small>
+						<h2>{step.title}</h2>
+						<p>{step.description}</p>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section class="au-terms ld-text" aria-label="How many I do">
+		<p>{terms} <span>{termsRest}</span></p>
+		<ul aria-hidden="true">
+			{[1, 2, 3].map((n) => <li><small class="ld-label">Audit</small>{n}</li>)}
+		</ul>
+	</section>
+
+	<section class="au-about" aria-labelledby="about-faruq">
+		<div class="print"><Portrait alt={audit.about.photoAlt} /></div>
+		<h2 id="about-faruq">{audit.about.name}</h2>
+		<p>{audit.about.text}</p>
+		<ul>{audit.about.proof.map((item) => <li>{item}</li>)}</ul>
+	</section>
+
+	<section class="au-card ld-panel" aria-labelledby="checklist-card-title">
+		<span class="au-card__icon" aria-hidden="true" data-icon>
+			<svg viewBox="0 0 22 22" width="32" height="32" stroke-width="1.5">
+				<rect x="3" y="2.5" width="16" height="17" rx="3"></rect>
+				<path pathLength="1" d="M7 8l1.5 1.5L11 7"></path>
+				<path pathLength="1" d="M13 8.5h2.5"></path>
+				<path pathLength="1" d="M7 13.5l1.5 1.5L11 12.5"></path>
+				<path pathLength="1" d="M13 14h2.5"></path>
+			</svg>
+		</span>
+		<div>
+			<p class="ld-label">{audit.checklistCard.eyebrow}</p>
+			<h2 id="checklist-card-title">{audit.checklistCard.title}</h2>
+			<p>{audit.checklistCard.description}</p>
+		</div>
+		<MagButton
+			type="button"
+			label={audit.checklistCard.label}
+			arrow="→"
+			variant="light"
+			class="ld-btn"
+			data-sheet-open
+			aria-haspopup="dialog"
+		/>
+	</section>
+
+	<dialog class="au-sheet" aria-labelledby="sheet-title" data-sheet data-checklist>
+		<div class="au-sheet__panel">
+			<header>
+				<h2 id="sheet-title">{audit.sheet.title}</h2>
+				<p>{audit.sheet.lead}</p>
+				<button type="button" class="au-sheet__close" data-sheet-close aria-label={audit.sheet.close}>
+					<svg viewBox="0 0 20 20" width="20" height="20" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg>
+				</button>
+				<div class="au-sheet__tools">
+					<i aria-hidden="true"><b data-fill></b></i>
+					<span role="status"><b class="au-roll" data-count><span>0</span></b> of {total} done</span>
+					<button type="button" data-print>Save as PDF</button>
+					<button type="button" data-reset>Clear ticks</button>
+				</div>
+			</header>
+			<div class="au-sheet__body" tabindex="-1" data-sheet-body><Checklist variant="sheet" /></div>
+			<div class="au-sheet__ask">
+				<p>{audit.sheet.ctaTitle}</p>
+				<button type="button" data-sheet-to-form>{audit.sheet.ctaLabel}</button>
+			</div>
+		</div>
+	</dialog>
 </Layout>
 
 <script>

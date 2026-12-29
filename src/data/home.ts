@@ -22,11 +22,14 @@ export const nav = [
 	{ label: 'Contact', href: '#contact' },
 ];
 
+/** Faruq's portrait, for small faces and printed photos (Portrait.astro). */
+export const portrait = '/images/hero/card-3.webp';
+
 /** Four desktop photos in left-to-right order. Phones show the last three. */
 export const photos = [
 	{ src: '/images/hero/card-1.webp', alt: 'Faruq talking to the camera', kicker: '01 — ON CAMERA', label: 'Talking through a design' },
 	{ src: '/images/hero/card-2.webp', alt: 'Faruq at a desk with code on the monitor', kicker: '02 — THE DESK', label: 'Late-night build sessions' },
-	{ src: '/images/hero/card-3.webp', alt: 'Faruq smiling in a gold cap', kicker: '03 — HELLO', label: 'This is me, Faruq' },
+	{ src: portrait, alt: 'Faruq smiling in a gold cap', kicker: '03 — HELLO', label: 'This is me, Faruq' },
 	{ src: '/images/hero/card-4.webp', alt: 'An iPad on a keyboard showing a design in progress', kicker: '04 — IN PROGRESS', label: 'Testing a design on iPad' },
 ];
 

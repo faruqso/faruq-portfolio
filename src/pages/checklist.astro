@@ -1,18 +1,15 @@
 ---
 /** Launch checklist (Figma page "Checklist", Dev spec 00 to 03). */
-import '@fontsource-variable/dm-sans/opsz.css';
-import '@fontsource/dm-mono/500.css';
-import '../styles/home.css';
-import '../styles/lead.css';
-import '../styles/checklist-page.css';
 import Layout from '../layouts/Layout.astro';
 import Checklist from '../components/Checklist.astro';
-import Header from '../components/home/Header.astro';
-import Footer from '../components/home/Footer.astro';
+import ClosingPanel from '../components/ClosingPanel.astro';
+import Portrait from '../components/Portrait.astro';
 import MagButton from '../components/home/MagButton.astro';
 import { checklist } from '../data/leads';
 import { twoTone } from '../lib/two-tone';
 import { absoluteUrl, webPageJsonLd } from '../lib/seo';
+import '../styles/lead.css';
+import '../styles/checklist-page.css';
 
 const total = checklist.sections.reduce((sum, section) => sum + section.items.length, 0);
 const pageTitle = `${checklist.title} — a free ${total}-point checklist`;
@@ -23,78 +20,67 @@ const [first, second] = twoTone(checklist.title, 'Before you launch your');
 <Layout
 	title={pageTitle}
 	description={pageDescription}
-	chrome={false}
 	jsonLd={webPageJsonLd({ title: pageTitle, description: pageDescription, url: absoluteUrl('/checklist') })}
+	class="ld ck"
 >
-	<div class="home ld ck">
-		<script is:inline>
-			document.documentElement.classList.add('js');
-		</script>
-		<Header />
-
-		<div data-checklist>
-			<header class="ck__top ld-text">
-				<p class="ld-label ld-rise">{checklist.eyebrow}</p>
-				<h1 class="ld-rise" style="--i:1">{first} <span>{second}</span></h1>
-				<p class="ld-lead ld-rise" style="--i:2">{checklist.lead}</p>
-				<div class="ck__buttons">
-					<button type="button" class="ck-btn ck-btn--dark" data-print>Save as PDF</button>
-					<button type="button" class="ck-btn" data-reset>Clear ticks</button>
-				</div>
-			</header>
-
-			<div class="ck__main" data-list>
-				<aside class="ck-rail" aria-label="Your score">
-					<p class="ck-rail__count" aria-hidden="true">
-						<b class="ck-roll" data-count><span>0</span></b>
-						<span>of {total} done</span>
-					</p>
-					<ul aria-hidden="true">
-						{
-							checklist.sections.map((section, part) => (
-								<li>
-									<p>
-										{section.title}
-										<span data-part-count={part}>0/{section.items.length}</span>
-									</p>
-									<div>
-										{section.items.map(() => (
-											<i data-segment={part} />
-										))}
-									</div>
-								</li>
-							))
-						}
-					</ul>
-					<div class="ck-rail__buttons">
-						<button type="button" class="ck-btn" data-print>Save as PDF</button>
-						<button type="button" class="ck-btn ck-btn--line" data-reset>Clear ticks</button>
-					</div>
-				</aside>
-				<Checklist />
+	<div data-checklist>
+		<header class="ck__top ld-text">
+			<p class="ld-label ld-rise">{checklist.eyebrow}</p>
+			<h1 class="ld-rise" style="--i:1">{first} <span>{second}</span></h1>
+			<p class="ld-lead ld-rise" style="--i:2">{checklist.lead}</p>
+			<div class="ck__buttons">
+				<button type="button" class="ck-btn ck-btn--dark" data-print>Save as PDF</button>
+				<button type="button" class="ck-btn" data-reset>Clear ticks</button>
 			</div>
+		</header>
 
-			<div class="ck-bar" data-bar>
-				<div aria-hidden="true">
-					<p><b class="ck-roll" data-count><span>0</span></b> of {total} done</p>
-					<div class="ck-bar__parts">
-						{checklist.sections.map((section, part) => <i style={`flex:${section.items.length}`}><b data-part-fill={part} /></i>)}
-					</div>
+		<div class="ck__main" data-list>
+			<aside class="ck-rail" aria-label="Your score">
+				<p class="ck-rail__count" aria-hidden="true">
+					<b class="ck-roll" data-count><span>0</span></b>
+					<span>of {total} done</span>
+				</p>
+				<ul aria-hidden="true">
+					{
+						checklist.sections.map((section, part) => (
+							<li>
+								<p>
+									{section.title}
+									<span data-part-count={part}>0/{section.items.length}</span>
+								</p>
+								<div>
+									{section.items.map(() => (
+										<i data-segment={part} />
+									))}
+								</div>
+							</li>
+						))
+					}
+				</ul>
+				<div class="ck-rail__buttons">
+					<button type="button" class="ck-btn" data-print>Save as PDF</button>
+					<button type="button" class="ck-btn ck-btn--line" data-reset>Clear ticks</button>
 				</div>
-				<button type="button" class="ck-btn" data-print>Save as PDF</button>
-			</div>
-			<p class="sr-only" role="status" data-said></p>
+			</aside>
+			<Checklist />
 		</div>
 
-		<section class="ck-more ld-panel" data-dark>
-			<h2>{checklist.cta.title}</h2>
-			<p class="ld-lead">{checklist.cta.description}</p>
-			<MagButton href={checklist.cta.href} label={checklist.cta.label} variant="light" class="ld-btn" />
-			<div class="ld-photo ck-more__photo"><img src="/images/hero/card-3.webp" alt="" width="400" height="560" loading="lazy" /></div>
-		</section>
-
-		<Footer />
+		<div class="ck-bar" data-bar>
+			<div aria-hidden="true">
+				<p><b class="ck-roll" data-count><span>0</span></b> of {total} done</p>
+				<div class="ck-bar__parts">
+					{checklist.sections.map((section, part) => <i style={`flex:${section.items.length}`}><b data-part-fill={part} /></i>)}
+				</div>
+			</div>
+			<button type="button" class="ck-btn" data-print>Save as PDF</button>
+		</div>
+		<p class="sr-only" role="status" data-said></p>
 	</div>
+
+	<ClosingPanel title={checklist.cta.title} text={checklist.cta.description} class="ck-more">
+		<MagButton slot="buttons" href={checklist.cta.href} label={checklist.cta.label} variant="light" class="ld-btn" />
+		<div class="print ck-more__photo"><Portrait loading="lazy" /></div>
+	</ClosingPanel>
 </Layout>
 
 <script>

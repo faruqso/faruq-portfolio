@@ -4,7 +4,6 @@
  * desktop 209:319791, phone 285:22420. Screens are MightyOcto's own design files.
  */
 import CaseLayout from '../../components/case/CaseLayout.astro';
-import '../../styles/mightyocto.css';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
 import PartHead from '../../components/case/PartHead.astro';
@@ -22,6 +21,7 @@ import PartsBar from '../../components/case/mightyocto/PartsBar.astro';
 import Pill from '../../components/case/mightyocto/Pill.astro';
 import Steps from '../../components/case/mightyocto/Steps.astro';
 import { parts } from '../../data/mightyocto';
+import '../../styles/mightyocto.css';
 
 const line = 'Muci had the idea. I designed the brand first, then more than 100 screens of the web app with the team.';
 const site = 'https://mightyocto.ai';
@@ -84,14 +84,14 @@ const numbers = [
 >
 	<Opening label="MightyOcto · Web app" title="An AI workspace where documents get written, approved and remembered" line={line}>
 		<div class="cp-open__behind" slot="behind">
-			<Icon name="octo" class="cp-at mo-open__mark" style="--x:760;--y:-90;--w:900;--h:900;--mx:150;--my:-40;--mw:450;--mh:450" />
+			<Icon name="octo" class="at mo-open__mark" style="--x:760;--y:-90;--w:900;--h:900;--mx:150;--my:-40;--mw:450;--mh:450" />
 		</div>
 		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
 			<MagButton href={site} label="Visit the public site" arrow="↗" variant="light" note="opens in a new tab" class="mo-open__live" />
 		</div>
 		<div class="cp-art" style="--h:682;--mh:448">
-			<Octo name="guide" class="cp-at mo-open__octo" style="--x:1030;--y:-254;--w:275;--h:550;--mx:212;--my:-8;--mw:138;--mh:275" />
-			<picture class="cp-at mo-open__screen" style="--x:94;--y:0;--w:1220;--h:682;--mx:16;--my:86;--mw:342;--mh:362">
+			<Octo name="guide" class="at mo-open__octo" style="--x:1030;--y:-254;--w:275;--h:550;--mx:212;--my:-8;--mw:138;--mh:275" />
+			<picture class="at mo-open__screen" style="--x:94;--y:0;--w:1220;--h:682;--mx:16;--my:86;--mw:342;--mh:362">
 				<source media="(max-width: 767px)" srcset="/images/work/mightyocto/dash-m.webp" width="860" height="940" />
 				<img src="/images/work/mightyocto/dash.webp" width="2440" height="1364" alt="The MightyOcto dashboard: start a document from scratch or with Octo AI, recent projects under it, Octo’s chat on the right" fetchpriority="high" />
 			</picture>

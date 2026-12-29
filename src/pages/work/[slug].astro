@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import CaseStudyPage from '../../components/CaseStudyPage.astro';
 import { caseStudies } from '../../data/caseStudies';
-import { projects, subpageNavItems } from '../../data/site';
+import { projects } from '../../data/site';
 import { getNextInWork } from '../../data/workNav';
 import { absoluteUrl, articleJsonLd } from '../../lib/seo';
 
@@ -26,7 +26,6 @@ const pageUrl = absoluteUrl(`/work/${slug}`);
 <Layout
 	title={pageTitle}
 	description={pageDescription}
-	navItems={subpageNavItems}
 	type="article"
 	image={study.ogImage || project.image || undefined}
 	jsonLd={articleJsonLd({
@@ -38,3 +37,9 @@ const pageUrl = absoluteUrl(`/work/${slug}`);
 >
 	<CaseStudyPage study={study} project={project} next={next} />
 </Layout>
+
+<script>
+	import { setUpFrame, setUpMagnets } from '../../scripts/shared';
+	setUpFrame();
+	setUpMagnets('.ds-button, [data-magnetic]');
+</script>

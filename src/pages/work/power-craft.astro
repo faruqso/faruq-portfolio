@@ -4,8 +4,6 @@
  * desktop 213:15605, phone 295:20533. The panels are pictures of the live site; the power banks are drawn.
  */
 import CaseLayout from '../../components/case/CaseLayout.astro';
-import '@fontsource-variable/inter/index.css';
-import '../../styles/power-craft.css';
 import MagButton from '../../components/home/MagButton.astro';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
@@ -16,6 +14,8 @@ import SeeItLive from '../../components/case/SeeItLive.astro';
 import Bank from '../../components/case/power/Bank.astro';
 import Layers from '../../components/case/power/Layers.astro';
 import { four, sizes } from '../../data/power-craft';
+import '@fontsource-variable/inter/index.css';
+import '../../styles/power-craft.css';
 
 const img = (name: string) => `/images/work/power-craft/${name}.webp`;
 const site = 'https://img2threejs-test-3.vercel.app';
@@ -37,7 +37,7 @@ const line = 'A business designs its own power bank, turns it around in 3D and p
 		</div>
 		<div class="cp-open__behind" slot="behind">
 			<div class="pc-words" aria-hidden="true"><p data-drift>YOUR NAME HERE YOUR NAME HERE</p><p data-drift>YOUR NAME HERE YOUR NAME HERE</p></div>
-			{four.map((b, i) => <div class="cp-at pc-four" style={`${b.at};--k:${i}`}><Bank id={`four-${b.finish}`} finish={b.finish} name={b.name} /></div>)}
+			{four.map((b, i) => <div class="at pc-four" style={`${b.at};--k:${i}`}><Bank id={`four-${b.finish}`} finish={b.finish} name={b.name} /></div>)}
 		</div>
 	</Opening>
 
@@ -93,8 +93,8 @@ const line = 'A business designs its own power bank, turns it around in 3D and p
 			So the thing you just changed is always the thing you’re looking at.
 		</PartHead>
 		<div class="pc-site cp-panel" data-rise>
-			<img class="cp-at pc-site__art" style="--x:59;--y:60;--w:1290;--h:897;--r:28" src={img('live')} width="1312" height="908" alt="The live customiser: body colour, gloss and name on the left, capacity, charging features and order summary on the right" loading="lazy" decoding="async" />
-			<div class="cp-at pc-site__bank" style="--x:530;--y:206;--w:359;--h:558;--mx:82;--my:24;--mw:210;--mh:327"><Bank id="site" /></div>
+			<img class="at pc-site__art" style="--x:59;--y:60;--w:1290;--h:897;--r:28" src={img('live')} width="1312" height="908" alt="The live customiser: body colour, gloss and name on the left, capacity, charging features and order summary on the right" loading="lazy" decoding="async" />
+			<div class="at pc-site__bank" style="--x:530;--y:206;--w:359;--h:558;--mx:82;--my:24;--mw:210;--mh:327"><Bank id="site" /></div>
 			<ul class="cp-swipe pc-site__panels m-only" tabindex="0" aria-label="Panels from the live site">
 				<li><img src={img('panel-left')} width="303" height="336" alt="Body colour, surface gloss and personalisation" loading="lazy" decoding="async" /></li>
 				<li><img src={img('panel-right')} width="294" height="304" alt="Capacity size and wattage output" loading="lazy" decoding="async" /></li>
@@ -118,7 +118,7 @@ const line = 'A business designs its own power bank, turns it around in 3D and p
 			</li>
 		</ul>
 		<p class="pc-drag cp-wrap" data-rise>The moving camera fought with people dragging the model. Now your drag always wins.</p>
-		<p class="pc-caption cp-wrap">The panels are the live site. The power bank is drawn, because the 3D model doesn’t show in a screenshot.</p>
+		<p class="cp-caption cp-wrap">The panels are the live site. The power bank is drawn, because the 3D model doesn’t show in a screenshot.</p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="sizes">
@@ -184,7 +184,7 @@ const line = 'A business designs its own power bank, turns it around in 3D and p
 				['What I chose', 'It sits on top, and the options live in a sheet you can pull up, scroll and swipe away.'],
 			]}
 		/>
-		<p class="pc-caption cp-wrap"><span class="d-only">The right phone is the live site. The left one, and both power banks, are drawn.</span><span class="m-only">The second phone is the live site. The first one, and both power banks, are drawn.</span></p>
+		<p class="cp-caption cp-wrap"><span class="d-only">The right phone is the live site. The left one, and both power banks, are drawn.</span><span class="m-only">The second phone is the live site. The first one, and both power banks, are drawn.</span></p>
 	</section>
 
 	<section class="cp-part" aria-labelledby="away">

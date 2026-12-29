@@ -13,7 +13,7 @@ const tilts = [1.5, -1.2, 0.8, -1.4, 1];
 		{
 			jobs.map(([name, note], i) => (
 				<li
-					class="cp-at"
+					class="at"
 					style={`--x:186;--y:${first + i * 61.5};--w:484;--h:186;--mx:${i % 2 ? 18 : 22};--my:${64 + i * 72};--mw:334;--mh:112;--tilt:${tilts[i]}deg`}
 					data-job
 				>
@@ -23,7 +23,7 @@ const tilts = [1.5, -1.2, 0.8, -1.4, 1];
 			))
 		}
 	</ul>
-	<div class="cp-at qa-jobs__pocket" style={`--x:134;--y:${pocketY};--w:583;--h:521;--mx:8;--my:${64 + jobs.length * 72};--mw:358;--mh:404`} data-pocket>
+	<div class="at qa-jobs__pocket" style={`--x:134;--y:${pocketY};--w:583;--h:521;--mx:8;--my:${64 + jobs.length * 72};--mw:358;--mh:404`} data-pocket>
 		<Flap id={id} w={416} h={400} hem={54} r={36} inset={28} side={18} top={66} logoY={150} sideHeight={320} />
 	</div>
 </div>

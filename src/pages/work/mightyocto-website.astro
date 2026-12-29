@@ -4,7 +4,6 @@
  * desktop 239:24201, phone 283:19522. The pictures are the page Faruq drew and built for MightyOcto.
  */
 import CaseLayout from '../../components/case/CaseLayout.astro';
-import '../../styles/mightyocto-website.css';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
 import InShort from '../../components/case/InShort.astro';
@@ -17,6 +16,7 @@ import MagButton from '../../components/home/MagButton.astro';
 import Icon from '../../components/case/mightyocto/Icon.astro';
 import Octo from '../../components/case/mightyocto/Octo.astro';
 import { bars, buttons, dates, features, months, problems, rounds, sections, site } from '../../data/mightyocto-website';
+import '../../styles/mightyocto-website.css';
 
 const line = 'MightyOcto wanted its first 100 people before the app was ready. I designed the page in Figma, then built it in Framer.';
 const pic = (name: string) => `/images/work/mightyocto-website/${name}.webp`;
@@ -45,15 +45,15 @@ const path = {
 >
 	<Opening label="MightyOcto · Website" title="One page to sell a tool still being built" line={line}>
 		<div class="cp-open__behind mw-open__rings" slot="behind">
-			<i class="cp-at" style="--x:114;--y:30;--w:1180;--h:1180;--mx:-73;--my:326;--mw:520;--mh:520"></i>
-			<i class="cp-at" style="--x:254;--y:170;--w:900;--h:900;--mx:-3;--my:396;--mw:380;--mh:380"></i>
+			<i class="at" style="--x:114;--y:30;--w:1180;--h:1180;--mx:-73;--my:326;--mw:520;--mh:520"></i>
+			<i class="at" style="--x:254;--y:170;--w:900;--h:900;--mx:-3;--my:396;--mw:380;--mh:380"></i>
 		</div>
 		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
 			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" />
 		</div>
 		<div class="cp-art" style="--h:982;--mh:285">
-			<img class="cp-at mw-open__octo" style="--x:960;--y:-374;--w:384;--h:568;--mx:222;--my:-190;--mw:140;--mh:207" src={pic('octopus')} width="768" height="1136" alt="" fetchpriority="high" />
-			<picture class="cp-at mw-open__page" style="--x:94;--y:0;--w:1220;--h:942;--mx:8;--my:0;--mw:358;--mh:277">
+			<img class="at mw-open__octo" style="--x:960;--y:-374;--w:384;--h:568;--mx:222;--my:-190;--mw:140;--mh:207" src={pic('octopus')} width="768" height="1136" alt="" fetchpriority="high" />
+			<picture class="at mw-open__page" style="--x:94;--y:0;--w:1220;--h:942;--mx:8;--my:0;--mw:358;--mh:277">
 				<source media="(max-width: 767px)" srcset={pic('page-sm')} width="860" height="664" />
 				<img src={pic('page')} width="2440" height="1884" alt="The MightyOcto page: “Build Brilliance Into Every Workflow, Free for the First 100 Pioneers!”, with the app under the headline" fetchpriority="high" />
 			</picture>
@@ -118,15 +118,15 @@ const path = {
 		</PartHead>
 		<div class="mw-line cp-panel" data-rise data-dark>
 			<div class="cp-art" style="--h:560;--mh:628">
-				<p class="cp-label cp-at" style="--x:64;--y:518;--w:400;--h:20;--mx:20;--my:22;--mw:200;--mh:18">The guideline</p>
-				<div class="cp-at mw-line__board" style="--x:64;--y:56;--w:415;--h:448;--r:24;--mx:20;--my:54;--mw:334;--mh:188;--mr:14">
+				<p class="cp-label at" style="--x:64;--y:518;--w:400;--h:20;--mx:20;--my:22;--mw:200;--mh:18">The guideline</p>
+				<div class="at mw-line__board" style="--x:64;--y:56;--w:415;--h:448;--r:24;--mx:20;--my:54;--mw:334;--mh:188;--mr:14">
 					<img src={pic('tagline')} width="830" height="896" alt="A page of the brand guideline. Primary tagline: “Build brilliance into every workflow.”" loading="lazy" decoding="async" />
 				</div>
-				<p class="cp-at mw-line__tag m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:20;--my:252;--mw:334;--mh:92;--mr:18"><img src={pic('tagline')} width="830" height="896" alt="" loading="lazy" decoding="async" /></p>
-				<Dash id="mw-line" class="cp-at d-only" style="--x:492;--y:255;--w:118;--h:48" w={118} h={48} d="M2 24C40 -12 78 58 116 20" head="M116 20L103 20M116 20L112 33" />
-				<Dash id="mw-line-m" class="cp-at m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:177;--my:358;--mw:21;--mh:64" w={21} h={64} d="M10 2C34 22 -10 34 10 62" head="M10 62L2 53M10 62L19 54" />
-				<p class="cp-label cp-at" style="--x:640;--y:518;--w:400;--h:20;--mx:20;--my:444;--mw:200;--mh:18">The page</p>
-				<div class="cp-at mw-line__headline" style="--x:612;--y:162;--w:752;--h:236;--mx:14;--my:482;--mw:346;--mh:109">
+				<p class="at mw-line__tag m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:20;--my:252;--mw:334;--mh:92;--mr:18"><img src={pic('tagline')} width="830" height="896" alt="" loading="lazy" decoding="async" /></p>
+				<Dash id="mw-line" class="at d-only" style="--x:492;--y:255;--w:118;--h:48" w={118} h={48} d="M2 24C40 -12 78 58 116 20" head="M116 20L103 20M116 20L112 33" />
+				<Dash id="mw-line-m" class="at m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:177;--my:358;--mw:21;--mh:64" w={21} h={64} d="M10 2C34 22 -10 34 10 62" head="M10 62L2 53M10 62L19 54" />
+				<p class="cp-label at" style="--x:640;--y:518;--w:400;--h:20;--mx:20;--my:444;--mw:200;--mh:18">The page</p>
+				<div class="at mw-line__headline" style="--x:612;--y:162;--w:752;--h:236;--mx:14;--my:482;--mw:346;--mh:109">
 					{[196, 124, 152].map((h, i) => (
 						<img style={`--k:${i}`} src={pic(`headline-${i + 1}`)} width="1504" height={h} alt={i ? '' : 'Build Brilliance Into Every Workflow — Free for the First 100 Pioneers!'} loading="lazy" decoding="async" />
 					))}
@@ -289,19 +289,19 @@ const path = {
 		</PartHead>
 		<div class="mw-nine cp-panel" data-rise data-nine>
 			<div class="cp-art" style="--h:1040;--mh:1002">
-				<i class="cp-at mw-nine__ring" style="--x:7;--y:23;--w:1394;--h:1394;--mx:-123;--my:250;--mw:620;--mh:620"></i>
-				<Dash id="mw-nine" class="cp-at d-only mw-nine__path" style="--x:0;--y:0;--w:1408;--h:560" w={1408} h={560} dash="7 8" d={path.desk} head="M697 528L704 538L711 528" />
-				<Dash id="mw-nine-m" class="cp-at m-only mw-nine__path" style="--x:0;--y:0;--w:1;--h:1;--mx:0;--my:0;--mw:374;--mh:598" w={374} h={598} d={path.phone} head="M180 584L187 592L194 584" />
+				<i class="at mw-nine__ring" style="--x:7;--y:23;--w:1394;--h:1394;--mx:-123;--my:250;--mw:620;--mh:620"></i>
+				<Dash id="mw-nine" class="at d-only mw-nine__path" style="--x:0;--y:0;--w:1408;--h:560" w={1408} h={560} dash="7 8" d={path.desk} head="M697 528L704 538L711 528" />
+				<Dash id="mw-nine-m" class="at m-only mw-nine__path" style="--x:0;--y:0;--w:1;--h:1;--mx:0;--my:0;--mw:374;--mh:598" w={374} h={598} d={path.phone} head="M180 584L187 592L194 584" />
 				<ul aria-label="The buttons on the page">
 					{
 						buttons.map((b) => (
-							<li class="cp-at" style={box(b.desk, b.phone)} data-at={b.at.join(' ')}>
+							<li class="at" style={box(b.desk, b.phone)} data-at={b.at.join(' ')}>
 								<img src={pic(`btn-${b.src}`)} width={b.size[0]} height={b.size[1]} alt={b.says} loading="lazy" decoding="async" />
 							</li>
 						))
 					}
 				</ul>
-				<picture class="cp-at mw-nine__form" style="--x:0;--y:540;--w:1408;--h:500;--mx:0;--my:596;--mw:374;--mh:406">
+				<picture class="at mw-nine__form" style="--x:0;--y:540;--w:1408;--h:500;--mx:0;--my:596;--mw:374;--mh:406">
 					<source media="(max-width: 767px)" srcset={pic('form-m')} width="748" height="812" />
 					<img src={pic('form')} width="2816" height="1000" alt="The form at the bottom of the page: your name, your email, and the ninth button, “Apply for Pioneer Access”" loading="lazy" decoding="async" />
 				</picture>
