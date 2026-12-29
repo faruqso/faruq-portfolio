@@ -268,14 +268,21 @@ export function setUpClock() {
 	setInterval(tick, 20_000);
 }
 
-/* ---------- Header, round menu button and the curve over the footer ---------- */
+/* ---------- The curve before the footer ---------- */
 
-/** For pages other than home: everything around the content. The curve is a `data-dome="end"` before the footer. */
+/** Full bulge as the footer comes in, flat after 60% of a screen. Flat from the start with reduced motion. */
+export function straightenCurve() {
+	const curve = $('[data-curve]')!;
+	const p = clamp((innerHeight - curve.parentElement!.getBoundingClientRect().top) / (innerHeight * 0.6));
+	curve.style.transform = `scaleY(${reduced.matches ? 0 : 1 - easeInOut(p)})`;
+}
+
+/* ---------- Header and round menu button ---------- */
+
+/** For pages other than home: everything around the content. */
 export function setUpFrame() {
 	const header = $('.hd')!;
 	const button = $('[data-menu-button]')!;
-	const footer = $('[data-footer]')!;
-	const dome = $('[data-dome="end"]');
 	const dark = $$('[data-dark]');
 	let queued = false;
 	const schedule = () => {
@@ -300,10 +307,7 @@ export function setUpFrame() {
 		});
 		button.classList.toggle('is-light', menu.isOpen() || over);
 
-		if (dome) {
-			const p = clamp((innerHeight - footer.getBoundingClientRect().top) / (innerHeight * 0.6));
-			dome.style.transform = `scaleY(${reduced.matches ? 0 : 1 - easeInOut(p)})`;
-		}
+		straightenCurve();
 	}
 
 	addEventListener('scroll', schedule, { passive: true });

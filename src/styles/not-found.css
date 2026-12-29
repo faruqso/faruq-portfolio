@@ -1,5 +1,9 @@
 /* Page not found (Figma page "Page not found"). Desktop numbers are for 1440, phone numbers for 390. */
 
+.nf {
+	--curve: color-mix(in srgb, var(--grey-97) 80%, var(--grey-95));
+}
+
 .nf__top {
 	position: relative;
 	display: flex;

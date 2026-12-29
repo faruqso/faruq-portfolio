@@ -8,6 +8,7 @@ import '../styles/site.css';
 import type { SeoProps } from '../lib/seo';
 import Seo from '../components/Seo.astro';
 import Header from '../components/home/Header.astro';
+import FooterCurve from '../components/FooterCurve.astro';
 import Footer from '../components/home/Footer.astro';
 import { site } from '../data/site';
 import type { ComponentProps } from 'astro/types';
@@ -57,6 +58,7 @@ const {
 				</script>
 				<Header />
 				<slot />
+				<FooterCurve />
 				<Footer {...footer} />
 			</div>
 		</main>

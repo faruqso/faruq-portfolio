@@ -4,6 +4,7 @@
  */
 
 .ld {
+	--curve: color-mix(in srgb, var(--grey-97) 40%, var(--grey-95)); /* the shade the page has where the footer starts */
 	--soft: var(--grey-42);
 	--line: var(--warm-88);
 	--tile: var(--warm-95);

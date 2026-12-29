@@ -6,12 +6,13 @@ One place for how this site looks. Read it before making or changing a page. Fig
 1. Nothing is defined twice. If a part appears on two pages, it is one component or one class, and both pages use it.
 2. Every page uses `src/layouts/Layout.astro`. It brings the Header, Menu, Menu button, Footer, fonts and shared styles. No page makes its own.
 3. The navigation is the same on every page. Only two things may change: white links on a dark page, and the Next page word (or the question) in the Footer.
-4. Colours, type, corners, spacing and timing come from `src/styles/system.css`. A project's own brand colours stay in that project's stylesheet.
-5. In a page, import `Layout` (or `CaseLayout`) first and the page's fonts and stylesheet last, so the page's rules win. After a build, `node scripts/check-styles.mjs` tests this.
-6. Start a page's selectors with the page's own class. `.at`, `.print`, `.face` and `.field` are shared names: do not reuse them for something else.
-7. Take a part out only when nothing uses it.
-8. Everything works with `prefers-reduced-motion`, a keyboard, and at 320px wide.
-9. New shared part: add it in Figma first, then in code under the same name, then in the list below.
+4. On every page the last section ends in a curve that bulges over the footer and straightens as you scroll. Layout places it (`FooterCurve.astro`), so a page never adds its own. A page that doesn't end in white sets `--curve` to the colour it ends in. With reduced motion the edge is straight.
+5. Colours, type, corners, spacing and timing come from `src/styles/system.css`. A project's own brand colours stay in that project's stylesheet.
+6. In a page, import `Layout` (or `CaseLayout`) first and the page's fonts and stylesheet last, so the page's rules win. After a build, `node scripts/check-styles.mjs` tests this.
+7. Start a page's selectors with the page's own class. `.at`, `.print`, `.face` and `.field` are shared names: do not reuse them for something else.
+8. Take a part out only when nothing uses it.
+9. Everything works with `prefers-reduced-motion`, a keyboard, and at 320px wide.
+10. New shared part: add it in Figma first, then in code under the same name, then in the list below.
 
 ## Where styles live
 | File | Holds |
@@ -30,6 +31,7 @@ Phones: case studies and lead pages change below 1024px, the Header and Footer a
 | --- | --- |
 | Header, Menu, Menu button, Logo · outline unfold | `src/components/home/Header.astro` |
 | Footer | `src/components/home/Footer.astro` |
+| Footer curve | `src/components/FooterCurve.astro` |
 | Motion button | `src/components/home/MagButton.astro` |
 | Button | `.btn` in `site.css`, drawn by `MagButton.astro`; `.ld-btn` in `lead.css` sets the large size |
 | Fact | `src/components/case/Facts.astro` |

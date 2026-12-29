@@ -5,6 +5,7 @@
  */
 
 .bk {
+	--curve: color-mix(in srgb, var(--grey-97) 40%, var(--grey-95)); /* the shade the page has where the footer starts */
 	--day: #dcdcd9;
 	--guest: #e4e4e1;
 	--soft: var(--grey-42);

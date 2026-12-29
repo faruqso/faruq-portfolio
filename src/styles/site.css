@@ -665,9 +665,25 @@ body:has(.home) {
 	background: var(--panel);
 }
 
-.dome--white {
-	background: var(--grey-100);
+/* The curve before the footer, on every page. It takes no space, and only the half over the footer shows. */
+.curve {
+	position: relative;
+	z-index: 1;
+	height: 0;
+	pointer-events: none;
+}
+
+.curve__shape {
+	position: absolute;
+	left: -20%;
+	top: -180px;
+	width: 140%;
+	height: 360px;
+	border-radius: 50%;
+	background: var(--curve, var(--grey-100));
 	box-shadow: 0 24px 60px rgb(0 0 0 / 0.08);
+	clip-path: inset(50% 0 -90px);
+	transform: scaleY(0);
 }
 
 .hero__dim {

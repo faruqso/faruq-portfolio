@@ -15,6 +15,7 @@ import {
 	setUpLogo,
 	setUpMagnets,
 	setUpMenu,
+	straightenCurve,
 } from './shared';
 
 /* ---------- Pointer tags ---------- */
@@ -338,8 +339,7 @@ function init() {
 	const button = $('[data-menu-button]')!;
 	const work = $('[data-work]')!;
 	const kw = $('[data-kw]')!;
-	const footer = $('[data-footer]')!;
-	const domes = { a: $('[data-dome="a"]')!, b: $('[data-dome="b"]')!, c: $('[data-dome="c"]')! };
+	const domes = { a: $('[data-dome="a"]')!, b: $('[data-dome="b"]')! };
 	const cards = $$('[data-case]');
 	const fan = $('[data-fan]')!;
 	const fanItems = $$('.fan__item', fan);
@@ -367,10 +367,10 @@ function init() {
 		domes.a.style.transform = `scaleY(${still ? 0 : 1 - easeInOut(climb)})`;
 		work.style.setProperty('--radius', `${(phone.matches ? 24 : 32) * (1 - climb)}px`);
 
-		/* B · work into kind words, C · about into footer: flat after 60% of a screen */
+		/* B · work into kind words: flat after 60% of a screen */
 		const bulge = (next: HTMLElement) => 1 - easeInOut(clamp((vh - next.getBoundingClientRect().top) / (vh * 0.6)));
 		domes.b.style.transform = `scaleY(${still ? 0 : bulge(kw)})`;
-		domes.c.style.transform = `scaleY(${still ? 0 : bulge(footer)})`;
+		straightenCurve();
 
 		/* Stacked cards: the covered one steps back to 94% and 45%. */
 		// offsetHeight/computed top ignore the scale we apply, so the maths stays stable.

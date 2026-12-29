@@ -1,0 +1,9 @@
+---
+/**
+ * The curved edge every page has before its footer: the last section bulges over the footer and straightens as you scroll.
+ * Layout places it, so no page adds its own. Its colour is `--curve`, the colour the page's last section ends in.
+ * scripts/shared.ts moves it (`straightenCurve`).
+ */
+---
+
+<div class="curve" aria-hidden="true"><div class="curve__shape" data-curve></div></div>

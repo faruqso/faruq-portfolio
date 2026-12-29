@@ -3,6 +3,10 @@
  * site.css is loaded first: header, menu, footer, buttons and the curve come from there.
  */
 
+.aw {
+	--curve: var(--panel);
+}
+
 body:has(.aw) {
 	background: var(--grey-100);
 }
