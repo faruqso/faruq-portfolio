@@ -72,7 +72,7 @@ export const studies: Study[] = [
 ];
 
 /** Case studies that already have a page. Links only go to these. */
-export const built = new Set(['quillo-website', 'quillo', 'tape', 'mightyocto', 'mightyocto-website', 'clay-eats', 'luxora-hotel']);
+export const built = new Set(['quillo-website', 'quillo', 'tape', 'mightyocto', 'mightyocto-website', 'clay-eats', 'luxora-hotel', 'photora']);
 
 /** The first two of `slugs` that may be shown. List a spare or two after the pair drawn in Figma. */
 export function relatedStudies(slugs: string[]): Study[] {
