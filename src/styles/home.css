@@ -468,7 +468,8 @@
 		opacity 0.25s;
 }
 
-.fan__card {
+.home .fan__card {
+	display: block;
 	padding: 12px 12px 18px;
 	border-radius: var(--round-box);
 	background: var(--grey-100);
@@ -477,8 +478,11 @@
 }
 
 .fan__image {
+	width: 100%;
+	height: auto;
 	aspect-ratio: 214 / 216;
 	border-radius: 12px;
+	object-fit: cover;
 	background: var(--grey-84);
 }
 
@@ -491,6 +495,11 @@
 .fan__card p {
 	font: 500 11px/normal var(--mono);
 	color: var(--grey-47);
+}
+
+.home .fan__card:focus-visible {
+	outline: 2px solid var(--grey-100);
+	outline-offset: 4px;
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {

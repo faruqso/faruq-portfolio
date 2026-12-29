@@ -62,11 +62,11 @@ const two = (n: number) => String(n).padStart(2, '0');
 			{
 				sideProjects.map((p, i) => (
 					<li class="fan__item" style={`--c:${i - (sideProjects.length - 1) / 2}`} data-c={i - (sideProjects.length - 1) / 2}>
-						<article class="fan__card">
-							<div class="fan__image" />
+						<a class="fan__card" href={p.href}>
+							<img class="fan__image" src={p.cover} alt="" width="720" height="463" loading="lazy" decoding="async" />
 							<h3>{p.title}</h3>
 							<p>[ {p.tag} ]</p>
-						</article>
+						</a>
 					</li>
 				))
 			}

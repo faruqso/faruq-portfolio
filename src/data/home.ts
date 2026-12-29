@@ -95,11 +95,14 @@ export const work: WorkCard[] = [
 	},
 ];
 
+const side = (slug: string, title: string, tag: string) => ({ title, tag, href: `/work/${slug}`, cover: `/images/work/all/${slug}-720.webp` });
+
+/** The fan of cards under the selected work. Each opens its case study. */
 export const sideProjects = [
-	{ title: '3D hotel booking', tag: 'EXPLORATION' },
-	{ title: 'Photora', tag: 'SIDE PROJECT' },
-	{ title: 'Procedural helix', tag: '3D · WEB' },
-	{ title: 'Clay Eats', tag: '3D · ANDROID' },
+	side('luxora-hotel', 'Luxora Hotel', 'EXPLORATION'),
+	side('photora', 'Photora', 'SIDE PROJECT'),
+	side('kujera', 'Kujera', 'SIDE PROJECT'),
+	side('clay-eats', 'Clay Eats', '3D · ANDROID'),
 ];
 
 /** Big rotating quotes — from contra.com/faruq_so_qqpt2w2u/reviews, word for word. */

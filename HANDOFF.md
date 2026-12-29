@@ -38,6 +38,6 @@ Figma file `2hlaEJZRfkcYgS2NbW4HTn`.
 - Not checked: the case studies in a real browser, Safari, Android, real phones, sending a real form.
 
 ## Still open with Faruq
-- Publishing. Nothing goes live without his yes.
-- The résumé PDFs were rebuilt on 29 Dec from `scripts/resume`. Faruq checks them before they go live.
+- Publishing: Faruq approved putting this work live on 29 Dec. Ask again before the next push to `main`.
+- The résumé PDFs were rebuilt on 29 Dec from `scripts/resume`, and Faruq approved them for now.
 - Two video buttons are left out until the videos exist ("Walk through it with me" on the MightyOcto app, "Watch one order" on Clay Eats).
