@@ -1180,6 +1180,7 @@
 		padding-inline: 16px;
 		box-sizing: border-box;
 		overflow-x: auto;
+		overflow-y: hidden;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x mandatory;
 		scroll-padding-inline: 16px;

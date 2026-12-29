@@ -1159,13 +1159,15 @@ body:has(.cp) {
 		letter-spacing: -0.02em;
 	}
 
-	/* Rows that swipe sideways (note 12). The row reaches both screen edges. */
+	/* Rows that swipe sideways (note 12). The row reaches both screen edges.
+	   Cards still waiting off to the side sit 24px low, so without overflow-y the row also scrolls up and down. */
 	.cp-swipe {
 		display: flex;
 		gap: 12px;
 		width: 100%;
 		padding-inline: 20px !important;
 		overflow-x: auto;
+		overflow-y: hidden;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x mandatory;
 		scroll-padding-inline: 20px;
@@ -1191,8 +1193,9 @@ body:has(.cp) {
 		scroll-snap-align: start;
 	}
 
+	/* The same space above the footer on every case study. */
 	.cp__end {
-		padding: 88px 0 16px;
+		padding: 88px 0 74px;
 	}
 
 	.cp-more__row {
@@ -1202,7 +1205,6 @@ body:has(.cp) {
 	/* These three pages draw the row a little further out, under a smaller label. */
 	:is(.ce, .tp, .mo) .cp__end {
 		--pad: 16px;
-		padding-bottom: 2px;
 	}
 
 	:is(.ce, .tp, .mo) .cp-more .cp-label {
