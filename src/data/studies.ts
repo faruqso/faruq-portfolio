@@ -39,6 +39,13 @@ export const studies: Study[] = [
 		cover: cover('mightyocto'),
 	},
 	{
+		slug: 'mightyocto-website',
+		href: '/work/mightyocto-website',
+		title: 'MightyOcto website',
+		line: 'Website · One page to sell a tool still being built',
+		cover: '/images/work/all/mightyocto-website-720.webp',
+	},
+	{
 		slug: 'clay-eats',
 		href: '/work/clay-eats',
 		title: 'Clay Eats',
@@ -55,7 +62,7 @@ export const studies: Study[] = [
 ];
 
 /** Case studies that already have a page. Links only go to these. */
-export const built = new Set(['quillo-website', 'quillo', 'tape', 'mightyocto']);
+export const built = new Set(['quillo-website', 'quillo', 'tape', 'mightyocto', 'mightyocto-website']);
 
 /** The first two of `slugs` that may be shown. List a spare or two after the pair drawn in Figma. */
 export function relatedStudies(slugs: string[]): Study[] {

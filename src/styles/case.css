@@ -476,6 +476,27 @@ body:has(.cp) {
 	text-wrap: pretty;
 }
 
+/* ---------- A dashed line that draws itself ---------- */
+
+.cp-dash {
+	display: block;
+	overflow: visible;
+}
+
+.cp-dash__mask {
+	stroke-dasharray: 1;
+	stroke-dashoffset: calc(1 - var(--drawn, 1));
+}
+
+.is-waiting .cp-dash {
+	--drawn: 0;
+}
+
+.is-waiting .cp-dash__head,
+.is-live:not(.is-arrived) .cp-dash__head {
+	opacity: 0;
+}
+
 /* ---------- See it live (note 11) ---------- */
 
 .cp-live {

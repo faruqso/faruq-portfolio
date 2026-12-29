@@ -1,0 +1,16 @@
+---
+/**
+ * A dashed line that can draw itself. The dashes never move: a solid copy of the path, used as a mask,
+ * uncovers them. Set --drawn from 0 to 1, or let the block it sits in do it (see .cp-dash in case.css).
+ */
+type Props = { id: string; w: number; h: number; d: string; head?: string; dash?: string; class?: string; style?: string };
+const { id, w, h, d, head, dash = '6 6', class: className, style } = Astro.props;
+---
+
+<svg class:list={['cp-dash', className]} style={style} viewBox={`0 0 ${w} ${h}`} fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+	<mask id={id} maskUnits="userSpaceOnUse" x="-20" y="-20" width={w + 40} height={h + 40}>
+		<path class="cp-dash__mask" d={d} pathLength="1" stroke="#fff" stroke-width="12" stroke-linecap="butt"></path>
+	</mask>
+	<path d={d} stroke="currentColor" stroke-dasharray={dash} mask={`url(#${id})`}></path>
+	{head && <path class="cp-dash__head" d={head} stroke="currentColor" />}
+</svg>
