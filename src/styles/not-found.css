@@ -108,11 +108,14 @@
 	font-weight: 500;
 	line-height: 1.04;
 	letter-spacing: -0.04em;
+	translate: -2px 0;
 }
 
 .nf h1 {
 	font-size: clamp(64px, 6.1vw, 88px);
 	line-height: 1.068;
+	letter-spacing: -0.0387em;
+	translate: -1.7px 0;
 }
 
 .nf-br {
@@ -132,7 +135,7 @@
 
 .nf__actions .btn {
 	min-width: 180px;
-	padding: 0 46px;
+	padding: 0 47px;
 }
 
 @media (max-width: 1279px) {

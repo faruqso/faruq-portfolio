@@ -134,14 +134,14 @@ const mail = `mailto:${links.email}`;
 				<ol>
 					{beforeWeTalk.map((line, i) => <li><small aria-hidden="true">0{i + 1}</small>{line}</li>)}
 				</ol>
-				<p class="bk-sent__plans">Plans changed? <a href={mail}>Email me</a></p>
+				<p class="bk-sent__plans"><span class="bk-d-in">Plans changed? </span><a href={mail}>Email me<span class="bk-m"> if your plans change</span></a></p>
 			</div>
 		</div>
 
 		<div class="bk-ticket" data-ticket data-dark>
 			<div class="bk-ticket__main">
 				<div class="bk-ticket__who">
-					<Portrait class="face" />
+					<span class="bk-face"><Portrait /></span>
 					<p><strong>Call with Faruq</strong><span>{booking.minutes} minutes on {booking.place}</span></p>
 				</div>
 				<p class="bk-ticket__when" data-when><span>Pick a day</span><span>and a time</span></p>

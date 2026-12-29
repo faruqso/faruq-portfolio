@@ -20,7 +20,7 @@ const {
 <footer class="ft" id="contact" data-footer>
 	<div class="ft__card">
 		<h2 class="ft__title">
-			{ask.question[0]}<br class="d-only" /> {ask.question[1]}<br /><span>{ask.answer}</span>
+			{ask.question[0]}{' '}<br />{ask.question[1]}<span>{ask.answer}</span>
 		</h2>
 		<div class="ft__next">
 			<a class="ft__page d-only" href={next.href}>
@@ -48,7 +48,7 @@ const {
 			</div>
 			<p class="ft__legal">
 				<span>© {new Date().getFullYear()} Faruq</span>
-				<span>Lagos · <span data-time>--:--</span> WAT</span>
+				<span>Lagos · <span data-time>--:--</span><span class="d-only"> WAT</span></span>
 			</p>
 		</div>
 		<div class="ft__mark d-only" aria-hidden="true"><span>f.</span></div>

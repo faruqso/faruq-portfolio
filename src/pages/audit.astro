@@ -66,7 +66,7 @@ const tag = (title: string) => {
 				<Field id="au-name" number="01" label="Name" type="text" name="name" placeholder="Your name" autocomplete="name" required data-first-field />
 				<Field id="au-email" number="02" label="Email" type="email" name="email" placeholder="you@company.com" autocomplete="email" autocapitalize="off" required />
 				<Field id="au-homepage" number="03" label="Homepage URL" type="text" inputmode="url" name="homepage" placeholder="yourstartup.com" autocomplete="url" autocapitalize="off" required />
-				<Field id="au-buyer" number="04" label={audit.form.buyerLabel} name="buyer" placeholder={audit.form.buyerPlaceholder} required long />
+				<Field id="au-buyer" number="04" label={audit.form.buyerLabel} name="buyer" placeholder={audit.form.buyerPlaceholder} data-short={audit.form.buyerPlaceholderShort} required long />
 				<MagButton type="submit" label={audit.form.submit} variant="dark" class="ld-btn" data-send />
 			</div>
 			<div class="au-sent" tabindex="-1" data-sent hidden>

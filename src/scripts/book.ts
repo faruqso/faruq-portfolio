@@ -503,7 +503,8 @@ function sent() {
 	bottom.textContent = 'I will write back.';
 	[top, bottom].forEach((line, i) => move(line, { opacity: [0, 1], translate: ['0 40px', '0 0'] }, 500, i * 60));
 	set($('[data-lead]')!, `I check your ${n === 1 ? 'time' : `${count[n].split(' ')[0].toLowerCase()} times`} against my calendar first.`);
-	$('[data-sent-line]')!.textContent = `I will ${n === 1 ? 'check your time' : 'pick one of your times'} and send a ${booking.place} link to ${emailField.value.trim()}.`;
+	const which = n === 1 ? 'check your time' : `pick one${small.matches ? '' : ' of your times'}`;
+	$('[data-sent-line]')!.textContent = `I will ${which} and send a ${booking.place} link to ${emailField.value.trim()}.`;
 	goTo('sent');
 	page.classList.add('is-sent');
 	if (small.matches) scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
@@ -664,7 +665,7 @@ function setUpScroll() {
 			up = scrollY < last;
 			last = scrollY;
 		}
-		dock.classList.toggle('is-on', small.matches && state.step !== 'sent' && p.top < vh * 0.75 && p.bottom > vh * 0.35);
+		dock.classList.toggle('is-on', small.matches && state.step !== 'sent' && p.top < vh * 0.75);
 		// The round menu button would sit on the week arrows.
 		page.classList.toggle('hides-menu', small.matches && state.step !== 'sent' && !up && p.top < 80 && p.bottom > 120);
 

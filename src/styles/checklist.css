@@ -138,6 +138,7 @@
 	}
 
 	.ld .cl-part__head h2 {
+		letter-spacing: -0.03em;
 		font-size: 24px;
 		line-height: 30px;
 	}
@@ -152,6 +153,7 @@
 	}
 
 	.cl-item__check {
+		letter-spacing: -0.017em;
 		font-size: var(--size-lead);
 		line-height: 25px;
 	}

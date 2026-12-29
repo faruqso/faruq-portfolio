@@ -147,7 +147,9 @@ export const audit = {
 	form: {
 		title: 'Request your audit',
 		buyerLabel: 'Who is your buyer? (one sentence)',
-		buyerPlaceholder: 'e.g. Ops managers at 50–200 person logistics companies',
+		buyerPlaceholder: 'Ops managers at 50–200 person logistics companies',
+		/** Fits one line on a phone. */
+		buyerPlaceholderShort: 'Ops managers, logistics companies',
 		submit: 'Request my audit',
 		sending: 'Sending…',
 		success: 'Got it. I’ll email you within 48 hours, either with your video or with when it’s coming.',

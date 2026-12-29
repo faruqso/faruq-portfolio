@@ -181,6 +181,30 @@
 	max-width: 640px;
 }
 
+@media (min-width: 1024px) {
+	.ck-more {
+		min-height: 424px;
+	}
+
+	.ld .ck-more h2 {
+		font-size: clamp(52px, 4.45vw, 64px);
+		line-height: 1.125;
+		letter-spacing: -0.0375em;
+	}
+
+	.ck-more .ld-lead {
+		margin-top: 35px;
+	}
+
+	.ck-more .ld-end__buttons {
+		margin-top: 40px;
+	}
+
+	.ck-more .btn {
+		min-width: 240px;
+	}
+}
+
 .ck-more__photo {
 	position: absolute;
 	right: 122px;
@@ -240,6 +264,14 @@
 
 	.ck__buttons .ck-btn {
 		min-height: 48px;
+	}
+
+	.ck__buttons .ck-btn--dark {
+		padding-inline: 34px 37px;
+	}
+
+	.ck-more .btn {
+		min-height: 56px;
 	}
 
 	.ck__buttons .ck-btn:not(.ck-btn--dark) {

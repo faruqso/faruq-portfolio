@@ -81,6 +81,14 @@
 	box-shadow: inset 0 0 0 1px var(--grey-29);
 }
 
+.ld .btn__roll > span {
+	gap: 0.12em;
+}
+
+.ld .btn--dark {
+	background: var(--ink);
+}
+
 .ld-tick {
 	display: grid;
 	place-items: center;
@@ -183,7 +191,7 @@
 	}
 
 	.ld-end .ld-lead {
-		margin-top: 14px;
+		margin-top: 16px;
 	}
 
 	.ld-end__buttons {

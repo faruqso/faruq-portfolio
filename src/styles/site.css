@@ -17,7 +17,6 @@ html.is-locked {
 body:has(.home) {
 	--light-bg: linear-gradient(var(--grey-93), var(--grey-97) 55%, var(--grey-95));
 	font-family: var(--sans);
-	font-variation-settings: 'opsz' 14;
 	background: var(--grey-95);
 	color: var(--ink);
 }
@@ -141,7 +140,7 @@ body:has(.home) {
 .btn__roll > span {
 	display: flex;
 	justify-content: center;
-	gap: 8px;
+	gap: 9px;
 	transition:
 		transform 0.45s var(--ease-soft),
 		color 0.25s ease;
@@ -241,6 +240,7 @@ body:has(.home) {
 	font-weight: 500;
 	letter-spacing: -0.2px;
 	color: var(--grey-36);
+	margin-right: 1px;
 }
 
 .hd__nav a:hover {
@@ -683,22 +683,25 @@ body:has(.home) {
 .ft__card {
 	display: grid;
 	grid-template-columns: minmax(0, 930fr) minmax(0, 462fr);
-	grid-template-rows: minmax(330px, auto) 1fr;
+	grid-template-rows: minmax(331px, auto) 1fr;
 	min-height: max(852px, calc(100svh - 48px));
 	overflow: hidden;
 	border-radius: 24px;
 	background: var(--grey-93);
 }
 
-.ft__title {
-	padding: 40px 8px 40px 48px;
-	font-size: clamp(40px, 6.1vw, 88px);
+/* .ft comes first so a page's own h2 rule never reaches this title. */
+.ft .ft__title {
+	padding: 40px 8px 37px 48px;
+	font-size: clamp(40px, 6.112vw, 88px);
 	line-height: 0.96;
-	letter-spacing: -0.0386em;
+	letter-spacing: 0;
 	border-bottom: 1px solid var(--grey-84);
 }
 
-.ft__title span {
+.ft .ft__title span {
+	display: block;
+	margin-top: -4px;
 	color: var(--grey-54);
 }
 
@@ -708,7 +711,7 @@ body:has(.home) {
 	align-items: flex-end;
 	justify-content: space-between;
 	gap: 16px;
-	padding: 44px 32px 34px 40px;
+	padding: 44px 32px 21px 39px;
 	border-left: 1px solid var(--grey-84);
 	border-bottom: 1px solid var(--grey-84);
 }
@@ -720,6 +723,7 @@ body:has(.home) {
 	align-self: stretch;
 	font-size: var(--size-title);
 	font-weight: 500;
+	line-height: normal;
 }
 
 .ft small {
@@ -730,6 +734,8 @@ body:has(.home) {
 .ft__cta {
 	min-width: 160px;
 	min-height: 52px;
+	margin-bottom: 17px;
+	letter-spacing: 0;
 }
 
 .ft__info {
@@ -737,7 +743,7 @@ body:has(.home) {
 	grid-template-columns: 472px 1fr;
 	grid-template-rows: 1fr auto;
 	gap: 24px 0;
-	padding: 49px 24px 40px 48px;
+	padding: 49px 24px 35px 48px;
 }
 
 .ft__sitemap {
@@ -747,7 +753,7 @@ body:has(.home) {
 
 .ft__sitemap small {
 	flex: 0 0 102px;
-	padding-top: 2px;
+	padding-top: 4px;
 }
 
 .ft__sitemap ul {
@@ -756,6 +762,7 @@ body:has(.home) {
 	gap: 12px;
 	min-width: 150px;
 	font-size: var(--size-body);
+	line-height: 22px;
 }
 
 .ft__sitemap a:hover,
@@ -776,6 +783,7 @@ body:has(.home) {
 	border: 1px solid var(--grey-84);
 	border-radius: var(--round-box);
 	font-size: var(--size-small);
+	line-height: 18px;
 }
 
 .ft__contact li a:hover {
@@ -784,8 +792,9 @@ body:has(.home) {
 
 .ft__mail {
 	display: inline-block;
-	margin-top: 16px;
+	margin-top: 20px;
 	font-size: var(--size-body);
+	line-height: 22px;
 	color: var(--grey-54);
 	overflow-wrap: anywhere;
 }
@@ -801,7 +810,7 @@ body:has(.home) {
 .ft__mark {
 	display: grid;
 	place-content: start center;
-	padding-top: 75px;
+	padding-top: 99px;
 	border-left: 1px solid var(--grey-84);
 }
 
@@ -810,7 +819,6 @@ body:has(.home) {
 	place-items: center;
 	width: 300px;
 	height: 300px;
-	padding-bottom: 14px;
 	border: 6px solid var(--ink);
 	border-radius: 50%;
 	font-size: 150px;
@@ -913,25 +921,34 @@ body:has(.home) {
 		min-height: 736px;
 	}
 
-	.ft__title {
+	.ft .ft__title {
 		padding: 32px 24px 0;
 		font-size: 38px;
-		line-height: 1.04;
+		line-height: 1;
 		border: 0;
+	}
+
+	.ft .ft__title span {
+		margin-top: 0;
+		line-height: 49px;
 	}
 
 	.ft__next {
 		justify-content: flex-start;
-		padding: 64px 24px 34px;
+		padding: 59px 24px 34px;
 		border-left: 0;
+	}
+
+	.ft__cta {
+		margin-bottom: 0;
 	}
 
 	.ft__info {
 		display: flex;
 		flex: 1;
 		flex-direction: column;
-		gap: 32px;
-		padding: 36px 24px 28px;
+		gap: 26px;
+		padding: 29px 24px 30px;
 	}
 
 	.ft__sitemap {
@@ -942,32 +959,37 @@ body:has(.home) {
 
 	.ft__sitemap small {
 		grid-column: 1 / -1;
+		padding-top: 0;
+		font-size: var(--size-label);
 	}
 
 	.ft__sitemap ul {
 		min-width: 0;
-		gap: 8px;
-		font-size: clamp(18px, 5.64vw, 22px);
+		gap: 7px;
+		font-size: clamp(18px, 5.642vw, 22px);
+		line-height: 29px;
 	}
 
 	.home .ft__contact ul {
-		gap: 4px 12px;
+		gap: 0 11px;
 	}
 
 	.ft__contact li a {
-		padding: 6px 0;
+		padding: 7px 0;
 		border: 0;
 	}
 
 	.ft__mail {
-		margin-top: 8px;
+		margin-top: 5px;
 		font-size: var(--size-small);
+		line-height: 18px;
 	}
 
 	.home .ft__legal {
 		display: flex;
 		justify-content: space-between;
 		margin-top: auto;
+		padding-right: 14px;
 		font-size: var(--size-label);
 	}
 

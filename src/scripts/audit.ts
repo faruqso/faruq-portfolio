@@ -10,6 +10,7 @@ function setUpForm() {
 	const labels = $$('[data-send] .btn__roll > span', form);
 	const label = labels[0].textContent!;
 	const about = $<HTMLTextAreaElement>('textarea', form)!;
+	if (matchMedia('(max-width: 599px)').matches) about.placeholder = about.dataset.short!;
 
 	form.addEventListener('enquiry', (e) => {
 		const state = (e as CustomEvent<string>).detail;
