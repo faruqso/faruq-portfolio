@@ -440,6 +440,25 @@ body:has(.home) {
 	transform: rotate(-45deg);
 }
 
+/* Open, the button shrinks to the close size in the design. */
+@media (min-width: 768px) {
+	.mbtn {
+		transition:
+			background-color 0.15s,
+			color 0.15s,
+			scale 0.3s var(--ease-curve);
+	}
+
+	.mbtn[aria-expanded='true'] {
+		scale: 0.7;
+	}
+
+	/* Keeps the cross 2px thick at that size. */
+	.mbtn[aria-expanded='true'] .mbtn__icon i {
+		height: 3px;
+	}
+}
+
 /* Desktop: hidden until the header has scrolled away. */
 .js .mbtn {
 	visibility: hidden;
@@ -510,10 +529,10 @@ body:has(.home) {
 .menu__brand {
 	position: absolute;
 	left: 86px;
-	top: 46px;
+	top: 43px;
 	font-size: var(--size-name);
 	font-weight: 700;
-	color: var(--ink);
+	color: var(--grey-100);
 	opacity: 0;
 	transform: translateY(12px);
 	transition:
@@ -521,15 +540,7 @@ body:has(.home) {
 		transform 0.2s;
 }
 
-.menu.on-dark .menu__brand {
-	color: var(--grey-100);
-}
-
 .menu__brand span {
-	color: var(--grey-54);
-}
-
-.menu.on-dark .menu__brand span {
 	color: var(--grey-60);
 }
 
@@ -559,28 +570,29 @@ body:has(.home) {
 	align-items: flex-start;
 	height: 100%;
 	overflow-y: auto;
-	padding: 129px 40px 80px 120px;
+	padding: 128px 40px 78px 120px;
 }
 
 .menu__kicker {
 	font: 500 12px/normal var(--mono);
 	color: var(--grey-60);
-	margin-bottom: 60px !important;
+	margin-bottom: 55px !important;
 }
 
 .menu__link {
 	display: block;
 	font-size: 64px;
 	line-height: 86px;
-	letter-spacing: -2px;
+	letter-spacing: 0;
 }
 
 .menu__cta {
-	margin-top: 36px;
+	margin-top: 39px;
 	flex: none;
 }
 
 .menu__cta .btn {
+	letter-spacing: 0;
 	min-width: 160px;
 }
 
@@ -892,8 +904,9 @@ body:has(.home) {
 		height: 48px;
 	}
 
-	.mbtn__icon {
-		scale: 0.7;
+	.mbtn__icon,
+	.mbtn__icon i {
+		width: 18px;
 	}
 
 	.dome--top {
@@ -1000,27 +1013,30 @@ body:has(.home) {
 	.menu__brand {
 		z-index: 1;
 		left: 24px;
-		top: 30px;
+		top: 28px;
 		font-size: var(--size-lead);
-		color: var(--grey-100);
-	}
-
-	.menu__brand span {
-		color: var(--grey-60);
 	}
 
 	.menu__body {
-		padding: 121px 28px 60px;
+		padding: 120px 28px 64px;
 	}
 
 	.menu__kicker {
-		margin-bottom: 36px !important;
+		margin-bottom: 23px !important;
+		font-size: 11px;
 	}
 
 	.menu__link {
 		font-size: 48px;
 		line-height: 68px;
-		letter-spacing: -1.6px;
+	}
+
+	.menu__cta {
+		margin-top: 43px;
+	}
+
+	.menu__cta .btn {
+		min-height: 52px;
 	}
 
 	.home .menu__socials {

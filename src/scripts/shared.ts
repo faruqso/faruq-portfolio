@@ -206,6 +206,22 @@ export function setUpMenu(onToggle: () => void) {
 		for (const el of outside) el.inert = open;
 		if (open) {
 			menu.hidden = false;
+			draw(progress, 170 * (1 - progress));
+			if (t < 1) frame = requestAnimationFrame(step);
+			else done?.();
+		};
+		frame = requestAnimationFrame(step);
+	};
+
+	function set(next: boolean) {
+		if (next === open) return;
+		open = next;
+		button.setAttribute('aria-expanded', String(open));
+		$('.sr-only', button)!.textContent = open ? 'Close menu' : 'Menu';
+		document.documentElement.classList.toggle('is-locked', open);
+		for (const el of outside) el.inert = open;
+		if (open) {
+			menu.hidden = false;
 			// The wordmark sits over the page, so match whatever is behind it.
 			const behind = document.elementsFromPoint(100, 56).find((el) => !menu.contains(el));
 			menu.classList.toggle('on-dark', !!behind?.closest('[data-dark]'));
