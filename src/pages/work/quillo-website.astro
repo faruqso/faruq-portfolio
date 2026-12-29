@@ -17,6 +17,7 @@ import LostRow from '../../components/case/quillo/LostRow.astro';
 import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/plus-jakarta-sans/500.css';
 import '../../styles/case.css';
+import '../../styles/quillo-both.css';
 
 const img = (name: string) => `/images/work/quillo-website/${name}.webp`;
 const line = 'The landing page for my own startup. It has to explain a new kind of app in one scroll.';
@@ -106,7 +107,7 @@ const colours = [
 		]}
 	/>
 
-	<section class="cp-part" aria-labelledby="whole" data-pin-part>
+	<section class="cp-part" style="--after: 30px; --after-phone: 12px" aria-labelledby="whole" data-pin-part>
 		<PartHead id="whole" label="The whole page" heading="Eleven sections, one question each">
 			The headline says what you get. After that, every section answers the next thing a visitor would ask.
 		</PartHead>
@@ -166,7 +167,7 @@ const colours = [
 		</div>
 	</section>
 
-	<section class="cp-part" aria-labelledby="headline" data-pin-part>
+	<section class="cp-part" style="--after: 22px; --after-phone: 8px" aria-labelledby="headline" data-pin-part>
 		<PartHead id="headline" label="The headline" heading="It sells the job, not the technology">
 			A café owner with a new menu doesn’t need to know what a headless CMS is. They need the menu changed.
 		</PartHead>
@@ -218,7 +219,7 @@ const colours = [
 		</div>
 	</section>
 
-	<section class="cp-part" aria-labelledby="first-question">
+	<section class="cp-part" style="--after: 78px; --after-phone: 8px" aria-labelledby="first-question">
 		<PartHead id="first-question" label="The first question" heading="“Will it work with mine?” comes before any feature">
 			So the CMS picker sits straight under the first screen, ahead of the demo and the features.
 		</PartHead>
@@ -269,7 +270,7 @@ const colours = [
 		/>
 	</section>
 
-	<section class="cp-part" aria-labelledby="two-readers">
+	<section class="cp-part" style="--after: 80px; --after-phone: 8px" aria-labelledby="two-readers">
 		<PartHead id="two-readers" label="Two readers" heading="Two people read this page, so it has two ways in">
 			An editor wants to change a photo. Their developer has to add a plugin first. The setup section speaks to each of them.
 		</PartHead>
@@ -294,7 +295,7 @@ const colours = [
 					<h3>5-minute setup<span>, then hand it off</span></h3>
 					<p>Install the Studio plugin and deploy your schema. Your editors connect by scanning a QR code, with no account setup for you.</p>
 				</div>
-				<pre tabindex="0"><code><i># 1. Add the plugin</i><span>npm install sanity-plugin-quillo</span><b>// sanity.config.ts → plugins: [quillo()]</b><i># 2. Share your content model</i><em>npx sanity schema deploy</em></code></pre>
+				<pre tabindex="0"><code><i># 1. Add the plugin</i><span>npm i<span class="d-only">nstall</span> sanity-plugin-quillo</span><b>// sanity.config.ts → plugins: [quillo()]</b><i># 2. Share your content model</i><em>npx sanity schema deploy</em></code></pre>
 			</div>
 		</div>
 		<Choice
@@ -309,7 +310,7 @@ const colours = [
 		/>
 	</section>
 
-	<section class="cp-part qw-honest" aria-labelledby="honesty">
+	<section class="cp-part qw-honest" style="--after: 38px; --after-phone: 8px" aria-labelledby="honesty">
 		<div class="cp-panel qw-lime" data-rise>
 			<PartHead inPanel id="honesty" label="Honesty" heading="I let Quillo lose a row in its own table">
 				Quillo is a companion to the desktop studio, not a copy of it. Deep setup and custom plugins are better on a laptop, so Quillo only gets half a
@@ -325,7 +326,7 @@ const colours = [
 		</div>
 	</section>
 
-	<section class="cp-part" aria-labelledby="look">
+	<section class="cp-part" style="--gap-head: 104px; --after: 54px; --after-phone: 8px" aria-labelledby="look">
 		<PartHead id="look" label="The look" heading="Something you reach for, not a tool you dread">
 			Soft skies, glass cards, small 3D stickers and one lime spark. Two references set the direction: the Wavy eSIM page by Omar Yassir and the Cashbud
 			hero.
@@ -361,7 +362,7 @@ const colours = [
 		</ul>
 	</section>
 
-	<section class="cp-part" aria-labelledby="build">
+	<section class="cp-part" style="--gap-head: 104px; --after: 60px; --after-phone: 8px" aria-labelledby="build">
 		<PartHead id="build" label="The build" heading="A short version wasn’t enough, so I rebuilt all of it">
 			For my portfolio I first had a trimmed demo. It wasn’t the design I’d made, so I threw it out and rebuilt the full page in code from the Figma file.
 		</PartHead>
@@ -379,8 +380,8 @@ const colours = [
 				<p class="cp-label qw-hint m-only">Swipe</p>
 				<ul class="qw-phones cp-swipe" aria-label="The landing page on a phone">
 					{
-						phones.map((p) => (
-							<li class="at cp-phone" style={`--x:${p.at[0]};--y:${p.at[1]};--w:${p.at[2]};--h:${p.at[3]};--r:${p.at[4]};--o:${p.order};--d:${3 + p.order * 1.67}`} data-rise-in>
+						phones.toReversed().map((p) => (
+							<li class="at cp-phone" style={`--x:${p.at[0]};--y:${p.at[1]};--w:${p.at[2]};--h:${p.at[3]};--r:${p.at[4]};--o:${p.order};z-index:${4 - p.order};--d:${3 + p.order * 1.67}`} data-rise-in>
 								<img src={img(p.name)} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
 							</li>
 						))
@@ -397,7 +398,7 @@ const colours = [
 		/>
 	</section>
 
-	<section class="cp-part" aria-labelledby="stands">
+	<section class="cp-part" style="--after: 42px; --after-phone: 8px" aria-labelledby="stands">
 		<PartHead id="stands" label="Where it stands" heading="Designed and coded. The waitlist comes next.">
 			The live version, with a real waitlist and its own domain, is still ahead.
 		</PartHead>
@@ -509,7 +510,7 @@ const colours = [
 	.qw-questions {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 20px 16px;
+		gap: 20px 32px;
 		margin-top: 32px;
 	}
 
@@ -540,6 +541,22 @@ const colours = [
 
 	.qw-take {
 		position: relative;
+	}
+
+	.qw .cp-trio .cp-shot {
+		border-radius: 20px;
+	}
+
+	.qw .cp-sub {
+		margin-top: 82px !important;
+	}
+
+	.qw-dev + .cp-choice {
+		margin-top: 24px;
+	}
+
+	.qw .qw-honest {
+		padding-top: 60px;
 	}
 
 	.qw-take .cp-tag {
@@ -636,7 +653,7 @@ const colours = [
 	}
 
 	.qw-dev {
-		padding: 61px 64px;
+		padding: 59px 64px;
 		background: #070c1b;
 		color: #fff;
 	}
@@ -883,7 +900,8 @@ const colours = [
 		display: flex;
 		flex: 1 1 0;
 		align-items: flex-end;
-		padding: 0 24px 28px;
+		padding: 0 0 28px;
+		text-indent: 24px;
 		font-size: 22px;
 		font-weight: 500;
 		line-height: 30px;
@@ -939,7 +957,7 @@ const colours = [
 
 		.home .qw-swipe {
 			display: block;
-			padding: 24px 0 56px;
+			padding: 24px 0 63px;
 		}
 
 		.qw-swipe .cp-label,
@@ -1023,7 +1041,7 @@ const colours = [
 
 		.qw-dev {
 			margin-top: 12px !important;
-			padding: 38px 26px;
+			padding: 36.5px 26px;
 			background: #0b1020;
 		}
 
@@ -1049,12 +1067,67 @@ const colours = [
 			padding: 12px 14px;
 			border: 0;
 			border-radius: 14px;
-			font-size: 13px;
-			line-height: 26px;
+			font: 400 13px/26px 'Plus Jakarta Sans', var(--sans);
 		}
 
-		.qw-honest {
-			padding-top: 64px;
+		.qw .qw-honest {
+			padding-top: 56px;
+		}
+
+		.qw .cp-short {
+			padding-block: 57px 28px;
+		}
+
+		.qw .cp-trio .cp-shot {
+			border-radius: 22px;
+		}
+
+		.qw .cp-sub {
+			margin-top: 48px !important;
+		}
+
+		.qw .cp-trio p,
+		.qw .cp-notes p,
+		.qw .cp-aside p {
+			font-size: 17px;
+			line-height: 27px;
+		}
+
+		.qw .cp-notes--pins {
+			row-gap: 20px;
+		}
+
+		.qw .cp-numbers li:not(:last-child) {
+			min-height: 182px;
+		}
+
+		.qw-look__colours span:first-child {
+			flex-grow: 122 !important;
+		}
+
+		.qw-look__colours span:nth-child(2) {
+			flex-grow: 84 !important;
+		}
+
+		.qw-look__colours span:nth-child(3) {
+			flex-grow: 88 !important;
+		}
+
+		.qw-look__colours span:last-child {
+			flex-grow: 80 !important;
+		}
+
+		.qw .cp-notes li {
+			gap: 14px;
+		}
+
+		.qw .cp-aside h3 {
+			font-size: 24px;
+			line-height: 30px;
+		}
+
+		.qw-dev + .cp-choice {
+			margin-top: 12px;
 		}
 
 		.qw-lime .cp-head {
@@ -1081,6 +1154,17 @@ const colours = [
 			border-radius: 36px;
 		}
 
+		.qw-look h3 {
+			font-size: 20px;
+			line-height: 28px;
+		}
+
+		.qw-look__type p {
+			margin: 0;
+			font-size: 17px;
+			line-height: 27px;
+		}
+
 		.qw-look__stickers {
 			gap: 24px;
 			padding: 24px 20px;
@@ -1105,7 +1189,8 @@ const colours = [
 		}
 
 		.qw-look__colours span {
-			padding: 0 18px 14px;
+			padding: 0 0 14px;
+			text-indent: 18px;
 			font-size: 17px;
 			line-height: 24px;
 		}

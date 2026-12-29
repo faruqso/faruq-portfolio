@@ -1,0 +1,145 @@
+/* What the two Quillo case studies share: their opening sizes, spacing and phone text sizes. */
+
+:is(.qa, .qw) .cp-part {
+	--gap-head: 84px;
+}
+
+@media (min-width: 768px) {
+	:is(.qa, .qw) .cp-choice {
+		padding-bottom: 36px;
+	}
+
+	:is(.qa, .qw) .cp-head__intro {
+		margin-bottom: -2px;
+	}
+
+	:is(.qa, .qw) .cp-open .cp-label {
+		letter-spacing: 0;
+		line-height: 17px;
+	}
+
+	:is(.qa, .qw) .cp-open__title {
+		margin-top: 19px !important;
+	}
+
+	:is(.qa, .qw) .cp-open__line {
+		font-size: 24px;
+	}
+
+	:is(.qa, .qw) .cp-facts {
+		margin-block: 48px 62px !important;
+	}
+
+	:is(.qa, .qw) .cp-part > .cp-head {
+		min-height: 136px;
+		margin-bottom: var(--gap-head);
+	}
+
+	:is(.qa, .qw) .cp__end {
+		padding-bottom: 320px;
+	}
+}
+
+@media (max-width: 767px) {
+	body:has(:is(.qa, .qw)) {
+		--pad: 16px;
+	}
+
+	:is(.qa, .qw) .cp-swipe {
+		padding-inline: 16px !important;
+		scroll-padding-inline: 16px;
+	}
+
+	:is(.qa, .qw) .cp-open__title {
+		margin-top: 12px !important;
+		line-height: 46px;
+	}
+
+	:is(.qa, .qw) .cp-open__line {
+		margin-top: 14px !important;
+	}
+
+	:is(.qa, .qw) .cp-facts {
+		margin-top: 21px !important;
+	}
+
+	:is(.qa, .qw) .cp-part {
+		padding-top: 72px;
+	}
+
+	:is(.qa, .qw) .cp-head {
+		margin-bottom: 28px;
+	}
+
+	:is(.qa, .qw) .cp-head h2 {
+		padding-right: 8px;
+		margin-top: 12px;
+		font-size: 34px;
+		line-height: 40px;
+	}
+
+	:is(.qa, .qw) .cp-head__intro {
+		padding: 14px 8px 0 0;
+	}
+
+	:is(.qa, .qw) .cp-sub {
+		font-size: 24px;
+		line-height: 30px;
+	}
+
+	:is(.qa, .qw) .cp-numbers {
+		grid-auto-rows: auto;
+	}
+
+	:is(.qa, .qw) .cp-numbers li {
+		justify-content: flex-start;
+		gap: 18px;
+		min-height: 150px;
+		padding: 14px 18px 24px;
+		font-size: 17px;
+		line-height: 24px;
+	}
+
+	:is(.qa, .qw) .cp-numbers li:last-child:nth-child(odd) {
+		padding-bottom: 22px;
+	}
+
+	:is(.qa, .qw) .cp-numbers__value {
+		font-size: 64px;
+		line-height: 72px;
+	}
+
+	:is(.qa, .qw) .cp__end {
+		padding: 72px 0 74px;
+	}
+
+	:is(.qa, .qw) .cp-more__row {
+		--card-width: 284px;
+		--cover: 256 / 168;
+	}
+
+	:is(.qa, .qw) .cp-card {
+		min-height: 300px;
+		padding: 14px;
+	}
+
+	:is(.qa, .qw) .cp-card__cover {
+		border-radius: 14px;
+	}
+
+	:is(.qa, .qw) .cp-card :is(strong, .cp-card__line) {
+		padding-left: 2px;
+	}
+
+	:is(.qa, .qw) .cp-card strong {
+		margin-top: 12px;
+		font-size: 21px;
+		line-height: 28px;
+	}
+
+	:is(.qa, .qw) .cp-card__line {
+		margin-top: 4px;
+		font-size: 15px;
+		line-height: 22px;
+	}
+}

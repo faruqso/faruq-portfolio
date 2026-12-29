@@ -1,4 +1,5 @@
 @import './case.css';
+@import './quillo-both.css';
 
 /* Quillo app case study. Only what this page does its own way; the shared parts are in case.css. */
 
@@ -39,6 +40,14 @@
 	white-space: pre-line;
 }
 
+.qa #way-in {
+	max-width: 660px;
+}
+
+.qa .cp-choice div p {
+	padding-right: 12px;
+}
+
 /* ---------- Opening: three phones, one pocket (QA 02) ---------- */
 
 .qa .cp-open__copy {
@@ -47,7 +56,7 @@
 
 .qa .cp-open__title {
 	font-size: clamp(60px, 6.1vw, 88px);
-	line-height: 1.045;
+	line-height: 92px;
 	letter-spacing: -0.04em;
 	white-space: pre-line;
 }
@@ -140,6 +149,17 @@
 	font-size: 15px;
 }
 
+@media (min-width: 768px) {
+	.qa-jobs__label,
+	.qa-desk .cp-label {
+		letter-spacing: 0;
+	}
+
+	.qa-keys small {
+		white-space: nowrap;
+	}
+}
+
 .qa .qa-jobs__label {
 	position: absolute;
 	left: calc(120 * var(--u));
@@ -201,7 +221,7 @@
 }
 
 .qa-desk li + li {
-	margin-top: calc(51 * var(--u));
+	margin-top: calc(49 * var(--u));
 }
 
 .qa-desk strong,
@@ -216,6 +236,7 @@
 
 .qa-desk span {
 	font-size: max(14px, calc(19 * var(--u)));
+	margin-top: calc(2 * var(--u));
 	line-height: 1.45;
 	color: #b9c4dd;
 }
@@ -440,7 +461,7 @@
 
 .qa-keys th:first-child,
 .qa-keys td:first-child {
-	width: 40%;
+	width: 36%;
 }
 
 .qa-keys :is(th, td) {
@@ -462,7 +483,7 @@
 }
 
 .qa-keys tbody th {
-	padding: 21px 0 24px;
+	padding: 21px 0 28.4px;
 	font-size: 22px;
 	line-height: 32px;
 	text-align: left;
@@ -592,7 +613,8 @@
 
 .qa-all {
 	margin-top: 40px !important;
-	padding-bottom: 68px;
+	margin-bottom: 40px;
+	padding-bottom: 66px;
 	background: linear-gradient(#2447eb, #1a37c4);
 	color: #fff;
 }
@@ -636,6 +658,7 @@
 	max-width: 470px;
 	font-size: var(--size-lead);
 	line-height: 28px;
+	padding-bottom: 16px;
 	color: #dfe8ff;
 }
 
@@ -739,7 +762,7 @@
 	padding-top: 2px;
 	font-size: 28px;
 	line-height: 36px;
-	letter-spacing: -0.015em;
+	letter-spacing: -0.01em;
 }
 
 .qa-rule__words p {
@@ -757,7 +780,7 @@
 }
 
 .qa-moments__title {
-	text-wrap: balance;
+	padding-right: 520px;
 }
 
 .qa .qa-moments {
@@ -882,7 +905,7 @@
 	.qa .cp-open__title {
 		font-size: 42px;
 		line-height: 46px;
-		letter-spacing: -0.035em;
+		letter-spacing: -0.03em;
 	}
 
 	.qa-open__side {
@@ -912,14 +935,14 @@
 
 	.qa-people p {
 		inset: auto 12px 12px;
-		padding: 11px 16px;
+		padding: 11px 0 11px 16px;
 		border-radius: 16px;
-		font-size: var(--size-ui);
-		line-height: 24px;
+		font-size: 15px;
+		line-height: 22px;
 	}
 
 	.qa-people strong {
-		margin: 0;
+		margin: 0 0 2px;
 		font-size: 20px;
 		line-height: 28px;
 	}
@@ -975,7 +998,7 @@
 		position: static;
 		width: auto;
 		margin-top: 12px;
-		padding: 28px 20px 34px;
+		padding: 28px 20px 31px;
 	}
 
 	.qa-desk ul,
@@ -988,6 +1011,7 @@
 	}
 
 	.qa-desk span {
+		margin-top: 0;
 		font-size: var(--size-note);
 		line-height: 22px;
 	}
@@ -1016,6 +1040,10 @@
 		border: 0;
 		border-radius: 16px;
 		background: rgb(255 255 255 / 0.45);
+	}
+
+	.qa-desk--next span {
+		margin-top: 2px;
 	}
 
 	.qa-desk--next li + li {
@@ -1049,7 +1077,7 @@
 	}
 
 	.qa-steps h3 {
-		margin-top: 15px;
+		margin-top: 16px;
 		padding-left: 22px;
 	}
 
@@ -1089,6 +1117,7 @@
 
 	.qa .qa-moments__title {
 		margin-block: 40px 20px !important;
+		padding: 0;
 		font-size: 24px;
 		line-height: 30px;
 	}
@@ -1121,13 +1150,13 @@
 	}
 
 	.qa-keys table {
-		width: 100%;
+		width: calc(100% - 14px);
 		margin-top: 24px;
 	}
 
 	.qa-keys th:first-child,
 	.qa-keys td:first-child {
-		width: 48%;
+		width: 45%;
 	}
 
 	.qa-keys thead :is(th, td) {
@@ -1138,12 +1167,13 @@
 
 	.qa-keys tbody th {
 		height: 75px;
-		padding: 13px 8px 14px 0;
+		padding: 13px 0 14px;
 		font-size: var(--size-body);
 		line-height: 24px;
 	}
 
 	.qa-keys small {
+		margin-right: -18px;
 		font-size: var(--size-note);
 		line-height: 22px;
 	}
@@ -1151,7 +1181,7 @@
 	.qa .qa-keys__phone {
 		--rim: 7;
 		width: 250px;
-		margin: 28px auto 0;
+		margin: 20px auto 0;
 		border-radius: 34px;
 	}
 
@@ -1207,12 +1237,13 @@
 
 	.qa-loop h3 {
 		inset: 614px 0 auto;
-		font-size: 22px;
+		font-size: 20px;
+		line-height: 28px;
 	}
 
 	.qa-all {
-		margin-top: 72px !important;
-		padding-bottom: 24px;
+		margin: 64px auto 8px !important;
+		padding-bottom: 26px;
 	}
 
 	.qa-all__hem {
@@ -1242,6 +1273,7 @@
 
 	.qa-all__hem p:not(.cp-label) {
 		margin-top: 12px;
+		padding: 0;
 		font-size: var(--size-body);
 		line-height: 27px;
 	}
@@ -1263,7 +1295,7 @@
 
 	.qa-rule {
 		height: auto;
-		padding: 24px 20px 32px;
+		padding: 24px 20px 28px;
 	}
 
 	.qa-rule__pic {
@@ -1294,10 +1326,11 @@
 	}
 
 	.qa-rule__words li + li {
-		margin-top: 24px;
+		margin-top: 20px;
 	}
 
 	.qa-rule__words h4 {
+		letter-spacing: 0;
 		font-size: var(--size-name);
 		line-height: 28px;
 	}
