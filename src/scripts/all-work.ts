@@ -1,10 +1,10 @@
 /**
- * All work page (Figma page "All work", notes 02 to 07). The same cards make the pictures, the list,
+ * Work and Lab pages (Figma page "All work", notes 02 to 07 and "Work and Lab" 03 to 05). The same cards make the pictures, the list,
  * the fan of cards put away and the deck you arrive with, so nothing is ever removed and added back.
  * Without this script the page is a plain wall of pictures in colour.
  */
 import { $, $$, clamp, phone, reduced, setUpFrame, setUpMagnets } from './shared';
-import { sizes } from './wall';
+import { landing, sizes } from './wall';
 
 const soft = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const root = document.documentElement;
@@ -13,6 +13,10 @@ const stage = $('[data-stage]')!;
 const wall = $('[data-wall]')!;
 const items = $$('[data-item]', wall);
 const frames = items.map((item) => $('[data-frame]', item)!);
+/** On the Lab page the whole print moves, not only its picture. */
+const lab = room.dataset.room === 'lab';
+const links = items.map((item) => $('[data-link]', item)!);
+const covers = items.map((item) => $('[data-cover]', item)!);
 const what = $<HTMLButtonElement>('[data-what]')!;
 const view = $<HTMLButtonElement>('[data-view]')!;
 const filter = $('[data-filter]')!;
@@ -133,63 +137,87 @@ const float = (() => {
 
 /* ---------- Cards travel from where they were to where they belong ---------- */
 
-type Place = { x: number; y: number; w: number; h: number; turn: number; round: string; opacity: string };
+type Place = { x: number; y: number; w: number; h: number; turn: number; base: number; round: string; opacity: string };
 
-/** Position without the turn: the middle of a box stays put when it is turned. */
+/**
+ * Position without the turn: the middle of a box stays put when it is turned.
+ * `base` is the part of the turn that comes from the print a picture sits on.
+ */
 function place(frame: HTMLElement): Place {
 	const r = frame.getBoundingClientRect();
 	const css = getComputedStyle(frame);
 	const w = frame.offsetWidth;
 	const h = frame.offsetHeight;
+	const print = frame.parentElement!.closest<HTMLElement>('[data-link]');
+	const base = print ? parseFloat(getComputedStyle(print).rotate) || 0 : 0;
 	return {
 		x: r.left + r.width / 2 - w / 2,
 		y: r.top + r.height / 2 - h / 2,
 		w,
 		h,
-		turn: parseFloat(css.rotate) || 0,
+		turn: base + (parseFloat(css.rotate) || 0),
+		base,
 		round: css.borderTopLeftRadius,
 		opacity: css.opacity,
 	};
 }
 
-const keyframe = (p: Place, home: Place): Keyframe => ({
-	translate: `${p.x - home.x}px ${p.y - home.y}px`,
-	width: `${p.w}px`,
-	height: `${p.h}px`,
-	rotate: `${p.turn}deg`,
-	borderRadius: p.round,
-	opacity: p.opacity,
-});
+function keyframe(p: Place, home: Place): Keyframe {
+	// How far the middle moves, seen from inside a print that may be turned itself.
+	const a = (-home.base * Math.PI) / 180;
+	const dx = p.x + p.w / 2 - home.x - home.w / 2;
+	const dy = p.y + p.h / 2 - home.y - home.h / 2;
+	const x = dx * Math.cos(a) - dy * Math.sin(a) - (p.w - home.w) / 2;
+	const y = dx * Math.sin(a) + dy * Math.cos(a) - (p.h - home.h) / 2;
+	return {
+		translate: `${x}px ${y}px`,
+		width: `${p.w}px`,
+		height: `${p.h}px`,
+		rotate: `${p.turn - home.base}deg`,
+		borderRadius: p.round,
+		opacity: p.opacity,
+	};
+}
+
+/** The white edge around a print's picture. It is wider at the bottom, where the words are. */
+const edge = (cover: HTMLElement): Keyframe => {
+	const { top, right, bottom, left } = getComputedStyle(cover);
+	return { top, right, bottom, left };
+};
 
 let running: Animation[] = [];
 
 function travel(change: () => void, duration: number, swapView: boolean) {
 	const cards = items.map((item) => $('.aw-name', item)!);
 	const spot = (el: HTMLElement) => el.getBoundingClientRect();
-	const before = frames.map(place);
+	const prints = lab && !swapView;
+	const movers = prints ? links : frames;
+	const before = movers.map(place);
+	const edges = prints ? covers.map(edge) : [];
 	const wereAway = items.map(isAway);
 	const words = cards.map(spot);
 	running.forEach((a) => a.cancel());
 	running = [];
+	// Turns must be read where they end, not where a transition starts.
+	stage.classList.add('is-still');
 	change();
+	const after = movers.map(place);
+	stage.classList.remove('is-still');
 	if (reduced.matches) {
 		wall.animate({ opacity: [0, 1] }, 150);
 		return;
 	}
-	const after = frames.map(place);
 	items.forEach((item, i) => {
 		const going = isAway(item);
 		const moved = going || wereAway[i];
 		// Cards that leave or come back go one after the other, from the last to the first.
 		const delay = moved && going !== wereAway[i] ? (items.length - 1 - i) * 30 : 0;
+		const options: KeyframeAnimationOptions = { duration, delay, easing: soft, fill: 'backwards' };
 		running.push(
-			frames[i].animate([keyframe(before[i], after[i]), keyframe(after[i], after[i])], {
-				duration,
-				delay,
-				easing: soft,
-				fill: 'backwards',
-			}),
+			movers[i].animate([keyframe(before[i], after[i]), keyframe(after[i], after[i])], options),
 		);
+		if (prints) running.push(covers[i].animate([edges[i], edge(covers[i])], options));
+		else if (lab && !state.list) links[i].animate({ backgroundColor: ['transparent', '#fff'], boxShadow: ['none', 'none'] }, options);
 		if (going) return;
 		const texts = $$('.aw-link > :not(.aw-cover)', item);
 		if (wereAway[i] || swapView) {
@@ -198,7 +226,7 @@ function travel(change: () => void, duration: number, swapView: boolean) {
 					{ opacity: [0, 1], translate: [swapView && state.list ? '-24px 0' : '0 0', '0 0'] },
 					{ duration: 600, delay: swapView ? i * 20 : 300, easing: soft, fill: 'backwards' },
 				);
-		} else {
+		} else if (!prints) {
 			const now = spot(cards[i]);
 			const from = `${words[i].left - now.left}px ${words[i].top - now.top}px`;
 			for (const text of texts) text.animate({ translate: [from, '0 0'] }, { duration, easing: soft });
@@ -237,12 +265,14 @@ function arrange(next: State) {
 		item.classList.remove('is-away');
 		item.dataset.d = size[i].d;
 		item.dataset.m = size[i].m;
+		if (lab) item.dataset.slot = String(i);
 	});
 	put.forEach((item, i) => {
 		item.classList.add('is-away');
 		item.style.setProperty('--k', String(i));
 		item.style.setProperty('--c', String(i - (put.length - 1) / 2));
 	});
+	wall.dataset.rows = String(Math.ceil(shown.length / 2));
 	const gaps = Math.max(put.length - 1, 1);
 	wall.style.setProperty('--deg', String(Math.min(29.4 / gaps, 9)));
 	wall.style.setProperty('--deg-wide', String(Math.min(33.4 / gaps, 11)));
@@ -403,58 +433,153 @@ function setUpFan() {
 	wall.addEventListener('pointerleave', () => wall.classList.remove('is-wide'));
 }
 
-/* ---------- Arriving from See all work: a deck, a fan, then every card to its place (note 06) ---------- */
+/* ---------- The deck, the fan and the table: where cards meet between two pages ---------- */
 
 const deckTurns = [-3, 4, -2, 3, -5, 2, -4, 5, -1, 1, -3, 0];
 
+const at = (x: number, y: number, w: number, h: number, turn: number, round = '13px'): Place => ({
+	x: x - w / 2,
+	y: y - h / 2,
+	w,
+	h,
+	turn,
+	base: 0,
+	round,
+	opacity: '1',
+});
+
+const middle = () => ({ x: innerWidth / 2, y: Math.min(538, innerHeight * 0.6) });
+const small = () => Math.max(Math.min(innerWidth / 1440, 1), 0.5);
+
+function deckSpot(i: number): Place {
+	const { x, y } = middle();
+	return at(x, y, 300 * small(), 380 * small(), deckTurns[i % 12]);
+}
+
+/** The fan at the bottom of the other page, moved to the middle of the screen. */
+function fanSpot(i: number, n: number): Place {
+	const { x, y } = middle();
+	const c = i - (n - 1) / 2;
+	const s = phone.matches ? 0.62 : 1;
+	return at(x + c * (520 / (n - 1)) * s, y + c * c * 8 * s, 196 * s, 248 * s, (c * 40) / (n - 1));
+}
+
+/** A wide fan across the screen (All work note 06). */
+function wideSpot(i: number, n: number): Place {
+	const { x, y } = middle();
+	const scale = Math.min(innerWidth / 1440, 1);
+	const step = i / Math.max(n - 1, 1) - 0.5;
+	const arc = (step * 11) ** 2 * 4.17;
+	return at(x + step * 1144 * scale, y + (arc - 1) * scale, 240 * small(), 304 * small(), step * 33);
+}
+
+/** The fan has landed on the table and spreads (frame "Lab / 0"). */
+function tableSpot(i: number): Place {
+	const p = landing[i % landing.length];
+	return at((p.x / 1440) * innerWidth, (p.y / 900) * innerHeight, 400 * small(), 342 * small(), p.turn, '28px');
+}
+
+/* ---------- Leaving for the other page (Work and Lab note 04) ---------- */
+
+function setUpCross() {
+	for (const link of $$<HTMLAnchorElement>('[data-cross]')) {
+		link.addEventListener('click', (e) => {
+			if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduced.matches) return;
+			e.preventDefault();
+			const door = link.hasAttribute('data-door');
+			// The door's fan travels. From the big words there is no fan, so the cards on screen gather into the deck.
+			const cards = door
+				? $$<HTMLImageElement>('[data-door-card]', link)
+				: frames.filter((f, i) => {
+						const r = f.getBoundingClientRect();
+						return !isAway(items[i]) && !state.list && r.bottom > 0 && r.top < innerHeight;
+					});
+			const box = document.createElement('div');
+			box.className = 'aw-leave';
+			cards.forEach((card, i) => {
+				const from = place(card);
+				const cover = card instanceof HTMLImageElement ? card : $<HTMLImageElement>('img', card)!;
+				const copy = document.createElement('img');
+				copy.src = cover.currentSrc || cover.src;
+				copy.alt = '';
+				copy.style.cssText = `left:${from.x}px;top:${from.y}px;width:${from.w}px;height:${from.h}px;filter:${getComputedStyle(cover).filter}`;
+				box.append(copy);
+				const to = door ? fanSpot(i, cards.length) : deckSpot(i);
+				const home = { ...from, base: 0 };
+				copy.animate([keyframe(from, home), keyframe({ ...to, opacity: '1' }, home)], { duration: 250, easing: soft, fill: 'both' });
+				card.style.visibility = 'hidden';
+			});
+			document.body.append(box);
+			try {
+				sessionStorage.setItem('deal', door ? 'fan' : 'deck');
+			} catch {}
+			setTimeout(() => (location.href = link.href), 260);
+			// Coming back with the browser's Back button can restore this page as it was left.
+			addEventListener(
+				'pageshow',
+				() => {
+					box.remove();
+					for (const card of cards) card.style.visibility = '';
+				},
+				{ once: true },
+			);
+		});
+	}
+}
+
+/* ---------- Arriving: a deck or a fan, then every card to its place ---------- */
+
 function deal() {
+	const fan = root.dataset.deal === 'fan';
 	root.classList.replace('aw-deal', 'aw-dealt');
 	stage.classList.add('is-dealing');
-	const homes = frames.map(place);
-	const last = Math.max(items.length - 1, 1);
-	const scale = Math.min(innerWidth / 1440, 1);
-	const middle = { x: innerWidth / 2, y: Math.min(538, innerHeight * 0.6) };
-	const at = (x: number, y: number, w: number, h: number, turn: number, opacity = '1'): Place => ({
-		x: x - w / 2,
-		y: y - h / 2,
-		w,
-		h,
-		turn,
-		round: '13px',
-		opacity,
-	});
-	const size = Math.max(scale, 0.5);
-	running = frames.map((frame, i) => {
-		const step = i / last - 0.5;
-		const arc = (step * 11) ** 2 * 4.17;
-		const deck = at(middle.x, middle.y, 300 * size, 380 * size, deckTurns[i % 12]);
-		const fan = at(middle.x + step * 1144 * scale, middle.y + (arc - 1) * scale, 240 * size, 304 * size, step * 33);
+	const movers = lab ? links : frames;
+	const homes = movers.map(place);
+	const n = items.length;
+	// How long the first shape waits, how long it takes to open, and how long a card takes to reach its place.
+	const [hold, grow, land] = fan ? [0, 280, 640] : [120, lab ? 420 : 520, 800];
+	running = [];
+	movers.forEach((mover, i) => {
+		const start = fan ? fanSpot(i, n) : deckSpot(i);
+		// The Lab spreads on the table. Work opens the deck into a wide fan, or squares the fan up into a deck.
+		const open = lab ? tableSpot(i) : fan ? deckSpot(i) : wideSpot(i, n);
 		const home = homes[i];
 		const seen = home.y < innerHeight;
 		items[i].style.zIndex = String(i + 1);
 		const wait = seen ? Math.min(i, 6) * 40 : 0;
-		const total = 120 + 520 + 800 + wait;
-		const steps: Keyframe[] = [
-			{ ...keyframe(deck, home), offset: 0, easing: 'linear' },
-			{ ...keyframe(deck, home), offset: 120 / total, easing: soft },
-			{ ...keyframe(fan, home), offset: 640 / total, easing: 'linear' },
-			{ ...keyframe(fan, home), offset: (640 + wait) / total, easing: soft },
+		const total = hold + grow + wait + land;
+		const path = (first: Keyframe, second: Keyframe, last: Keyframe): Keyframe[] => [
+			{ ...first, offset: 0, easing: 'linear' },
+			{ ...first, offset: hold / total, easing: soft },
+			{ ...second, offset: (hold + grow) / total, easing: 'linear' },
+			{ ...second, offset: (hold + grow + wait) / total, easing: soft },
+			{ ...last, offset: 1 },
 		];
-		// Only the first screen flies home. The rest fade from the fan and wait further down.
-		if (seen) steps.push({ ...keyframe(home, home), offset: 1 });
-		else steps.push({ ...keyframe(fan, home), opacity: '0', offset: 900 / total }, { ...keyframe(fan, home), opacity: '0', offset: 1 });
-		return frame.animate(steps, { duration: total, fill: 'backwards' });
+		const away = keyframe(open, home);
+		// Only the first screen flies home. The rest fade where they are and wait further down.
+		const steps = path(keyframe(start, home), away, seen ? keyframe(home, home) : { ...away, opacity: '0' });
+		const options: KeyframeAnimationOptions = { duration: total, fill: 'backwards' };
+		running.push(mover.animate(steps, options));
+		if (lab) {
+			const rest = edge(covers[i]);
+			running.push(covers[i].animate(path({ top: '4px', right: '4px', bottom: '4px', left: '4px' }, rest, rest), options));
+		}
+		// The fan you clicked was in colour.
+		if (fan && pointing()) $('img', mover)!.animate({ filter: ['grayscale(0)', 'grayscale(1)'] }, { duration: 500 });
+		// Its small pictures are loaded already, so they stand in until the large ones are.
+		if (fan) frames[i].style.background = `url(${$('img', mover)!.getAttribute('src')!.replace('-1400', '-720')}) center / cover`;
 	});
 	// The first frames are in place, so the cards can be seen now. Words come in with the fan.
 	requestAnimationFrame(() => root.classList.add('aw-words'));
-	const edge = window.setTimeout(() => stage.classList.remove('is-dealing'), 760);
+	const words = window.setTimeout(() => stage.classList.remove('is-dealing'), hold + grow + 120);
 	const finish = () => running.forEach((a) => a.finish());
 	const events = ['wheel', 'keydown', 'touchmove', 'pointerdown', 'resize'];
 	for (const e of events) addEventListener(e, finish, { once: true, passive: true });
 	Promise.allSettled(running.map((a) => a.finished)).then(() => {
-		clearTimeout(edge);
+		clearTimeout(words);
 		stage.classList.remove('is-dealing');
 		for (const item of items) item.style.zIndex = '';
+		for (const frame of frames) frame.style.background = '';
 		for (const e of events) removeEventListener(e, finish);
 	});
 }
@@ -465,6 +590,7 @@ function init() {
 	setUpPointing();
 	setUpFilter();
 	setUpFan();
+	setUpCross();
 	view.addEventListener('click', () => go({ ...state, list: !state.list }));
 	addEventListener('popstate', () => go(fromAddress(), false));
 

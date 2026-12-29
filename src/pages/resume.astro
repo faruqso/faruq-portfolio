@@ -2,7 +2,7 @@
 /** Résumé (Figma page "Résumé", specs R0 to R7). One page, two ways to read it. */
 import Layout from '../layouts/Layout.astro';
 import MagButton from '../components/home/MagButton.astro';
-import { hasPage, works } from '../data/all-work';
+import { works } from '../data/all-work';
 import { links } from '../data/home';
 import { also, clients, lenses, more, proof, start, started, toolbox, updated, type Lens } from '../data/resume-page';
 import { absoluteUrl, webPageJsonLd } from '../lib/seo';
@@ -209,7 +209,7 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
 					const w = works.find((x) => x.id === s.work)!;
 					return (
 						<li>
-							<a href={hasPage(w) ? w.href : undefined} data-cover={`${w.cover}-720.webp`}>
+							<a href={w.href} data-cover={`${w.cover}-720.webp`}>
 								<strong>{s.name}</strong>
 								<span class="rs-started__line">{s.line}</span>
 								<span class="rs-label rs-started__type">{s.type}</span>

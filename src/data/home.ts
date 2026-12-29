@@ -2,6 +2,7 @@
  * Home page content. Layout and motion follow the Figma file "Faruq Portfolio V.Xn"
  * (chosen column + "DEV NOTES · Motion spec" cards).
  */
+import { works } from './all-work';
 import { email, socialLinks } from './site';
 
 const social = (label: string) => socialLinks.find((l) => l.label === label)!;
@@ -20,6 +21,24 @@ export const nav = [
 	{ label: 'Work', href: '/#work' },
 	{ label: 'About', href: '/#about' },
 	{ label: 'Contact', href: '#contact' },
+];
+
+/** The footer's two sitemap columns (Figma "Footer" 209:336586 and 284:42254). */
+export const sitemap = [
+	[
+		{ label: 'Home', href: '/' },
+		{ label: 'Work', href: links.allWork },
+		{ label: 'Lab', href: '/lab' },
+		{ label: 'About', href: '/#about' },
+		{ label: 'Contact', href: '#contact' },
+	],
+	[
+		{ label: 'Résumé', href: '/resume' },
+		{ label: 'Book a call', href: links.bookCall },
+		{ label: 'Website sprint', href: '/sprint' },
+		{ label: 'Free audit', href: '/audit' },
+		{ label: 'Free checklist', href: '/checklist' },
+	],
 ];
 
 /** Faruq's portrait, for small faces and printed photos (Portrait.astro). */
@@ -95,14 +114,17 @@ export const work: WorkCard[] = [
 	},
 ];
 
-const side = (slug: string, title: string, tag: string) => ({ title, tag, href: `/work/${slug}`, cover: `/images/work/all/${slug}-720.webp` });
+const side = (id: string, tag: string) => {
+	const w = works.find((x) => x.id === id)!;
+	return { title: w.name, tag, href: w.href, cover: `${w.cover}-720.webp` };
+};
 
 /** The fan of cards under the selected work. Each opens its case study. */
 export const sideProjects = [
-	side('luxora-hotel', 'Luxora Hotel', 'EXPLORATION'),
-	side('photora', 'Photora', 'SIDE PROJECT'),
-	side('kujera', 'Kujera', 'SIDE PROJECT'),
-	side('clay-eats', 'Clay Eats', '3D · ANDROID'),
+	side('luxora-hotel', 'EXPLORATION'),
+	side('photora', 'SIDE PROJECT'),
+	side('kujera', 'SIDE PROJECT'),
+	side('clay-eats', '3D · ANDROID'),
 ];
 
 /** Big rotating quotes — from contra.com/faruq_so_qqpt2w2u/reviews, word for word. */

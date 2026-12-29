@@ -691,10 +691,10 @@ body:has(.home) {
 }
 
 .ft__title {
-	padding: 40px 24px 40px 48px;
+	padding: 40px 8px 40px 48px;
 	font-size: clamp(40px, 6.1vw, 88px);
 	line-height: 0.96;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.0386em;
 	border-bottom: 1px solid var(--grey-84);
 }
 
@@ -754,6 +754,7 @@ body:has(.home) {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
+	min-width: 150px;
 	font-size: var(--size-body);
 }
 
@@ -934,17 +935,19 @@ body:has(.home) {
 	}
 
 	.ft__sitemap {
-		flex-direction: column;
-		gap: 14px;
+		display: grid;
+		grid-template-columns: 146fr 172fr;
+		gap: 14px 0;
 	}
 
 	.ft__sitemap small {
-		flex: none;
+		grid-column: 1 / -1;
 	}
 
 	.ft__sitemap ul {
+		min-width: 0;
 		gap: 8px;
-		font-size: 22px;
+		font-size: clamp(18px, 5.64vw, 22px);
 	}
 
 	.home .ft__contact ul {

@@ -1,5 +1,5 @@
 /*
- * All work (Figma page "All work"). The page has no colour of its own: every project waits in grey.
+ * Work and Lab (Figma page "All work"). The pages have no colour of their own: every project waits in grey.
  * site.css is loaded first: header, menu, footer, buttons and the curve come from there.
  */
 
@@ -28,7 +28,7 @@ body:has(.aw) {
 	position: relative;
 	z-index: 1;
 	min-height: 100svh;
-	padding: 148px 0 160px;
+	padding: 148px 0 140px;
 	background: var(--panel);
 	color: var(--grey-100);
 }
@@ -50,22 +50,59 @@ body:has(.aw) {
 	z-index: 5;
 	height: 240px;
 	padding-inline: calc(var(--pad) - 16px);
+	/* The cards put away and their link sit in this space, so only the words take the pointer. */
+	pointer-events: none;
 }
 
-.aw__head h1 {
+.aw__switch,
+.aw__say {
+	width: fit-content;
+	pointer-events: auto;
+}
+
+/* The two big words are the way across. The page you are on is white. */
+.aw__switch {
+	display: flex;
+	gap: 44px;
 	font-size: 88px;
 	line-height: 96px;
 	letter-spacing: -3.4px;
+	white-space: nowrap;
 }
 
-.aw__head sup {
+.aw .aw__switch > * {
+	font: inherit;
+	font-weight: 500;
+	letter-spacing: inherit;
+}
+
+.aw__switch a {
+	color: var(--grey-42);
+	transition: color var(--quick);
+}
+
+.aw__switch a:is(:hover, :focus-visible, [aria-current]) {
+	color: var(--grey-100);
+}
+
+.aw__switch a:focus-visible {
+	outline: 2px solid var(--grey-100);
+	outline-offset: 4px;
+	border-radius: 12px;
+}
+
+:is(.aw__switch, .door__name) sup {
 	position: relative;
 	top: -43px;
 	margin-left: -8px;
 	vertical-align: baseline;
 	font: 500 20px/0 var(--mono);
 	letter-spacing: 0;
-	color: var(--grey-54);
+}
+
+.aw__switch [aria-current] sup,
+.door__name sup {
+	color: var(--grey-60);
 }
 
 .aw__intro {
@@ -247,6 +284,10 @@ body:has(.aw) {
 .aw-item[data-d='narrow'] {
 	--w: calc((100% - 16px) * 0.37356);
 	--h: 560;
+}
+
+.aw-item[data-d='full'] {
+	--h: 720;
 }
 
 .aw-item[data-d='third'] {
@@ -610,10 +651,346 @@ body:has(.aw) {
 	opacity: 1;
 }
 
+/* ---------- The Lab: white prints lying loose on a table (Work and Lab 02 and 03) ---------- */
+
+/* A print keeps 98px for its edge and words at every width, so places are "cover part × --u + rows above × 98px". */
+[data-slot='0'] {
+	--x: 50;
+	--y: 7.5;
+	--pw: 700;
+	--ch: 437;
+	--row: 0;
+}
+
+[data-slot='1'] {
+	--x: 760;
+	--y: 121;
+	--pw: 580;
+	--ch: 360;
+	--row: 0;
+}
+
+[data-slot='2'] {
+	--x: 45;
+	--y: 621;
+	--pw: 580;
+	--ch: 360;
+	--row: 1;
+}
+
+[data-slot='3'] {
+	--x: 650;
+	--y: 656;
+	--pw: 720;
+	--ch: 450;
+	--row: 1;
+}
+
+[data-slot='4'] {
+	--x: 60;
+	--y: 1242.5;
+	--pw: 700;
+	--ch: 437;
+	--row: 2;
+}
+
+[data-slot='5'] {
+	--x: 780;
+	--y: 1351;
+	--pw: 580;
+	--ch: 360;
+	--row: 2;
+}
+
+.aw--lab [data-as='pictures'] .aw__wall {
+	display: block;
+	height: calc((var(--table) - var(--rows) * 98) * var(--u) + var(--rows) * 98px);
+}
+
+.aw__wall[data-rows='1'] {
+	--rows: 1;
+	--table: 636;
+}
+
+.aw__wall[data-rows='2'] {
+	--rows: 2;
+	--table: 1260;
+}
+
+.aw__wall[data-rows='3'] {
+	--rows: 3;
+	--table: 1880;
+}
+
+.aw--lab [data-as='pictures'] .aw-item:not(.is-away) {
+	position: absolute;
+	left: calc(var(--x) * var(--u));
+	top: calc((var(--y) - var(--row) * 98) * var(--u) + var(--row) * 98px);
+	width: calc(var(--pw) * var(--u));
+	height: calc(var(--ch) * var(--u) + 98px);
+}
+
+.aw--lab [data-as='pictures'] .aw-link,
+.aw--lab .is-away .aw-link {
+	position: relative;
+	display: block;
+	height: 100%;
+	overflow: hidden;
+	border-radius: var(--round-card);
+	background: var(--grey-100);
+	color: var(--ink);
+}
+
+.aw--lab [data-as='pictures'] .aw-item:not(.is-away) .aw-link {
+	rotate: var(--r);
+	box-shadow: 0 16px 40px rgb(0 0 0 / 0.4);
+	transition:
+		rotate 0.4s ease-out,
+		translate 0.4s ease-out,
+		box-shadow 0.4s ease-out;
+}
+
+.aw--lab [data-as='pictures'] .aw-item.is-lit {
+	z-index: 3;
+}
+
+.aw--lab [data-as='pictures'] .aw-item.is-lit:not(.is-away) .aw-link {
+	rotate: 0deg;
+	transition-duration: var(--calm);
+	transition-timing-function: var(--ease-soft);
+}
+
+.aw--lab [data-as='pictures'] .aw-cover,
+.aw--lab .is-away .aw-cover {
+	position: absolute;
+	inset: 12px 12px 86px;
+	height: auto;
+	margin: 0;
+}
+
+.aw--lab [data-as='pictures'] .aw-frame {
+	border-radius: 18px;
+}
+
+.aw--lab [data-as='pictures'] :is(.aw-name, .aw-line, .aw-date) {
+	position: absolute;
+	margin: 0;
+	padding: 0;
+}
+
+.aw--lab [data-as='pictures'] .aw-name {
+	left: 20px;
+	bottom: 42px;
+}
+
+.aw--lab [data-as='pictures'] .aw-line {
+	left: 20px;
+	bottom: 16px;
+	white-space: nowrap;
+	color: var(--grey-42);
+}
+
+.aw--lab [data-as='pictures'] .aw-date {
+	display: block;
+	right: 20px;
+	bottom: 42px;
+	color: var(--grey-42);
+}
+
+.aw--lab [data-as='pictures'] .aw-arrow,
+.aw--lab .aw-frame::after {
+	display: none;
+}
+
+.aw--lab [data-as='pictures'] .aw-link:focus-visible {
+	outline: 2px solid var(--grey-100);
+	outline-offset: 4px;
+}
+
+.aw--lab [data-as='pictures'] .aw-link:focus-visible .aw-frame {
+	outline: 0;
+}
+
+/* Put away: the whole print is the small card, so its picture stays straight inside it. */
+.aw--lab .aw-item.is-away {
+	height: 106px;
+}
+
+.aw--lab .is-away .aw-link {
+	border-radius: 13px;
+	rotate: calc(var(--c) * var(--deg) * 1deg);
+	transition: rotate var(--quick) var(--ease-soft);
+}
+
+.aw--lab .is-wide .is-away .aw-link {
+	rotate: calc(var(--c) * var(--deg-wide) * 1deg);
+}
+
+.aw--lab .is-away .aw-cover {
+	inset: 4px;
+}
+
+.aw--lab .aw__wall .is-away .aw-frame {
+	border-radius: 10px !important;
+	rotate: none;
+}
+
+/* While cards are measured before they travel. */
+.is-still :is(.aw-link, .aw-frame) {
+	transition: none !important;
+}
+
+@media (any-hover: hover) and (min-width: 768px) {
+	.aw--lab [data-as='pictures'] .has-point .is-lit:not(.is-away) img {
+		scale: none;
+	}
+
+	.aw--lab [data-as='pictures'] .has-point:not(.is-preview) .is-lit:not(.is-away) .aw-link {
+		translate: 0 -12px;
+		box-shadow: 0 36px 72px rgb(0 0 0 / 0.55);
+	}
+}
+
+/* ---------- The door to the other page: one link with a fan (Work and Lab 01 and 04) ---------- */
+
+.door {
+	--s: 1;
+	--step: calc(520px / var(--n) + 5.33px);
+	--deg: calc(30deg / (var(--n) - 1));
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 20px;
+	width: min(100% - 2 * var(--pad), 1552px);
+	height: 420px;
+	margin: 160px auto 0 !important;
+	padding-bottom: 56px;
+	color: var(--grey-100);
+}
+
+.aw--lab .door {
+	--step: 100px;
+	--deg: 7deg;
+	margin-top: 130px !important;
+}
+
+.door__name {
+	font-size: 88px;
+	font-weight: 500;
+	line-height: 96px;
+	letter-spacing: -3.4px;
+}
+
+.door__text {
+	max-width: 372px;
+	font-size: 20px;
+	line-height: 30px;
+	letter-spacing: -0.2px;
+	color: var(--grey-60);
+}
+
+.aw--lab .door__text {
+	max-width: 270px;
+}
+
+.door .door__btn {
+	min-height: 48px;
+	padding-inline: 20px;
+}
+
+.door__fan {
+	position: absolute;
+	right: calc(330px * var(--s));
+	top: 200px;
+	width: 0;
+}
+
+.aw--lab .door__fan {
+	right: calc(320px * var(--s));
+}
+
+.door__fan img {
+	position: absolute;
+	left: calc(var(--c) * var(--step) * var(--s));
+	top: calc(var(--c) * var(--c) * 8px * var(--s));
+	width: calc(196px * var(--s));
+	height: calc(248px * var(--s));
+	max-width: none;
+	translate: -50% -50%;
+	rotate: calc(var(--c) * var(--deg));
+	border: 4px solid var(--grey-100);
+	border-radius: 13px;
+	object-fit: cover;
+	filter: grayscale(1);
+	transition:
+		left var(--quick) var(--ease-soft),
+		rotate var(--quick) var(--ease-soft),
+		filter var(--quick) var(--ease-soft);
+}
+
+.door:focus-visible {
+	outline: 2px solid var(--grey-100);
+	outline-offset: 8px;
+	border-radius: var(--round-card);
+}
+
+@media (any-hover: hover) and (min-width: 768px) {
+	.door:hover {
+		--step: calc(520px / (var(--n) - 1));
+		--deg: calc(40deg / (var(--n) - 1));
+	}
+
+	.door:hover img {
+		filter: none;
+	}
+}
+
+.door:focus-visible img {
+	filter: none;
+}
+
+/* The page you leave fades out under the cards that travel. */
+.aw-leave {
+	position: fixed;
+	z-index: 100;
+	inset: 0;
+	overflow: hidden;
+	background: var(--panel);
+	animation: aw-leave 0.25s both;
+}
+
+@keyframes aw-leave {
+	from {
+		background: transparent;
+	}
+}
+
+.aw-leave img {
+	position: absolute;
+	max-width: none;
+	border: 4px solid var(--grey-100);
+	object-fit: cover;
+}
+
 /* ---------- Arriving (note 06) ---------- */
 
 .js:not(.aw-deal, .aw-dealt) .aw-item {
 	animation: aw-rise 0.6s var(--ease-soft) calc(min(var(--i), 5) * 60ms) backwards;
+}
+
+/* Prints drop onto the table with a little more turn than they rest at. */
+.js:not(.aw-deal, .aw-dealt) .aw--lab .aw-item {
+	animation-name: aw-drop;
+}
+
+@keyframes aw-drop {
+	from {
+		opacity: 0;
+		translate: 0 -24px;
+		rotate: var(--more);
+	}
 }
 
 @keyframes aw-rise {
@@ -639,7 +1016,22 @@ body:has(.aw) {
 	transition: opacity 0.6s;
 }
 
+/* Gone at once, so no words show over the fan. */
+.aw-dealt .is-dealing .aw-link > :not(.aw-cover) {
+	transition: none;
+}
+
 /* ---------- Smaller screens ---------- */
+
+@media (max-width: 1199px) {
+	.aw--lab [data-as='pictures'] .aw-long:not(:only-child) {
+		display: none;
+	}
+
+	.aw--lab [data-as='pictures'] .aw-short {
+		display: inline;
+	}
+}
 
 @media (max-width: 1279px) {
 	.aw__away {
@@ -657,15 +1049,35 @@ body:has(.aw) {
 	.has-away .aw__intro {
 		opacity: 1;
 	}
+
+	.door {
+		--s: 0.8;
+	}
 }
 
 @media (max-width: 1023px) {
-	.aw__head h1 {
-		font-size: 72px;
+	.aw__switch {
+		gap: 28px;
+		font-size: 64px;
+		letter-spacing: -2.4px;
 	}
 
-	.aw__head sup {
-		top: -34px;
+	.aw__switch sup {
+		top: -30px;
+		font-size: var(--size-ui);
+	}
+
+	.door,
+	.aw--lab .door {
+		--s: 0.6;
+	}
+
+	.door__text {
+		max-width: 230px;
+	}
+
+	.aw--lab [data-as='pictures'] .aw-item:not(.is-away, .is-lit) .aw-link {
+		rotate: calc(var(--r) / 2);
 	}
 
 	.aw-line {
@@ -689,7 +1101,7 @@ body:has(.aw) {
 
 @media (max-width: 767px) {
 	.aw__room {
-		padding: 108px 0 120px;
+		padding: 108px 0 90px;
 	}
 
 	.aw__head,
@@ -704,13 +1116,18 @@ body:has(.aw) {
 		padding-inline: 12px;
 	}
 
-	.aw__head h1 {
+	.aw__switch {
+		gap: 22px;
+	}
+
+	.aw__switch,
+	.door__name {
 		font-size: 52px;
 		line-height: 56px;
 		letter-spacing: -2px;
 	}
 
-	.aw__head sup {
+	:is(.aw__switch, .door__name) sup {
 		top: -26px;
 		margin-left: -4px;
 		font-size: var(--size-small);
@@ -843,6 +1260,91 @@ body:has(.aw) {
 	.aw-link:active .aw-cover {
 		scale: 0.98;
 		transition: scale 0.1s;
+	}
+
+	/* The Lab is one loose column. */
+	.home.aw--lab [data-as='pictures'] .aw__wall {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 26px;
+		height: auto;
+		padding-top: 12px;
+	}
+
+	.aw--lab [data-as='pictures'] .aw-item:not(.is-away) {
+		position: relative;
+		left: var(--mx);
+		top: auto;
+		width: calc(342 * var(--u));
+		height: calc(218 * var(--u) + 98px);
+	}
+
+	.aw--lab [data-as='pictures'] .aw-item:not(.is-away, .is-lit) .aw-link {
+		rotate: var(--mr);
+	}
+
+	.aw--lab [data-as='pictures'] .aw-item .aw-name {
+		padding: 0;
+		font-size: 24px;
+		line-height: 30px;
+	}
+
+	.aw--lab [data-as='pictures'] .aw-item:not(.is-away) .aw-line {
+		display: block;
+	}
+
+	.aw--lab [data-as='pictures'] .aw-item:not(.is-away) .aw-type {
+		display: none;
+	}
+
+	.aw--lab [data-as='pictures'] .aw-item:not(.is-away) .aw-date {
+		display: block;
+	}
+
+	.door,
+	.aw--lab .door {
+		--s: 1;
+		--step: calc(210px / (var(--n) - 1));
+		--deg: calc(30deg / (var(--n) - 1));
+		justify-content: flex-start;
+		gap: 14px;
+		width: calc(100% - 40px);
+		height: 470px;
+		margin-top: 110px !important;
+		padding: 0;
+	}
+
+	.aw--lab .door {
+		--step: 50px;
+		--deg: 6deg;
+	}
+
+	.home .door__text {
+		max-width: none;
+		font-size: var(--size-ui);
+		line-height: 24px;
+		letter-spacing: 0;
+	}
+
+	.door__fan,
+	.aw--lab .door__fan {
+		right: 50%;
+		top: 258px;
+	}
+
+	.door__fan img {
+		top: calc(var(--c) * var(--c) * 5px);
+		width: 122px;
+		height: 156px;
+	}
+
+	.door .door__btn {
+		position: absolute;
+		left: 0;
+		top: 400px;
+		width: 100%;
+		min-height: 52px;
 	}
 
 	.is-away .aw-frame {
@@ -989,8 +1491,21 @@ body:has(.aw) {
 	}
 
 	.aw .is-lit img,
-	.aw .is-lit .aw-name {
+	.aw .is-lit :is(.aw-name, .aw-link) {
 		scale: none !important;
 		translate: none !important;
+	}
+}
+
+/* No cards travel between the two pages then, so they crossfade. */
+@media (prefers-reduced-motion: reduce) {
+	@view-transition {
+		navigation: auto;
+	}
+
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation-duration: 0.15s;
 	}
 }

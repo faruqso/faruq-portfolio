@@ -4,6 +4,8 @@
 
 ## Main pages
 - https://faruqso.com/ — portfolio, services, process, contact
+- https://faruqso.com/work — Client products and my own
+- https://faruqso.com/lab — Explorations
 - https://faruqso.com/work/mightyocto — MightyOcto case study
 - https://faruqso.com/work/quillo — Quillo case study (mobile CMS editing concept)
 - https://faruqso.com/sprint — Launch Website Sprint offer

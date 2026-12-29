@@ -1,5 +1,5 @@
 ---
-import { links, nav } from '../../data/home';
+import { links, sitemap } from '../../data/home';
 import MagButton from './MagButton.astro';
 
 type Props = {
@@ -32,10 +32,11 @@ const {
 		<div class="ft__info">
 			<div class="ft__sitemap">
 				<small>SITEMAP</small>
-				<ul>
-					<li><a href="/">Home</a></li>
-					{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-				</ul>
+				{sitemap.map((column) => (
+					<ul>
+						{column.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+					</ul>
+				))}
 			</div>
 			<div class="ft__contact">
 				<ul>

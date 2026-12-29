@@ -4,12 +4,12 @@ For whoever continues the build. Facts to check, not permissions.
 
 ## Where the code is
 - Repo `faruqso/faruq-portfolio` (public), Astro 7, plain CSS and TypeScript. A push to `main` deploys the live site: never do that without Faruq's yes.
-- Work is on branch `case-studies`. Tafiya's code is in commit `bedc0aa` in its history (taken out in `d6379b7`).
+- Work is on branch `case-studies`. The Work and Lab pages and the new footer are not on `main` yet (29 Dec). Tafiya's code is in commit `bedc0aa` in its history (taken out in `d6379b7`).
 - Run it: `npm install`, `npx astro dev`. Check it: `npx astro build`. `npx astro check` hangs, so skip it.
 
 ## Done
 - Magnetic buttons on every new page (`src/scripts/shared.ts`).
-- See all work (`/work`), Book a call (`/book`), Résumé (`/resume`).
+- Work (`/work`, real work on a grid) and Lab (`/lab`, explorations as loose prints), both from `src/components/Room.astro`. Book a call (`/book`), Résumé (`/resume`).
 - Case studies, desktop and phone: Quillo website, Quillo app, Tape, MightyOcto app, MightyOcto website, Clay Eats, Luxora Hotel, Photora, Power Craft, Plumbify, Kujera.
 - Audit (`/audit`), Checklist (`/checklist`), Sprint (`/sprint`) and Page not found (`404`).
 - One design system: `DESIGN_SYSTEM.md` has the rules and the component list. The same header, menu and footer are on every page.
@@ -20,12 +20,13 @@ For whoever continues the build. Facts to check, not permissions.
 - Tafiya. It was built, then removed. Its code is still in commit `bedc0aa`.
 
 ## Left to build
-Figma file `2hlaEJZRfkcYgS2NbW4HTn`.
-1. Split of real work and explorations, maybe a Lab page: its design is coming from Faruq's Faruq So Brand project, so wait for it. Real work: Tape, Quillo, MightyOcto. Explorations: Clay Eats, Luxora, Photora, Power Craft, Plumbify, Kujera.
+Figma file `2hlaEJZRfkcYgS2NbW4HTn`. Nothing drawn is left to build. Two videos are missing (see "Still open").
 
 ## How the pages are put together
 - Case study parts: `src/components/case/`, `src/styles/case.css` (`cp-` names), `src/scripts/case.ts`. One page, one stylesheet, one data file, one script.
-- `src/data/studies.ts` holds the list of case studies. `built` there decides which ones may be linked. The all work list is `src/data/all-work.ts`.
+- `src/data/studies.ts` holds the case study cards. Every project and its `kind` (work or lab) is in `src/data/all-work.ts`; addresses and counts come from there. To move a project: change `kind`, move its page between `src/pages/work` and `src/pages/lab`, add a redirect.
+- The Lab's places and turns are copied from Figma: `src/scripts/wall.ts` and the `data-slot` rules in `all-work.css`.
+- The footer's two link columns are `sitemap` in `src/data/home.ts`. The side menu does not list the Lab, as Faruq asked.
 - Art is placed with Figma numbers: `.at` with `--x --y --w --h --r`, and `--mx --my --mw --mh --mr` for phones, scaled by `--u`.
 - In a page, import the layout first and the page's stylesheet last. `node scripts/check-styles.mjs` tests it after a build. Resets in `site.css` beat single class names, so start selectors with the page's own class.
 - Audit, Checklist, Sprint and 404 share `src/styles/lead.css` (`ld-` names). Each has its own stylesheet and script beside it. Words are in `src/data/leads.ts`.

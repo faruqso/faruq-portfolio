@@ -1,0 +1,179 @@
+---
+/**
+ * The Work and Lab pages (Figma page "All work", notes "Work and Lab" 00 to 05, and All work 01 to 07 for the rest).
+ * Real work sits on a grid. Explorations lie loose on a table. Every project waits in grey until you point at it.
+ */
+import Layout from '../layouts/Layout.astro';
+import { filters, only, rooms, type Kind } from '../data/all-work';
+import { prints, sizes } from '../scripts/wall';
+import '../styles/all-work.css';
+
+type Props = { kind: Kind };
+const { kind } = Astro.props;
+const lab = kind === 'lab';
+const works = only(kind);
+const room = rooms[kind];
+const next: Kind = lab ? 'work' : 'lab';
+const cards = only(next);
+const size = sizes(works.length);
+const two = (n: number) => String(n).padStart(2, '0');
+
+/** How each print lies: its turn on desktop and phones, and how far it sits off the middle on phones. */
+const lie = (i: number) => {
+	const p = prints[i % prints.length];
+	return `;--r:${p.turn}deg;--mr:${p.phoneTurn}deg;--mx:${p.phoneX}px;--more:${p.turn < 0 ? -4 : 4}deg`;
+};
+---
+
+<Layout
+	title={room.name}
+	description={room.description}
+	footer={{ next: { label: 'About', href: '/#about' } }}
+	class:list={['aw', lab && 'aw--lab']}
+>
+	<script is:inline>
+		// Set when you come from the home page or from the other room: the cards deal themselves out from
+		// a deck, or from the fan at the bottom of the other page.
+		try {
+			const from = sessionStorage.getItem('deal');
+			if (from && !location.search && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				document.documentElement.classList.add('aw-deal');
+				document.documentElement.dataset.deal = from;
+			}
+			sessionStorage.removeItem('deal');
+		} catch {}
+	</script>
+	<section class="aw__room" data-dark data-room={kind} data-as="pictures">
+		<div class="aw__head">
+			<nav class="aw__switch" aria-label="Work and Lab">
+				{
+					(['work', 'lab'] as const).map((k) => {
+						const Tag = k === kind ? 'h1' : 'p';
+						return (
+							<Tag>
+								<a href={`/${k}`} aria-current={k === kind ? 'page' : undefined} data-cross={k !== kind ? '' : undefined}>
+									{rooms[k].name}{' '}
+									<sup aria-hidden="true">
+										(<span data-count={k === kind ? '' : undefined}>{only(k).length}</span>)
+									</sup>
+								</a>
+							</Tag>
+						);
+					})
+				}
+			</nav>
+			<p class="aw__intro">
+				{room.intro}{' '}
+				<span class="aw__hint d-only">{room.point}</span>
+				<span class="aw__hint m-only">{room.scroll}</span>
+			</p>
+			<div class="aw__say">
+				<div class="aw__bit">
+					<span>Show me</span>
+					<div class="aw__pick">
+						<button class="aw__choice" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="aw-menu" data-what>
+							<span class="aw__word"><span>everything</span></span>
+							<svg class="aw__chevron" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 8.5l6 6 6-6"></path></svg>
+						</button>
+						<div class="aw__dim" data-menu-dim></div>
+						<div class="aw__menu" id="aw-menu" role="menu" aria-label="Show me" data-filter hidden>
+							<p aria-hidden="true">SHOW ME</p>
+							{
+								filters(kind).map((f) => (
+									<button type="button" role="menuitemradio" aria-checked={f.show === 'everything' ? 'true' : 'false'} tabindex="-1" data-show={f.show}>
+										<span>{f.label}</span>
+										<small>{f.count}</small>
+									</button>
+								))
+							}
+						</div>
+					</div>
+				</div>
+				<div class="aw__bit">
+					<span>as</span>
+					<button class="aw__choice" type="button" aria-label="pictures, switch to a list" data-view>
+						<span class="aw__word"><span>pictures</span></span>
+						<svg class="aw__swap" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 5v12M3.5 8.5L7 5l3.5 3.5M15 17V5M11.500 13.5L15 17l3.5-3.5"></path></svg>
+					</button>
+				</div>
+			</div>
+			<p class="sr-only" role="status" data-said></p>
+		</div>
+
+		<div class="aw__stage" data-stage>
+			<ul class="aw__wall" data-wall data-rows={Math.ceil(works.length / 2)}>
+				{
+					works.map((w, i) => (
+						<li class="aw-item" data-item data-shows={w.shows.join(' ')} data-d={size[i].d} data-m={size[i].m} data-slot={lab ? i : undefined} style={`--i:${i}${lab ? lie(i) : ''}`}>
+							<a class="aw-link" href={w.href} data-link>
+								<span class="aw-cover" data-cover>
+									<span class="aw-frame" data-frame>
+										<img
+											src={`${w.cover}-1400.webp`}
+											srcset={`${w.cover}-720.webp 720w, ${w.cover}-1400.webp 1400w`}
+											sizes={`(max-width: 767px) ${size[i].m === 'big' ? '100vw' : '75vw'}, ${size[i].d === 'full' ? '100vw' : size[i].d === 'wide' ? '62vw' : '56vw'}`}
+											alt=""
+											width="1400"
+											height="900"
+											loading={i < 5 ? 'eager' : 'lazy'}
+											decoding="async"
+										/>
+										<svg class="aw-arrow" viewBox="0 0 56 56" aria-hidden="true"><path d="M20 28h16M29 21l7 7-7 7"></path></svg>
+									</span>
+								</span>
+								<span class="aw-num" aria-hidden="true">{two(works.length - i)}</span>
+								<strong class="aw-name">{w.name}</strong>
+								<span class="aw-line">
+									<span class={w.short && 'aw-long'}>{w.type} · {w.line}</span>
+									{w.short && <span class="aw-short">{w.short}</span>}
+								</span>
+								<span class="aw-type">{w.type}</span>
+								<span class="aw-for">{w.madeFor}</span>
+								<span class="aw-date">{w.date}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+			<p class="aw__away" data-away hidden>
+				<span data-away-count></span>
+				<button type="button" data-back>Bring them back</button>
+			</p>
+			<div class="aw__float" aria-hidden="true" data-float></div>
+		</div>
+		<a class="door" href={`/${next}`} style={`--n:${cards.length}`} data-cross data-door>
+			<strong class="door__name">{rooms[next].name} <sup aria-hidden="true">({cards.length})</sup></strong>
+			<span class="door__text">{rooms[next].door}</span>
+			<span class="door__fan" aria-hidden="true">
+				{
+					cards.map((w, i) => (
+						<img
+							src={`${w.cover}-720.webp`}
+							alt=""
+							width="720"
+							height="463"
+							loading="lazy"
+							decoding="async"
+							style={`--c:${i - (cards.length - 1) / 2}`}
+							data-door-card
+						/>
+					))
+				}
+			</span>
+			<span class="btn btn--light door__btn" data-magnetic="pill">
+				<span class="fill" aria-hidden="true"></span>
+				<span class="btn__label" data-mag-inner>
+					<span class="btn__roll">
+						<span>{rooms[next].enter}<i aria-hidden="true">→</i></span>
+						<span aria-hidden="true">{rooms[next].enter}<i>→</i></span>
+					</span>
+				</span>
+			</span>
+		</a>
+		<div class="dome dome--bottom dome--work" aria-hidden="true" data-dome="end"></div>
+	</section>
+</Layout>
+
+<script>
+	import '../scripts/all-work';
+</script>
