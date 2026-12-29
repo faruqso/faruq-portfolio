@@ -283,6 +283,10 @@
 	background: linear-gradient(#f3ede3, #e6dccb);
 }
 
+.kj-match__head h3 {
+	flex: none;
+}
+
 .kj-match__head {
 	display: flex;
 	justify-content: space-between;
