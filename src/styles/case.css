@@ -1194,6 +1194,23 @@ body:has(.cp) {
 		margin-top: 16px !important;
 	}
 
+	/* These three pages draw the row a little further out, under a smaller label. */
+	:is(.ce, .tp, .mo) .cp__end {
+		--pad: 16px;
+	}
+
+	:is(.ce, .tp, .mo) .cp-more .cp-label {
+		font-size: 11px;
+		line-height: 14px;
+		letter-spacing: 0;
+	}
+
+	:is(.ce, .tp, .mo) .cp-more__row {
+		padding-inline: 16px !important;
+		scroll-padding-inline: 16px;
+		margin-top: 20px !important;
+	}
+
 	.cp-more__row > li {
 		width: min(var(--card-width, 280px), 78vw);
 	}
