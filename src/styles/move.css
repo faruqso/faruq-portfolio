@@ -2,7 +2,8 @@
  * The move from one page to the next (Dev spec 13). The browser holds a picture of the old page over the new one
  * (View Transitions, turned on in components/Arrive.astro), and these rules move both. `data-leave` is on <html> of the
  * page you leave, `data-arrive` on the page you reach: `move`, `menu` (from the open phone menu), `hold` (the page was
- * slow) or `fade` (reduced motion). `data-band` on both is the curve's colour.
+ * slow) or `fade` (reduced motion). On both, `data-band` is the curve's colour and `data-shade` what the old page gets:
+ * a `dim`, or a light `wash` when both pages are dark.
  */
 
 :root {
@@ -15,13 +16,9 @@
 	}
 }
 
-/* The curve is the opposite of the page you leave: the new page's own colour, or ink and white when both are alike. */
+/* The curve always has the colour at the top of the page you open. */
 html[data-band='dark'] {
 	--band: var(--panel);
-}
-
-html[data-band='ink'] {
-	--band: var(--ink);
 }
 
 html[data-band='grey'] {
@@ -88,6 +85,17 @@ html[data-leave='menu'] .mbtn {
 	}
 }
 
+/* The same as a white layer at 16% over the page. */
+@keyframes move-wash {
+	from {
+		filter: contrast(1) brightness(1);
+	}
+
+	to {
+		filter: contrast(0.724) brightness(1.16);
+	}
+}
+
 @keyframes move-links {
 	to {
 		opacity: 0;
@@ -121,6 +129,13 @@ html[data-arrive]::view-transition-old(page-old) {
 		move-dim 0.8s var(--ease-curve) both;
 }
 
+/* The wash is there before the curve has gone far, or the first part of it would be dark on dark. */
+html[data-arrive='move'][data-shade='wash']::view-transition-old(page-old) {
+	animation:
+		move-out 0.9s var(--ease-curve) both,
+		move-wash 0.3s linear both;
+}
+
 /* The curve is the frame the new page travels in, 0 to 0.85s. */
 html[data-arrive]::view-transition-group(page-new) {
 	z-index: 2;
@@ -135,6 +150,10 @@ html[data-arrive]::view-transition-new(page-new) {
 /* The menu stays still under the curve; only its links leave. */
 html:is([data-arrive='menu'], [data-arrive='hold'])::view-transition-old(page-old) {
 	animation: none;
+}
+
+html[data-arrive='menu'][data-shade='wash']::view-transition-old(page-old) {
+	animation: move-wash 0.3s linear both;
 }
 
 /* A slow page's curve is already up, so the page rises straight over it. */
@@ -198,8 +217,25 @@ html[data-arrive='plain'] .home {
 	animation: move-curve 0.85s var(--ease-curve) both;
 }
 
-html:is([data-band='dark'], [data-band='ink']) .move {
+html[data-band='dark'] .move {
 	color: var(--grey-100);
+}
+
+/* The page behind that curve gets its dim or wash as well. */
+body:has(> .move:not([hidden]))::after {
+	content: '';
+	position: fixed;
+	z-index: 199;
+	inset: 0;
+	background: #000;
+	opacity: 0.5;
+	animation: move-fade 0.8s var(--ease-curve);
+}
+
+html[data-shade='wash'] body:has(> .move:not([hidden]))::after {
+	background: var(--grey-100);
+	opacity: 0.16;
+	animation: move-fade 0.3s linear;
 }
 
 .move[hidden] {

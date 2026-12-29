@@ -56,7 +56,7 @@ for (const name of ['pointerover', 'touchstart', 'focusin']) {
 	);
 }
 
-/* ---------- The curve's colour: always the opposite of the page you leave ---------- */
+/* ---------- Dark to dark: the old page gets a light wash, so the curve still shows ---------- */
 
 /** Work, Lab, or an edge-to-edge dark section that fills most of the screen right now, such as Selected work on Home. */
 const onDark = () =>
@@ -66,13 +66,6 @@ const onDark = () =>
 		const shown = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
 		return r.left <= 0 && shown > innerHeight / 2;
 	});
-
-function curve(from: 'dark' | 'light', top = 'grey') {
-	const to = top === 'dark' ? 'dark' : 'light';
-	// The shade changes: the curve is the new page's own colour, so the two read as one shape.
-	if (from !== to) return top;
-	return to === 'dark' ? 'white' : 'ink';
-}
 
 /* ---------- The click ---------- */
 
@@ -95,10 +88,11 @@ document.addEventListener(
 async function go(url: URL, fromMenu: boolean) {
 	leaving = true;
 	let kind: Kind = reduced.matches ? 'fade' : fromMenu && phone.matches ? 'menu' : 'move';
-	const [name, top] = names[plain(url.pathname) + url.hash] ?? names[plain(url.pathname)] ?? [''];
+	const [name, top] = names[plain(url.pathname) + url.hash] ?? names[plain(url.pathname)] ?? ['', 'grey'];
 	// The open phone menu is dark and covers the screen, so it counts as a dark page.
-	const colour = curve(kind === 'menu' || onDark() ? 'dark' : 'light', top);
-	page.dataset.band = colour;
+	const shade = top === 'dark' && (kind === 'menu' || onDark()) ? 'wash' : 'dim';
+	page.dataset.band = top;
+	page.dataset.shade = shade;
 	const ready = load(url);
 	const quick = await Promise.race([ready.then(() => true), wait(200).then(() => false)]);
 	if (!quick && kind !== 'fade') {
@@ -109,7 +103,7 @@ async function go(url: URL, fromMenu: boolean) {
 		await Promise.all([Promise.race([ready, wait(8000)]), wait(850)]);
 	}
 	try {
-		sessionStorage.setItem('move', `${kind} ${Date.now()} ${colour}`);
+		sessionStorage.setItem('move', `${kind} ${Date.now()} ${top} ${shade}`);
 	} catch {}
 	page.dataset.leave = kind;
 	location.href = url.href;
@@ -127,6 +121,7 @@ addEventListener('pageshow', (e) => {
 	cover.hidden = true;
 	delete page.dataset.leave;
 	delete page.dataset.band;
+	delete page.dataset.shade;
 	try {
 		sessionStorage.removeItem('move');
 	} catch {}

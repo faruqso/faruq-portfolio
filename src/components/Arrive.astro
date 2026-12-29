@@ -16,18 +16,20 @@
 	(() => {
 		const page = document.documentElement;
 		let kind;
-		let curve;
+		let band;
+		let shade;
 		try {
-			const [name, time, colour] = (sessionStorage.getItem('move') || '').split(' ');
+			const [name, time, ...look] = (sessionStorage.getItem('move') || '').split(' ');
 			sessionStorage.removeItem('move');
-			if (name && Date.now() - time < 15000) [kind, curve] = [name, colour];
+			if (name && Date.now() - time < 15000) [kind, band, shade] = [name, ...look];
 			// Reaching Home from another page counts as having seen the hello loader.
 			if (kind) sessionStorage.setItem('hello', '1');
 		} catch {}
 		if (!kind) return;
 		const moves = 'onpagereveal' in window;
 		page.dataset.arrive = moves ? kind : 'plain';
-		page.dataset.band = curve;
+		page.dataset.band = band;
+		page.dataset.shade = shade;
 		if (!moves) return addEventListener('load', () => setTimeout(() => delete page.dataset.arrive, 300));
 
 		// Where the browser can, the first paint waits for the whole page, so everything is there to rise.
@@ -81,6 +83,7 @@
 			if (!move) {
 				delete page.dataset.arrive;
 				delete page.dataset.band;
+				delete page.dataset.shade;
 				return;
 			}
 			start = performance.now();
@@ -90,6 +93,7 @@
 				document.removeEventListener('animationstart', holdAll, true);
 				delete page.dataset.arrive;
 				delete page.dataset.band;
+				delete page.dataset.shade;
 				const heading = document.querySelector('.home h1');
 				if (heading && !location.hash && document.activeElement === document.body) {
 					heading.tabIndex = -1;

@@ -1,6 +1,6 @@
 import { works } from './all-work';
 
-/** The colour at the top of a page: what the transition's curve is made of when the shade changes. */
+/** The colour at the top of a page: the curve that brings the page in has the same one. */
 type Top = 'white' | 'grey' | 'dark';
 
 /** For the page transition: what a page is called when it is slow to load, and its top colour. Projects use their card's name. */
