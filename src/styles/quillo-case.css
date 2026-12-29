@@ -1,0 +1,1354 @@
+/* Quillo app case study. Only what this page does its own way; the shared parts are in case.css. */
+
+.qa {
+	--blue: #2f5bff;
+	--lime: #c8f25a;
+	--mist: #eef4ff;
+	--pale: #dcebff;
+}
+
+:where(.qa) img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+:where(.qa) h4 {
+	margin: 0;
+	font-weight: 500;
+}
+
+.qa .m-only {
+	display: none;
+}
+
+.qa .cp-phone {
+	--rim: 8;
+}
+
+.qa-flap {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.qa .cp-head h2 {
+	white-space: pre-line;
+}
+
+/* ---------- Opening: three phones, one pocket (QA 02) ---------- */
+
+.qa .cp-open__copy {
+	padding-bottom: 94px;
+}
+
+.qa .cp-open__title {
+	font-size: clamp(60px, 6.1vw, 88px);
+	line-height: 1.045;
+	letter-spacing: -0.04em;
+	white-space: pre-line;
+}
+
+/* The pocket is there from the start, so only the phones move. */
+.qa .cp-open__art {
+	animation: none;
+}
+
+.qa-open__home {
+	animation: qa-up var(--slow) var(--ease-soft) 0.25s backwards;
+}
+
+.qa-open__side {
+	--up: 220px;
+	animation: qa-up var(--slow) var(--ease-soft) 0.37s backwards;
+}
+
+@keyframes qa-up {
+	from {
+		transform: translateY(var(--up, 160px));
+	}
+}
+
+.qa-open__pocket {
+	filter: drop-shadow(0 -6px 20px rgb(15 26 64 / 0.3));
+}
+
+.qa-flap--draw mask path {
+	stroke-dasharray: 1 1.1;
+	animation: qa-thread 0.9s var(--ease-soft) 1.15s backwards;
+}
+
+@keyframes qa-thread {
+	from {
+		stroke-dashoffset: 1.05;
+	}
+}
+
+/* ---------- Three people (QA 03) ---------- */
+
+.qa .qa-people {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.qa-people li {
+	position: relative;
+	border-radius: 32px;
+	overflow: hidden;
+}
+
+.qa-people img {
+	aspect-ratio: 416 / 540;
+	object-fit: cover;
+}
+
+.qa-people p {
+	position: absolute;
+	inset: auto 16px 16px;
+	padding: 14px 22px;
+	border-radius: 22px;
+	background: rgb(255 255 255 / 0.94);
+	font-size: var(--size-body);
+	line-height: 26px;
+	color: var(--body);
+}
+
+.qa-people strong {
+	display: block;
+	margin-bottom: 2px;
+	font-size: 22px;
+	line-height: 30px;
+	color: var(--ink);
+}
+
+/* ---------- Into the pocket, and what stays on the desk (QA 04, 10) ---------- */
+
+.qa-sort {
+	--u: calc(100cqi / 1408);
+}
+
+.qa-sort--night {
+	background: var(--ink);
+}
+
+.qa-sort--sky {
+	background: linear-gradient(var(--pale), #b9dbff);
+}
+
+.qa-jobs__label,
+.qa-desk .cp-label {
+	font-size: 15px;
+}
+
+.qa .qa-jobs__label {
+	position: absolute;
+	left: calc(120 * var(--u));
+	top: calc(60 * var(--u));
+	color: var(--lime);
+}
+
+.qa .qa-sort--sky .qa-jobs__label {
+	top: calc(45 * var(--u));
+	color: #1f40db;
+}
+
+.qa-jobs li {
+	--r: 22;
+	--mr: 18;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	padding: calc(20 * var(--u)) calc(27 * var(--u));
+	background: #fff;
+	box-shadow: 0 -4px 20px rgb(11 16 32 / 0.12);
+	font-size: max(13px, calc(17 * var(--u)));
+	line-height: 1.5;
+	color: #5f6780;
+	transform: translate(var(--spread, 0), var(--lift, 0)) rotate(var(--tilt));
+}
+
+.qa-jobs strong {
+	font-size: max(16px, calc(24 * var(--u)));
+	line-height: 1.4;
+	color: var(--ink);
+}
+
+.qa-jobs li span {
+	padding-top: 0.3em;
+	text-align: right;
+}
+
+.qa-jobs__pocket {
+	filter: drop-shadow(0 -6px 24px rgb(11 16 32 / 0.25));
+	transform: translateY(var(--dip, 0));
+}
+
+.qa-desk {
+	position: absolute;
+	left: calc(884 * var(--u));
+	top: calc(60 * var(--u));
+	width: calc(400 * var(--u));
+	color: #fff;
+}
+
+.qa-desk .cp-label {
+	color: #8ec5ff;
+}
+
+.qa-desk ul {
+	margin-top: calc(34 * var(--u)) !important;
+}
+
+.qa-desk li + li {
+	margin-top: calc(51 * var(--u));
+}
+
+.qa-desk strong,
+.qa-desk span {
+	display: block;
+}
+
+.qa-desk strong {
+	font-size: max(17px, calc(25 * var(--u)));
+	line-height: 1.4;
+}
+
+.qa-desk span {
+	font-size: max(14px, calc(19 * var(--u)));
+	line-height: 1.45;
+	color: #b9c4dd;
+}
+
+.qa-desk svg {
+	width: calc(446 * var(--u));
+	margin: calc(88 * var(--u)) 0 0 calc(-50 * var(--u));
+}
+
+.qa-desk--next {
+	left: calc(914 * var(--u));
+	top: calc(45 * var(--u));
+	width: calc(347 * var(--u));
+	color: var(--ink);
+}
+
+.qa-desk--next .cp-label {
+	color: #5f6780;
+}
+
+.qa-desk--next ul {
+	margin-top: calc(28 * var(--u)) !important;
+}
+
+.qa-desk--next li {
+	min-height: calc(119 * var(--u));
+	padding: calc(25 * var(--u));
+	border: 1.5px dashed #5f7bb5;
+	border-radius: calc(25 * var(--u));
+	background: rgb(255 255 255 / 0.35);
+	transition: opacity 0.5s var(--ease-soft) calc(0.4s + var(--k) * 60ms);
+}
+
+.qa-desk--next li:first-child {
+	border-color: var(--blue);
+}
+
+.qa-desk--next li + li {
+	margin-top: calc(20 * var(--u));
+}
+
+.is-waiting .qa-desk--next li {
+	opacity: 0;
+}
+
+.qa-desk--next span {
+	color: #4a5a80;
+}
+
+/* ---------- Scan to connect (QA 05) ---------- */
+
+.qa-way {
+	background: linear-gradient(#b8d6ff, var(--mist));
+}
+
+.qa-way__studio {
+	overflow: hidden;
+	box-shadow: 0 20px 50px rgb(11 30 85 / 0.16);
+	transition:
+		opacity 0.6s var(--ease-soft),
+		transform 0.6s var(--ease-soft);
+}
+
+.is-waiting .qa-way__studio {
+	opacity: 0;
+	transform: translateY(24px);
+}
+
+.qa-way__phone {
+	transition:
+		opacity 0.7s var(--ease-soft) 0.35s,
+		transform 0.7s var(--ease-soft) 0.35s;
+}
+
+.is-waiting .qa-way__phone {
+	opacity: 0;
+	transform: translateX(60px);
+}
+
+.qa-steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 16px !important;
+	counter-reset: step;
+}
+
+.qa-steps li {
+	position: relative;
+	counter-increment: step;
+}
+
+.qa-steps img {
+	border-radius: var(--round-card);
+}
+
+.qa-steps h3 {
+	margin-top: 24px;
+	padding-left: 26px;
+	font-size: var(--size-name);
+	line-height: 28px;
+}
+
+.qa-steps h3::before {
+	content: counter(step);
+	position: absolute;
+	left: 0;
+	font: 500 15px/28px var(--mono);
+	color: var(--blue);
+}
+
+.qa-steps p {
+	margin-top: 4px;
+	padding-left: 26px;
+	font-size: var(--size-body);
+	line-height: 26px;
+	color: var(--body);
+}
+
+/* The lime line passes over the code once and rests where it's drawn. */
+.qa-scan {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--round-card);
+}
+
+.qa-scan i {
+	position: absolute;
+	left: 34.8%;
+	top: 49.6%;
+	width: 48.1%;
+	height: 3px;
+	background: var(--lime);
+	box-shadow: 0 0 12px 3px rgb(200 242 90 / 0.45);
+}
+
+.is-in .qa-scan i {
+	animation: qa-scan 1.2s ease-in-out 0.6s backwards;
+}
+
+@keyframes qa-scan {
+	0% {
+		top: 33%;
+	}
+	60% {
+		top: 82%;
+	}
+}
+
+.qa-steps + .cp-choice {
+	margin-top: 52px;
+}
+
+/* ---------- Keys (QA 06) ---------- */
+
+.qa-safe {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	width: min(100% - 32px, 1680px);
+	margin-inline: auto;
+}
+
+.qa-safe > div {
+	height: 540px;
+	padding: 44px 48px 0;
+	border-radius: 40px;
+	overflow: hidden;
+	background: #8ec5ff;
+}
+
+.qa-safe > .qa-safe__code {
+	background: var(--lime);
+}
+
+.qa-safe h3,
+.qa-keys h3,
+.qa-rule__words h3 {
+	font-size: 34px;
+	line-height: 42px;
+	letter-spacing: -0.015em;
+	text-wrap: pretty;
+}
+
+.qa-safe h3 {
+	max-width: 520px;
+}
+
+.qa-safe__code .cp-shot {
+	max-width: 560px;
+	margin: 46px auto 0;
+	border-radius: 32px 32px 0 0;
+	overflow: hidden;
+}
+
+.qa-safe__phones img {
+	max-width: 600px;
+	margin: 92px auto 0;
+	border-radius: 26px;
+	box-shadow: 0 16px 40px rgb(11 30 85 / 0.12);
+}
+
+.cp .qa-keys {
+	display: flex;
+	justify-content: space-between;
+	height: 700px;
+	margin-top: 16px;
+	padding: 56px 168px 0 64px;
+	background: var(--mist);
+}
+
+.qa-keys__left {
+	flex: 0 1 560px;
+}
+
+.qa-keys table {
+	width: min(100%, 516px);
+	margin-top: 38px;
+	border-collapse: collapse;
+	table-layout: fixed;
+	text-align: left;
+}
+
+.qa-keys th:first-child,
+.qa-keys td:first-child {
+	width: 40%;
+}
+
+.qa-keys :is(th, td) {
+	padding: 0;
+	font-weight: 500;
+	text-align: center;
+}
+
+.qa-keys thead :is(th, td) {
+	padding-bottom: 20px;
+	font-size: var(--size-body);
+	font-weight: 400;
+	line-height: 25px;
+	color: #5f6673;
+}
+
+.qa-keys tbody tr {
+	border-top: 1px solid #d5def0;
+}
+
+.qa-keys tbody th {
+	padding: 21px 0 24px;
+	font-size: 22px;
+	line-height: 32px;
+	text-align: left;
+}
+
+.qa-keys small {
+	display: block;
+	font-size: var(--size-ui);
+	font-weight: 400;
+	line-height: 23px;
+	color: #5f6673;
+}
+
+.qa-mark {
+	display: inline-grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: rgb(31 184 106 / 0.14);
+	color: #128a4d;
+	transition:
+		opacity 0.35s var(--ease-soft) calc(0.4s + var(--k) * 40ms),
+		scale 0.35s var(--ease-pop) calc(0.4s + var(--k) * 40ms);
+}
+
+.qa-mark--no {
+	background: rgb(255 122 89 / 0.16);
+	color: #d9481f;
+}
+
+.is-waiting .qa-mark {
+	opacity: 0;
+	scale: 0.6;
+}
+
+.qa-mark svg {
+	display: block;
+	width: 34px;
+	height: 34px;
+}
+
+.qa .qa-keys__phone {
+	--u: 1px;
+	flex: none;
+	align-self: flex-start;
+	width: 340px;
+	margin-top: 8px;
+	border-radius: 47px;
+}
+
+.qa-keys + .cp-choice {
+	margin-top: 24px;
+}
+
+/* ---------- One stitched line, five steps (QA 07) ---------- */
+
+.qa-loop {
+	--u: calc(100cqi / 1408);
+	height: calc(860 * var(--u));
+	background: linear-gradient(var(--blue), #7fb2ff);
+	color: #fff;
+}
+
+.qa-loop::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(689 * var(--u));
+	height: 2px;
+	background: repeating-linear-gradient(90deg, var(--lime) 0 12px, transparent 12px 21px);
+	transition: clip-path 1.1s linear 0.2s;
+	clip-path: inset(0);
+}
+
+.qa-loop.is-waiting::before {
+	clip-path: inset(0 100% 0 0);
+}
+
+.qa-loop li {
+	position: absolute;
+	left: calc((54 + 262 * var(--k)) * var(--u));
+	top: 0;
+	width: calc(252 * var(--u));
+	height: 100%;
+	text-align: center;
+}
+
+.qa .qa-loop__phone {
+	position: absolute;
+	left: calc(10 * var(--u));
+	top: calc(var(--top) * var(--u));
+	width: calc(232 * var(--u));
+	border-radius: calc(32 * var(--u));
+	transition:
+		opacity 0.6s var(--ease-soft) calc(var(--k) * 90ms),
+		transform 0.6s var(--ease-soft) calc(var(--k) * 90ms);
+}
+
+.is-waiting .qa-loop__phone {
+	opacity: 0;
+	transform: translateY(40px);
+}
+
+.qa-loop .cp-pin {
+	position: absolute;
+	left: calc(50% - 20px);
+	top: calc(690 * var(--u) - 20px);
+	transition:
+		opacity 0.35s var(--ease-soft) calc(0.3s + var(--k) * 200ms),
+		scale 0.35s var(--ease-pop) calc(0.3s + var(--k) * 200ms);
+}
+
+.qa-loop.is-waiting .cp-pin {
+	opacity: 0;
+	scale: 0.6;
+}
+
+.qa-loop h3 {
+	position: absolute;
+	inset: calc(728 * var(--u)) 0 auto;
+	font-size: max(15px, calc(22 * var(--u)));
+	line-height: 30px;
+}
+
+/* ---------- 24 screens (QA 08) ---------- */
+
+.qa-all {
+	margin-top: 40px !important;
+	padding-bottom: 68px;
+	background: linear-gradient(#2447eb, #1a37c4);
+	color: #fff;
+}
+
+.qa-all__hem {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 40px;
+	min-height: 196px;
+	margin-bottom: 48px;
+	padding: 48px 78px 48px 72px;
+	background: #1f40db;
+}
+
+.qa-all__hem::before,
+.qa-all__hem::after {
+	content: '';
+	position: absolute;
+	left: 40px;
+	right: 40px;
+	top: 19px;
+	height: 2px;
+	background: repeating-linear-gradient(90deg, var(--lime) 0 12px, transparent 12px 21px);
+}
+
+.qa-all__hem::after {
+	top: auto;
+	bottom: 19px;
+}
+
+.qa-all h2 {
+	white-space: nowrap;
+	font-size: 52px;
+	line-height: 60px;
+	letter-spacing: -0.025em;
+}
+
+.qa-all__hem p:not(.cp-label) {
+	max-width: 470px;
+	font-size: var(--size-lead);
+	line-height: 28px;
+	color: #dfe8ff;
+}
+
+.qa-all ul {
+	display: grid;
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	gap: 16px;
+	margin: 22px 72px 0 !important;
+	transition:
+		opacity 0.6s var(--ease-soft) calc(0.1s + var(--k) * 80ms),
+		transform 0.6s var(--ease-soft) calc(0.1s + var(--k) * 80ms);
+}
+
+.qa-all.is-waiting ul {
+	opacity: 0;
+	transform: translateY(40px);
+}
+
+.qa-all li img {
+	border-radius: 14% / 6.4%;
+	background: rgb(255 255 255 / 0.1);
+}
+
+/* ---------- The keyboard rule (QA 09) ---------- */
+
+.qa-rule {
+	height: 800px;
+	background: var(--mist);
+}
+
+.qa-rule__pic {
+	position: absolute;
+	left: 9.94%;
+	top: 64px;
+	width: 340px;
+}
+
+.qa .qa-rule__pic .cp-phone {
+	--u: 1px;
+	position: relative;
+	border-radius: 47px;
+}
+
+.qa-rule__keys {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	border-radius: 20px 20px 0 0;
+	transition: transform 0.5s var(--ease-curve, cubic-bezier(0.76, 0, 0.24, 1)) 0.7s;
+}
+
+.is-waiting .qa-rule__keys {
+	transform: translateY(81.6%);
+}
+
+.qa-rule__pic > .cp-pin {
+	position: absolute;
+	left: var(--px);
+	top: var(--py);
+	transition:
+		opacity 0.35s var(--ease-soft) calc(1.1s + var(--k) * 80ms),
+		scale 0.35s var(--ease-pop) calc(1.1s + var(--k) * 80ms);
+}
+
+.is-waiting .qa-rule__pic > .cp-pin {
+	opacity: 0;
+	scale: 0.6;
+}
+
+.qa-rule__words {
+	margin-left: 45.45%;
+	padding: 64px 64px 0 0;
+}
+
+.qa-rule__words h3 {
+	max-width: 600px;
+}
+
+.qa-rule__words ol {
+	margin-top: 68px !important;
+}
+
+.qa-rule__words li {
+	position: relative;
+	max-width: 580px;
+	min-height: 104px;
+	padding-left: 60px;
+}
+
+.qa-rule__words li + li {
+	margin-top: 66px;
+}
+
+.qa-rule__words .cp-pin {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.qa-rule__words h4 {
+	padding-top: 2px;
+	font-size: 28px;
+	line-height: 36px;
+	letter-spacing: -0.015em;
+}
+
+.qa-rule__words p {
+	max-width: 520px;
+	margin-top: 10px;
+	font-size: var(--size-lead);
+	line-height: 28px;
+	color: var(--body);
+}
+
+/* ---------- Moments that go wrong ---------- */
+
+.qa .qa-moments__title {
+	margin-block: 80px 40px !important;
+}
+
+.qa-moments__title {
+	text-wrap: balance;
+}
+
+.qa .qa-moments {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.qa-moments__pic {
+	container-type: inline-size;
+	aspect-ratio: 416 / 520;
+	border-radius: 32px;
+	overflow: hidden;
+}
+
+.qa .qa-moments__pic .cp-phone {
+	--u: calc(100cqi / 416);
+	width: 72.1%;
+	margin: 11.5% auto 0;
+	border-radius: 13.7% / 6.3%;
+}
+
+.qa-moments h4 {
+	margin-top: 24px;
+	font-size: var(--size-name);
+	line-height: 28px;
+}
+
+.qa-moments p {
+	margin-top: 4px;
+	font-size: var(--size-body);
+	line-height: 26px;
+	color: var(--body);
+}
+
+/* ---------- 768 to 1279px ---------- */
+
+@media (max-width: 1279px) {
+	.qa-safe h3,
+	.qa-keys h3,
+	.qa-rule__words h3,
+	.qa .qa-moments__title {
+		font-size: 28px;
+		line-height: 36px;
+	}
+
+	.qa-safe > div {
+		height: 460px;
+		padding-inline: 32px;
+	}
+
+	.cp .qa-keys {
+		padding: 48px 48px 0 40px;
+		gap: 32px;
+	}
+
+	.qa .qa-keys__phone {
+		width: 280px;
+		border-radius: 39px;
+	}
+
+	.qa-all__hem {
+		padding-inline: 40px;
+	}
+
+	.qa-all h2 {
+		font-size: 40px;
+		line-height: 48px;
+	}
+
+	.qa-all ul {
+		gap: 10px;
+		margin-inline: 40px !important;
+	}
+
+	.qa-rule {
+		height: 720px;
+	}
+
+	.qa-rule__pic {
+		left: 40px;
+		width: 280px;
+	}
+
+	.qa .qa-rule__pic .cp-phone {
+		border-radius: 39px;
+	}
+
+	.qa-rule__words {
+		margin-left: 372px;
+		padding-right: 32px;
+	}
+
+	.qa-rule__words ol {
+		margin-top: 40px !important;
+	}
+
+	.qa-rule__words li + li {
+		margin-top: 32px;
+	}
+
+	.qa-rule__words h4 {
+		font-size: 22px;
+	}
+}
+
+/* ---------- Phones (drawn at 390) ---------- */
+
+@media (max-width: 767px) {
+	.qa .d-only {
+		display: none;
+	}
+
+	.qa :is(div, p).m-only {
+		display: block;
+	}
+
+	.qa .cp-open__copy {
+		padding-bottom: 30px;
+	}
+
+	.qa .cp-open__title {
+		font-size: 42px;
+		line-height: 46px;
+		letter-spacing: -0.035em;
+	}
+
+	.qa-open__side {
+		--rim: 4.4 !important;
+		--up: 160px;
+	}
+
+	.qa-open__home {
+		--rim: 6 !important;
+		--up: 120px;
+	}
+
+	.qa .qa-people,
+	.qa .qa-moments {
+		display: flex;
+		gap: 12px;
+	}
+
+	.qa-people li {
+		width: 300px;
+		border-radius: 24px;
+	}
+
+	.qa-people img {
+		aspect-ratio: 300 / 390;
+	}
+
+	.qa-people p {
+		inset: auto 12px 12px;
+		padding: 11px 16px;
+		border-radius: 16px;
+		font-size: var(--size-ui);
+		line-height: 24px;
+	}
+
+	.qa-people strong {
+		margin: 0;
+		font-size: 20px;
+		line-height: 28px;
+	}
+
+	/* The pocket and the desk are two panels, one under the other (QA 11). */
+	.cp .qa-sort {
+		--u: calc(100cqi / 374);
+		border-radius: 0;
+		background: none;
+		overflow: visible;
+	}
+
+	.qa-jobs,
+	.qa-desk {
+		border-radius: 28px;
+		overflow: hidden;
+		background: var(--ink);
+	}
+
+	.qa-sort--sky :is(.qa-jobs, .qa-desk) {
+		background: linear-gradient(var(--pale), #b9dbff);
+	}
+
+	.qa .qa-jobs .qa-jobs__label,
+	.qa .qa-sort--sky .qa-jobs__label,
+	.qa-desk .cp-label {
+		left: 20px;
+		top: 28px;
+		font-size: var(--size-label);
+		line-height: 18px;
+	}
+
+	.qa-jobs li {
+		display: block;
+		padding: 12px 18px;
+		font-size: var(--size-note);
+		line-height: 22px;
+		transform: translate(0, var(--lift, 0));
+	}
+
+	.qa-jobs strong,
+	.qa-desk strong {
+		display: block;
+		font-size: var(--size-name);
+		line-height: 28px;
+	}
+
+	.qa-jobs li span {
+		padding: 0;
+		text-align: left;
+	}
+
+	.qa-desk {
+		position: static;
+		width: auto;
+		margin-top: 12px;
+		padding: 28px 20px 34px;
+	}
+
+	.qa-desk ul,
+	.qa-desk--next ul {
+		margin-top: 16px !important;
+	}
+
+	.qa-desk li + li {
+		margin-top: 18px;
+	}
+
+	.qa-desk span {
+		font-size: var(--size-note);
+		line-height: 22px;
+	}
+
+	.qa-desk svg {
+		display: block;
+		width: 268px;
+		margin: 30px auto 0;
+	}
+
+	.qa-desk--next {
+		padding: 28px 16px 16px;
+	}
+
+	.qa-desk--next .cp-label {
+		padding-left: 4px;
+	}
+
+	.qa-desk--next ul {
+		margin-top: 14px !important;
+	}
+
+	.qa-desk--next li {
+		min-height: 80px;
+		padding: 12px 16px;
+		border: 0;
+		border-radius: 16px;
+		background: rgb(255 255 255 / 0.45);
+	}
+
+	.qa-desk--next li + li {
+		margin-top: 8px;
+	}
+
+	.qa-way__phone {
+		--rim: 6.5 !important;
+	}
+
+	.qa-way__studio .cp-shot img {
+		width: auto;
+		max-width: none;
+		height: calc(335 * var(--u));
+	}
+
+	.qa-steps {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 26px;
+		margin-top: 24px !important;
+	}
+
+	.qa-steps img,
+	.qa-scan {
+		border-radius: 24px;
+	}
+
+	.qa-steps img {
+		aspect-ratio: 358 / 240;
+		object-fit: cover;
+	}
+
+	.qa-steps h3 {
+		margin-top: 15px;
+		padding-left: 22px;
+	}
+
+	.qa-steps h3::before {
+		font-size: var(--size-label);
+	}
+
+	.qa-steps p {
+		margin-top: 2px;
+		padding-left: 22px;
+		line-height: 27px;
+	}
+
+	.qa-steps + .cp-choice {
+		margin-top: 26px;
+	}
+
+	.qa-safe {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+		width: calc(100% - 16px);
+	}
+
+	.qa-safe > div {
+		height: auto;
+		padding: 28px 20px 24px;
+		border-radius: 28px;
+	}
+
+	.qa-safe h3,
+	.qa-keys h3,
+	.qa-rule__words h3 {
+		font-size: 24px;
+		line-height: 30px;
+		letter-spacing: -0.01em;
+	}
+
+	.qa .qa-moments__title {
+		margin-block: 40px 20px !important;
+		font-size: 24px;
+		line-height: 30px;
+	}
+
+	.qa-safe__code .cp-shot {
+		width: 250px;
+		margin-top: 22px;
+		border-radius: 22px;
+	}
+
+	.qa-safe__phones {
+		padding-inline: 12px !important;
+		padding-bottom: 20px !important;
+	}
+
+	.qa-safe__phones h3 {
+		padding-inline: 8px;
+	}
+
+	.qa-safe__phones img {
+		margin-top: 22px;
+		border-radius: 18px;
+	}
+
+	.cp .qa-keys {
+		display: block;
+		height: 942px;
+		margin-top: 8px;
+		padding: 28px 20px 0;
+	}
+
+	.qa-keys table {
+		width: 100%;
+		margin-top: 24px;
+	}
+
+	.qa-keys th:first-child,
+	.qa-keys td:first-child {
+		width: 48%;
+	}
+
+	.qa-keys thead :is(th, td) {
+		padding-bottom: 10px;
+		font-size: var(--size-small);
+		line-height: 20px;
+	}
+
+	.qa-keys tbody th {
+		height: 75px;
+		padding: 13px 8px 14px 0;
+		font-size: var(--size-body);
+		line-height: 24px;
+	}
+
+	.qa-keys small {
+		font-size: var(--size-note);
+		line-height: 22px;
+	}
+
+	.qa .qa-keys__phone {
+		--rim: 7;
+		width: 250px;
+		margin: 28px auto 0;
+		border-radius: 34px;
+	}
+
+	.qa-keys + .cp-choice {
+		margin-top: 12px;
+	}
+
+	/* One swipe row, with the line running behind all five (QA 12). */
+	.cp .qa-loop {
+		--u: 1px;
+		height: 730px;
+	}
+
+	.qa-loop > .cp-label {
+		padding: 24px 20px 10px;
+		color: var(--lime);
+	}
+
+	.qa-loop::before {
+		top: 632px;
+	}
+
+	.qa .qa-loop ol {
+		gap: 18px;
+	}
+
+	.qa-loop li {
+		position: relative;
+		left: 0;
+		width: 248px;
+		height: 676px;
+	}
+
+	.qa .qa-loop__phone {
+		--rim: 7;
+		left: 6px;
+		top: 8px;
+		width: 236px;
+		border-radius: 32px;
+	}
+
+	.qa-loop .cp-pin {
+		left: calc(50% - 20px);
+		top: 561px;
+		width: 40px;
+		height: 40px;
+		transition: opacity 0.25s;
+	}
+
+	.qa-loop li:not(.is-current) .cp-pin {
+		opacity: 0.4;
+	}
+
+	.qa-loop h3 {
+		inset: 614px 0 auto;
+		font-size: 22px;
+	}
+
+	.qa-all {
+		margin-top: 72px !important;
+		padding-bottom: 24px;
+	}
+
+	.qa-all__hem {
+		display: block;
+		min-height: 0;
+		margin-bottom: 24px;
+		padding: 42px 20px 36px;
+	}
+
+	.qa-all__hem::before,
+	.qa-all__hem::after {
+		left: 20px;
+		right: 20px;
+		top: 17px;
+		background: repeating-linear-gradient(90deg, var(--lime) 0 9px, transparent 9px 15px);
+	}
+
+	.qa-all__hem::after {
+		top: auto;
+		bottom: 15px;
+	}
+
+	.qa-all h2 {
+		font-size: 34px;
+		line-height: 40px;
+	}
+
+	.qa-all__hem p:not(.cp-label) {
+		margin-top: 12px;
+		font-size: var(--size-body);
+		line-height: 27px;
+	}
+
+	.qa-all__hem .cp-label {
+		margin-top: 20px;
+		color: var(--lime);
+	}
+
+	.qa .qa-all ul {
+		display: flex;
+		gap: 12px;
+		margin: 16px 0 0 !important;
+	}
+
+	.qa-all li {
+		width: 224px;
+	}
+
+	.qa-rule {
+		height: auto;
+		padding: 24px 20px 32px;
+	}
+
+	.qa-rule__pic {
+		position: relative;
+		left: 0;
+		top: 0;
+		width: 280px;
+		margin-inline: auto;
+	}
+
+	.qa .qa-rule__pic .cp-phone {
+		--rim: 7;
+		border-radius: 38px;
+	}
+
+	.qa-rule__words {
+		margin: 28px 0 0;
+		padding: 0;
+	}
+
+	.qa-rule__words ol {
+		margin-top: 22px !important;
+	}
+
+	.qa-rule__words li {
+		min-height: 0;
+		padding-left: 46px;
+	}
+
+	.qa-rule__words li + li {
+		margin-top: 24px;
+	}
+
+	.qa-rule__words h4 {
+		font-size: var(--size-name);
+		line-height: 28px;
+	}
+
+	.qa-rule__words p {
+		margin-top: 2px;
+		font-size: var(--size-body);
+		line-height: 27px;
+	}
+
+	.qa-moments li {
+		width: 300px;
+	}
+
+	.qa-moments__pic {
+		aspect-ratio: 300 / 470;
+		border-radius: 24px;
+	}
+
+	.qa .qa-moments__pic .cp-phone {
+		width: 82%;
+		margin-top: 8%;
+	}
+
+	.qa-moments h4 {
+		margin-top: 14px;
+		padding-left: 2px;
+	}
+
+	.qa-moments p {
+		margin-top: 2px;
+		padding-left: 2px;
+		line-height: 27px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.qa-open__home,
+	.qa-open__side,
+	.qa-flap--draw mask path,
+	.is-in .qa-scan i {
+		animation: none;
+	}
+
+	.qa *,
+	.qa *::before {
+		transition: none !important;
+	}
+}
