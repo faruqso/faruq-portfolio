@@ -5,10 +5,10 @@
  */
 
 .bk {
-	--day: #dcdcd9;
-	--soft: #6b6b6b;
+	--day: var(--grey-86);
+	--soft: var(--grey-42);
 	--line: #e2e2df;
-	--fill: #f3f3f1;
+	--fill: var(--grey-95);
 	background: var(--light-bg);
 	letter-spacing: -0.02em;
 }
@@ -50,12 +50,12 @@
 	font-size: 88px;
 	line-height: 92px;
 	letter-spacing: -0.05em;
-	color: #0a0a0a;
+	color: var(--black);
 	outline: 0;
 }
 
 .bk__top h1 > span:not(.is-first) {
-	color: #969696;
+	color: var(--grey-60);
 }
 
 .bk__top h1 span {
@@ -71,11 +71,11 @@
 .bk__lead {
 	width: 520px;
 	margin-top: 20px !important;
-	font-size: 18px;
+	font-size: var(--size-lead);
 	font-weight: 500;
 	line-height: 26px;
 	letter-spacing: -0.025em;
-	color: #5c5c5c;
+	color: var(--grey-36);
 }
 
 .bk__cards {
@@ -93,7 +93,7 @@
 	height: 235px;
 	padding: 5px;
 	border-radius: 12px;
-	background: #fff;
+	background: var(--grey-100);
 	box-shadow: -3px 6px 24px rgb(0 0 0 / 0.12);
 	transition:
 		translate 0.7s var(--ease-pop),
@@ -124,7 +124,7 @@
 .bk-photo__in {
 	position: relative;
 	height: 100%;
-	border-radius: 8px;
+	border-radius: var(--round-small);
 	overflow: hidden;
 }
 
@@ -146,12 +146,12 @@
 	inset: 0;
 	display: grid;
 	place-items: center;
-	border-radius: 8px;
+	border-radius: var(--round-small);
 	backface-visibility: hidden;
 }
 
 [data-guest-card] span {
-	background: #e6e6e3;
+	background: var(--grey-90);
 	font-size: 28px;
 	font-weight: 500;
 	letter-spacing: -0.04em;
@@ -163,7 +163,7 @@
 	font-size: 52px;
 	font-weight: 500;
 	letter-spacing: -0.04em;
-	color: #fff;
+	color: var(--grey-100);
 	transform: rotateY(180deg);
 }
 
@@ -192,8 +192,8 @@
 	min-height: 736px;
 	margin-inline: auto;
 	padding: 16px 16px 16px 64px;
-	border-radius: 40px;
-	background: #fff;
+	border-radius: var(--round-panel);
+	background: var(--grey-100);
 }
 
 .bk__left {
@@ -247,7 +247,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	border: 1px solid transparent;
 	border-radius: 22px;
 	background: var(--fill);
-	font-size: 16px;
+	font-size: var(--size-ui);
 	font-weight: 500;
 	letter-spacing: inherit;
 	white-space: nowrap;
@@ -260,7 +260,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk .bk-zone__pill[aria-expanded='true'] {
 	border-color: var(--ink);
-	background: #fff;
+	background: var(--grey-100);
 }
 
 .bk-weeks {
@@ -274,14 +274,14 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	width: 44px;
 	height: 44px;
 	padding: 0;
-	border: 1px solid #d9d9d6;
+	border: 1px solid var(--grey-84);
 	border-radius: 50%;
-	background: #fff;
-	transition: background-color 0.2s;
+	background: var(--grey-100);
+	transition: background-color var(--fast);
 }
 
 .bk .bk-weeks button:disabled {
-	color: #b8b8b4;
+	color: var(--grey-71);
 	cursor: default;
 }
 
@@ -299,7 +299,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	height: 112px;
 	padding: 15px 17px;
 	border: 1px solid transparent;
-	border-radius: 20px;
+	border-radius: var(--round-box);
 	background: var(--fill);
 	text-align: left;
 	letter-spacing: inherit;
@@ -309,7 +309,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 }
 
 .bk-day span {
-	font-size: 15px;
+	font-size: var(--size-note);
 	font-weight: 500;
 	line-height: 20px;
 	color: var(--soft);
@@ -333,17 +333,17 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk .bk-day[aria-checked='true'] {
 	background: var(--ink);
-	color: #fff;
+	color: var(--grey-100);
 }
 
 .bk-day[aria-checked='true'] :is(span, small) {
-	color: #c9c9c6;
+	color: var(--grey-78);
 }
 
 .bk .bk-day:disabled {
 	border-color: var(--line);
-	background: #fff;
-	color: #8c8c8c;
+	background: var(--grey-100);
+	color: var(--grey-54);
 	cursor: default;
 }
 
@@ -354,7 +354,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 }
 
 .bk-clocks > p {
-	font-size: 15px;
+	font-size: var(--size-note);
 	font-weight: 500;
 	line-height: 20px;
 	letter-spacing: -0.01em;
@@ -381,7 +381,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	position: relative;
 	width: 100%;
 	height: 100%;
-	background: linear-gradient(90deg, #121212, #282828 20.8%, var(--day) 35.4%, var(--day) 72.9%, #282828 87.5%, #121212);
+	background: linear-gradient(90deg, var(--ink), var(--grey-15) 20.8%, var(--day) 35.4%, var(--day) 72.9%, var(--grey-15) 87.5%, var(--ink));
 }
 
 /* Three of his days side by side, slid along by the difference. */
@@ -389,19 +389,19 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	width: 300%;
 	background-size: 33.3334% 100%;
 	translate: -33.333% 0;
-	transition: translate 0.8s var(--ease-curve);
+	transition: translate var(--slow) var(--ease-curve);
 }
 
 .bk-bar__strip span {
 	position: absolute;
 	left: calc(var(--h) / 24 * 100% + 9px);
 	top: 6px;
-	font-size: 12px;
+	font-size: var(--size-label);
 	font-weight: 500;
 	line-height: 16px;
 	letter-spacing: -0.01em;
 	white-space: nowrap;
-	color: #dbdbd9;
+	color: var(--grey-86);
 }
 
 .bk-bar--his .bk-bar__strip span {
@@ -422,8 +422,8 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	bottom: 25px;
 	width: calc(var(--slot) - 3px);
 	border-radius: 6px;
-	background: #fff;
-	transition: left 0.8s var(--ease-curve);
+	background: var(--grey-100);
+	transition: left var(--slow) var(--ease-curve);
 }
 
 .bk-slots i.is-odd {
@@ -441,10 +441,10 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	width: 28px;
 	margin-left: -14px;
 	border: 2px solid var(--ink);
-	border-radius: 14px;
-	background: #fff;
+	border-radius: var(--round-tile);
+	background: var(--grey-100);
 	box-shadow: 0 6px 16px rgb(0 0 0 / 0.18);
-	font-size: 14px;
+	font-size: var(--size-small);
 	font-weight: 700;
 	color: var(--ink);
 	cursor: grab;
@@ -457,11 +457,11 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 .bk-handle.is-drag {
 	z-index: 3;
 	cursor: grabbing;
-	transition: background-color 0.2s;
+	transition: background-color var(--fast);
 }
 
 .bk-handle.is-off {
-	background: #d9d9d6;
+	background: var(--grey-84);
 }
 
 .bk-ghost {
@@ -474,7 +474,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	margin-left: -14px;
 	opacity: 0;
 	pointer-events: none;
-	transition: opacity 0.2s var(--ease-soft);
+	transition: opacity var(--fast) var(--ease-soft);
 }
 
 .bk-ghost.is-on {
@@ -490,8 +490,8 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	position: absolute;
 	inset: 0;
 	border: 2px solid var(--ink);
-	border-radius: 14px;
-	background: #fff;
+	border-radius: var(--round-tile);
+	background: var(--grey-100);
 }
 
 .bk-ghost.is-drag i {
@@ -504,20 +504,20 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	translate: -50% 0;
 	bottom: calc(100% + 6px);
 	padding: 0 14px;
-	border-radius: 14px;
+	border-radius: var(--round-tile);
 	background: var(--ink);
-	font-size: 14px;
+	font-size: var(--size-small);
 	font-weight: 500;
 	line-height: 28px;
 	white-space: nowrap;
-	color: #fff;
+	color: var(--grey-100);
 }
 
 .bk-ghost i + b {
 	top: calc(100% + 6px);
 	bottom: auto;
 	border: 1px solid var(--ink);
-	background: #fff;
+	background: var(--grey-100);
 	line-height: 26px;
 	color: var(--ink);
 }
@@ -533,14 +533,14 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 }
 
 .bk__pick h3 {
-	font-size: 20px;
+	font-size: var(--size-name);
 	line-height: 28px;
 	letter-spacing: -0.02em;
 }
 
 .bk__pick p,
 .bk-note {
-	font-size: 15px;
+	font-size: var(--size-note);
 	line-height: 22px;
 	letter-spacing: -0.01em;
 	color: var(--soft);
@@ -560,9 +560,9 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	gap: 8px;
 	height: 56px;
 	padding: 0 20px;
-	border: 1px solid #d9d9d6;
-	border-radius: 28px;
-	background: #fff;
+	border: 1px solid var(--grey-84);
+	border-radius: var(--round-card);
+	background: var(--grey-100);
 	white-space: nowrap;
 	letter-spacing: inherit;
 	transition:
@@ -572,12 +572,12 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 }
 
 .bk-time span {
-	font-size: 17px;
+	font-size: var(--size-body);
 	font-weight: 500;
 }
 
 .bk-time small {
-	font-size: 14px;
+	font-size: var(--size-small);
 	letter-spacing: -0.01em;
 	color: var(--soft);
 }
@@ -585,16 +585,16 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 .bk .bk-time[aria-checked='true'] {
 	border-color: var(--ink);
 	background: var(--ink);
-	color: #fff;
+	color: var(--grey-100);
 }
 
 .bk-time[aria-checked='true'] small {
-	color: #c9c9c6;
+	color: var(--grey-78);
 }
 
 @media (hover: hover) and (pointer: fine) {
 	.bk .bk-day:not(:disabled, [aria-checked='true']):hover {
-		background: #e6e6e3;
+		background: var(--grey-90);
 	}
 
 	.bk .bk-time:not([aria-checked='true']):hover {
@@ -603,7 +603,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 	.bk .bk-weeks button:not(:disabled):hover,
 	.bk .bk-back:hover {
-		background: #e6e6e3;
+		background: var(--grey-90);
 	}
 }
 
@@ -617,7 +617,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	padding: 0;
 	border: 0;
 	background: none;
-	font-size: 16px;
+	font-size: var(--size-ui);
 	font-weight: 500;
 	line-height: 28px;
 	letter-spacing: inherit;
@@ -636,7 +636,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	padding: 12px;
 	border: 1px solid var(--line);
 	border-radius: 24px;
-	background: #fff;
+	background: var(--grey-100);
 	box-shadow: 0 24px 60px rgb(0 0 0 / 0.14);
 	transform-origin: 40% 0;
 	transition:
@@ -657,7 +657,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	border-radius: 16px;
 	background: var(--fill);
 	font: inherit;
-	font-size: 16px;
+	font-size: var(--size-ui);
 	letter-spacing: inherit;
 	color: var(--ink);
 }
@@ -704,14 +704,14 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk-zones li strong {
 	display: block;
-	font-size: 16px;
+	font-size: var(--size-ui);
 	font-weight: 500;
 	line-height: 22px;
 }
 
 .bk-zones li span,
 .bk-zones li.is-none {
-	font-size: 14px;
+	font-size: var(--size-small);
 	line-height: 20px;
 	letter-spacing: -0.01em;
 	color: var(--soft);
@@ -727,8 +727,8 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	justify-content: space-between;
 	padding: 16px 0 0 16px;
 	border-top: 1px solid var(--line);
-	font-size: 15px;
-	color: #5c5c5c;
+	font-size: var(--size-note);
+	color: var(--grey-36);
 }
 
 .bk-toggle {
@@ -745,14 +745,14 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	border: 0;
 	border-radius: 19px;
 	background: none;
-	font-size: 15px;
+	font-size: var(--size-note);
 	font-weight: 500;
-	color: #5c5c5c;
+	color: var(--grey-36);
 }
 
 .bk .bk-toggle button[aria-checked='true'] {
 	background: var(--ink);
-	color: #fff;
+	color: var(--grey-100);
 }
 
 /* ---------- Details (Dev spec 08) ---------- */
@@ -766,7 +766,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	border: 0;
 	border-radius: 22px;
 	background: var(--fill);
-	font-size: 16px;
+	font-size: var(--size-ui);
 	font-weight: 500;
 	letter-spacing: inherit;
 }
@@ -786,7 +786,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 .bk-field label {
 	display: flex;
 	align-items: baseline;
-	font-size: 17px;
+	font-size: var(--size-body);
 	font-weight: 500;
 	line-height: 22px;
 }
@@ -838,7 +838,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 .bk-field p,
 .bk-note.is-error {
 	margin-top: 14px !important;
-	font-size: 15px;
+	font-size: var(--size-note);
 	font-weight: 500;
 	line-height: 22px;
 	letter-spacing: -0.01em;
@@ -869,7 +869,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk__step--sent h2 {
 	margin: 64px 0 20px;
-	font-size: 20px;
+	font-size: var(--size-name);
 	line-height: 28px;
 	letter-spacing: -0.02em;
 }
@@ -895,9 +895,9 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 .bk-sent__plans {
 	padding-top: 32px;
 	border-top: 1px solid var(--line);
-	font-size: 16px;
+	font-size: var(--size-ui);
 	line-height: 24px;
-	color: #5c5c5c;
+	color: var(--grey-36);
 }
 
 .bk-sent__plans a {
@@ -913,13 +913,13 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	display: flex;
 	flex: 0 0 392px;
 	flex-direction: column;
-	color: #fff;
+	color: var(--grey-100);
 }
 
 .bk-ticket__main,
 .bk-ticket__stub {
 	padding: 28px;
-	border-radius: 28px;
+	border-radius: var(--round-card);
 	background: var(--ink);
 }
 
@@ -938,7 +938,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	left: 28px;
 	right: 28px;
 	bottom: 0;
-	border-bottom: 1px dashed #5c5c5c;
+	border-bottom: 1px dashed var(--grey-36);
 }
 
 .bk-ticket__who {
@@ -957,16 +957,16 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk-ticket__who strong {
 	display: block;
-	font-size: 17px;
+	font-size: var(--size-body);
 	font-weight: 500;
 	line-height: 22px;
 }
 
 .bk-ticket__who span {
-	font-size: 14px;
+	font-size: var(--size-small);
 	line-height: 20px;
 	letter-spacing: -0.01em;
-	color: #a8a8a5;
+	color: var(--grey-64);
 }
 
 .bk-ticket__when {
@@ -975,8 +975,8 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	font-weight: 500;
 	line-height: 52px;
 	letter-spacing: -0.04em;
-	color: #5c5c5c;
-	transition: color 0.3s;
+	color: var(--grey-36);
+	transition: color var(--quick);
 }
 
 .bk-ticket__when span {
@@ -984,7 +984,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 }
 
 .has-picks .bk-ticket__when {
-	color: #fff;
+	color: var(--grey-100);
 }
 
 .bk-ticket dl {
@@ -1002,20 +1002,20 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 }
 
 .bk-ticket dt {
-	font-size: 15px;
+	font-size: var(--size-note);
 	letter-spacing: -0.01em;
 	white-space: pre;
-	color: #a8a8a5;
+	color: var(--grey-64);
 }
 
 .bk-ticket dd {
-	font-size: 16px;
+	font-size: var(--size-ui);
 	font-weight: 500;
 }
 
 .bk-ticket .is-empty dd {
 	font-weight: 400;
-	color: #a8a8a5;
+	color: var(--grey-64);
 }
 
 .bk-ticket__stub {
@@ -1031,15 +1031,15 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk-ticket__stub p {
 	margin-top: 14px;
-	font-size: 14px;
+	font-size: var(--size-small);
 	letter-spacing: -0.01em;
-	color: #a8a8a5;
+	color: var(--grey-64);
 }
 
 .bk .bk-next {
 	width: 100%;
 	min-height: 60px;
-	font-size: 17px;
+	font-size: var(--size-body);
 	letter-spacing: -0.02em;
 	box-shadow: none;
 	transition:
@@ -1048,8 +1048,8 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 }
 
 .bk .bk-next[aria-disabled='true'] {
-	background: #2a2a2a;
-	color: #a8a8a5;
+	background: var(--grey-17);
+	color: var(--grey-64);
 }
 
 .bk-next[aria-disabled='true'] > .fill {
@@ -1057,8 +1057,8 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 }
 
 .bk .bk-next.is-in:not([aria-disabled='true']) {
-	color: #fff;
-	box-shadow: inset 0 0 0 1px #5c5c5c;
+	color: var(--grey-100);
+	box-shadow: inset 0 0 0 1px var(--grey-36);
 }
 
 .bk-ticket__stamp {
@@ -1066,7 +1066,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	inset: 0;
 	display: grid;
 	place-items: center;
-	font-size: 17px;
+	font-size: var(--size-body);
 	font-weight: 500;
 	opacity: 0;
 	visibility: hidden;
@@ -1124,9 +1124,9 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk-call__head p {
 	flex: 0 0 380px;
-	font-size: 18px;
+	font-size: var(--size-lead);
 	line-height: 28px;
-	color: #5c5c5c;
+	color: var(--grey-36);
 }
 
 .bk-ruler {
@@ -1146,7 +1146,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	width: 2px;
 	height: 18px;
 	margin-left: -1px;
-	background: #b8b8b4;
+	background: var(--grey-71);
 }
 
 .bk-ruler__ticks i.is-mark {
@@ -1159,7 +1159,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	bottom: calc(100% + 10px);
 	left: 50%;
 	translate: -50% 0;
-	font-size: 14px;
+	font-size: var(--size-small);
 	font-weight: 500;
 	line-height: 18px;
 	white-space: nowrap;
@@ -1189,10 +1189,10 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	min-width: 0;
 	height: 330px;
 	padding: 24px;
-	border-radius: 28px;
-	background: #e4e4e1;
+	border-radius: var(--round-card);
+	background: var(--grey-90);
 	color: var(--ink);
-	transition: opacity 0.3s;
+	transition: opacity var(--quick);
 }
 
 .js .bk-ruler li:not(.is-now) {
@@ -1205,7 +1205,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk-ruler li:nth-child(3) {
 	background: var(--ink);
-	color: #fff;
+	color: var(--grey-100);
 }
 
 .bk-ruler h3 {
@@ -1216,13 +1216,13 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk-ruler li p {
 	max-width: 400px;
-	font-size: 17px;
+	font-size: var(--size-body);
 	line-height: 26px;
-	color: #4a4a4a;
+	color: var(--grey-29);
 }
 
 .bk-ruler li:nth-child(3) p {
-	color: #b8b8b4;
+	color: var(--grey-71);
 }
 
 .bk-ruler__handle {
@@ -1235,7 +1235,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	margin-left: -13px;
 	border: 2px solid var(--ink);
 	border-radius: 13px;
-	background: linear-gradient(90deg, #8c8c8c 2px, transparent 2px 4px, #8c8c8c 4px) 50% / 6px 16px no-repeat #fff;
+	background: linear-gradient(90deg, var(--grey-54) 2px, transparent 2px 4px, var(--grey-54) 4px) 50% / 6px 16px no-repeat var(--grey-100);
 	box-shadow: 0 6px 16px rgb(0 0 0 / 0.18);
 }
 
@@ -1253,7 +1253,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk-quote figcaption {
 	margin-top: 36px;
-	font-size: 16px;
+	font-size: var(--size-ui);
 	line-height: 24px;
 	letter-spacing: -0.01em;
 	color: var(--soft);
@@ -1261,7 +1261,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk-quote strong {
 	display: block;
-	font-size: 18px;
+	font-size: var(--size-lead);
 	font-weight: 500;
 	line-height: 26px;
 	color: var(--ink);
@@ -1318,7 +1318,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		width: 212px;
 		min-height: 124px;
 		margin-top: 16px !important;
-		font-size: 16px;
+		font-size: var(--size-ui);
 		line-height: 24px;
 	}
 
@@ -1343,7 +1343,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	}
 
 	[data-guest-card] span {
-		font-size: 14px;
+		font-size: var(--size-small);
 	}
 
 	[data-guest-card] b {
@@ -1371,7 +1371,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		width: min(100% - 16px, 560px);
 		min-height: 0;
 		padding: 16px;
-		border-radius: 28px;
+		border-radius: var(--round-card);
 	}
 
 	.bk__left {
@@ -1418,7 +1418,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	}
 
 	.bk-day small {
-		font-size: 12px;
+		font-size: var(--size-label);
 		line-height: 16px;
 	}
 
@@ -1443,13 +1443,13 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 	.bk-bar {
 		height: 44px;
-		border-radius: 14px;
+		border-radius: var(--round-tile);
 	}
 
 	.bk-bar__strip span {
 		left: calc(var(--h) / 24 * 100% + 7px);
 		top: 4px;
-		font-size: 11px;
+		font-size: var(--size-tiny);
 		line-height: 14px;
 	}
 
@@ -1474,7 +1474,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		width: 19px;
 		margin-left: -9.5px;
 		border-radius: 10px;
-		font-size: 12px;
+		font-size: var(--size-label);
 	}
 
 	.bk__pick {
@@ -1482,7 +1482,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	}
 
 	.bk__pick h3 {
-		font-size: 18px;
+		font-size: var(--size-lead);
 		line-height: 26px;
 	}
 
@@ -1496,7 +1496,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	}
 
 	.bk-time span {
-		font-size: 16px;
+		font-size: var(--size-ui);
 	}
 
 	.bk-time small {
@@ -1535,7 +1535,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		margin-inline: auto;
 		padding: 36px 20px calc(20px + env(safe-area-inset-bottom));
 		border: 0;
-		border-radius: 28px 28px 0 0;
+		border-radius: var(--round-card) var(--round-card) 0 0;
 		translate: 0 var(--drag, 0);
 		transition: translate 0.5s var(--ease-curve);
 	}
@@ -1559,7 +1559,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		height: 4px;
 		margin-left: -24px;
 		border-radius: 2px;
-		background: #d6d6d4;
+		background: var(--grey-84);
 	}
 
 	.bk-zones__title {
@@ -1596,8 +1596,8 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	.is-sent .bk__left {
 		order: 2;
 		padding: 24px 16px;
-		border-radius: 28px;
-		background: #fff;
+		border-radius: var(--round-card);
+		background: var(--grey-100);
 	}
 
 	.bk-ticket {
@@ -1633,13 +1633,13 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 	.bk__step--sent h2 {
 		margin: 32px 0 16px;
-		font-size: 18px;
+		font-size: var(--size-lead);
 		line-height: 26px;
 	}
 
 	.bk__step--sent li {
 		padding: 13px 0 14px;
-		font-size: 18px;
+		font-size: var(--size-lead);
 		line-height: 25px;
 		letter-spacing: -0.02em;
 	}
@@ -1664,9 +1664,9 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		width: min(100% - 16px, 560px);
 		height: 88px;
 		padding: 0 16px 0 22px;
-		border-radius: 28px;
+		border-radius: var(--round-card);
 		background: var(--ink);
-		color: #fff;
+		color: var(--grey-100);
 		box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
 		translate: -50% calc(100% + 40px);
 		visibility: hidden;
@@ -1678,21 +1678,21 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	.bk-dock.is-on {
 		translate: -50% 0;
 		visibility: visible;
-		transition: translate 0.45s var(--ease-soft);
+		transition: translate var(--calm) var(--ease-soft);
 	}
 
 	.bk-dock strong {
 		display: block;
-		font-size: 17px;
+		font-size: var(--size-body);
 		font-weight: 500;
 		line-height: 24px;
 	}
 
 	.bk-dock span {
-		font-size: 14px;
+		font-size: var(--size-small);
 		line-height: 20px;
 		letter-spacing: -0.01em;
-		color: #a8a8a5;
+		color: var(--grey-64);
 	}
 
 	.bk .bk-dock button {
@@ -1700,17 +1700,17 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		height: 56px;
 		padding: 0 24px;
 		border: 0;
-		border-radius: 28px;
-		background: #fff;
-		font-size: 16px;
+		border-radius: var(--round-card);
+		background: var(--grey-100);
+		font-size: var(--size-ui);
 		font-weight: 500;
 		letter-spacing: inherit;
 		color: var(--ink);
 	}
 
 	.bk .bk-dock button[aria-disabled='true'] {
-		background: #2a2a2a;
-		color: #a8a8a5;
+		background: var(--grey-17);
+		color: var(--grey-64);
 	}
 
 	.bk .mbtn {
@@ -1737,7 +1737,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	}
 
 	.bk-label {
-		font-size: 12px;
+		font-size: var(--size-label);
 		line-height: 16px;
 	}
 
@@ -1753,7 +1753,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 	.bk-call__head p {
 		margin-top: 16px;
-		font-size: 17px;
+		font-size: var(--size-body);
 		line-height: 27px;
 	}
 
@@ -1807,7 +1807,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	}
 
 	.bk-ruler li p {
-		font-size: 16px;
+		font-size: var(--size-ui);
 		line-height: 24px;
 	}
 
@@ -1819,7 +1819,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		height: 18px;
 		margin: -9px 0 0;
 		border-radius: 9px;
-		background: #fff;
+		background: var(--grey-100);
 	}
 
 	.home .bk-quote {
@@ -1834,12 +1834,12 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 	.bk-quote figcaption {
 		margin-top: 22px;
-		font-size: 15px;
+		font-size: var(--size-note);
 		line-height: 22px;
 	}
 
 	.bk-quote strong {
-		font-size: 17px;
+		font-size: var(--size-body);
 		line-height: 24px;
 	}
 }

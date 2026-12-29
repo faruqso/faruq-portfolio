@@ -4,7 +4,7 @@
  */
 
 body:has(.rs) {
-	background: #fff;
+	background: var(--grey-100);
 }
 
 .rs-wrap {
@@ -13,10 +13,10 @@ body:has(.rs) {
 }
 
 .rs-label {
-	font: 500 12px/16px var(--mono);
-	letter-spacing: 0.5px;
+	font: var(--label);
+	letter-spacing: var(--label-space);
 	text-transform: uppercase;
-	color: #737373;
+	color: var(--grey-47);
 }
 
 .rs-narrow {
@@ -38,7 +38,7 @@ body:has(.rs) {
 
 .rs-head h2,
 .rs-print h2 {
-	font-size: 56px;
+	font-size: var(--size-title);
 	line-height: 64px;
 	letter-spacing: -2.2px;
 }
@@ -50,16 +50,16 @@ body:has(.rs) {
 	vertical-align: baseline;
 	font: 500 14px/0 var(--mono);
 	letter-spacing: 0;
-	color: #8a8a8a;
+	color: var(--grey-54);
 }
 
 .rs-head p {
 	flex: 0 0 330px;
 	padding-top: 10px;
 	text-align: right;
-	font-size: 17px;
+	font-size: var(--size-body);
 	line-height: 25px;
-	color: #9e9e9e;
+	color: var(--grey-64);
 }
 
 /* ---------- Hero (R1) ---------- */
@@ -103,30 +103,30 @@ body:has(.rs) {
 .rs-hero h1 {
 	width: max-content;
 	margin: 17px 0 24px -3px;
-	font-size: 80px;
+	font-size: var(--size-hero);
 	line-height: 86px;
 	letter-spacing: -3.6px;
 }
 
 .rs-hero h1 span {
 	display: block;
-	color: #a3a3a3;
-	transition: color 0.3s;
+	color: var(--grey-64);
+	transition: color var(--quick);
 }
 
 .rs[data-as='designer'] h1 [data-line='designer'],
 .rs[data-as='engineer'] h1 [data-line='engineer'] {
-	color: #080808;
+	color: var(--black);
 }
 
 .rs-sub {
 	width: 520px;
 	min-height: 81px;
-	font-size: 18px;
+	font-size: var(--size-lead);
 	font-weight: 500;
 	line-height: 27px;
 	letter-spacing: -0.4px;
-	color: #5c5c5c;
+	color: var(--grey-36);
 }
 
 .rs-switch {
@@ -145,8 +145,8 @@ body:has(.rs) {
 	position: relative;
 	display: flex;
 	padding: 5px;
-	border-radius: 999px;
-	background: #e4e4e2;
+	border-radius: var(--round-pill);
+	background: var(--grey-90);
 }
 
 /* The white pill that slides to the other side. */
@@ -157,8 +157,8 @@ body:has(.rs) {
 	left: 5px;
 	width: 170px;
 	height: 43px;
-	border-radius: 999px;
-	background: #fff;
+	border-radius: var(--round-pill);
+	background: var(--grey-100);
 	box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
 	transition:
 		translate 0.45s var(--ease-soft),
@@ -176,8 +176,8 @@ body:has(.rs) {
 	display: grid;
 	place-items: center;
 	height: 43px;
-	border-radius: 999px;
-	font-size: 16px;
+	border-radius: var(--round-pill);
+	font-size: var(--size-ui);
 	font-weight: 500;
 	letter-spacing: -0.3px;
 	cursor: pointer;
@@ -196,16 +196,16 @@ body:has(.rs) {
 }
 
 .rs-switch label span {
-	color: #6b6b6b;
+	color: var(--grey-42);
 	transition: color 0.1s 0.17s;
 }
 
 .rs-switch input:checked + span {
-	color: #0a0a0a;
+	color: var(--black);
 }
 
 .rs-switch label:has(input:focus-visible) {
-	outline: 2px solid #0a0a0a;
+	outline: 2px solid var(--black);
 	outline-offset: 2px;
 }
 
@@ -222,11 +222,11 @@ body:has(.rs) {
 	bottom: 64px;
 	display: flex;
 	gap: 20px;
-	font-size: 15px;
+	font-size: var(--size-note);
 	font-weight: 500;
 	line-height: 20px;
 	letter-spacing: -0.2px;
-	color: #787878;
+	color: var(--grey-47);
 }
 
 .rs-proof li {
@@ -303,9 +303,9 @@ body:has(.rs) {
 	z-index: 3;
 	margin-top: -100svh;
 	padding: 112px 0 200px;
-	border-radius: var(--radius, 40px) var(--radius, 40px) 0 0;
+	border-radius: var(--radius, var(--round-panel)) var(--radius, var(--round-panel)) 0 0;
 	background: var(--panel);
-	color: #fff;
+	color: var(--grey-100);
 }
 
 .rs-time {
@@ -323,16 +323,16 @@ body:has(.rs) {
 .rs-axis span {
 	position: absolute;
 	left: calc(var(--a) / var(--total) * 100%);
-	font: 500 12px/16px var(--mono);
-	letter-spacing: 0.5px;
+	font: var(--label);
+	letter-spacing: var(--label-space);
 	text-transform: uppercase;
-	color: #8a8a8a;
+	color: var(--grey-54);
 }
 
 .rs-axis .rs-axis__now {
 	left: auto;
 	right: 0;
-	color: #fff;
+	color: var(--grey-100);
 }
 
 .rs-own {
@@ -340,10 +340,10 @@ body:has(.rs) {
 	align-items: center;
 	height: 20px;
 	margin: 24px 0 44px !important;
-	font-size: 15px;
+	font-size: var(--size-note);
 	font-weight: 500;
 	letter-spacing: -0.2px;
-	color: #9e9e9e;
+	color: var(--grey-64);
 }
 
 .rs-own span {
@@ -355,7 +355,7 @@ body:has(.rs) {
 	flex: 1;
 	height: 4px;
 	border-radius: 2px;
-	background: #4a4a4a;
+	background: var(--grey-29);
 }
 
 .rs-own i::after {
@@ -366,31 +366,31 @@ body:has(.rs) {
 	width: 12px;
 	height: 12px;
 	border-radius: 50%;
-	background: #fff;
+	background: var(--grey-100);
 }
 
 .home .rs-rows {
-	border-bottom: 1px solid #262626;
+	border-bottom: 1px solid var(--grey-15);
 }
 
 .rs-row {
-	--on: #242424;
-	--ink-on: #9e9e9e;
-	--name: #8f8f8f;
-	--what: #787878;
-	--n: #8a8a8a;
+	--on: var(--grey-15);
+	--ink-on: var(--grey-64);
+	--name: var(--grey-54);
+	--what: var(--grey-47);
+	--n: var(--grey-54);
 	position: relative;
-	border-top: 1px solid #262626;
+	border-top: 1px solid var(--grey-15);
 }
 
 .rs[data-as='designer'] .rs-time:not(.has-head) .rs-row[data-lit~='designer'],
 .rs[data-as='engineer'] .rs-time:not(.has-head) .rs-row[data-lit~='engineer'],
 .rs-time.has-head .rs-row.is-running {
-	--on: #fff;
-	--ink-on: #0b0b0b;
-	--name: #fff;
-	--what: #a3a3a3;
-	--n: #5c5c5c;
+	--on: var(--grey-100);
+	--ink-on: var(--panel);
+	--name: var(--grey-100);
+	--what: var(--grey-64);
+	--n: var(--grey-36);
 }
 
 .rs-row h3 {
@@ -410,7 +410,7 @@ body:has(.rs) {
 }
 
 .rs .rs-row button:focus-visible {
-	outline: 2px solid #fff;
+	outline: 2px solid var(--grey-100);
 	outline-offset: -4px;
 	border-radius: 12px;
 }
@@ -418,11 +418,11 @@ body:has(.rs) {
 .rs-row__name,
 .rs-row__what {
 	display: block;
-	transition: color 0.2s var(--turn, 0ms);
+	transition: color var(--fast) var(--turn, 0ms);
 }
 
 .rs-row__name {
-	font-size: 20px;
+	font-size: var(--size-name);
 	font-weight: 500;
 	line-height: 26px;
 	letter-spacing: -0.4px;
@@ -431,7 +431,7 @@ body:has(.rs) {
 
 .rs-row__what {
 	margin-top: 2px;
-	font-size: 14px;
+	font-size: var(--size-small);
 	font-weight: 400;
 	line-height: 18px;
 	color: var(--what);
@@ -482,7 +482,7 @@ body:has(.rs) {
 	top: 0;
 	bottom: 0;
 	width: 1px;
-	background: #1f1f1f;
+	background: var(--grey-12);
 }
 
 .rs-bar {
@@ -491,14 +491,14 @@ body:has(.rs) {
 	top: 24px;
 	width: calc((var(--b) - var(--a)) / var(--total) * 100%);
 	height: 40px;
-	border-radius: 20px;
+	border-radius: var(--round-box);
 	background: var(--on);
-	transition: background-color 0.2s var(--turn, 0ms);
+	transition: background-color var(--fast) var(--turn, 0ms);
 }
 
 .rs-bar--before {
 	width: calc((var(--b) - var(--a)) / var(--total) * 100% - 3px);
-	background: #1f1f1f;
+	background: var(--grey-12);
 }
 
 .rs-dates {
@@ -512,12 +512,12 @@ body:has(.rs) {
 	width: calc((var(--b) - var(--a)) / var(--total) * 100%);
 	height: 40px;
 	padding: 0 18px;
-	font: 500 12px/16px var(--mono);
-	letter-spacing: 0.5px;
+	font: var(--label);
+	letter-spacing: var(--label-space);
 	text-transform: uppercase;
 	white-space: nowrap;
 	color: var(--ink-on);
-	transition: color 0.2s var(--turn, 0ms);
+	transition: color var(--fast) var(--turn, 0ms);
 }
 
 .rs-dates__n {
@@ -567,7 +567,7 @@ body:has(.rs) {
 }
 
 .is-drawn .rs-dates {
-	animation: rs-fade 0.3s calc(0.6s + var(--k) * 80ms) backwards;
+	animation: rs-fade var(--quick) calc(0.6s + var(--k) * 80ms) backwards;
 }
 
 @keyframes rs-draw {
@@ -613,8 +613,8 @@ body:has(.rs) {
 	min-height: 180px;
 	margin-bottom: 28px;
 	padding: 32px;
-	border-radius: 28px;
-	background: #161616;
+	border-radius: var(--round-card);
+	background: var(--grey-8);
 	overflow: hidden;
 }
 
@@ -625,14 +625,14 @@ body:has(.rs) {
 .rs-did__card .rs-label {
 	flex: 0 0 calc(var(--side) - 32px);
 	padding-top: 4px;
-	color: #8a8a8a;
+	color: var(--grey-54);
 }
 
 .rs-did__text {
 	max-width: 470px;
-	font-size: 18px;
+	font-size: var(--size-lead);
 	line-height: 27px;
-	color: #e4e4e4;
+	color: var(--grey-90);
 }
 
 .rs-did__text p + p {
@@ -669,7 +669,7 @@ html:not(.js) .rs-did__pic {
 	bottom: 0;
 	opacity: 0;
 	pointer-events: none;
-	transition: opacity 0.2s;
+	transition: opacity var(--fast);
 }
 
 .has-head .rs-playhead {
@@ -682,7 +682,7 @@ html:not(.js) .rs-did__pic {
 	top: 0;
 	bottom: 0;
 	width: 2px;
-	background: #fff;
+	background: var(--grey-100);
 	mix-blend-mode: difference;
 }
 
@@ -697,13 +697,13 @@ html:not(.js) .rs-did__pic {
 	bottom: calc(100% + 0px);
 	translate: -50% 0;
 	padding: 6px 14px;
-	border-radius: 14px;
-	background: #fff;
-	font: 500 12px/16px var(--mono);
-	letter-spacing: 0.5px;
+	border-radius: var(--round-tile);
+	background: var(--grey-100);
+	font: var(--label);
+	letter-spacing: var(--label-space);
 	text-transform: uppercase;
 	white-space: nowrap;
-	color: #0b0b0b;
+	color: var(--panel);
 }
 
 .rs-also {
@@ -714,16 +714,16 @@ html:not(.js) .rs-did__pic {
 
 .rs-also h3 {
 	margin: 0;
-	font-size: 20px;
+	font-size: var(--size-name);
 	line-height: 32px;
 	letter-spacing: -0.4px;
 }
 
 .rs-also p {
 	max-width: 860px;
-	font-size: 20px;
+	font-size: var(--size-name);
 	line-height: 32px;
-	color: #a3a3a3;
+	color: var(--grey-64);
 }
 
 /* ---------- Toolbox and quote (R5) ---------- */
@@ -736,17 +736,17 @@ html:not(.js) .rs-did__pic {
 	display: grid;
 	grid-template-columns: 360px 1fr;
 	padding-top: 34px;
-	border-top: 1px solid #e6e6e6;
+	border-top: 1px solid var(--grey-90);
 }
 
 .rs-tools h2 {
 	margin: 4px 0 6px;
-	font-size: 20px;
+	font-size: var(--size-name);
 	line-height: 26px;
 }
 
 .rs-tools__top .rs-label {
-	font-size: 11px;
+	font-size: var(--size-tiny);
 }
 
 .rs-say {
@@ -755,16 +755,16 @@ html:not(.js) .rs-did__pic {
 	font-weight: 500;
 	line-height: 54px;
 	letter-spacing: -1.4px;
-	color: #a3a3a3;
+	color: var(--grey-64);
 }
 
 .rs-say .w {
-	transition: color 0.3s;
+	transition: color var(--quick);
 }
 
 .rs-say .w.is-filled,
 html:not(.js) .rs-say {
-	color: #080808;
+	color: var(--black);
 }
 
 .rs-lists {
@@ -778,16 +778,16 @@ html:not(.js) .rs-say {
 }
 
 .rs-lists li {
-	font-size: 17px;
+	font-size: var(--size-body);
 	line-height: 30px;
-	color: #2b2b2b;
+	color: var(--grey-17);
 }
 
 .home .rs-quote {
 	display: grid;
 	grid-template-columns: 360px 1fr;
 	padding-top: 55px;
-	border-top: 1px solid #e6e6e6;
+	border-top: 1px solid var(--grey-90);
 }
 
 .rs-quote > i {
@@ -795,17 +795,17 @@ html:not(.js) .rs-say {
 	font-size: 96px;
 	font-weight: 500;
 	line-height: 92px;
-	color: #c7c7c7;
+	color: var(--grey-78);
 }
 
 .rs-quote blockquote {
 	max-width: 900px;
 	min-height: 100px;
-	font-size: 40px;
+	font-size: var(--size-quote);
 	font-weight: 500;
 	line-height: 50px;
 	letter-spacing: -1.4px;
-	color: #080808;
+	color: var(--black);
 }
 
 .rs-quote figcaption {
@@ -815,14 +815,14 @@ html:not(.js) .rs-say {
 .rs-quote strong {
 	display: block;
 	margin-bottom: 8px;
-	font-size: 17px;
+	font-size: var(--size-body);
 	font-weight: 500;
 	line-height: 22px;
 	letter-spacing: -0.3px;
 }
 
 .rs-quote .rs-label {
-	font-size: 11px;
+	font-size: var(--size-tiny);
 }
 
 /* ---------- Things I started ---------- */
@@ -833,12 +833,12 @@ html:not(.js) .rs-say {
 
 .rs-started .rs-head p {
 	flex-basis: 230px;
-	color: #6b6b6b;
+	color: var(--grey-42);
 }
 
 .home .rs-started ul {
 	margin-top: 46px;
-	border-bottom: 1px solid #e6e6e6;
+	border-bottom: 1px solid var(--grey-90);
 }
 
 .rs-started li a {
@@ -847,9 +847,9 @@ html:not(.js) .rs-say {
 	grid-template-columns: 360px 1fr auto 72px;
 	align-items: center;
 	height: 104px;
-	border-top: 1px solid #e6e6e6;
-	color: #080808;
-	transition: opacity 0.3s;
+	border-top: 1px solid var(--grey-90);
+	color: var(--black);
+	transition: opacity var(--quick);
 }
 
 .rs-started strong {
@@ -860,9 +860,9 @@ html:not(.js) .rs-say {
 }
 
 .rs-started__line {
-	font-size: 18px;
+	font-size: var(--size-lead);
 	line-height: 26px;
-	color: #5c5c5c;
+	color: var(--grey-36);
 }
 
 .rs-started li i {
@@ -897,10 +897,10 @@ html:not(.js) .rs-say {
 	top: 0;
 	width: 282px;
 	height: 208px;
-	border: 5px solid #fff;
+	border: 5px solid var(--grey-100);
 	border-radius: 16px;
 	overflow: hidden;
-	background: #fff;
+	background: var(--grey-100);
 	box-shadow: 0 18px 44px rgb(0 0 0 / 0.2);
 	rotate: 3deg;
 	scale: 0.9;
@@ -924,7 +924,7 @@ html:not(.js) .rs-say {
 	border-radius: 11px;
 	object-fit: cover;
 	opacity: 0;
-	transition: opacity 0.2s;
+	transition: opacity var(--fast);
 }
 
 .rs-peek img.is-on {
@@ -942,10 +942,10 @@ html:not(.js) .rs-say {
 
 .rs-more > div {
 	padding-top: 28px;
-	border-top: 1px solid #e6e6e6;
-	font-size: 17px;
+	border-top: 1px solid var(--grey-90);
+	font-size: var(--size-body);
 	line-height: 26px;
-	color: #5c5c5c;
+	color: var(--grey-36);
 }
 
 .rs-more h2 {
@@ -958,7 +958,7 @@ html:not(.js) .rs-say {
 	font-weight: 500;
 	line-height: 32px;
 	letter-spacing: -0.6px;
-	color: #080808;
+	color: var(--black);
 }
 
 /* ---------- Take a copy: the printer (R6) ---------- */
@@ -971,10 +971,10 @@ html:not(.js) .rs-say {
 	height: 744px;
 	margin-inline: auto;
 	padding: 0 64px;
-	border-radius: 40px;
+	border-radius: var(--round-panel);
 	overflow: hidden;
 	background: var(--ink);
-	color: #fff;
+	color: var(--grey-100);
 }
 
 .rs-print__copy {
@@ -986,13 +986,13 @@ html:not(.js) .rs-say {
 .rs-print__copy p:not(.rs-label) {
 	max-width: 330px;
 	margin-top: 16px;
-	font-size: 18px;
+	font-size: var(--size-lead);
 	line-height: 27px;
-	color: #a3a3a3;
+	color: var(--grey-64);
 }
 
 .rs-print .rs-label {
-	color: #8f8f8f;
+	color: var(--grey-54);
 }
 
 .rs-print__copy .rs-label {
@@ -1023,10 +1023,10 @@ html:not(.js) .rs-say {
 	width: 320px;
 	height: 453px;
 	max-width: none;
-	border-radius: 8px;
+	border-radius: var(--round-small);
 	object-fit: cover;
 	object-position: 50% 0;
-	transition: bottom 0.45s var(--ease-soft);
+	transition: bottom var(--calm) var(--ease-soft);
 }
 
 .rs-slot__mouth {
@@ -1036,16 +1036,16 @@ html:not(.js) .rs-say {
 	right: -4px;
 	top: 515px;
 	height: 12px;
-	border: 1px solid #3d3d3d;
+	border: 1px solid var(--grey-23);
 	border-radius: 6px;
 	background: #000;
-	transition: border-color 0.45s var(--ease-soft);
+	transition: border-color var(--calm) var(--ease-soft);
 }
 
 .rs-slot h3 {
 	margin: 36px 0 4px 20px;
 	white-space: nowrap;
-	font-size: 20px;
+	font-size: var(--size-name);
 	line-height: 26px;
 	letter-spacing: -0.4px;
 }
@@ -1063,23 +1063,23 @@ html:not(.js) .rs-say {
 .rs[data-as='designer'] [data-slot='engineer'] .rs-slot__btn:not(.is-in),
 .rs[data-as='engineer'] [data-slot='designer'] .rs-slot__btn:not(.is-in) {
 	background: transparent;
-	color: #fff;
-	box-shadow: inset 0 0 0 1px #4a4a4a;
+	color: var(--grey-100);
+	box-shadow: inset 0 0 0 1px var(--grey-29);
 }
 
 .rs-slot__btn > .fill {
-	background: #3d3d3d !important;
+	background: var(--grey-23) !important;
 }
 
 .rs[data-as='designer'] [data-slot='engineer'] .rs-slot__btn > .fill,
 .rs[data-as='engineer'] [data-slot='designer'] .rs-slot__btn > .fill {
-	background: #fff !important;
+	background: var(--grey-100) !important;
 }
 
 .rs[data-as='designer'] [data-slot='engineer'] .rs-slot__btn.is-in,
 .rs[data-as='engineer'] [data-slot='designer'] .rs-slot__btn.is-in {
 	background: transparent;
-	color: #0a0a0a;
+	color: var(--black);
 }
 
 .rs-slot__link {
@@ -1092,7 +1092,7 @@ html:not(.js) .rs-say {
 	}
 
 	.rs-slot:has(.rs-slot__btn:hover, .rs-slot__window:hover) .rs-slot__mouth {
-		border-color: #8a8a8a;
+		border-color: var(--grey-54);
 	}
 }
 
@@ -1185,7 +1185,7 @@ html:not(.js) .rs-say {
 		grid-row: 1;
 		align-self: end;
 		padding-bottom: 72px;
-		font-size: 16px;
+		font-size: var(--size-ui);
 		font-weight: 500;
 		letter-spacing: -0.3px;
 	}
@@ -1221,21 +1221,21 @@ html:not(.js) .rs-say {
 
 	.rs-head h2,
 	.rs-print h2 {
-		font-size: 40px;
+		font-size: var(--size-quote);
 		line-height: 46px;
 		letter-spacing: -1.8px;
 	}
 
 	.rs-head sup {
 		top: -18px;
-		font-size: 12px;
+		font-size: var(--size-label);
 	}
 
 	.rs-head p {
 		max-width: 300px;
 		padding-top: 10px;
 		text-align: left;
-		font-size: 16px;
+		font-size: var(--size-ui);
 		line-height: 24px;
 	}
 
@@ -1266,7 +1266,7 @@ html:not(.js) .rs-say {
 	.rs-sub {
 		width: auto;
 		min-height: 100px;
-		font-size: 17px;
+		font-size: var(--size-body);
 		font-weight: 400;
 		line-height: 25px;
 		letter-spacing: -0.2px;
@@ -1285,7 +1285,7 @@ html:not(.js) .rs-say {
 	.rs-switch label,
 	.rs-switch__track::before {
 		height: 38px;
-		font-size: 15px;
+		font-size: var(--size-note);
 	}
 
 	.rs-switch__track::before,
@@ -1325,7 +1325,7 @@ html:not(.js) .rs-say {
 		justify-content: center;
 		gap: 2px 18px;
 		max-width: 340px;
-		font-size: 14px;
+		font-size: var(--size-small);
 	}
 
 	.rs-ex {
@@ -1368,7 +1368,7 @@ html:not(.js) .rs-say {
 
 	.rs-row__what {
 		margin-top: 0;
-		font-size: 14px;
+		font-size: var(--size-small);
 		line-height: 20px;
 	}
 
@@ -1406,7 +1406,7 @@ html:not(.js) .rs-say {
 		width: auto;
 		height: 16px;
 		padding: 0;
-		font-size: 11px;
+		font-size: var(--size-tiny);
 		color: var(--what);
 	}
 
@@ -1435,7 +1435,7 @@ html:not(.js) .rs-say {
 	}
 
 	.rs-did__text {
-		font-size: 17px;
+		font-size: var(--size-body);
 		line-height: 25px;
 	}
 
@@ -1464,7 +1464,7 @@ html:not(.js) .rs-say {
 
 	.rs-also p {
 		margin-top: 6px;
-		font-size: 17px;
+		font-size: var(--size-body);
 		line-height: 27px;
 	}
 
@@ -1498,16 +1498,16 @@ html:not(.js) .rs-say {
 		display: grid;
 		grid-template-columns: 135px 1fr;
 		padding: 18px 0 20px;
-		border-top: 1px solid #e6e6e6;
+		border-top: 1px solid var(--grey-90);
 	}
 
 	.rs-lists h3 {
 		padding-top: 6px;
-		font-size: 11px;
+		font-size: var(--size-tiny);
 	}
 
 	.rs-lists li {
-		font-size: 16px;
+		font-size: var(--size-ui);
 		line-height: 28px;
 	}
 
@@ -1559,7 +1559,7 @@ html:not(.js) .rs-say {
 
 	.rs-started__line {
 		grid-column: 1;
-		font-size: 16px;
+		font-size: var(--size-ui);
 		line-height: 22px;
 	}
 
@@ -1576,7 +1576,7 @@ html:not(.js) .rs-say {
 	.rs-more > div {
 		padding: 0;
 		border: 0;
-		font-size: 16px;
+		font-size: var(--size-ui);
 		line-height: 24px;
 	}
 
@@ -1605,7 +1605,7 @@ html:not(.js) .rs-say {
 
 	.rs-print__copy p:not(.rs-label) {
 		margin-top: 6px;
-		font-size: 16px;
+		font-size: var(--size-ui);
 		line-height: 24px;
 	}
 
@@ -1693,7 +1693,7 @@ html:not(.js) .rs-say {
 		position: static !important;
 		height: auto !important;
 		min-height: 0 !important;
-		border-color: #ccc !important;
+		border-color: var(--grey-78) !important;
 		background: none !important;
 		box-shadow: none !important;
 		color: #000 !important;
@@ -1724,7 +1724,7 @@ html:not(.js) .rs-say {
 	.rs-head h2,
 	.rs-say,
 	.rs-quote blockquote {
-		font-size: 20px;
+		font-size: var(--size-name);
 		line-height: 28px;
 		letter-spacing: 0;
 	}
