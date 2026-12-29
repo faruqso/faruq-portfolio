@@ -15,7 +15,7 @@ export type Work = {
 	type: string;
 	/** What it does, after the kind. */
 	line: string;
-	/** Shorter pair for the big cards on phones, where the full line would wrap. */
+	/** Shorter pair for phones and for the Lab's smaller prints. */
 	short?: string;
 	date: string;
 	madeFor: string;
@@ -66,7 +66,6 @@ export const works: Work[] = [
 		name: 'Quillo website',
 		type: 'Landing page',
 		line: 'One page that sells the app',
-		short: 'Landing page · Sells the app',
 		date: 'Nov 2026',
 		madeFor: 'My own startup',
 		shows: ['websites', 'own'],

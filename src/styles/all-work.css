@@ -1185,55 +1185,28 @@ body:has(.aw) {
 	}
 
 	.home .aw__wall {
-		gap: 32px 8px;
-	}
-
-	.aw-item[data-m='big'] {
-		--w: 100%;
-		--h: 300;
-	}
-
-	.aw-item[data-m='half'] {
-		--w: calc((100% - 8px) / 2);
-		--h: 210;
+		gap: 32px;
 	}
 
 	.home .aw__wall {
 		--u: calc(100cqi / 374);
 	}
 
-	[data-m='half']:not(.is-away) .aw-link {
-		display: block;
+	/* One card to a row. Each is square with its words, so the picture takes what a one or two line caption leaves. */
+	.aw-item {
+		--w: 100% !important;
 	}
 
-	[data-m='half'] .aw-cover {
-		margin-bottom: 12px;
+	.aw:not(.aw--lab) [data-as='pictures'] .aw-item:not(.is-away) .aw-link {
+		grid-template-rows: 1fr auto auto;
+		height: calc(374 * var(--u));
 	}
 
-	[data-m='half'] .aw-frame {
-		border-radius: 22px;
+	.aw:not(.aw--lab) [data-as='pictures'] .aw-item:not(.is-away) .aw-cover {
+		height: auto;
 	}
 
-	[data-as='pictures'] [data-m='half'] .aw-name {
-		display: block;
-		padding-left: 8px;
-		font-size: var(--size-lead);
-		line-height: 24px;
-		letter-spacing: -0.3px;
-	}
-
-	[data-as='pictures'] [data-m='half']:not(.is-away) .aw-type {
-		display: block;
-		padding-left: 8px;
-		margin-top: 4px;
-		font-size: var(--size-small);
-		line-height: 20px;
-		color: var(--grey-60);
-	}
-
-	[data-m='half'] .aw-line,
-	[data-as='pictures'] [data-m='half'] .aw-date,
-	.aw-long {
+	.aw-long:not(:only-child) {
 		display: none;
 	}
 
@@ -1243,14 +1216,11 @@ body:has(.aw) {
 
 	.aw-line {
 		padding-right: 84px;
+		line-height: 24px;
 	}
 
 	.aw-item[data-d='third'] .aw-date {
 		display: block;
-	}
-
-	.aw-item[data-d='third'][data-m='half'] .aw-date {
-		display: none;
 	}
 
 	.aw-arrow {

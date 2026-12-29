@@ -1,6 +1,6 @@
 /** Card sizes and places on the Work and Lab pages, shared by the server render and the script. */
 
-/** How many cards go in each row, for a number of projects. */
+/** Desktop: how many cards go in each row, for a number of projects. */
 const rows: Record<number, number[]> = {
 	1: [1],
 	2: [2],
@@ -16,10 +16,10 @@ const rows: Record<number, number[]> = {
 	12: [2, 3, 2, 3, 2],
 };
 
-export type Size = { d: 'full' | 'wide' | 'narrow' | 'third'; m: 'big' | 'half' };
+export type Size = 'full' | 'wide' | 'narrow' | 'third';
 
 export function sizes(count: number): Size[] {
-	const desktop: Size['d'][] = [];
+	const desktop: Size[] = [];
 	let wideFirst = true;
 	for (const row of rows[count] ?? Array(Math.ceil(count / 3)).fill(3)) {
 		if (row === 3) desktop.push('third', 'third', 'third');
@@ -29,11 +29,7 @@ export function sizes(count: number): Size[] {
 			wideFirst = !wideFirst;
 		}
 	}
-	// Phones: one big card, then a pair, and again. A card left alone goes big.
-	return Array.from({ length: count }, (_, i) => ({
-		d: desktop[i],
-		m: i % 3 === 0 || (i % 3 === 1 && i === count - 1) ? 'big' : 'half',
-	}));
+	return desktop.slice(0, count);
 }
 
 /** How the Lab's prints lie, copied from Figma (frames 360:4034 and 360:4959). Places are in all-work.css. */

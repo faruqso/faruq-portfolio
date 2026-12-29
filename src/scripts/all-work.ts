@@ -263,8 +263,7 @@ function arrange(next: State) {
 	const size = sizes(shown.length);
 	shown.forEach((item, i) => {
 		item.classList.remove('is-away');
-		item.dataset.d = size[i].d;
-		item.dataset.m = size[i].m;
+		item.dataset.d = size[i];
 		if (lab) item.dataset.slot = String(i);
 	});
 	put.forEach((item, i) => {

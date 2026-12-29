@@ -104,14 +104,14 @@ const lie = (i: number) => {
 			<ul class="aw__wall" data-wall data-rows={Math.ceil(works.length / 2)}>
 				{
 					works.map((w, i) => (
-						<li class="aw-item" data-item data-shows={w.shows.join(' ')} data-d={size[i].d} data-m={size[i].m} data-slot={lab ? i : undefined} style={`--i:${i}${lab ? lie(i) : ''}`}>
+						<li class="aw-item" data-item data-shows={w.shows.join(' ')} data-d={size[i]} data-slot={lab ? i : undefined} style={`--i:${i}${lab ? lie(i) : ''}`}>
 							<a class="aw-link" href={w.href} data-link>
 								<span class="aw-cover" data-cover>
 									<span class="aw-frame" data-frame>
 										<img
 											src={`${w.cover}-1400.webp`}
 											srcset={`${w.cover}-720.webp 720w, ${w.cover}-1400.webp 1400w`}
-											sizes={`(max-width: 767px) ${size[i].m === 'big' ? '100vw' : '75vw'}, ${size[i].d === 'full' ? '100vw' : size[i].d === 'wide' ? '62vw' : '56vw'}`}
+											sizes={`(max-width: 767px) 115vw, ${size[i] === 'full' ? '100vw' : size[i] === 'wide' ? '62vw' : '56vw'}`}
 											alt=""
 											width="1400"
 											height="900"

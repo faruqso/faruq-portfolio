@@ -26,6 +26,7 @@ Figma file `2hlaEJZRfkcYgS2NbW4HTn`. Nothing drawn is left to build. Two videos 
 - Case study parts: `src/components/case/`, `src/styles/case.css` (`cp-` names), `src/scripts/case.ts`. One page, one stylesheet, one data file, one script.
 - `src/data/studies.ts` holds the case study cards. Every project and its `kind` (work or lab) is in `src/data/all-work.ts`; addresses and counts come from there. To move a project: change `kind`, move its page between `src/pages/work` and `src/pages/lab`, add a redirect.
 - The Lab's places and turns are copied from Figma: `src/scripts/wall.ts` and the `data-slot` rules in `all-work.css`.
+- On phones the Work page is one card to a row, each square with its words (Figma 360:4682).
 - The footer's two link columns are `sitemap` in `src/data/home.ts`. The side menu does not list the Lab, as Faruq asked.
 - Art is placed with Figma numbers: `.at` with `--x --y --w --h --r`, and `--mx --my --mw --mh --mr` for phones, scaled by `--u`.
 - In a page, import the layout first and the page's stylesheet last. `node scripts/check-styles.mjs` tests it after a build. Resets in `site.css` beat single class names, so start selectors with the page's own class.
