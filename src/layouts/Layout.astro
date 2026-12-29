@@ -5,11 +5,14 @@
  * last, so the page's rules win (scripts/check-styles.mjs tests it), and call `setUpFrame()` from scripts/shared.ts in the page's script.
  */
 import '../styles/site.css';
+import '../styles/move.css';
 import type { SeoProps } from '../lib/seo';
+import Arrive from '../components/Arrive.astro';
 import Seo from '../components/Seo.astro';
 import Header from '../components/home/Header.astro';
 import FooterCurve from '../components/FooterCurve.astro';
 import Footer from '../components/home/Footer.astro';
+import { pageNames } from '../data/page-names';
 import { site } from '../data/site';
 import type { ComponentProps } from 'astro/types';
 
@@ -48,6 +51,7 @@ const {
 			noindex={noindex}
 			jsonLd={jsonLd}
 		/>
+		<Arrive />
 		<slot name="head" />
 	</head>
 	<body>
@@ -63,8 +67,15 @@ const {
 				<Footer {...footer} />
 			</div>
 		</main>
+		<div class="move" aria-hidden="true" hidden data-move={JSON.stringify(pageNames)}>
+			<p class="move__name"></p>
+		</div>
 	</body>
 </html>
+
+<script>
+	import '../scripts/move';
+</script>
 
 <style is:global>
 	.skip-link {

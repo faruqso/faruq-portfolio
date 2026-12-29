@@ -1,0 +1,213 @@
+/*
+ * The move from one page to the next (Dev spec 13). The browser holds a picture of the old page over the new one
+ * (View Transitions), and these rules move both. `data-leave` is on <html> of the page you leave, `data-arrive` on the
+ * page you reach: `move`, `menu` (from the open phone menu), `hold` (the page was slow) or `fade` (reduced motion).
+ */
+
+@view-transition {
+	navigation: auto;
+}
+
+:root {
+	--dome: 170px;
+}
+
+@media (max-width: 767px) {
+	:root {
+		--dome: 110px;
+	}
+}
+
+html[data-leave] {
+	view-transition-name: page-old;
+}
+
+html[data-arrive] {
+	view-transition-name: page-new;
+	scroll-behavior: auto;
+}
+
+html[data-leave='menu'] .menu__body {
+	view-transition-name: menu-links;
+}
+
+html[data-leave='menu'] .menu__brand {
+	view-transition-name: menu-name;
+}
+
+html[data-leave='menu'] .mbtn {
+	view-transition-name: menu-button;
+}
+
+/* A sheet with a curved top: an oval 146% of the screen wide that flattens on the way up. */
+@keyframes move-curve {
+	from {
+		clip-path: inset(100% -23% -400px round 73% 73% 0 0 / var(--dome) var(--dome) 0 0);
+	}
+
+	to {
+		clip-path: inset(0 -23% -400px round 73% 73% 0 0 / 0 0 0 0);
+	}
+}
+
+@keyframes move-in {
+	from {
+		transform: translateY(100%);
+		clip-path: inset(0 -23% -400px round 73% 73% 0 0 / var(--dome) var(--dome) 0 0);
+	}
+
+	to {
+		transform: none;
+		clip-path: inset(0 -23% -400px round 73% 73% 0 0 / 0 0 0 0);
+	}
+}
+
+@keyframes move-out {
+	to {
+		transform: translateY(-20vh) scale(0.94);
+	}
+}
+
+@keyframes move-dim {
+	to {
+		opacity: 0.5;
+	}
+}
+
+@keyframes move-links {
+	to {
+		opacity: 0;
+		transform: translateY(-150px);
+	}
+}
+
+@keyframes move-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+html[data-arrive]::view-transition {
+	background: #121212;
+}
+
+html[data-arrive]::view-transition-old(*),
+html[data-arrive]::view-transition-new(*) {
+	mix-blend-mode: normal;
+}
+
+html[data-arrive]::view-transition-group(*) {
+	animation: none;
+}
+
+/* The old page moves up and darkens, 0 to 0.9s. */
+html[data-arrive]::view-transition-old(page-old) {
+	animation:
+		move-out 0.9s var(--ease-curve) both,
+		move-dim 0.8s var(--ease-curve) both;
+}
+
+/* The dark curve is the frame the new page travels in, 0 to 0.85s. */
+html[data-arrive]::view-transition-group(page-new) {
+	z-index: 2;
+	background: #121212;
+	animation: move-curve 0.85s var(--ease-curve) both;
+}
+
+html[data-arrive]::view-transition-new(page-new) {
+	animation: move-in 0.9s var(--ease-curve) 0.1s both;
+}
+
+/* The menu, or the dark screen of a slow page, is already the dark layer: the new page rises straight over it. */
+html:is([data-arrive='menu'], [data-arrive='hold'])::view-transition-old(page-old) {
+	animation: none;
+}
+
+html:is([data-arrive='menu'], [data-arrive='hold'])::view-transition-group(page-new) {
+	background: none;
+	animation: none;
+}
+
+html:is([data-arrive='menu'], [data-arrive='hold'])::view-transition-new(page-new) {
+	animation-delay: 0s;
+}
+
+html[data-arrive='menu']::view-transition-group(menu-links),
+html[data-arrive='menu']::view-transition-group(menu-name),
+html[data-arrive='menu']::view-transition-group(menu-button) {
+	z-index: 1;
+}
+
+html[data-arrive='menu']::view-transition-old(menu-links),
+html[data-arrive='menu']::view-transition-old(menu-name),
+html[data-arrive='menu']::view-transition-old(menu-button) {
+	animation: move-links 0.4s var(--ease-curve) both;
+}
+
+/* Reduced motion: a crossfade and nothing else. */
+html[data-arrive='fade']::view-transition-old(page-old) {
+	animation: none;
+}
+
+html[data-arrive='fade']::view-transition-group(page-new) {
+	background: none;
+	animation: none;
+}
+
+html[data-arrive='fade']::view-transition-new(page-new) {
+	animation: move-fade 0.15s linear both;
+}
+
+/* Browsers that cannot move between pages open the new page with the same short fade. */
+html[data-arrive='plain'] .home {
+	animation: move-fade 0.15s linear !important;
+}
+
+/* The heading takes focus for keyboards and screen readers; it is not a control, so it gets no ring. */
+.home h1[tabindex='-1']:focus {
+	outline: none;
+}
+
+/* ---------- A slow page: the curve rises alone and holds the page's name ---------- */
+
+.move {
+	position: fixed;
+	z-index: 200;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #121212;
+	color: #fff;
+	font-family: var(--sans);
+	animation: move-curve 0.85s var(--ease-curve) both;
+}
+
+.move[hidden] {
+	display: none;
+}
+
+.move__name {
+	display: flex;
+	align-items: center;
+	gap: 0.36em;
+	font-size: 44px;
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	animation: move-fade 0.3s 0.45s linear both;
+}
+
+.move__name::before {
+	content: '';
+	width: 0.2em;
+	height: 0.2em;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+@media (max-width: 767px) {
+	.move__name {
+		font-size: 32px;
+	}
+}

@@ -75,7 +75,9 @@ function setUpHero() {
 	addEventListener('resize', fit);
 
 	const spread = () => stage.classList.add('is-spread', 'can-hover');
-	if (!playHello(spread)) setTimeout(spread, reduced.matches ? 0 : 500);
+	// From another page the photos arrive stacked and open once the page has landed.
+	const arriving = 'arrive' in document.documentElement.dataset;
+	if (!playHello(spread)) setTimeout(spread, reduced.matches ? 0 : arriving ? 1000 : 500);
 
 	for (const photo of photos) {
 		photo.addEventListener('pointermove', (e) => {

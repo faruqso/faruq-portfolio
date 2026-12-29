@@ -1,0 +1,93 @@
+---
+/**
+ * The arriving half of the page transition (Dev spec 13). It runs in the head, before the first paint; the leaving half
+ * is scripts/move.ts. The new page's blocks rise in, in place of its own opening, and longer openings wait until 1s.
+ */
+---
+
+<script is:inline>
+	(() => {
+		const page = document.documentElement;
+		let kind;
+		try {
+			const [name, time] = (sessionStorage.getItem('move') || '').split(' ');
+			sessionStorage.removeItem('move');
+			if (name && Date.now() - time < 15000) kind = name;
+			// Reaching Home from another page counts as having seen the hello loader.
+			if (kind) sessionStorage.setItem('hello', '1');
+		} catch {}
+		if (!kind) return;
+		const moves = 'onpagereveal' in window;
+		page.dataset.arrive = moves ? kind : 'plain';
+		if (!moves) return addEventListener('load', () => setTimeout(() => delete page.dataset.arrive, 300));
+
+		// Where the browser can, the first paint waits for the whole page, so everything is there to rise.
+		const expect = document.createElement('link');
+		expect.rel = 'expect';
+		expect.blocking = 'render';
+		expect.href = '#contact';
+		document.head.append(expect);
+
+		const parts =
+			'.hd, .stage, .hero__hi, .hero__title, .hero__text, .hero__ctas, .hero__proof, .hero__proof-m, .aw__head > *, .aw__stage, .bk__top > h1, .bk__lead, .bk__cards > *, .bk__panel, .cp-open, .ce-over, .rs-hero__copy > *, .rs-sheets, .rs-proof, .au__intro, .au-form, .ck__top > *, .ck__main, .sp__top > header > *, .sp-ticket, .sp-get, .nf__top > *';
+		const plainOpenings = ['rise-in', 'aw-rise', 'aw-drop', 'bk-rise', 'logo-draw', 'mbtn-pop', 'mbtn-fade'];
+		const soft = 'cubic-bezier(0.22, 1, 0.36, 1)';
+		const held = new Set();
+		let start = 0;
+
+		const hold = (animation) => {
+			if (!animation || !animation.effect || !animation.animationName) return;
+			if (animation.effect.getComputedTiming().endTime === Infinity) return;
+			if (plainOpenings.includes(animation.animationName)) return animation.finish();
+			if (held.has(animation)) return;
+			held.add(animation);
+			animation.pause();
+			animation.currentTime = 0;
+		};
+		const holdAll = () => {
+			for (const animation of document.getAnimations()) if (!animation.effect?.pseudoElement?.startsWith('::view')) hold(animation);
+		};
+
+		const rise = () => {
+			const seen = (el) => {
+				const r = el.getBoundingClientRect();
+				return r.width && r.height && r.bottom > 0 && r.top < innerHeight;
+			};
+			const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+			let blocks = target ? [document.querySelector('.hd'), ...target.children] : [...document.querySelectorAll(parts)];
+			// A block inside another one moves with it.
+			blocks = blocks.filter((el) => seen(el) && !blocks.some((other) => other !== el && other.contains(el)));
+			const late = performance.now() - start;
+			const delay = kind === 'move' ? 300 : 200;
+			blocks.forEach((el, i) => {
+				const tall = el.offsetHeight > 400;
+				const timing = { delay: delay + Math.min(i, 4) * 50 - late, fill: 'backwards' };
+				el.animate([{ translate: `0 ${tall ? 120 : 70}px` }, {}], { ...timing, duration: 850, easing: soft });
+				if (!tall) el.animate([{ opacity: 0 }, {}], { ...timing, duration: 300 });
+			});
+		};
+
+		addEventListener('pagereveal', (e) => {
+			const move = e.viewTransition;
+			if (!move) return delete page.dataset.arrive;
+			start = performance.now();
+			const settle = () => {
+				for (const animation of held) animation.play();
+				held.clear();
+				document.removeEventListener('animationstart', holdAll, true);
+				delete page.dataset.arrive;
+				const heading = document.querySelector('.home h1');
+				if (heading && !location.hash && document.activeElement === document.body) {
+					heading.tabIndex = -1;
+					heading.focus({ preventScroll: true });
+				}
+			};
+			move.finished.then(settle, settle);
+			if (kind === 'fade') return;
+			holdAll();
+			document.addEventListener('animationstart', holdAll, true);
+			if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => (holdAll(), rise()));
+			else rise();
+		});
+	})();
+</script>

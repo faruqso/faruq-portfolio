@@ -125,7 +125,7 @@ export function playHello(spread: () => void) {
 		for (const [i, word] of words.entries()) {
 			// Every other word brings a photo, once that photo has loaded.
 			if (i % 2 === 0 && photo < cards.length) {
-				await Promise.race([ready[photo], wait(CAP - (performance.now() - started))]);
+				await Promise.race([ready[photo], wait(CAP + 20 - (performance.now() - started))]);
 				if (skipped || performance.now() - started >= CAP) return;
 				land(cards[photo++]);
 			}
