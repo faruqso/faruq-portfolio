@@ -39,6 +39,8 @@
 	--x: 0px;
 	--y: 0px;
 	--r: 0deg;
+	--sx: 0px;
+	--sy: 0px;
 	--sr: 0deg;
 	position: absolute;
 	left: 50%;
@@ -57,14 +59,16 @@
 
 /* Load state: stacked in the centre, then spread. */
 .js .stage:not(.is-spread) .photo {
-	transform: translate(0px, 8px) rotate(var(--sr));
+	transform: translate(var(--sx), var(--sy)) rotate(var(--sr));
 }
 
 .photo--1 {
 	--x: -228px;
 	--y: 36px;
 	--r: 8deg;
-	--sr: -5deg;
+	--sx: -6px;
+	--sy: 28px;
+	--sr: 8deg;
 	z-index: 1;
 }
 
@@ -72,7 +76,9 @@
 	--x: -78px;
 	--y: 18px;
 	--r: -5deg;
-	--sr: 8deg;
+	--sx: 4px;
+	--sy: 20px;
+	--sr: -5deg;
 	z-index: 3;
 }
 
@@ -80,6 +86,8 @@
 	--x: 74px;
 	--y: 30px;
 	--r: 4deg;
+	--sx: -2px;
+	--sy: 25px;
 	--sr: 2deg;
 	z-index: 4;
 }
@@ -88,7 +96,9 @@
 	--x: 226px;
 	--y: 20px;
 	--r: -8deg;
-	--sr: -4deg;
+	--sx: 6px;
+	--sy: 22px;
+	--sr: -3deg;
 	z-index: 2;
 }
 
@@ -1033,16 +1043,22 @@
 	.photo--2 {
 		--x: -71px;
 		--y: 8px;
+		--sx: 3px;
+		--sy: 9px;
 	}
 
 	.photo--3 {
 		--x: 4px;
 		--y: 17px;
+		--sx: -1px;
+		--sy: 12px;
 	}
 
 	.photo--4 {
 		--x: 80px;
 		--y: 11px;
+		--sx: 4px;
+		--sy: 11px;
 	}
 
 	.hero__hi {

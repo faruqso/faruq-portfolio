@@ -1,5 +1,6 @@
 ---
 import { links, photos } from '../../data/home';
+import Hello from './Hello.astro';
 import MagButton from './MagButton.astro';
 ---
 
@@ -18,7 +19,7 @@ import MagButton from './MagButton.astro';
 				))
 			}
 		</ul>
-		<p class="hero__hi">Hola, I’m Faruq.</p>
+		<p class="hero__hi"><span data-hola-home>Hola</span><span data-faruq>, I’m Faruq.</span></p>
 		<h1 id="hero-heading" class="hero__title">
 			I turn confusing <br class="m-only" />AI products <br /><span>into clear ones.</span>
 		</h1>
@@ -37,6 +38,7 @@ import MagButton from './MagButton.astro';
 		</ul>
 		<p class="hero__proof-m m-only">5+ years · 40+ businesses<br />100% Job Success Score on Upwork</p>
 	</div>
+	<Hello />
 	<div class="hero__dim" aria-hidden="true"></div>
 	<div class="ptag" aria-hidden="true" data-tag><small></small><span></span></div>
 </section>

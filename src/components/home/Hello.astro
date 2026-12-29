@@ -1,0 +1,24 @@
+---
+import '../../styles/hello.css';
+import { hellos } from '../../data/home';
+---
+
+<div class="hello" aria-hidden="true" data-hello>
+	<div class="hello__mask">
+		{
+			hellos.map((hello) => (
+				<span
+					class="hello__word"
+					lang={hello.lang}
+					style={hello.size && `--size:${hello.size[0]};--size-m:${hello.size[1]};--track:${hello.gap ?? '0'}`}
+					data-word={hello.language}
+					data-phone={hello.phone}
+				>
+					{hello.word}
+				</span>
+			))
+		}
+	</div>
+	<div class="hello__hola"><span class="hello__word" lang="es" data-hola>Hola</span></div>
+	<p class="hello__language" data-language></p>
+</div>

@@ -17,6 +17,7 @@ import {
 	setUpMenu,
 	straightenCurve,
 } from './shared';
+import { playHello } from './hello';
 
 /* ---------- Pointer tags ---------- */
 
@@ -73,7 +74,8 @@ function setUpHero() {
 	fit();
 	addEventListener('resize', fit);
 
-	setTimeout(() => stage.classList.add('is-spread', 'can-hover'), reduced.matches ? 0 : 500);
+	const spread = () => stage.classList.add('is-spread', 'can-hover');
+	if (!playHello(spread)) setTimeout(spread, reduced.matches ? 0 : 500);
 
 	for (const photo of photos) {
 		photo.addEventListener('pointermove', (e) => {

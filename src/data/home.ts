@@ -52,6 +52,17 @@ export const photos = [
 	{ src: '/images/hero/card-4.webp', alt: 'An iPad on a keyboard showing a design in progress', kicker: '04 — IN PROGRESS', label: 'Testing a design on iPad' },
 ];
 
+/** The words of the hello loader, before "Hola". `phone` is the place in the shorter phone list. Sizes are [desktop, phone] for the scripts Noto Sans draws. */
+export const hellos: { word: string; language: string; lang: string; phone?: number; size?: [number, number]; gap?: string }[] = [
+	{ word: 'Hello', language: 'English', lang: 'en', phone: 1 },
+	{ word: 'Bonjour', language: 'French', lang: 'fr', phone: 2 },
+	{ word: '你好', language: 'Chinese', lang: 'zh-Hans', size: [84, 56] },
+	{ word: 'Ciao', language: 'Italian', lang: 'it', phone: 3 },
+	{ word: 'नमस्ते', language: 'Hindi', lang: 'hi', phone: 5, size: [78, 52] },
+	{ word: 'こんにちは', language: 'Japanese', lang: 'ja', phone: 4, size: [80, 54], gap: '-0.03em' },
+	{ word: 'مرحبا', language: 'Arabic', lang: 'ar', size: [80, 53] },
+];
+
 export type WorkCard = {
 	title: string;
 	tag: string;

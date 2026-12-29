@@ -1,0 +1,150 @@
+/* The hello loader on the home page (Dev spec 12). It only shows while <html> has `is-hello`; scripts/hello.ts moves it. */
+
+/* Only the letters of these four words, from Noto Sans Medium. */
+@font-face {
+	font-family: 'Hello';
+	src: url('../assets/fonts/hello-chinese.woff2') format('woff2');
+	unicode-range: U+4F60, U+597D;
+}
+
+@font-face {
+	font-family: 'Hello';
+	src: url('../assets/fonts/hello-japanese.woff2') format('woff2');
+	unicode-range: U+3040-309F;
+}
+
+@font-face {
+	font-family: 'Hello';
+	src: url('../assets/fonts/hello-hindi.woff2') format('woff2');
+	unicode-range: U+0900-097F;
+}
+
+@font-face {
+	font-family: 'Hello';
+	src: url('../assets/fonts/hello-arabic.woff2') format('woff2');
+	unicode-range: U+0600-06FF;
+}
+
+.hello {
+	display: none;
+}
+
+/* Sizes are the 1440 × 860 design's, times `--k` on short screens. Places are measured from the middle of the screen. */
+.is-hello .hello {
+	position: absolute;
+	inset: 0;
+	display: block;
+	pointer-events: none;
+	color: var(--ink);
+}
+
+.hello__mask,
+.hello__hola {
+	position: absolute;
+	top: calc(50% + var(--k) * 136px);
+	left: 0;
+	right: 0;
+	height: calc(var(--k) * 148px);
+}
+
+.hello__mask {
+	overflow: hidden;
+	mask-image: linear-gradient(transparent, #000 16.2%, #000 83.8%, transparent);
+}
+
+.hello__word {
+	position: absolute;
+	inset: 0;
+	font-family: 'DM Sans Variable', 'Hello', sans-serif;
+	font-size: calc(var(--k) * var(--size, 96) * 1px);
+	font-weight: 500;
+	line-height: calc(var(--k) * 148px);
+	font-variation-settings: 'opsz' 14;
+	letter-spacing: var(--track, -0.03em);
+	text-align: center;
+	white-space: nowrap;
+	opacity: 0;
+}
+
+.hello__hola .hello__word {
+	inset: 0 auto 0 50%;
+	width: max-content;
+	translate: -50% 0;
+	transform-origin: 0 0;
+}
+
+.hello__language {
+	position: absolute;
+	top: calc(50% + var(--k) * 284px);
+	left: 0;
+	right: 0;
+	font: 500 13px/20px var(--mono);
+	letter-spacing: 0.04em;
+	text-align: center;
+	text-transform: uppercase;
+	color: #6f7679;
+	opacity: 0;
+}
+
+/* The hero waits underneath: in the page for search and screen readers, not yet on show. */
+.is-hello .hd,
+.is-hello .hero__hi,
+.is-hello .hero__title,
+.is-hello .hero__text,
+.is-hello .hero__ctas,
+.is-hello .home .hero__proof,
+.is-hello .hero__proof-m,
+.is-hello .photo__card {
+	opacity: 0;
+}
+
+.is-hello:not(.is-settling) :is(.hd, .mbtn, .hero__inner) {
+	pointer-events: none;
+}
+
+/* The logo line draws itself and the phone menu button pops in when the header arrives, not before. */
+.is-hello:not(.is-header-in) .home .logo__line path {
+	animation: none;
+}
+
+.is-hello:not(.is-header-in) .home .mbtn {
+	visibility: hidden;
+	animation: none;
+}
+
+.is-hello .stage {
+	transform-origin: 50% 0;
+}
+
+@media (max-width: 767px) {
+	.hello__mask,
+	.hello__hola {
+		top: calc(50% + var(--k) * 48px);
+		height: calc(var(--k) * 100px);
+	}
+
+	.hello__word {
+		font-size: calc(var(--k) * var(--size-m, 64) * 1px);
+		line-height: calc(var(--k) * 100px);
+		letter-spacing: var(--track, -0.025em);
+	}
+
+	.hello__language {
+		top: calc(50% + var(--k) * 150px);
+		font-size: 12px;
+		line-height: 18px;
+	}
+}
+
+/* Reduced motion: no loader. The photos are already spread and fade in. */
+@media (prefers-reduced-motion: reduce) {
+	.js .home .stage {
+		animation: hello-photos 0.15s !important;
+	}
+}
+
+@keyframes hello-photos {
+	from {
+		opacity: 0;
+	}
+}

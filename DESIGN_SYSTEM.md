@@ -23,6 +23,7 @@ One place for how this site looks. Read it before making or changing a page. Fig
 | `src/styles/case.css` | Case study parts, `cp-` names |
 | `src/styles/quillo-both.css` | What the two Quillo case studies share |
 | `src/styles/lead.css` | Audit, Checklist, Sprint and Page not found, `ld-` names |
+| `src/styles/hello.css` | The hello loader on the home page |
 | `src/styles/home.css` and one file per page | Only what that page alone has |
 
 Phones: case studies, the Header and Footer change at 767px, lead pages below 1024px. Case studies tighten below 1280px.
@@ -53,6 +54,7 @@ In code, with no Figma component yet:
 | Portrait | `src/components/Portrait.astro` |
 | Checklist | `src/components/Checklist.astro` and `src/scripts/checklist.ts` |
 | Case study opening, picture, notes row, caption | `Opening`, `Shot`, `Notes` in `src/components/case/`, `.cp-caption` |
+| Hello loader (Dev spec 12) | `src/components/home/Hello.astro` and `src/scripts/hello.ts` |
 
 Shared behaviour (menu, magnetic buttons, clock) is in `src/scripts/shared.ts`. Forms are in `src/scripts/forms.ts`.
 

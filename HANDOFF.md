@@ -30,6 +30,7 @@ Figma file `2hlaEJZRfkcYgS2NbW4HTn`. Nothing drawn is left to build. Two videos 
 - The footer's two link columns are `sitemap` in `src/data/home.ts`. The side menu does not list the Lab, as Faruq asked.
 - Art is placed with Figma numbers: `.at` with `--x --y --w --h --r`, and `--mx --my --mw --mh --mr` for phones, scaled by `--u`.
 - In a page, import the layout first and the page's stylesheet last. `node scripts/check-styles.mjs` tests it after a build. Resets in `site.css` beat single class names, so start selectors with the page's own class.
+- The hello loader (Dev spec 12) is `src/components/home/Hello.astro`, `src/styles/hello.css` and `src/scripts/hello.ts`; its words are `hellos` in `src/data/home.ts`. It plays once per browser session, only on a plain arrival at the home page. To see it again, open a new private window. A new word in another script needs its letters added to `src/assets/fonts/hello-*.woff2`.
 - Audit, Checklist, Sprint and 404 share `src/styles/lead.css` (`ld-` names). Each has its own stylesheet and script beside it. Words are in `src/data/leads.ts`.
 - `src/components/Checklist.astro` is only the list. `src/scripts/checklist.ts` counts and saves the ticks for any `[data-checklist]` part. The audit page links to `/checklist`; its pop-up was removed on 29 Dec.
 - `src/scripts/forms.ts` sends the form and fires an `enquiry` event (`sending`, `sent`, `failed`). The audit page draws those states.
@@ -39,7 +40,7 @@ Figma file `2hlaEJZRfkcYgS2NbW4HTn`. Nothing drawn is left to build. Two videos 
 - Every page opens at 1440, 1024, 390, 344 and 320 wide with no sideways scroll, missing pictures, script errors or dead links. 344 is a folded Galaxy Z Fold.
 - Not checked: Safari, a real Android phone, sending a real form.
 - Differences kept on purpose: real quotes and email, X instead of Dribbble, only the projects still on the site, Work and Lab as two pages (the list drawing in Figma still shows "All work").
-- Version 2: tablet and open-Fold layouts. The home "hello" loader waits for Faruq's yes.
+- Version 2: tablet and open-Fold layouts.
 
 ## Still open with Faruq
 - Publishing: Faruq asked for this work to go live once finished (29 Dec). Ask again before the next push to `main`.
