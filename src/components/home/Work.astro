@@ -1,5 +1,5 @@
 ---
-import { sideProjects, work } from '../../data/home';
+import { links, sideProjects, work } from '../../data/home';
 import MagButton from './MagButton.astro';
 
 const two = (n: number) => String(n).padStart(2, '0');
@@ -66,6 +66,11 @@ const two = (n: number) => String(n).padStart(2, '0');
 			}
 		</ol>
 	</div>
+
+	{/* Desktop only for now: whether phones get it too is Faruq's call. */}
+	<p class="wk__all d-only" data-all-work>
+		<MagButton href={links.allWork} label="See all work" arrow="→" variant="outline-dark" />
+	</p>
 
 	<div class="side" data-side>
 		<header class="wk__head wk__head--side">

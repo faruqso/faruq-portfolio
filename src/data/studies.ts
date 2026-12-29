@@ -50,8 +50,8 @@ export const studies: Study[] = [
 	},
 ];
 
-/** Case studies that already have a page in the new layout. Links only go to these. */
-export const built = new Set(['quillo-website', 'quillo']);
+/** Case studies that already have a page. Links only go to these. */
+export const built = new Set(['quillo-website', 'quillo', 'tape']);
 
 /** `PUBLIC_SHOW_HELD=1 npm run build` makes a private preview that includes the held projects. */
 export const showHeld = import.meta.env.PUBLIC_SHOW_HELD === '1';

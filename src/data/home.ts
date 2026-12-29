@@ -11,8 +11,8 @@ export const links = {
 	/** No booking calendar yet — swap this for a Cal.com / Calendly URL when there is one. */
 	bookCall: `mailto:${email}?subject=${encodeURIComponent('Book a call')}`,
 	upwork: social('Upwork').href,
-	/** Every “See all work” link. Becomes /work once that page exists. */
-	allWork: '/#work',
+	/** Every “See all work” link. */
+	allWork: '/work',
 	socials: ['LinkedIn', 'X', 'Upwork', 'Contra'].map(social),
 };
 

@@ -251,3 +251,49 @@ export function setUpClock() {
 	tick();
 	setInterval(tick, 20_000);
 }
+
+/* ---------- Header, round menu button and the curve over the footer ---------- */
+
+/** For pages other than home: everything around the content. The curve is a `data-dome="end"` before the footer. */
+export function setUpFrame() {
+	const header = $('.hd')!;
+	const button = $('[data-menu-button]')!;
+	const footer = $('[data-footer]')!;
+	const dome = $('[data-dome="end"]');
+	const dark = $$('[data-dark]');
+	let queued = false;
+	const schedule = () => {
+		if (queued) return;
+		queued = true;
+		requestAnimationFrame(update);
+	};
+	const menu = setUpMenu(schedule);
+
+	function update() {
+		queued = false;
+		const show = phone.matches || scrollY > header.offsetHeight || menu.isOpen();
+		if (show !== button.classList.contains('is-shown')) {
+			button.classList.toggle('was-shown', !show);
+			button.classList.toggle('is-shown', show);
+		}
+		// White over dark or strong panels, dark over the rest.
+		const cy = button.offsetTop + button.offsetWidth / 2;
+		const over = dark.some((el) => {
+			const r = el.getBoundingClientRect();
+			return cy > r.top && cy < r.bottom;
+		});
+		button.classList.toggle('is-light', menu.isOpen() || over);
+
+		if (dome) {
+			const p = clamp((innerHeight - footer.getBoundingClientRect().top) / (innerHeight * 0.6));
+			dome.style.transform = `scaleY(${reduced.matches ? 0 : 1 - easeInOut(p)})`;
+		}
+	}
+
+	addEventListener('scroll', schedule, { passive: true });
+	addEventListener('resize', schedule);
+	reduced.addEventListener('change', schedule);
+	setUpClock();
+	document.fonts.ready.then(setUpLogo);
+	update();
+}

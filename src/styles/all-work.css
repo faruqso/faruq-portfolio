@@ -1,0 +1,997 @@
+/*
+ * All work (Figma page "All work"). The page has no colour of its own: every project waits in grey.
+ * home.css is loaded first: header, menu, footer, buttons and the curve come from there.
+ */
+
+body:has(.aw) {
+	background: #fff;
+}
+
+.aw .hd,
+.aw .logo {
+	color: #fff;
+}
+
+.aw .hd {
+	z-index: 2;
+}
+
+.aw .hd__nav {
+	color: #fff;
+}
+
+.aw .hd__nav a:hover {
+	color: #9a9a9a;
+}
+
+.aw__room {
+	--fast: 0.3s;
+	position: relative;
+	z-index: 1;
+	min-height: 100svh;
+	padding: 148px 0 160px;
+	background: var(--panel);
+	color: #fff;
+}
+
+/* Over the round menu button while the phone sheet is open. */
+.aw__room.is-sheet {
+	z-index: 70;
+}
+
+/* Words sit 64px inside the pictures, at every width. */
+.aw__head,
+.aw__stage {
+	width: min(100% - 32px, 1680px);
+	margin-inline: auto;
+}
+
+.aw__head {
+	position: relative;
+	z-index: 5;
+	height: 240px;
+	padding-inline: calc(var(--pad) - 16px);
+}
+
+.aw__head h1 {
+	font-size: 88px;
+	line-height: 96px;
+	letter-spacing: -3.4px;
+}
+
+.aw__head sup {
+	position: relative;
+	top: -43px;
+	margin-left: -8px;
+	vertical-align: baseline;
+	font: 500 20px/0 var(--mono);
+	letter-spacing: 0;
+	color: #8a8a8a;
+}
+
+.aw__intro {
+	position: absolute;
+	top: 12px;
+	right: calc(var(--pad) - 16px);
+	width: 288px;
+	font-size: 17px;
+	line-height: 25px;
+	color: #9a9a9a;
+	transition: opacity 0.4s;
+}
+
+/* ---------- The sentence (note 04) ---------- */
+
+.aw__say {
+	display: flex;
+	gap: 16px;
+	margin-top: 8px;
+	font-size: clamp(40px, 3.9vw, 56px);
+	font-weight: 500;
+	line-height: 1.215;
+	letter-spacing: -0.032em;
+	white-space: nowrap;
+	color: #8a8a8a;
+}
+
+.aw__bit {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.aw__pick {
+	position: relative;
+}
+
+.aw .aw__choice {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0;
+	border: 0;
+	border-bottom: 2px solid #fff;
+	background: none;
+	color: #fff;
+	letter-spacing: inherit;
+}
+
+.aw__word {
+	display: grid;
+	overflow: hidden;
+}
+
+.aw__word > span {
+	grid-area: 1 / 1;
+	justify-self: start;
+	/* Room for the last letter's edge, which tight tracking would clip. */
+	padding-right: 0.04em;
+}
+
+.aw__choice svg {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.aw__chevron {
+	transition: rotate 0.25s var(--ease-soft);
+}
+
+[aria-expanded='true'] > .aw__chevron {
+	rotate: 180deg;
+}
+
+.aw__menu {
+	position: absolute;
+	z-index: 2;
+	left: -20px;
+	top: calc(100% + 14px);
+	width: 420px;
+	padding: 12px;
+	border-radius: 28px;
+	background: #fff;
+	color: var(--ink);
+	box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+	transform-origin: 0 0;
+	transition:
+		opacity 0.25s var(--ease-soft),
+		scale 0.25s var(--ease-soft);
+}
+
+.aw__menu[hidden] {
+	display: none;
+}
+
+.aw__menu:not(.is-open) {
+	opacity: 0;
+	scale: 0.96;
+}
+
+.aw__menu p,
+.aw__dim {
+	display: none;
+}
+
+.aw .aw__menu button {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	height: 56px;
+	padding: 0 20px;
+	border: 0;
+	border-radius: 18px;
+	background: none;
+	font-size: 28px;
+	line-height: 36px;
+	letter-spacing: -0.6px;
+	text-align: left;
+}
+
+.aw .aw__menu button:is(:hover, :focus-visible) {
+	background: #ececeb;
+	outline: 0;
+}
+
+.aw__menu button[aria-checked='true'] span::after {
+	content: '';
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-left: 10px;
+	border-radius: 50%;
+	background: currentColor;
+	vertical-align: 5px;
+}
+
+.aw__menu small {
+	font: 500 14px/20px var(--mono);
+	letter-spacing: 0;
+	color: #6b6b6b;
+}
+
+/* ---------- The wall of pictures (note 01) ---------- */
+
+.aw__stage {
+	position: relative;
+	container-type: inline-size;
+}
+
+.home .aw__wall {
+	--u: calc(100cqi / 1408);
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 56px 16px;
+}
+
+.aw-item {
+	--w: 100%;
+	position: relative;
+	/* A hair under, so rounding never pushes a card onto the next row. */
+	width: calc(var(--w) - 0.1px);
+	z-index: 1;
+	transition: opacity var(--fast);
+}
+
+.aw-item[data-d='wide'] {
+	--w: calc((100% - 16px) * 0.62644);
+	--h: 560;
+}
+
+.aw-item[data-d='narrow'] {
+	--w: calc((100% - 16px) * 0.37356);
+	--h: 560;
+}
+
+.aw-item[data-d='third'] {
+	--w: calc((100% - 32px) / 3);
+	--h: 420;
+}
+
+.aw-link {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	column-gap: 12px;
+}
+
+.aw-cover {
+	position: relative;
+	display: block;
+	grid-area: 1 / 1 / 2 / 3;
+	height: calc(var(--h) * var(--u));
+	margin-bottom: 16px;
+}
+
+.aw-frame {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: 28px;
+	background: #151515;
+}
+
+.aw-frame img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+/* The white edge of a card in the deck or the fan. */
+.aw-frame::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border: 4px solid #fff;
+	border-radius: inherit;
+	opacity: 0;
+	transition: opacity 0.4s;
+}
+
+.aw-arrow {
+	position: absolute;
+	right: 20px;
+	bottom: 8px;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: #fff;
+	fill: none;
+	stroke: var(--ink);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	opacity: 0;
+	transition:
+		opacity 0.3s,
+		translate 0.3s var(--ease-soft);
+}
+
+.aw-name {
+	grid-area: 2 / 1;
+	padding-left: 12px;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 30px;
+	letter-spacing: -0.5px;
+}
+
+.aw-line {
+	grid-area: 3 / 1 / 4 / 3;
+	padding-left: 12px;
+	margin-top: 4px;
+	font-size: 16px;
+	line-height: 24px;
+	color: #9a9a9a;
+}
+
+.aw-date {
+	grid-area: 2 / 2;
+	padding-right: 12px;
+	font: 500 13px/30px var(--mono);
+	color: #8a8a8a;
+	white-space: nowrap;
+}
+
+.aw-num,
+.aw-type,
+.aw-for,
+.aw-short {
+	display: none;
+}
+
+/* ---------- Colour (notes 02 and 03) ---------- */
+
+.js .aw-frame img {
+	filter: grayscale(1);
+	transition:
+		filter 0.4s ease-out,
+		scale 0.4s ease-out;
+}
+
+.js .aw-item.is-lit img,
+.js .aw__float img {
+	filter: none;
+	transition-duration: 0.45s;
+	transition-timing-function: var(--ease-soft);
+}
+
+.has-point .aw-item:not(.is-lit, .is-away) {
+	opacity: 0.35;
+}
+
+.aw-link:focus-visible {
+	outline: 0;
+}
+
+.aw-link:focus-visible .aw-frame {
+	outline: 2px solid #fff;
+	outline-offset: 4px;
+}
+
+@media (any-hover: hover) and (min-width: 768px) {
+	[data-as='pictures'] .has-point:not(.is-preview) .is-lit img {
+		scale: 1.04;
+	}
+
+	[data-as='pictures'] .has-point:not(.is-preview) .is-lit .aw-arrow {
+		opacity: 1;
+		translate: 0 -12px;
+	}
+}
+
+/* ---------- Put away (note 05) ---------- */
+
+.aw .aw-item.is-away {
+	--h: 106;
+	--u: 1px;
+	/* --c counts from the middle of the fan, --deg is the turn from card to card. */
+	position: absolute;
+	z-index: calc(2 + var(--k));
+	left: calc(100% - 224px + var(--c) * var(--step, 28px) - 42px);
+	top: calc(-231px + var(--c) * var(--c) * 1.6px);
+	width: 84px;
+	cursor: pointer;
+}
+
+.is-away .aw-link {
+	display: block;
+}
+
+.is-away .aw-link > :not(.aw-cover) {
+	display: none !important;
+}
+
+.is-away .aw-frame {
+	border-radius: 13px;
+	rotate: calc(var(--c) * var(--deg) * 1deg);
+	transition: rotate 0.3s var(--ease-soft);
+}
+
+.is-away .aw-frame::after,
+.is-dealing .aw-frame::after {
+	opacity: 1;
+}
+
+.is-wide .is-away .aw-frame {
+	rotate: calc(var(--c) * var(--deg-wide) * 1deg);
+}
+
+.has-away .aw__intro {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.aw__away {
+	position: absolute;
+	top: -84px;
+	right: 224px;
+	translate: 50% 0;
+	text-align: center;
+	font-size: 17px;
+	line-height: 25px;
+	white-space: nowrap;
+	color: #9a9a9a;
+	animation: aw-fade 0.4s 0.3s backwards;
+}
+
+.aw__away[hidden] {
+	display: none;
+}
+
+.aw .aw__away button {
+	margin-left: 4px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #fff;
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+@keyframes aw-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+/* ---------- The list (note 07) ---------- */
+
+[data-as='list'] .aw__stage {
+	margin-top: 16px;
+}
+
+.home [data-as='list'] .aw__wall {
+	gap: 0;
+	padding-inline: calc(var(--pad) - 16px);
+}
+
+[data-as='list'] .aw-item:not(.is-away) {
+	--w: 100%;
+	border-bottom: 1px solid #262626;
+}
+
+[data-as='list'] .aw-item:not(.is-away) .aw-link {
+	grid-template-columns: 7.5% 42.5% 20.3% 1fr auto;
+	column-gap: 0;
+	align-items: center;
+	height: 87px;
+}
+
+[data-as='list'] .aw-item:not(.is-away) .aw-link > * {
+	grid-row: 1;
+	margin: 0;
+	padding: 0;
+}
+
+[data-as='list'] .aw-item:not(.is-away) .aw-num {
+	grid-column: 1;
+}
+
+[data-as='list'] .aw-item:not(.is-away) .aw-name {
+	grid-column: 2;
+}
+
+[data-as='list'] .aw-item:not(.is-away) .aw-type {
+	grid-column: 3;
+}
+
+[data-as='list'] .aw-item:not(.is-away) .aw-for {
+	grid-column: 4;
+}
+
+[data-as='list'] .aw-item:not(.is-away) .aw-date {
+	grid-column: 5;
+}
+
+[data-as='list'] .aw-item:not(.is-away) .aw-cover {
+	position: absolute;
+	left: 7.5%;
+	top: 17px;
+	width: 72px;
+	height: 54px;
+}
+
+[data-as='list'] .aw-item:not(.is-away) .aw-frame {
+	border-radius: 10px;
+	opacity: 0;
+}
+
+[data-as='list'] .aw-item:not(.is-away) .aw-line {
+	display: none;
+}
+
+[data-as='list'] .aw-item:not(.is-away) :is(.aw-num, .aw-type, .aw-for) {
+	display: block;
+}
+
+[data-as='list'] .aw-num,
+[data-as='list'] .aw-date {
+	font: 500 14px/20px var(--mono);
+	color: #8a8a8a;
+	transition: color var(--fast);
+}
+
+[data-as='list'] .aw-name {
+	font-size: 44px;
+	line-height: 52px;
+	letter-spacing: -1.4px;
+	transition: translate 0.4s var(--ease-soft);
+}
+
+[data-as='list'] :is(.aw-type, .aw-for) {
+	font-size: 17px;
+	line-height: 24px;
+	color: #9a9a9a;
+	transition: color var(--fast);
+}
+
+[data-as='list'] .has-point .is-lit .aw-name {
+	translate: 12px 0;
+}
+
+[data-as='list'] .has-point .is-lit :is(.aw-num, .aw-type) {
+	color: #fff;
+}
+
+[data-as='list'] .aw-link:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: -2px;
+	border-radius: 12px;
+}
+
+/* The cover beside the pointer, one box for the whole list. */
+.aw__float {
+	position: absolute;
+	z-index: 20;
+	left: 67.5%;
+	top: 0;
+	width: 380px;
+	height: 285px;
+	margin-left: -190px;
+	border-radius: 20px;
+	overflow: hidden;
+	background: #151515;
+	rotate: -4deg;
+	opacity: 0;
+	scale: 0.8;
+	pointer-events: none;
+	transition:
+		opacity 0.4s var(--ease-soft),
+		scale 0.4s var(--ease-soft),
+		top 0.35s var(--ease-soft);
+}
+
+.aw__float.is-on {
+	opacity: 1;
+	scale: 1;
+}
+
+.aw__float img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	opacity: 0;
+	transition: opacity 0.3s;
+}
+
+.aw__float img.is-on {
+	z-index: 1;
+	opacity: 1;
+}
+
+/* ---------- Arriving (note 06) ---------- */
+
+.js:not(.aw-deal, .aw-dealt) .aw-item {
+	animation: aw-rise 0.6s var(--ease-soft) calc(min(var(--i), 5) * 60ms) backwards;
+}
+
+@keyframes aw-rise {
+	from {
+		opacity: 0;
+		translate: 0 24px;
+	}
+}
+
+.aw-deal .aw__wall,
+.aw-deal .aw__head,
+.is-dealing .aw-link > :not(.aw-cover) {
+	opacity: 0;
+}
+
+/* The words fade in with the fan. */
+.aw-dealt:not(.aw-words) .aw__head {
+	opacity: 0;
+}
+
+.aw-dealt .aw__head,
+.aw-dealt .aw-link > :not(.aw-cover) {
+	transition: opacity 0.6s;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1279px) {
+	.aw__away {
+		position: static;
+		margin-top: 214px !important;
+		translate: none;
+	}
+
+	/* The fan moves to the end, as on phones. */
+	.aw .aw-item.is-away {
+		left: calc(50% + var(--c) * var(--step, 30px) - 42px);
+		top: calc(100% + 68px + var(--c) * var(--c) * 1.6px);
+	}
+
+	.has-away .aw__intro {
+		opacity: 1;
+	}
+}
+
+@media (max-width: 1023px) {
+	.aw__head h1 {
+		font-size: 72px;
+	}
+
+	.aw__head sup {
+		top: -34px;
+	}
+
+	.aw-line {
+		font-size: 15px;
+		line-height: 22px;
+	}
+
+	.aw-item[data-d='third'] .aw-date {
+		display: none;
+	}
+
+	[data-as='list'] .aw-name {
+		font-size: 32px;
+		letter-spacing: -1px;
+	}
+
+	[data-as='list'] .aw-item[data-d='third'] .aw-date {
+		display: block;
+	}
+}
+
+@media (max-width: 767px) {
+	.aw__room {
+		padding: 108px 0 120px;
+	}
+
+	.aw__head,
+	.aw__stage {
+		width: calc(100% - 16px);
+	}
+
+	.aw__head {
+		z-index: auto;
+		height: auto;
+		margin-bottom: 32px;
+		padding-inline: 12px;
+	}
+
+	.aw__head h1 {
+		font-size: 52px;
+		line-height: 56px;
+		letter-spacing: -2px;
+	}
+
+	.aw__head sup {
+		top: -26px;
+		margin-left: -4px;
+		font-size: 14px;
+	}
+
+	.aw__intro {
+		position: static;
+		width: auto;
+		max-width: 340px;
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+	.home .aw__hint.m-only {
+		display: inline;
+	}
+
+	.home .aw__hint.d-only,
+	.home [data-as='list'] .aw__hint.m-only,
+	.has-away .aw__intro {
+		display: none;
+	}
+
+	/* The sentence comes before the intro on phones. */
+	.aw__head {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.aw__say {
+		order: 1;
+		flex-direction: column;
+		gap: 8px;
+		margin: 16px 0;
+		font-size: 32px;
+		line-height: 44px;
+		letter-spacing: -1px;
+	}
+
+	.aw__intro {
+		order: 2;
+	}
+
+	.aw__bit {
+		gap: 10px;
+	}
+
+	.aw .aw__choice {
+		gap: 8px;
+	}
+
+	.aw__choice svg {
+		width: 18px;
+		height: 18px;
+	}
+
+	.home .aw__wall {
+		gap: 32px 8px;
+	}
+
+	.aw-item[data-m='big'] {
+		--w: 100%;
+		--h: 300;
+	}
+
+	.aw-item[data-m='half'] {
+		--w: calc((100% - 8px) / 2);
+		--h: 210;
+	}
+
+	.home .aw__wall {
+		--u: calc(100cqi / 374);
+	}
+
+	[data-m='half']:not(.is-away) .aw-link {
+		display: block;
+	}
+
+	[data-m='half'] .aw-cover {
+		margin-bottom: 12px;
+	}
+
+	[data-m='half'] .aw-frame {
+		border-radius: 22px;
+	}
+
+	[data-as='pictures'] [data-m='half'] .aw-name {
+		display: block;
+		padding-left: 8px;
+		font-size: 18px;
+		line-height: 24px;
+		letter-spacing: -0.3px;
+	}
+
+	[data-as='pictures'] [data-m='half']:not(.is-away) .aw-type {
+		display: block;
+		padding-left: 8px;
+		margin-top: 4px;
+		font-size: 14px;
+		line-height: 20px;
+		color: #9a9a9a;
+	}
+
+	[data-m='half'] .aw-line,
+	[data-as='pictures'] [data-m='half'] .aw-date,
+	.aw-long {
+		display: none;
+	}
+
+	.aw-short {
+		display: inline;
+	}
+
+	.aw-line {
+		padding-right: 84px;
+	}
+
+	.aw-item[data-d='third'] .aw-date {
+		display: block;
+	}
+
+	.aw-item[data-d='third'][data-m='half'] .aw-date {
+		display: none;
+	}
+
+	.aw-arrow {
+		display: none;
+	}
+
+	.aw-link:active .aw-cover {
+		scale: 0.98;
+		transition: scale 0.1s;
+	}
+
+	.is-away .aw-frame {
+		border-radius: 13px !important;
+	}
+
+	.aw__away {
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+	/* List */
+	[data-as='list'] .aw__stage {
+		margin-top: 0;
+	}
+
+	.home [data-as='list'] .aw__wall {
+		padding-inline: 12px;
+	}
+
+	[data-as='list'] .aw-item:not(.is-away) .aw-link {
+		display: grid;
+		grid-template: 26px 20px / 86px 1fr auto;
+		row-gap: 2px;
+		align-content: center;
+		height: 83px;
+	}
+
+	[data-as='list'] .aw-item:not(.is-away) .aw-cover {
+		position: relative;
+		left: 0;
+		top: 0;
+		grid-area: 1 / 1 / 3 / 2;
+	}
+
+	[data-as='list'] .aw-item:not(.is-away) .aw-frame {
+		border-radius: 10px;
+		opacity: 1;
+	}
+
+	[data-as='list'] .aw-item:not(.is-away) :is(.aw-num, .aw-for) {
+		display: none;
+	}
+
+	[data-as='list'] .aw-item:not(.is-away) .aw-name {
+		grid-area: 1 / 2;
+		font-size: 20px;
+		line-height: 26px;
+		letter-spacing: -0.4px;
+	}
+
+	[data-as='list'] .aw-item:not(.is-away) .aw-type {
+		grid-area: 2 / 2;
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	[data-as='list'] .aw-item:not(.is-away) .aw-date {
+		display: block;
+		grid-area: 1 / 3 / 3 / 4;
+		font-size: 12px;
+	}
+
+	.aw__float {
+		display: none;
+	}
+
+	/* The filter is a sheet from the bottom. */
+	.aw__dim {
+		position: fixed;
+		inset: 0;
+		z-index: 70;
+		display: block;
+		background: #000;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity 0.4s,
+			visibility 0s 0.4s;
+	}
+
+	.is-sheet .aw__dim {
+		opacity: 0.6;
+		visibility: visible;
+		transition: opacity 0.4s;
+	}
+
+	.aw__menu {
+		position: fixed;
+		z-index: 71;
+		inset: auto 0 0;
+		width: auto;
+		padding: 28px 12px calc(20px + env(safe-area-inset-bottom));
+		border-radius: 28px 28px 0 0;
+		translate: 0 var(--drag, 0);
+		touch-action: none;
+		transition: translate 0.4s var(--ease-curve);
+	}
+
+	.aw__menu:not(.is-open) {
+		opacity: 1;
+		scale: none;
+		translate: 0 100%;
+	}
+
+	.aw__menu.is-dragged {
+		transition: none;
+	}
+
+	.aw__menu::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 12px;
+		width: 40px;
+		height: 4px;
+		margin-left: -20px;
+		border-radius: 2px;
+		background: #d6d6d4;
+	}
+
+	.aw__menu p {
+		display: block;
+		margin-bottom: 12px;
+		text-align: center;
+		font: 500 12px/16px var(--mono);
+		letter-spacing: 0;
+		color: #6b6b6b;
+	}
+
+	.aw .aw__menu button {
+		height: 52px;
+		padding: 0 12px;
+		font-size: 28px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.aw *,
+	.aw *::after {
+		animation: none !important;
+		transition-duration: 0.15s !important;
+		transition-delay: 0s !important;
+	}
+
+	.aw .is-lit img,
+	.aw .is-lit .aw-name {
+		scale: none !important;
+		translate: none !important;
+	}
+}

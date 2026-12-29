@@ -2,20 +2,7 @@
  * Case study motion, shared by all of them (Figma "Shared note 05 to 14").
  * Without this script every block is visible and every number shows its final value.
  */
-import {
-	$,
-	$$,
-	clamp,
-	easeInOut,
-	easeSoft,
-	finePointer,
-	phone,
-	reduced,
-	setUpClock,
-	setUpLogo,
-	setUpMagnets,
-	setUpMenu,
-} from './shared';
+import { $, $$, clamp, easeSoft, finePointer, reduced, setUpFrame, setUpMagnets } from './shared';
 
 /* ---------- Blocks rise once as they come in ---------- */
 
@@ -111,47 +98,7 @@ function setUpPins() {
 	}
 }
 
-/* ---------- Header, round menu button and the curve over the footer ---------- */
-
 function init() {
-	const header = $('.hd')!;
-	const button = $('[data-menu-button]')!;
-	const footer = $('[data-footer]')!;
-	const dome = $('[data-dome="c"]');
-	const dark = $$('[data-dark]');
-	let queued = false;
-	const schedule = () => {
-		if (queued) return;
-		queued = true;
-		requestAnimationFrame(update);
-	};
-	const menu = setUpMenu(schedule);
-
-	function update() {
-		queued = false;
-		const show = phone.matches || scrollY > header.offsetHeight || menu.isOpen();
-		if (show !== button.classList.contains('is-shown')) {
-			button.classList.toggle('was-shown', !show);
-			button.classList.toggle('is-shown', show);
-		}
-		// White over dark or strong panels, dark over the rest.
-		const cy = button.offsetTop + button.offsetWidth / 2;
-		const over = dark.some((el) => {
-			const r = el.getBoundingClientRect();
-			return cy > r.top && cy < r.bottom;
-		});
-		button.classList.toggle('is-light', menu.isOpen() || over);
-
-		if (dome) {
-			const p = clamp((innerHeight - footer.getBoundingClientRect().top) / (innerHeight * 0.6));
-			dome.style.transform = `scaleY(${reduced.matches ? 0 : 1 - easeInOut(p)})`;
-		}
-	}
-
-	addEventListener('scroll', schedule, { passive: true });
-	addEventListener('resize', schedule);
-	reduced.addEventListener('change', schedule);
-
 	document.documentElement.classList.add('cp-ready');
 	setUpLines();
 	setUpRise((block) => {
@@ -160,9 +107,7 @@ function init() {
 	});
 	setUpPins();
 	setUpMagnets();
-	setUpClock();
-	document.fonts.ready.then(setUpLogo);
-	update();
+	setUpFrame();
 }
 
 init();

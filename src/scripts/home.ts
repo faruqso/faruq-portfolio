@@ -108,6 +108,25 @@ function setUpHero() {
 	};
 }
 
+/* ---------- See all work: the room goes dark, then the next page deals the cards (All work note 06) ---------- */
+
+function setUpAllWork() {
+	const link = $<HTMLAnchorElement>('[data-all-work] a')!;
+	link.addEventListener('click', (e) => {
+		if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduced.matches) return;
+		e.preventDefault();
+		try {
+			sessionStorage.setItem('deal', '1');
+		} catch {}
+		const curtain = document.createElement('div');
+		curtain.className = 'wk__curtain';
+		document.body.append(curtain);
+		setTimeout(() => (location.href = link.href), 250);
+		// Coming back with the browser's Back button can restore this page as it was left.
+		addEventListener('pageshow', () => curtain.remove(), { once: true });
+	});
+}
+
 /* ---------- Kind words (Dev spec 08) ---------- */
 
 function setUpQuotes() {
@@ -399,6 +418,7 @@ function init() {
 	fan.addEventListener('pointerenter', () => fanItems.forEach((item) => item.style.setProperty('--delay', '0s')));
 
 	setUpMagnets();
+	setUpAllWork();
 	setUpQuotes();
 	setUpMarquee();
 	setUpStats();
