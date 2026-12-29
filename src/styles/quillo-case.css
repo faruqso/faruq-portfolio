@@ -127,10 +127,6 @@
 
 /* ---------- Into the pocket, and what stays on the desk (QA 04, 10) ---------- */
 
-.qa-sort {
-	--u: calc(100cqi / 1408);
-}
-
 .qa-sort--night {
 	background: var(--ink);
 }
@@ -401,7 +397,6 @@
 	font-size: 34px;
 	line-height: 42px;
 	letter-spacing: -0.015em;
-	text-wrap: pretty;
 }
 
 .qa-safe h3 {
@@ -526,7 +521,6 @@
 /* ---------- One stitched line, five steps (QA 07) ---------- */
 
 .qa-loop {
-	--u: calc(100cqi / 1408);
 	height: calc(860 * var(--u));
 	background: linear-gradient(var(--blue), #7fb2ff);
 	color: #fff;
@@ -932,7 +926,6 @@
 
 	/* The pocket and the desk are two panels, one under the other (QA 11). */
 	.cp .qa-sort {
-		--u: calc(100cqi / 374);
 		border-radius: 0;
 		background: none;
 		overflow: visible;

@@ -34,7 +34,7 @@ const title = name;
 	image={image}
 	noindex={held}
 	jsonLd={articleJsonLd({ title, description, url: absoluteUrl(path), image: absoluteUrl(image) })}
-	class:list={['cp', className]} style={theme}
+	class:list={['cp', className, { 'cp--lab': path.startsWith('/lab/') }]} style={theme}
 >
 	<article class="cp__story">
 		<slot />

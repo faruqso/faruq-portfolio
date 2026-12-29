@@ -4,6 +4,7 @@
  * desktop 210:327611, phone 287:19688. Screens and scenes come from the running app.
  * "Watch one order" (note 02) is left out until the video exists.
  */
+import '@fontsource-variable/inter/index.css';
 import CaseLayout from '../../components/case/CaseLayout.astro';
 import Opening from '../../components/case/Opening.astro';
 import Facts from '../../components/case/Facts.astro';
@@ -41,6 +42,7 @@ const line = 'An Android demo that turns the wait for a delivery into a live 3D 
 	</div>
 
 	<Facts
+		stack
 		cols="repeat(4, 320fr)"
 		items={[
 			['Project for', 'Myself, a side project'],
@@ -50,7 +52,7 @@ const line = 'An Android demo that turns the wait for a delivery into a live 3D 
 		]}
 	/>
 
-	<section class="cp-part" aria-labelledby="idea">
+	<section class="cp-part" style="--top: 120px; --after: 10px" aria-labelledby="idea">
 		<Tracker step={0} left="22" unit="min" />
 		<PartHead id="idea" label="Cooking · The idea" heading="A ride app made me look at the food wait again.">
 			In December, Kingsley Orji shared an iOS app where you follow your ride through a small white clay city. I couldn’t stop thinking about it.
@@ -188,7 +190,7 @@ const line = 'An Android demo that turns the wait for a delivery into a live 3D 
 		</div>
 	</section>
 
-	<section class="cp-part" aria-labelledby="traffic">
+	<section class="cp-part" style="--before: 80px" aria-labelledby="traffic">
 		<PartHead id="traffic" label="On the way · Traffic" heading="I asked why a food app needed cars.">
 			The plan had small cars driving around, and I wasn’t sure why. The answer was that a city where only one rider moves looks empty and staged. So the cars stayed.
 		</PartHead>
@@ -211,7 +213,7 @@ const line = 'An Android demo that turns the wait for a delivery into a live 3D 
 		</div>
 	</section>
 
-	<section class="cp-part" aria-labelledby="gate">
+	<section class="cp-part" style="--after: 10px" aria-labelledby="gate">
 		<Tracker step={3} left="1:59" unit="left" ticks />
 		<PartHead id="gate" label="At gate · The handover" heading="The last two minutes happen at your gate.">
 			When Tunde arrives, the camera moves in close and a two minute countdown starts. Kingsley’s app does this when the driver arrives. I kept the idea and moved it to the gate.
@@ -226,7 +228,7 @@ const line = 'An Android demo that turns the wait for a delivery into a live 3D 
 		</div>
 	</section>
 
-	<section class="cp-part ce-made" aria-labelledby="delivered">
+	<section class="cp-part ce-made" style="--after: 140px; --before: 96px" aria-labelledby="delivered">
 		<PartHead id="delivered" label="Delivered · What came out of it" heading="From Figma to an app on my phone in about two days.">
 			I built it with Claude Code and tested it on the emulator and on my own phone. The city is made from free Kenney kits, recoloured to clay.
 		</PartHead>

@@ -11,6 +11,7 @@
 	--body: #6b6259;
 	--brown: #4d443b;
 	--track: #ece7df;
+	--inter: 'Inter Variable', Inter, sans-serif;
 }
 
 :where(.ce) img {
@@ -31,6 +32,11 @@
 
 .ce .cp-head {
 	grid-template-columns: minmax(0, 1fr) 420px;
+	margin-bottom: 64px;
+}
+
+.ce .cp-part {
+	padding: var(--top, 160px) 0 var(--after, 0px);
 }
 
 .ce .cp-head h2 {
@@ -65,11 +71,12 @@
 	text-wrap: wrap;
 	font-size: clamp(48px, 5.3vw, 76px);
 	line-height: 1.053;
-	letter-spacing: -0.035em;
+	letter-spacing: -0.03em;
 }
 
 .ce .cp-open__line {
 	max-width: 580px;
+	margin-top: 32px !important;
 }
 
 .ce-open__city {
@@ -143,7 +150,7 @@
 .ce .ce-track {
 	display: flex;
 	align-items: flex-start;
-	margin-bottom: 114px;
+	margin-bottom: 106px;
 }
 
 .ce-track ol {
@@ -157,8 +164,7 @@
 .ce-track li {
 	position: relative;
 	padding-top: 36px;
-	font-size: var(--size-ui);
-	line-height: 22px;
+	font: 400 var(--size-ui)/22px var(--inter);
 	color: #7d746a;
 }
 
@@ -191,7 +197,7 @@
 }
 
 .ce-track :is(.is-done, .is-now) {
-	font-weight: 500;
+	font-weight: 600;
 	color: var(--ink);
 }
 
@@ -238,8 +244,7 @@
 	flex: none;
 	width: 136px;
 	margin-top: -14px;
-	font-size: var(--size-ui);
-	line-height: 22px;
+	font: 400 var(--size-ui)/22px var(--inter);
 	text-align: right;
 	color: var(--body);
 }
@@ -247,8 +252,9 @@
 .ce-track__left strong {
 	display: block;
 	font-size: 52px;
+	font-weight: 700;
 	line-height: 56px;
-	letter-spacing: -0.03em;
+	letter-spacing: -0.02em;
 	font-variant-numeric: tabular-nums;
 	color: var(--orange);
 }
@@ -461,8 +467,10 @@
 .ce-waits__picked img {
 	flex: 0 0 48.6%;
 	width: 48.6%;
+	height: 440px;
 	margin-top: -28px;
-	object-fit: cover;
+	object-fit: none;
+	object-position: 63% 28%;
 }
 
 .ce-tag {
@@ -485,16 +493,15 @@
 /* ---------- Three rounds ---------- */
 
 .ce-rounds {
-	--u: calc(100cqi / 1408);
 	display: flex;
 	justify-content: space-between;
 	margin-top: 20px;
-	padding: 64px 80px 68px 64px;
+	padding: 64px 80px 76px 64px;
 	background: var(--clay);
 }
 
 .ce-rounds__left {
-	flex: 0 1 712px;
+	flex: 0 1 708px;
 }
 
 .ce .ce-rounds h3,
@@ -502,8 +509,7 @@
 	max-width: 560px;
 	font-size: 40px;
 	line-height: 46px;
-	letter-spacing: -0.025em;
-	text-wrap: pretty;
+	letter-spacing: -0.02em;
 }
 
 .ce-rounds__left > p {
@@ -549,14 +555,14 @@
 	box-shadow: 0 18px 40px rgb(77 68 59 / 0.16);
 }
 
-.ce-rounds__three {
+.ce .ce-rounds__three {
 	flex: 0 1 392px;
-	padding-top: 28px;
+	padding-top: 30px;
 }
 
 .ce-rounds__three figcaption {
 	min-height: 0;
-	margin: 0 0 28px 26px;
+	margin: 0 0 29px 4px;
 	padding: 14px 20px;
 	border-radius: 24px;
 	background: #fff;
@@ -581,7 +587,6 @@
 /* ---------- One route, five phones (CE 05) ---------- */
 
 .ce-route {
-	--u: calc(100cqi / 1408);
 	background: var(--clay);
 }
 
@@ -631,6 +636,10 @@
 	margin-top: 20px;
 }
 
+.ce-pair div {
+	min-height: 180px;
+}
+
 .ce-pair div,
 .ce-traffic__small {
 	padding: 28px 32px 42px;
@@ -673,17 +682,22 @@
 	border-radius: 24px;
 	background: #fff;
 	font-size: var(--size-ui);
+	font-weight: 600;
 	line-height: 24px;
 }
 
+.ce-stages p {
+	font-family: var(--inter);
+}
+
 .ce-stages strong {
+	font-weight: 700;
 	font-size: 22px;
 	line-height: 32px;
 	color: #c9540a;
 }
 
 .ce-facts {
-	--u: calc(100cqi / 1408);
 	height: calc(800 * var(--u));
 	margin-top: 20px;
 	padding: 72px 0 0 64px;
@@ -701,7 +715,7 @@
 .ce-facts li {
 	position: relative;
 	max-width: min(416px, 34cqi);
-	min-height: 40px;
+	min-height: 64px;
 	padding: 4px 0 0 56px;
 	font-size: var(--size-name);
 	line-height: 30px;
@@ -709,7 +723,7 @@
 }
 
 .ce-facts li + li {
-	margin-top: 36px;
+	margin-top: 32px;
 }
 
 .ce-facts .cp-pin {
@@ -767,7 +781,7 @@
 
 .ce-traffic {
 	display: grid;
-	grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
+	grid-template: 240px 500px / repeat(2, minmax(0, 1fr));
 	gap: 20px;
 }
 
@@ -841,7 +855,7 @@
 }
 
 .ce-made__steps li {
-	padding: 20px 20px 24px;
+	padding: 20px 20px 17px;
 	border-radius: 16px;
 	background: var(--grey-97);
 }
@@ -863,7 +877,7 @@
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 40px;
-	margin-top: 76px !important;
+	margin-top: 77px !important;
 }
 
 .ce-made__numbers li {
@@ -885,7 +899,7 @@
 /* ---------- Closing question (CE 09) ---------- */
 
 .ce-ask {
-	margin-top: 60px;
+	margin-top: 0;
 	padding: 140px 0;
 	background: #0b0b0b;
 	color: #fff;
@@ -1029,9 +1043,21 @@
 	.ce .cp-open__title {
 		font-size: 42px;
 		line-height: 45px;
+		letter-spacing: -0.04em;
+	}
+
+	/* The label breaks before "Side project". */
+	.ce .cp-open .cp-label {
+		max-width: 200px;
+		line-height: 18px;
+	}
+
+	.ce .cp-open .cp-open__title {
+		margin-top: 14px;
 	}
 
 	.ce .cp-open__line {
+		margin-top: 16px !important;
 		font-size: var(--size-body);
 		line-height: 27px;
 	}
@@ -1061,7 +1087,23 @@
 	}
 
 	.ce .cp-part {
-		padding-top: 72px;
+		padding: var(--before, 88px) 0 0;
+	}
+
+	.ce .cp-label {
+		line-height: 16px;
+	}
+
+	.ce .cp-head {
+		margin-bottom: 32px;
+	}
+
+	.ce .cp-head h2 {
+		margin-top: 12px;
+	}
+
+	.ce .cp-facts {
+		margin-top: 48px !important;
 	}
 
 	.ce .ce-track {
@@ -1081,6 +1123,10 @@
 		padding-top: 26px;
 		font-size: 13px;
 		line-height: 18px;
+	}
+
+	.ce .ce-track {
+		min-height: 112px;
 	}
 
 	.ce-track li::before,
@@ -1113,7 +1159,7 @@
 
 	.ce-waits li {
 		min-height: 128px;
-		padding: 20px;
+		padding: 20px 20px 17px;
 		border-radius: 24px;
 	}
 
@@ -1166,6 +1212,7 @@
 	.ce-waits__picked h3 {
 		font-size: 28px;
 		line-height: 34px;
+		letter-spacing: -0.025em;
 	}
 
 	.ce-waits__picked p {
@@ -1185,7 +1232,9 @@
 		width: 100%;
 		height: 250px;
 		margin: 12px 0 0;
-		object-position: 50% 34%;
+		object-fit: cover;
+		object-position: 0 0;
+		object-view-box: inset(22.4% 13.3% 47.2% 19%);
 	}
 
 	.ce-rounds {
@@ -1198,7 +1247,7 @@
 	.ce .ce-facts h3 {
 		font-size: 28px;
 		line-height: 33px;
-		letter-spacing: -0.02em;
+		letter-spacing: -0.025em;
 	}
 
 	.ce-rounds__left > :is(h3, p) {
@@ -1240,7 +1289,7 @@
 		border-radius: 19px;
 	}
 
-	.ce-rounds__three {
+	.ce .ce-rounds__three {
 		padding: 16px 20px 0;
 	}
 
@@ -1258,7 +1307,7 @@
 	}
 
 	.ce .ce-route {
-		padding: 24px 0 40px;
+		padding: 24px 0 0;
 	}
 
 	.ce-route > .cp-label {
@@ -1318,7 +1367,8 @@
 
 	.ce-pair div,
 	.ce-traffic__small {
-		padding: 20px 20px 26px;
+		min-height: 0;
+		padding: 20px 20px 22px;
 		border-radius: 24px;
 	}
 
@@ -1367,10 +1417,9 @@
 	}
 
 	.ce-facts {
-		--u: calc(100cqi / 374);
 		height: auto;
 		margin-top: 12px;
-		padding: 32px 0 28px;
+		padding: 32px 0 31px;
 	}
 
 	.ce .ce-facts h3 {
@@ -1406,7 +1455,7 @@
 	}
 
 	.ce-facts li + li {
-		margin-top: 17px;
+		margin-top: 15px;
 	}
 
 	.ce-facts .cp-pin,
@@ -1438,7 +1487,7 @@
 
 	.ce-traffic__twice {
 		gap: 8px;
-		padding: 16px 16px 18px;
+		padding: 18px 16px 18px;
 		border-radius: 24px;
 	}
 
@@ -1473,7 +1522,7 @@
 
 	.ce-made__steps li {
 		position: relative;
-		padding: 18px 20px 24px 60px;
+		padding: 18px 20px 20px 60px;
 		border-radius: 24px;
 		background: var(--stone);
 	}
@@ -1481,7 +1530,7 @@
 	.ce-made__steps .cp-label {
 		position: absolute;
 		left: 20px;
-		top: 22px;
+		top: 23px;
 	}
 
 	.ce-made__steps h3 {
@@ -1527,7 +1576,7 @@
 	}
 
 	.ce-ask {
-		margin-top: 72px;
+		margin-top: 88px;
 		padding: 72px 0;
 	}
 

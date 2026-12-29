@@ -13,13 +13,9 @@
 	height: auto;
 }
 
-.lx .cp-panel {
-	--u: calc(100cqi / 1408);
-}
-
 .lx-mono {
 	font: 500 0.86em/1.35 var(--mono);
-	letter-spacing: 0.04em;
+	letter-spacing: 0;
 	text-transform: uppercase;
 	color: #8a7f70;
 }
@@ -50,7 +46,7 @@
 }
 
 .lx .cp-open__title {
-	max-width: 640px;
+	max-width: 620px;
 	color: #fff;
 	text-wrap: wrap;
 }
@@ -146,7 +142,6 @@
 
 .lx-picture__pic {
 	position: relative;
-	mix-blend-mode: multiply;
 }
 
 .lx-picture__words {
@@ -157,11 +152,11 @@
 .lx .lx-sides h3 {
 	font-size: 34px;
 	line-height: 42px;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.015em;
 }
 
 .lx-picture ol {
-	margin-top: calc(60 * var(--u)) !important;
+	margin-top: calc(68 * var(--u)) !important;
 }
 
 .lx-picture li {
@@ -226,6 +221,7 @@
 
 .lx-sides li {
 	font-size: var(--size-name);
+	font-weight: 500;
 	line-height: 28px;
 	text-indent: 4px;
 	transition:
@@ -467,7 +463,7 @@
 	overflow: hidden;
 	background: #fbfaf5;
 	box-shadow: 0 20px 44px rgb(70 50 20 / 0.16);
-	font-size: calc(18 * var(--u));
+	font-size: calc(18.5 * var(--u));
 	line-height: 1.55;
 	color: #6d665c;
 }
@@ -526,7 +522,7 @@
 
 .lx-search p,
 .lx-search dt {
-	font-size: 0.83em;
+	font-size: 0.843em;
 	line-height: 1.4;
 	color: #8a7f70;
 }
@@ -598,6 +594,10 @@
 	transform: translateX(24px);
 }
 
+.lx .cp-choice {
+	margin-top: 24px;
+}
+
 .lx-views {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -607,6 +607,7 @@
 
 .lx-views li {
 	font-size: var(--size-lead);
+	font-weight: 500;
 	line-height: 28px;
 	text-indent: 4px;
 }
@@ -648,7 +649,15 @@
 }
 
 .lx-options .lx-mono {
-	margin: 1.5em 0 0.55em;
+	margin: calc(13 * var(--u)) 0 0.55em;
+}
+
+.lx-options h3 + .lx-mono {
+	margin-top: calc(26 * var(--u));
+}
+
+.lx-stay .lx-mono {
+	font-size: 0.833em;
 }
 
 .lx-options li {
@@ -656,7 +665,7 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: center;
-	min-height: calc(73 * var(--u));
+	min-height: calc(74 * var(--u));
 	padding: 0.45em 1.2em 0.45em 3.6em;
 	border-radius: 16px;
 	background: #fff;
@@ -693,7 +702,7 @@
 }
 
 .lx-options strong {
-	font-size: 1.11em;
+	font-size: 1.133em;
 	line-height: 1.35;
 	color: #1d1b18;
 }
@@ -750,7 +759,7 @@
 }
 
 .lx-bill .lx-bill__total {
-	margin-top: calc(24 * var(--u));
+	margin-top: calc(20 * var(--u));
 	padding-top: calc(12 * var(--u));
 	border-top: 1px solid #45413a;
 }
@@ -758,7 +767,7 @@
 .lx-bill__total dd {
 	font-size: 2.15em;
 	line-height: 1.3;
-	letter-spacing: -0.02em;
+	letter-spacing: 0;
 	color: #f0c260;
 }
 
@@ -855,8 +864,8 @@
 /* ---------- Phones (drawn at 390) ---------- */
 
 @media (max-width: 767px) {
-	.lx .cp-panel {
-		--u: calc(100cqi / 374);
+	.lx p.m-only {
+		display: block;
 	}
 
 	.lx .cp-open {
@@ -871,7 +880,7 @@
 
 	.lx .lx-picture {
 		display: block;
-		padding-bottom: 26px;
+		padding-bottom: 21px;
 	}
 
 	.lx-picture__words {
@@ -914,7 +923,7 @@
 
 	.lx .lx-sides {
 		margin-top: 8px;
-		padding: 24px 16px 20px;
+		padding: 24px 16px 12px;
 	}
 
 	.lx-sides > p {
@@ -977,6 +986,7 @@
 		margin: 0;
 		font-size: 20px;
 		line-height: 26px;
+		letter-spacing: 0;
 	}
 
 	.lx-slider {
@@ -1017,13 +1027,13 @@
 	}
 
 	.lx .lx-rooms {
-		padding: calc(340 * var(--u)) 0 22px;
+		padding: calc(340 * var(--u)) 0 24px;
 	}
 
 	.lx-rooms__model {
-		left: calc(-30 * var(--u));
+		left: calc(-50 * var(--u));
 		top: calc(10 * var(--u));
-		width: calc(420 * var(--u)) !important;
+		width: calc(498 * var(--u)) !important;
 	}
 
 	.lx-rooms__cards {
@@ -1043,6 +1053,23 @@
 
 	.is-waiting .lx-room {
 		transform: none;
+	}
+
+	.lx .cp-choice {
+		margin-top: 8px;
+	}
+
+	.lx-search {
+		padding: 22px 22px 24px;
+		font-size: 17.2px;
+	}
+
+	.lx-search dl {
+		margin: 18px 0 22px !important;
+	}
+
+	.lx-search dd {
+		margin-bottom: 14px !important;
 	}
 
 	.lx .lx-views {
@@ -1073,13 +1100,14 @@
 		border-radius: 20px;
 	}
 
-	.lx-options h3 {
+	.lx .lx-options h3 {
 		margin-inline: 4px;
-		font-size: 26px;
-		line-height: 33px;
+		font: 500 26px/33px 'DM Sans Variable', sans-serif;
+		letter-spacing: -0.015em;
 	}
 
-	.lx-options .lx-mono {
+	.lx-options .lx-mono,
+	.lx-options h3 + .lx-mono {
 		margin: 17px 4px 8px;
 		font-size: 12px;
 		line-height: 18px;
@@ -1131,7 +1159,7 @@
 	}
 
 	.lx-bill dl > div {
-		padding: 8.5px 0;
+		padding: 7px 0;
 	}
 
 	.lx-bill .lx-bill__total {
@@ -1143,8 +1171,10 @@
 		margin-top: 14px;
 	}
 
-	.lx .cp-numbers {
-		margin-top: 0;
+	.lx .cp-live__window img {
+		aspect-ratio: 342 / 237;
+		object-fit: cover;
+		object-position: 50% 70%;
 	}
 }
 

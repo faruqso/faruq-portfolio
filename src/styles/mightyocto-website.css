@@ -19,10 +19,28 @@
 	display: none;
 }
 
+.mw .cp-part:not(.cp-part--last) {
+	padding-top: var(--top, 100px);
+}
+
+.mw #way-in {
+	max-width: 660px;
+}
+
+.mw .cp__end {
+	padding-bottom: 320px;
+}
+
+@media (min-width: 1280px) {
+	.mw .cp-part:not(.cp-part--last) .cp-head {
+		min-height: 156px;
+	}
+}
+
 /* ---------- Opening (MW 02) ---------- */
 
 .mw .cp-open__copy {
-	padding-bottom: 46px;
+	padding-bottom: 38px;
 }
 
 .mw .cp-open__title {
@@ -105,7 +123,15 @@
 	position: relative;
 	flex: 1;
 	max-width: 560px;
+	padding-top: 6px;
+}
+
+.mw-map li:first-child .mw-map__words {
 	padding-top: 28px;
+}
+
+.mw .cp-choice {
+	min-height: 190px;
 }
 
 .mw-map .cp-label {
@@ -117,7 +143,7 @@
 	margin-top: 6px;
 	font-size: 32px;
 	line-height: 40px;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.015em;
 }
 
 .mw-map p {
@@ -131,7 +157,7 @@
 .mw-map__line {
 	position: absolute;
 	left: -88px;
-	top: 32px;
+	top: 10px;
 	width: 68px;
 	clip-path: inset(-2px 0 -2px 0);
 	transition: clip-path var(--calm) var(--ease-soft);
@@ -221,6 +247,7 @@
 /* ---------- Problem, line, answer (MW 05) ---------- */
 
 .mw-meet {
+	margin-top: 94px !important;
 	background: #f3fbfd;
 }
 
@@ -232,10 +259,29 @@
 }
 
 .mw-meet__problem {
+	min-height: 196px;
 	padding: 14px 14px 11px;
 	border-radius: 24px;
 	background: #fff;
-	box-shadow: 0 8px 30px rgb(15 23 33 / 0.06);
+	box-shadow:
+		inset 0 0 0 2px var(--edge-line),
+		0 8px 30px rgb(15 23 33 / 0.06);
+}
+
+.mw-meet li {
+	--edge-line: #ffb3b6;
+}
+
+.mw-meet li:nth-child(2) {
+	--edge-line: #a9f2d4;
+}
+
+.mw-meet li:nth-child(3) {
+	--edge-line: #cfc7ff;
+}
+
+.mw-meet__problem img {
+	mix-blend-mode: multiply;
 }
 
 .mw-meet .cp-dash {
@@ -254,10 +300,11 @@
 }
 
 .mw-meet__answer {
+	min-height: 76px;
 	padding: 13px 11px;
 	border-radius: 20px;
 	background: var(--sky);
-	box-shadow: inset 0 0 0 1px #9fe3f0;
+	box-shadow: inset 0 0 0 2px #a9eefb;
 	transition: opacity 0.4s var(--ease-soft) calc(1.05s + var(--k) * 90ms);
 }
 
@@ -301,13 +348,15 @@
 	justify-content: space-between;
 	gap: 40px;
 	min-height: 520px;
-	margin-top: 40px !important;
+	margin-block: 40px 60px !important;
 	padding: 40px 64px;
 	background: #fff6e0;
 }
 
 .mw-trust > div {
 	flex: 0 1 440px;
+	align-self: flex-start;
+	margin-top: 80px;
 }
 
 .mw-trust .cp-label {
@@ -318,8 +367,7 @@
 	margin-top: 16px;
 	font-size: 44px;
 	line-height: 50px;
-	letter-spacing: -0.025em;
-	text-wrap: pretty;
+	letter-spacing: -0.02em;
 }
 
 .mw-trust div p:last-child {
@@ -383,7 +431,7 @@
 .mw-real h3 {
 	font-size: 26px;
 	line-height: 34px;
-	letter-spacing: -0.015em;
+	letter-spacing: -0.01em;
 }
 
 .mw-real p {
@@ -410,10 +458,9 @@
 /* ---------- One octopus, two jobs (MW 08) ---------- */
 
 .mw-body {
-	--u: calc(100cqi / 1408);
 	min-height: 680px;
-	margin-top: 60px !important;
-	background: linear-gradient(#e6e2ff, #7fe3f5);
+	margin-block: 60px !important;
+	background: linear-gradient(90deg, #e6e2ff, #7fe3f5);
 }
 
 .mw-body__words {
@@ -453,6 +500,14 @@
 	left: 42.61%;
 	top: 92px;
 	width: 18.47%;
+}
+
+.mw-body__app figcaption {
+	translate: 8px 0;
+}
+
+.mw-body__site figcaption {
+	translate: 4px 0;
 }
 
 .mw-body__app svg {
@@ -612,7 +667,7 @@
 	box-shadow: inset 0 0 0 1px var(--line);
 }
 
-.mw-details__curve {
+.mw .mw-details__curve {
 	flex: 848 1 0;
 	padding-top: 44px;
 }
@@ -644,6 +699,7 @@
 /* ---------- Nine buttons, one line (MW 10) ---------- */
 
 .mw-nine {
+	margin-top: 94px !important;
 	background: #f5fafc;
 }
 
@@ -688,6 +744,7 @@
 .mw-time {
 	--of: 1408;
 	min-height: 520px;
+	margin-top: 92px !important;
 	background: var(--ink);
 	color: #fff;
 }
@@ -714,6 +771,7 @@
 	font-size: 19px;
 	font-weight: 500;
 	line-height: 28px;
+	letter-spacing: -0.01em;
 	color: var(--on);
 }
 
@@ -774,6 +832,7 @@
 	justify-content: space-between;
 	gap: 40px;
 	margin-top: 30px !important;
+	min-height: 300px;
 	padding: 44px 48px 52px 40px !important;
 	border-radius: 32px;
 	background: var(--sky);
@@ -792,6 +851,7 @@
 }
 
 .mw-social ul {
+	margin-right: 14px !important;
 	display: grid;
 	flex: none;
 	width: 718px;
@@ -803,6 +863,7 @@
 .mw-social li {
 	position: relative;
 	padding-top: 168px;
+	text-indent: 0;
 	font-size: var(--size-body);
 	font-weight: 500;
 	line-height: 24px;
@@ -841,7 +902,6 @@
 
 .mw-live {
 	--tint: #c4f0fa;
-	padding-top: 40px;
 }
 
 /* ---------- 768 to 1279px ---------- */
@@ -962,13 +1022,123 @@
 		display: block;
 	}
 
+	.mw {
+		--pad: 16px;
+	}
+
+	.mw .cp-part:not(.cp-part--last),
+	.mw .cp-part--last {
+		padding-top: 72px;
+	}
+
+	.mw .cp__end {
+		padding: 72px 0 56px;
+	}
+
+	.mw .cp-label,
+	.mw .cp-short li .cp-label {
+		line-height: 18px;
+	}
+
+	.mw .cp-short li .cp-label {
+		padding-top: 5px;
+	}
+
+	.mw .cp-facts {
+		margin-block: 20px 0 !important;
+	}
+
+	.mw .cp-short {
+		padding: 58px 0 28px;
+	}
+
+	/* These cards stack, so there is nothing to swipe. */
+	.mw #more-projects span {
+		display: none;
+	}
+
+	.mw .cp-numbers {
+		grid-auto-rows: auto;
+	}
+
+	.mw .cp-numbers li {
+		justify-content: flex-start;
+		min-height: 178px;
+		padding: 14px 18px 18px;
+		font-size: var(--size-body);
+		line-height: 24px;
+	}
+
+	.mw .cp-numbers__value {
+		margin: 0;
+		font-size: 64px;
+		line-height: 72px;
+	}
+
+	.mw .cp-numbers p + p {
+		margin-top: 18px;
+	}
+
+	.mw .cp-more__row {
+		padding-inline: 16px !important;
+	}
+
+	.mw .cp-card {
+		border-radius: 24px;
+	}
+
+	.mw .cp-panel.cp-live {
+		margin-bottom: 40px;
+	}
+
+	.mw .cp .cp-head h2,
+	.mw .cp-head h2 {
+		margin-top: 12px;
+		font-size: 34px;
+		line-height: 40px;
+	}
+
+	.mw .cp-choice {
+		min-height: 0;
+		padding-bottom: 24px;
+	}
+
+	.mw .cp-choice :is(h3, div p) {
+		line-height: 26px;
+	}
+
+	.mw .cp-choice .cp-label {
+		padding: 0;
+		line-height: 18px;
+	}
+
+	.mw .cp-choice h3 {
+		font-size: 18px;
+	}
+
+	.mw .cp-choice div p {
+		font-size: var(--size-body);
+	}
+
+	.mw .cp-choice div {
+		margin-top: 16px;
+	}
+
+	.mw .cp-choice div + div {
+		margin-top: 20px;
+	}
+
 	.mw .cp-open__copy {
 		padding-bottom: 154px;
 	}
 
 	/* "tool still being built" is drawn as one line, right up to the edge. */
-	.mw .cp-open__title {
-		margin-right: -12px;
+	.mw .cp-open .cp-open__title {
+		margin: 12px -12px 0 0;
+	}
+
+	.mw .cp-open__line {
+		margin-top: 14px !important;
 	}
 
 	.mw .cp-open__buttons {
@@ -983,6 +1153,14 @@
 		margin-top: 6px;
 		font-size: 24px;
 		line-height: 30px;
+	}
+
+	.mw .mw-map li .mw-map__words {
+		padding-top: 0;
+	}
+
+	.mw .mw-map li:first-child .mw-map__words {
+		padding-top: 4px;
 	}
 
 	.mw-map p {
@@ -1017,7 +1195,7 @@
 
 	.mw-meet ul {
 		display: block;
-		padding: 20px 14px;
+		padding: 20px 14px 23px;
 	}
 
 	.mw-meet li + li {
@@ -1025,6 +1203,7 @@
 	}
 
 	.mw-meet__problem {
+		min-height: 0;
 		padding: 8px 8px 11px;
 		border-radius: 20px;
 	}
@@ -1036,18 +1215,19 @@
 	}
 
 	.mw-meet__answer {
+		min-height: 0;
 		padding: 10px 8px;
 		border-radius: 18px;
 	}
 
 	.mw .mw-sides {
-		width: calc(100% - 40px);
+		width: calc(100% - 32px);
 		border-radius: 18px;
 	}
 
 	.mw .mw-sides__m {
 		display: block;
-		margin: 12px 20px 0;
+		margin: 12px 16px 0;
 	}
 
 	.mw .mw-sides__m img {
@@ -1068,19 +1248,21 @@
 	.mw-trust {
 		display: block;
 		min-height: 0;
-		margin-top: 48px !important;
+		margin-block: 72px 0 !important;
 		padding: 32px 16px 20px;
 	}
 
 	.mw-trust > div {
+		margin: 0;
 		padding-inline: 4px;
 	}
 
 	.mw .mw-trust h2,
 	.mw .mw-body h2 {
 		margin-top: 12px;
-		font-size: 32px;
-		line-height: 37px;
+		font-size: 34px;
+		line-height: 40px;
+		letter-spacing: -0.025em;
 	}
 
 	.mw-trust div p:last-child {
@@ -1102,6 +1284,17 @@
 		gap: 34px;
 	}
 
+	.mw-rounds img {
+		aspect-ratio: 358 / 229.7;
+		border-radius: 16px;
+		object-fit: cover;
+		object-position: 50% 0;
+	}
+
+	.mw-rounds li:last-child img {
+		aspect-ratio: auto;
+	}
+
 	.mw-rounds h3 {
 		margin-top: 16px;
 	}
@@ -1118,7 +1311,8 @@
 	.mw-real {
 		grid-template-columns: minmax(0, 1fr);
 		width: calc(100% - 16px);
-		padding: 28px 16px 16px;
+		padding: 28px 16px 24px;
+		border-radius: 28px;
 	}
 
 	.mw-real > :is(h3, p) {
@@ -1155,8 +1349,9 @@
 		flex-wrap: wrap;
 		gap: 0 15px;
 		min-height: 0;
-		margin-top: 72px !important;
-		padding: 32px 20px 20px;
+		margin-block: 56px 0 !important;
+		padding: 32px 20px 22px;
+		background: linear-gradient(#e6e2ff, #7fe3f5);
 	}
 
 	.mw-body__words {
@@ -1170,6 +1365,10 @@
 		margin-top: 14px;
 		font-size: var(--size-body);
 		line-height: 27px;
+	}
+
+	.mw .mw-body figcaption {
+		translate: none;
 	}
 
 	.mw-body figure {
@@ -1268,30 +1467,46 @@
 	}
 
 	.mw-details {
-		display: block;
+		display: grid;
+		gap: 12px;
+	}
+
+	/* The edges come before the stickers here (MW 14). */
+	.mw-details__sticker {
+		order: 1;
+	}
+
+	.mw .mw-details__sticker img {
+		aspect-ratio: 358 / 303;
+		object-fit: cover;
 	}
 
 	.mw-details figure {
 		border-radius: 24px;
 	}
 
-	.mw-details figure + figure {
-		margin-top: 12px;
-	}
-
-	.mw-details__curve {
+	.mw .mw-details__curve {
 		padding-top: 0;
 	}
 
 	.mw-details__edge img {
-		width: calc(100% - 16px);
-		margin: 12px 8px 0;
+		width: calc(100% - 24px);
+		margin: 21px 12px 0;
 	}
 
 	.mw-details figcaption {
 		padding: 14px 18px;
 		font-size: var(--size-body);
 		line-height: 25px;
+	}
+
+	.mw-nine,
+	.mw-time {
+		margin-top: 0 !important;
+	}
+
+	.mw .mw-meet {
+		margin-top: 0 !important;
 	}
 
 	.mw-nine__ring {
@@ -1323,6 +1538,7 @@
 		height: 54px;
 		font-size: var(--size-ui);
 		line-height: 22px;
+		letter-spacing: 0;
 		color: #fff;
 	}
 
@@ -1336,7 +1552,7 @@
 
 	.mw .mw-time__dates {
 		display: block;
-		padding: 316px 20px 24px;
+		padding: 316px 20px 19px;
 	}
 
 	.mw-time__dates li {
@@ -1372,12 +1588,14 @@
 	}
 
 	.mw-social {
+		min-height: 0;
 		margin-top: 14px !important;
-		padding: 28px 20px 24px !important;
+		padding: 28px 20px 12px !important;
 		border-radius: 24px;
 	}
 
 	.mw-social ul {
+		margin-right: 0 !important;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 16px 32px;
 		padding-top: 24px;
@@ -1405,7 +1623,7 @@
 	}
 
 	.mw-live {
-		padding-top: 72px;
+		padding-top: 52px;
 	}
 
 	/* This page shows every picture whole, so its cards stack instead of swiping (MW 15). */
@@ -1413,6 +1631,27 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		overflow: visible;
+	}
+
+	.mw .cp-card {
+		padding: 14px 14px 18px;
+	}
+
+	.mw .cp-card strong {
+		margin-top: 14px;
+		font-size: 21px;
+		line-height: 28px;
+		letter-spacing: -0.01em;
+	}
+
+	.mw .cp-card__line {
+		margin-top: 4px;
+		font-size: 15px;
+		line-height: 22px;
+	}
+
+	.mw .cp-card__cover :is(img, span) {
+		aspect-ratio: 330 / 234;
 	}
 
 	.mw .cp-more__row > li {
@@ -1424,7 +1663,7 @@
 	}
 
 	.mw .cp-card--all {
-		padding: 16px 14px 20px;
+		padding: 16px 16px 18px;
 	}
 
 	.mw .cp-card--all strong {

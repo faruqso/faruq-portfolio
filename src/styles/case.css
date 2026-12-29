@@ -4,6 +4,16 @@
  * site.css is loaded first: header, menu, footer and buttons come from there.
  */
 
+/*
+ * One Figma pixel inside a panel. It is registered, so the panel works it out once from its own width and
+ * everything inside uses that same size, whatever the panel's padding.
+ */
+@property --u {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 1px;
+}
+
 body:has(.cp) {
 	background: var(--grey-100);
 }
@@ -37,7 +47,7 @@ body:has(.cp) {
 
 .cp-label {
 	font: 500 13px/20px var(--mono);
-	letter-spacing: 0.04em;
+	letter-spacing: var(--label-space, 0.04em);
 	text-transform: uppercase;
 	color: var(--soft);
 }
@@ -45,6 +55,7 @@ body:has(.cp) {
 /* ---------- Panels ---------- */
 
 .cp-panel {
+	--u: calc(min(100cqi - 2 * var(--edge), 1680px) / var(--frame, 1408));
 	position: relative;
 	width: min(100% - 2 * var(--edge), 1680px);
 	margin-inline: auto;
@@ -63,7 +74,6 @@ body:has(.cp) {
  * frame's (panel 1408 wide), --mx --my --mw --mh --mr the phone's (panel 374 wide). --u scales them.
  */
 .cp-art {
-	--u: calc(100cqi / 1408);
 	position: relative;
 	height: calc(var(--h) * var(--u));
 }
@@ -106,7 +116,6 @@ body:has(.cp) {
 
 /* A big pale drawing behind the words. */
 .cp-open__behind {
-	--u: calc(100cqi / 1408);
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
@@ -125,22 +134,43 @@ body:has(.cp) {
 	margin-top: 32px;
 }
 
+/* The buttons in a case study are a size up from the rest of the site. */
+.cp .btn {
+	min-height: 56px;
+	padding: 0 22px 0 28px;
+	font-size: 18px;
+	letter-spacing: 0;
+}
+
+.cp .btn__roll > span {
+	align-items: center;
+	gap: 12px;
+}
+
+.cp .btn i {
+	font-size: 1.35em;
+	line-height: 1;
+}
+
+.cp .btn--dark {
+	background: var(--ink);
+}
+
 .cp-open .cp-label {
 	color: var(--tint-label, var(--soft));
 }
 
 .cp .cp-open__title {
-	max-width: 1000px;
-	margin-top: 16px;
+	max-width: var(--title-width, 1000px);
+	margin-top: 20px;
 	font-size: var(--type-title);
 	line-height: var(--type-title-lh);
 	letter-spacing: var(--type-title-ls);
-	text-wrap: pretty;
 }
 
 .cp-open__line {
 	max-width: 640px;
-	margin-top: 24px !important;
+	margin-top: var(--line-gap, 24px) !important;
 	font-size: 22px;
 	line-height: 34px;
 	color: var(--tint-text, var(--body));
@@ -161,7 +191,8 @@ body:has(.cp) {
 .cp .cp-facts {
 	display: grid;
 	grid-template-columns: var(--cols, repeat(auto-fit, minmax(200px, 1fr)));
-	margin-top: 48px;
+	min-height: 80px;
+	margin-block: 64px 72px !important;
 }
 
 .cp-facts dt {
@@ -181,7 +212,7 @@ body:has(.cp) {
 .cp-short {
 	display: grid;
 	grid-template-columns: 360px minmax(0, 1fr);
-	margin-top: 124px;
+	padding-top: 64px;
 }
 
 .cp-short ol {
@@ -203,14 +234,15 @@ body:has(.cp) {
 /* ---------- A part of the story ---------- */
 
 .cp-part {
-	padding: 100px 0 60px;
+	/* --after is the space from the last thing in the part to the next part. */
+	padding: 100px 0 var(--after, 20px);
 }
 
 .cp-head {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 380px;
 	gap: 0 40px;
-	margin-bottom: 80px;
+	margin-bottom: 84px;
 }
 
 .cp .cp-head h2 {
@@ -219,7 +251,6 @@ body:has(.cp) {
 	font-size: 52px;
 	line-height: 60px;
 	letter-spacing: -0.025em;
-	text-wrap: pretty;
 }
 
 .cp-head__intro {
@@ -369,14 +400,50 @@ body:has(.cp) {
 	scale: 1.15;
 }
 
+/* The last part, with the number cards: a wider, larger intro and more room. */
+.cp-part--last {
+	--after: 110px;
+}
+
+.cp-part--last .cp-head {
+	grid-template-columns: minmax(0, 1fr) 500px;
+	margin-bottom: 0;
+	min-height: 310px;
+}
+
+@media (min-width: 768px) {
+	.cp-part--last {
+		padding-top: 90px;
+	}
+
+	.cp-part--last .cp-head__intro {
+		font-size: 20px;
+		line-height: 32px;
+	}
+}
+
+.cp-head--near {
+	margin-bottom: 44px;
+}
+
+@media (min-width: 1280px) {
+	.cp-head--near {
+		height: 156px;
+	}
+}
+
+.cp .cp-part--last .cp-numbers {
+	margin-top: 0;
+}
+
 /* ---------- Choice card, number cards, statement (note 10) ---------- */
 
 .cp-choice {
 	display: grid;
 	grid-template-columns: 184px repeat(3, minmax(0, 1fr));
 	gap: 24px 40px;
-	margin-top: 24px;
-	padding: 32px 36px 36px;
+	margin-top: 16px;
+	padding: 32px 48px 34px 36px;
 	border-radius: var(--round-card);
 	background: var(--card);
 }
@@ -465,7 +532,6 @@ body:has(.cp) {
 	font-weight: 500;
 	line-height: 66px;
 	letter-spacing: -0.025em;
-	text-wrap: pretty;
 }
 
 /* ---------- A dashed line that draws itself ---------- */
@@ -492,7 +558,6 @@ body:has(.cp) {
 /* ---------- See it live (note 11) ---------- */
 
 .cp-live {
-	--u: calc(100cqi / 1408);
 	background: var(--tint, var(--grey-93));
 }
 
@@ -527,7 +592,7 @@ body:has(.cp) {
 
 .cp-live__address {
 	margin-top: 18px;
-	font: 500 14px/20px var(--mono);
+	font: 400 14px/20px var(--mono);
 }
 
 .cp-live__window {
@@ -577,8 +642,14 @@ body:has(.cp) {
 
 .cp__end {
 	position: relative;
-	padding: 100px 0 160px;
+	padding: 177px 0 160px;
 	background: var(--grey-100);
+}
+
+/* The page's own tint stops here: related projects and the footer are the site's black everywhere. */
+.cp__end,
+.cp .ft {
+	--ink: #121212;
 }
 
 .cp-more__row {
@@ -594,7 +665,7 @@ body:has(.cp) {
 	height: 100%;
 	padding: 24px 24px 28px;
 	border-radius: 24px;
-	background: var(--card);
+	background: #f5f5f5;
 	transition: translate 0.25s ease-out;
 }
 
@@ -756,6 +827,10 @@ body:has(.cp) {
 		--pad: 20px;
 	}
 
+	.cp--lab {
+		--label-space: 0;
+	}
+
 	.home.cp span.m-only {
 		display: inline;
 	}
@@ -765,6 +840,7 @@ body:has(.cp) {
 	}
 
 	.cp {
+		--frame: 374;
 		--gap: 8px;
 		--edge: 8px;
 		--round-panel: 28px;
@@ -785,7 +861,6 @@ body:has(.cp) {
 	}
 
 	.cp-art {
-		--u: calc(100cqi / 374);
 		height: calc(var(--mh, var(--h)) * var(--u));
 	}
 
@@ -802,7 +877,17 @@ body:has(.cp) {
 	}
 
 	.cp .cp-open__title {
-		margin-top: 12px;
+		margin-top: 16px;
+	}
+
+	.cp .btn {
+		min-height: 50px;
+		padding: 0 18px 0 24px;
+		font-size: 17px;
+	}
+
+	.cp .btn__roll > span {
+		gap: 10px;
 	}
 
 	.cp-open__buttons {
@@ -810,14 +895,15 @@ body:has(.cp) {
 	}
 
 	.cp-open__line {
-		margin-top: 14px !important;
+		margin-top: 16px !important;
 		font-size: var(--size-lead);
 		line-height: 28px;
 	}
 
 	.cp .cp-facts {
 		display: block;
-		margin-top: 20px;
+		min-height: 0;
+		margin-block: 32px 0 !important;
 	}
 
 	.cp-facts div {
@@ -830,6 +916,14 @@ body:has(.cp) {
 		border-top: 1px solid var(--line);
 	}
 
+	.cp-facts--stack div {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.cp-facts--stack div + div {
+		border-top: 0;
+	}
+
 	.cp-facts dd {
 		margin-top: 0 !important;
 		padding-right: 0 !important;
@@ -839,7 +933,7 @@ body:has(.cp) {
 
 	.cp-facts--stack div {
 		display: block;
-		padding: 12px 0;
+		padding: 13px 0 12px;
 	}
 
 	.cp-facts--stack dt {
@@ -853,7 +947,7 @@ body:has(.cp) {
 
 	.cp-short {
 		display: block;
-		margin-top: 72px;
+		padding-top: 72px;
 	}
 
 	.cp-short ol {
@@ -872,22 +966,23 @@ body:has(.cp) {
 	}
 
 	.cp-part {
-		padding: 80px 0 8px;
+		padding: 88px 0 var(--after-phone, 0px);
 	}
 
 	.cp-head {
 		display: block;
-		margin-bottom: 28px;
+		min-height: 0;
+		margin-bottom: 32px;
 	}
 
 	.cp .cp-head h2 {
-		margin-top: 12px;
+		margin-top: 10px;
 		font-size: 32px;
 		line-height: 37px;
 	}
 
 	.cp-head__intro {
-		padding-top: 14px;
+		padding-top: 16px;
 		font-size: var(--size-body);
 		line-height: 27px;
 	}
@@ -940,7 +1035,7 @@ body:has(.cp) {
 	.cp-choice {
 		display: block;
 		margin-top: 12px;
-		padding: 24px;
+		padding: 24px 24px 19px;
 	}
 
 	.cp-choice div {
@@ -975,19 +1070,19 @@ body:has(.cp) {
 
 	.cp .cp-numbers {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-auto-rows: 1fr;
 		margin-top: 12px;
 	}
 
 	.cp-numbers li {
-		min-height: 172px;
-		padding: 14px 18px 28px;
-		font-size: var(--size-body);
-		line-height: 24px;
+		min-height: 146px;
+		padding: 14px 20px 22px;
+		font-size: 15px;
+		line-height: 22px;
 	}
 
 	.cp-numbers li:last-child:nth-child(odd) {
 		grid-column: span 2;
-		min-height: 150px;
 	}
 
 	.cp-numbers__value {
@@ -995,16 +1090,12 @@ body:has(.cp) {
 		line-height: 64px;
 	}
 
-	.cp-open__behind {
-		--u: calc(100cqi / 374);
-	}
-
-	.cp-live {
-		--u: calc(100cqi / 374);
-	}
-
 	.cp-panel.cp-live {
-		margin-bottom: 0;
+		margin-bottom: 40px;
+	}
+
+	body:has(.cp) .ft__card {
+		border-radius: 20px;
 	}
 
 	.cp-live__words {
@@ -1076,6 +1167,11 @@ body:has(.cp) {
 		scrollbar-width: none;
 	}
 
+	.cp-part--last .cp-head {
+		min-height: 0;
+		margin-bottom: 32px;
+	}
+
 	/* A swipe row runs off both sides of the screen. */
 	.cp .cp-wrap.cp-swipe {
 		width: 100%;
@@ -1091,7 +1187,7 @@ body:has(.cp) {
 	}
 
 	.cp__end {
-		padding: 72px 0 96px;
+		padding: 88px 0 16px;
 	}
 
 	.cp-more__row {
@@ -1099,15 +1195,16 @@ body:has(.cp) {
 	}
 
 	.cp-more__row > li {
-		width: min(284px, 78vw);
+		width: min(var(--card-width, 280px), 78vw);
 	}
 
 	.cp-card {
-		padding: 14px 14px 26px;
+		padding: 16px 16px 20px;
 	}
 
-	.cp-card__cover {
-		border-radius: var(--round-tile);
+	.cp-card__cover img,
+	.cp-card__tiles {
+		aspect-ratio: var(--cover, 248 / 200);
 	}
 
 	.cp-card__tiles {
@@ -1116,14 +1213,16 @@ body:has(.cp) {
 	}
 
 	.cp-card strong {
-		margin: 12px 2px 0;
-		font-size: 21px;
-		line-height: 28px;
+		margin-top: 18px;
+		font-size: 22px;
+		line-height: 30px;
+		letter-spacing: -0.01em;
 	}
 
 	.cp-card__line {
-		margin: 4px 2px 0;
-		line-height: 22px;
+		margin-top: 6px;
+		font-size: 14px;
+		line-height: 19px;
 	}
 }
 

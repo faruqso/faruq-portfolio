@@ -21,10 +21,6 @@
 	display: none;
 }
 
-.pc .cp-panel {
-	--u: calc(100cqi / 1408);
-}
-
 .pc-bank {
 	overflow: visible;
 	filter: drop-shadow(0 30px 25px rgb(0 0 0 / 0.24));
@@ -123,7 +119,7 @@
 	grid-template-columns: 616fr 648fr;
 	gap: 16px;
 	width: min(1280px, 100% - 48px);
-	margin: 60px auto 0;
+	margin: -20px auto 0;
 }
 
 .pc-idea ul {
@@ -134,7 +130,7 @@
 
 .pc-idea li {
 	min-height: 440px;
-	padding: 0 28px 28px;
+	padding: 0 28px 26px;
 	border-radius: 32px;
 	background: #f1f3f4;
 	font-size: 17px;
@@ -197,7 +193,7 @@
 	background: var(--night);
 	font-size: 28px;
 	line-height: 36px;
-	letter-spacing: -0.015em;
+	letter-spacing: -0.01em;
 	color: #fff;
 }
 
@@ -651,7 +647,7 @@
 }
 
 .pc .cp-choice {
-	grid-template-columns: 224fr 504fr 520fr;
+	grid-template-columns: 184px 464px minmax(0, 1fr);
 }
 
 .pc .cp-choice p:not(.cp-label) {
@@ -741,10 +737,6 @@
 		display: none;
 	}
 
-	.pc .cp-panel {
-		--u: calc(100cqi / 374);
-	}
-
 	.pc .cp-open {
 		height: calc(852 * (100vw - 16px) / 374);
 		min-height: 0;
@@ -798,7 +790,7 @@
 	.pc-idea {
 		gap: 8px;
 		width: 100%;
-		margin-top: 32px;
+		margin-top: 0;
 	}
 
 	.pc-idea ul {
@@ -809,15 +801,15 @@
 	.pc-idea li {
 		width: 280px;
 		min-height: 411px;
-		padding: 0 26px 24px;
+		padding: 0 26px 23px;
 		border-radius: 30px;
 		font-size: 16px;
 		line-height: 25px;
 	}
 
 	.pc-idea h3 {
-		font-size: 19px;
-		line-height: 27px;
+		font-size: 18.7px;
+		line-height: 26px;
 	}
 
 	.pc-idea__art {
@@ -841,6 +833,7 @@
 		border-radius: 24px;
 		font-size: 26px;
 		line-height: 33px;
+		letter-spacing: -0.015em;
 	}
 
 	.pc-question > p:first-child {
@@ -867,7 +860,7 @@
 	}
 
 	.pc-layers {
-		height: calc(934 * var(--u));
+		height: calc(930 * var(--u));
 	}
 
 	.pc-layers li {
@@ -879,12 +872,12 @@
 	.pc-layers p {
 		left: 0;
 		top: calc(268 * var(--u));
-		font-size: calc(16 * var(--u));
+		font-size: calc(16.6 * var(--u));
 	}
 
 	.pc-layers p span {
 		display: inline-block;
-		width: calc(26 * var(--u));
+		width: calc(22 * var(--u));
 		margin: 0;
 		font-size: calc(13 * var(--u));
 	}
@@ -918,10 +911,11 @@
 	}
 
 	.pc-turns li {
-		padding: 28px 24px 30px;
+		min-height: 303px;
+		padding: 26px 24px 26px;
 		border-radius: 27px;
-		font-size: 15px;
-		line-height: 23px;
+		font-size: 14.3px;
+		line-height: 22px;
 	}
 
 	.pc-turns li > div {
@@ -1001,7 +995,7 @@
 	.pc .pc-phones {
 		--k1: calc(0.7389 * var(--u));
 		height: auto;
-		padding: 24px 0 20px;
+		padding: 24px 0 31px;
 		font-size: 16px;
 		line-height: 25px;
 	}

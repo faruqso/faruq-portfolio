@@ -4,6 +4,7 @@
 
 .tp {
 	--edge: 24px;
+	--frame: 1392;
 	--round-panel: 32px;
 	--navy: #1f3f6b;
 	--night: #141b26;
@@ -30,11 +31,6 @@
 
 .tp :is(h2, h3) {
 	color: var(--head);
-}
-
-.tp .cp-panel,
-.tp-asks {
-	--u: calc(100cqi / 1392);
 }
 
 .tp-hand {
@@ -252,7 +248,7 @@
 }
 
 .tp .cp-open__title {
-	max-width: 840px;
+	max-width: 800px;
 	color: #fff;
 	font-size: clamp(56px, 6.11vw, 88px);
 	line-height: 1.045;
@@ -652,6 +648,7 @@
 /* ---------- Questions and the flow map (TP 06) ---------- */
 
 .tp-asks {
+	--u: calc(100cqi / 1392);
 	container-type: inline-size;
 	position: relative;
 	margin: -4px 0 0;
@@ -800,7 +797,6 @@
 	letter-spacing: -0.02em;
 	color: #fff;
 }
-
 
 .tp-one__row .tp-strip:not(.tp-phone *) {
 	top: calc(651 * var(--u));
@@ -1462,6 +1458,7 @@
 @media (max-width: 767px) {
 	.tp {
 		--edge: 8px;
+		--frame: 374;
 		--round-panel: 28px;
 	}
 
@@ -1475,10 +1472,6 @@
 
 	.tp :is(svg, p, i, .tp-strip, li).m-only {
 		display: block;
-	}
-
-	.tp .cp-panel {
-		--u: calc(100cqi / 374);
 	}
 
 	.tp .cp-head {

@@ -50,14 +50,14 @@ const line = 'A website for a plumbing company that doesn’t exist. I built it 
 		items={[
 			['Project for', 'Myself, a made-up company'],
 			['My role', 'Idea, pictures, design and build'],
-			['Built with', 'Figma, Cursor, Google Antigravity, ChatGPT, Gemini'],
+			['Built with', 'Figma, Cursor, <span class="d-only">Google </span>Antigravity, ChatGPT, Gemini'],
 			['Timeline', 'July 2026'],
 			['Status', 'Live, code open'],
 		]}
 	/>
 
 	<section class="cp-part" aria-labelledby="question">
-		<PartHead id="question" label="The question" heading="Will AI replace business photoshoots?">
+		<PartHead near id="question" label="The question" heading="Will AI replace business photoshoots?">
 			A few years ago you’d book a shoot, hope for good light, and pray the photos matched. I wanted to skip all of that.
 		</PartHead>
 		<ul class="pl-scenes cp-panel">
@@ -164,7 +164,7 @@ const line = 'A website for a plumbing company that doesn’t exist. I built it 
 		/>
 	</section>
 
-	<section class="cp-part" aria-labelledby="away">
+	<section class="cp-part cp-part--last" aria-labelledby="away">
 		<PartHead id="away" label="What I took away" heading="A small company with a full set of pictures, and no photoshoot">
 			I’m not saying photography is dead. Far from it. But for a business that just needs a clean, professional presence online, the conversation has changed.
 		</PartHead>
