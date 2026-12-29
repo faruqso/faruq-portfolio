@@ -1,0 +1,29 @@
+---
+/** Job cards standing in the pocket (QA 04, 10). With `drop`, quillo-app.ts lets them fall in on scroll. */
+import Flap from './Flap.astro';
+
+type Props = { id: string; label: string; jobs: [name: string, note: string][]; first: number; pocketY: number; height: number; phoneHeight: number; drop?: boolean };
+const { id, label, jobs, first, pocketY, height, phoneHeight, drop = false } = Astro.props;
+const tilts = [1.5, -1.2, 0.8, -1.4, 1];
+---
+
+<div class="cp-art qa-jobs" style={`--h:${height};--mh:${phoneHeight}`} data-drop={drop ? '' : undefined}>
+	<p class="cp-label qa-jobs__label">{label}</p>
+	<ul>
+		{
+			jobs.map(([name, note], i) => (
+				<li
+					class="at"
+					style={`--x:186;--y:${first + i * 61.5};--w:484;--h:186;--mx:${i % 2 ? 18 : 22};--my:${64 + i * 72};--mw:334;--mh:112;--tilt:${tilts[i]}deg`}
+					data-job
+				>
+					<strong>{name}</strong>
+					<span>{note}</span>
+				</li>
+			))
+		}
+	</ul>
+	<div class="at qa-jobs__pocket" style={`--x:134;--y:${pocketY};--w:583;--h:521;--mx:8;--my:${64 + jobs.length * 72};--mw:358;--mh:404`} data-pocket>
+		<Flap id={id} w={416} h={400} hem={54} r={36} inset={28} side={18} top={66} logoY={150} sideHeight={320} />
+	</div>
+</div>

@@ -1,0 +1,50 @@
+---
+/**
+ * Frame for every case study: header, menu, footer and script (Shared notes 01, 05, 13).
+ * Each page's own stylesheet starts with `@import './case.css'`, so the page's rules always come after the shared ones.
+ */
+import Layout from '../../layouts/Layout.astro';
+import MoreProjects from './MoreProjects.astro';
+import { absoluteUrl, articleJsonLd } from '../../lib/seo';
+
+type Props = {
+	/** The project's name; the browser title becomes "Name - Faruq So". */
+	name: string;
+	/** The line under the title. */
+	description: string;
+	path: string;
+	image: string;
+	/** Related case studies, best first. */
+	more: string[];
+	/** The project's own colours, used only inside its panels: `--tint: …; --deep: …`. */
+	theme?: string;
+	/** Client has not approved the page yet. */
+	held?: boolean;
+	class?: string;
+};
+
+const { name, description, path, image, more, theme, held, class: className } = Astro.props;
+const title = name;
+---
+
+<Layout
+	title={title}
+	description={description}
+	type="article"
+	image={image}
+	noindex={held}
+	jsonLd={articleJsonLd({ title, description, url: absoluteUrl(path), image: absoluteUrl(image) })}
+	class:list={['cp', className]} style={theme}
+>
+	<article class="cp__story">
+		<slot />
+	</article>
+	<div class="cp__end">
+		<MoreProjects slugs={more} />
+		<div class="dome dome--bottom dome--white" aria-hidden="true" data-dome="end"></div>
+	</div>
+</Layout>
+
+<script>
+	import '../../scripts/case';
+</script>

@@ -1,0 +1,203 @@
+/*
+ * What the audit, checklist, sprint and not found pages share. Desktop numbers are for 1440, phone numbers for 390.
+ * The phone layout starts below 1024. Header, menu, footer and buttons are in site.css, small parts in parts.css.
+ */
+
+.ld {
+	--soft: var(--grey-42);
+	--line: var(--warm-88);
+	--tile: var(--warm-95);
+	--shape: var(--warm-80);
+	--shape-dark: var(--warm-73);
+	--second: var(--grey-54); /* the grey half of a headline */
+	--col: 560px; /* widest a phone panel gets */
+	min-height: 100svh;
+	background: var(--light-bg);
+	letter-spacing: 0;
+}
+
+.ld [hidden] {
+	display: none !important;
+}
+
+.ld svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.ld-label {
+	font: 500 13px/18px var(--mono);
+	letter-spacing: 0;
+	text-transform: uppercase;
+	color: var(--soft);
+}
+
+.ld h1 {
+	font-size: clamp(56px, 5vw, 72px);
+	line-height: 1.0834;
+	letter-spacing: -0.039em;
+	color: var(--ink);
+}
+
+.ld h1 span,
+.ld h2 span {
+	color: var(--second);
+}
+
+.ld h2 {
+	font-size: 52px;
+	line-height: 60px;
+	letter-spacing: -0.035em;
+}
+
+.ld-lead {
+	font-size: 19px;
+	line-height: 30px;
+	color: var(--grey-36);
+}
+
+/* Text column, and the panels that reach further out. */
+.ld-text {
+	width: min(100% - 2 * var(--pad), var(--wide));
+	margin-inline: auto;
+}
+
+.ld-panel {
+	width: min(100% - 32px, 1408px);
+	margin-inline: auto;
+	border-radius: var(--round-panel);
+}
+
+.ld .ld-btn {
+	min-height: 60px;
+	font-size: var(--size-body);
+	letter-spacing: -0.02em;
+}
+
+.ld .btn--outline-dark:not(.is-in) {
+	color: var(--grey-100);
+	box-shadow: inset 0 0 0 1px var(--grey-29);
+}
+
+.ld-tick {
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--ink);
+	color: var(--grey-100);
+}
+
+/* ---------- The dark panel that ends a page (ClosingPanel.astro) ---------- */
+
+.ld-end {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 40px;
+	min-height: 420px;
+	margin-bottom: 80px;
+	padding: 48px 48px 48px 64px;
+	background: var(--ink);
+	color: var(--grey-100);
+}
+
+.ld .ld-end h2 {
+	font-size: clamp(52px, 5vw, 72px);
+	line-height: 1.112;
+	letter-spacing: -0.039em;
+}
+
+.ld-end .ld-lead {
+	max-width: 560px;
+	margin-top: 20px;
+	color: var(--grey-64);
+}
+
+.ld-end__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 52px;
+}
+
+.ld-end .btn {
+	min-width: 264px;
+}
+
+@media (max-width: 1279px) {
+	.ld-end {
+		padding: 40px;
+	}
+}
+
+/* Loading: each part rises, one after the other. */
+.ld-rise {
+	--from: 14px;
+	animation: rise-in 0.64s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 90ms) backwards;
+}
+
+@media (max-width: 1023px) {
+	.ld-label {
+		font-size: 12px;
+		line-height: 17px;
+	}
+
+	.ld h1 {
+		font-size: 40px;
+		line-height: 44px;
+		letter-spacing: -0.035em;
+	}
+
+	.ld h2 {
+		font-size: 34px;
+		line-height: 40px;
+	}
+
+	.ld-lead {
+		font-size: var(--size-body);
+		line-height: 27px;
+	}
+
+	.ld-text {
+		width: min(100% - 40px, calc(var(--col) - 24px));
+	}
+
+	.ld-panel {
+		width: min(100% - 16px, var(--col));
+		border-radius: var(--round-card);
+	}
+
+	.ld-end {
+		display: block;
+		min-height: 0;
+		margin-bottom: 56px;
+		padding: 32px 16px 16px;
+	}
+
+	.ld .ld-end h2 {
+		font-size: 36px;
+		line-height: 40px;
+	}
+
+	.ld-end .ld-lead {
+		margin-top: 14px;
+	}
+
+	.ld-end__buttons {
+		display: grid;
+		gap: 8px;
+		margin-top: 24px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ld *,
+	.ld *::before,
+	.ld *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

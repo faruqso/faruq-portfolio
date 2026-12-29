@@ -1,0 +1,81 @@
+/*
+ * One set of values for the whole site: greys, type, corners, space and motion.
+ * Every page takes its values from here. Change one here and it changes everywhere.
+ */
+
+:root {
+	/* Greys, named by how light they are: 100 is white, 0 is black. */
+	--grey-100: #fff;
+	--grey-97: #f7f7f6;
+	--grey-95: #f2f2f1; /* the page behind the hero and the footer */
+	--grey-93: #ececeb; /* cards */
+	--grey-90: #e6e6e6; /* lines on white */
+	--grey-86: #dbdbdb;
+	--grey-84: #d6d6d6;
+	--grey-78: #c7c7c7;
+	--grey-71: #b6b6b5;
+	--grey-64: #a3a3a3;
+	--grey-60: #999;
+	--grey-54: #8a8a8a; /* labels on dark */
+	--grey-47: #787878;
+	--grey-42: #6b6b6b; /* the lightest grey for text on white */
+	--grey-36: #5c5c5c; /* body text on white */
+	--grey-29: #4a4a4a;
+	--grey-23: #3a3a3a;
+	--grey-17: #2b2b2b;
+	--grey-15: #262626; /* lines on dark */
+	--grey-12: #1f1f1f;
+	--grey-8: #151515;
+	--grey-20: #333; /* tracks and marks on dark */
+	--grey-11: #1e1e1e; /* cards on dark */
+	--ink: #121212;
+	--panel: #0b0b0b; /* dark sections */
+	--black: #0a0a0a; /* dark buttons and headlines */
+
+	/* The warmer greys of cards and drawings */
+	--warm-95: #f3f3f1;
+	--warm-88: #e2e2df;
+	--warm-81: #d0d0cc; /* the line under a form field */
+	--warm-80: #cfcfcb;
+	--warm-73: #bdbdb9;
+
+	/* Letters */
+	--sans: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+	--mono: 'DM Mono', ui-monospace, monospace;
+	--size-tiny: 11px;
+	--size-label: 12px;
+	--size-small: 14px;
+	--size-note: 15px;
+	--size-ui: 16px;
+	--size-body: 17px;
+	--size-lead: 18px;
+	--size-name: 20px;
+	--size-quote: 40px;
+	--size-title: 56px;
+	--size-hero: 80px;
+	--label: 500 12px/16px var(--mono);
+	--label-space: 0.5px;
+
+	/* Corners */
+	--round-pill: 999px;
+	--round-panel: 40px;
+	--round-card: 28px;
+	--round-box: 20px;
+	--round-tile: 14px;
+	--round-small: 8px;
+
+	/* Space */
+	--pad: 80px; /* page edge */
+	--edge: 16px; /* around a full panel */
+	--gap: 16px;
+	--wide: 1280px; /* the text column */
+
+	/* Motion */
+	--ease-curve: cubic-bezier(0.76, 0, 0.24, 1);
+	--ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--fast: 0.2s; /* colour */
+	--quick: 0.3s; /* small moves and fades */
+	--calm: 0.45s; /* things that slide */
+	--slow: 0.8s; /* pictures and panels */
+}

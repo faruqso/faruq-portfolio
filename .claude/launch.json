@@ -8,6 +8,12 @@
       "port": 4321
     },
     {
+      "name": "astro-dev-phone",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["astro", "dev", "--port", "4321", "--host"],
+      "port": 4321
+    },
+    {
       "name": "quillo-preview",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["astro", "preview", "--outDir", ".preview-quillo", "--port", "4330"],

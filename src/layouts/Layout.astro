@@ -1,18 +1,25 @@
 ---
-import '../styles/global.css';
-import type { NavItem } from '../lib/types';
+/**
+ * The one frame for every page: head, header, menu, footer, fonts and shared styles.
+ * Pages only bring what stands between the header and the footer. Pages import this first and their own stylesheet
+ * last, so the page's rules win (scripts/check-styles.mjs tests it), and call `setUpFrame()` from scripts/shared.ts in the page's script.
+ */
+import '../styles/site.css';
 import type { SeoProps } from '../lib/seo';
 import Seo from '../components/Seo.astro';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
 import { site } from '../data/site';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import type { ComponentProps } from 'astro/types';
 
 type Props = SeoProps & {
-	navItems?: NavItem[];
-	/** Landing-page mode: no nav, no links everywhere in the header or footer. */
-	minimal?: boolean;
-	/** False when the page brings its own header and footer. */
-	chrome?: boolean;
+	/** The page's own class, on the element around everything. */
+	class?: string;
+	style?: string;
+	/** The footer's own words on this page: the big question and the next page. */
+	footer?: ComponentProps<typeof Footer>;
+	/** `data-` attributes for the page's script. */
+	[data: `data-${string}`]: unknown;
 };
 
 const {
@@ -22,12 +29,10 @@ const {
 	type,
 	noindex,
 	jsonLd,
-	navItems = [],
-	minimal = false,
-	chrome = true,
+	class: className,
+	footer,
+	...rest
 } = Astro.props;
-
-const pathname = Astro.url.pathname;
 ---
 
 <!DOCTYPE html>
@@ -36,7 +41,7 @@ const pathname = Astro.url.pathname;
 		<Seo
 			title={title}
 			description={description}
-			pathname={pathname}
+			pathname={Astro.url.pathname}
 			image={image}
 			type={type}
 			noindex={noindex}
@@ -45,11 +50,16 @@ const pathname = Astro.url.pathname;
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Skip to content</a>
-		{chrome && <SiteHeader items={navItems} minimal={minimal}><slot name="brand" slot="brand" /></SiteHeader>}
 		<main id="main">
-			<slot />
+			<div class:list={['home', className]} {...rest}>
+				<script is:inline>
+					document.documentElement.classList.add('js');
+				</script>
+				<Header />
+				<slot />
+				<Footer {...footer} />
+			</div>
 		</main>
-		{chrome && <SiteFooter minimal={minimal} />}
 	</body>
 </html>
 

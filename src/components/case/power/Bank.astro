@@ -1,0 +1,59 @@
+---
+/** The power bank, drawn once and reused for every picture on the page (PC 01). Size it with its width. */
+type Finish = 'graphite' | 'silver' | 'blue' | 'sand';
+type Props = { id: string; name?: string; finish?: Finish; rear?: boolean; class?: string; style?: string };
+const { id, name = 'PowerCraft', finish = 'graphite', rear = false, class: className, style } = Astro.props;
+const finishes = {
+	graphite: ['#25272c', '#202126', '#121316', '#c9ced4', '#8a929b'],
+	silver: ['#e3e6ea', '#d9dde2', '#9ba2aa', '#5b626a', '#ffffff'],
+	blue: ['#24435f', '#182a3d', '#0b1724', '#a9d6ee', '#73b9df'],
+	sand: ['#d9cdb9', '#c5b7a3', '#8d7f6c', '#6d604e', '#fbf1e0'],
+};
+const [face, body, edge, text, ring] = finishes[finish];
+const lights = [[157.4, 417.5], [166.7, 404.4], [181, 397], [197, 397], [211.3, 404.4], [220.6, 417.5]];
+const layers = [
+	{ key: 'e', from: edge, to: '#000', x: 6, y: 26, w: 326, h: 520, r: 62 },
+	{ key: 'b', from: body, to: edge, x: 26, y: 10, w: 326, h: 520, r: 62 },
+	{ key: 'f', from: face, to: body, x: 34, y: 18, w: 310, h: 504, r: 55 },
+];
+---
+
+<svg class:list={['pc-bank', className]} style={style} viewBox="0 0 360 560" aria-hidden="true" focusable="false">
+	<defs>
+		{
+			layers.map((l) => (
+				<linearGradient id={`${id}-${l.key}`} gradientUnits="userSpaceOnUse" x1={l.x + 46.6} y1={l.y + 74.3} x2={l.x + 380.9} y2={l.y + 283.9}>
+					<stop stop-color={l.from} />
+					<stop offset="1" stop-color={l.to} />
+				</linearGradient>
+			))
+		}
+	</defs>
+	{layers.map((l) => <rect x={l.x} y={l.y} width={l.w} height={l.h} rx={l.r} fill={`url(#${id}-${l.key})`} />)}
+	<rect x="34.5" y="18.5" width="309" height="503" rx="54.5" fill="none" stroke="#fff" stroke-opacity=".12" />
+	{
+		rear ? (
+			<Fragment>
+				<circle cx="189" cy="250" r="77" fill-opacity=".12" />
+				<circle cx="189" cy="250" r="95.5" fill="none" stroke={ring} stroke-width="9" stroke-opacity=".55" />
+				<rect x="183" y="376" width="12" height="56" rx="6" fill={ring} fill-opacity=".55" />
+				<g fill={text} text-anchor="middle">
+					<text x="189" y="466" font-size="15" font-weight="500" fill-opacity=".6">MagSafe</text>
+					<text x="189" y="487" font-size="11" font-weight="500" fill-opacity=".45">5,000 mAh · 30W</text>
+				</g>
+			</Fragment>
+		) : (
+			<Fragment>
+				<g fill={text}>
+					<text x="318" y="68" font-size="22" font-weight="600" text-anchor="end" fill-opacity=".9">{name}</text>
+					<g font-size="12" font-weight="500" fill-opacity=".6">
+						<text x="60" y="60">5,000 mAh</text>
+						<text x="60" y="78">30W</text>
+					</g>
+				</g>
+				<circle cx="189" cy="430" r="51.5" fill="#000" fill-opacity=".22" stroke={ring} stroke-width="7" />
+				{lights.map(([x, y], i) => <circle class="pc-light" style={`--k:${i}`} cx={x} cy={y} r="3" fill={i === 5 ? '#5a5f66' : '#fff'} />)}
+			</Fragment>
+		)
+	}
+</svg>

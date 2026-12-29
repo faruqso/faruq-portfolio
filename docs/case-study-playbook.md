@@ -29,7 +29,6 @@ Patterns distilled from strong UX/product portfolios (UXfolio, UX Case, Treehous
 - **Show:** Brand system payoff on dashboard + editor; AI positioned as co-pilot, not takeover.
 - **Decision sections to sharpen:** alternatives you rejected (e.g. AI inside editor vs side panel).
 - **Impact:** repeat engagement + v1.5 scope; no vanity metrics.
-- **Format:** Standard `CaseStudyPage` + existing gallery. Already the richest page — tune headings further.
 
 ### Quillo (signature — **interactive story**)
 
@@ -38,30 +37,9 @@ Patterns distilled from strong UX/product portfolios (UXfolio, UX Case, Treehous
 - **Honesty:** Label concept; prototype validation only if you add it later.
 - **Format:** Keep bespoke `/work/quillo`; add reflection block when you have one.
 
-### Ishasplace ( **operations + trust** )
+## How a page is built
 
-- **Angle:** Long-lived client: brand (2021) → ecommerce + booking + admin — design *and* build.
-- **Show:** Before/after or booking flow; owner dashboard if allowed.
-- **Decision:** Why this booking/shop architecture for a spa (speed, mobile, staff workflow).
-- **Impact:** qualitative (less phone tag, online bookings) if no metrics.
-- **Format:** Standard template; replace all `[pending]` blocks first.
-
-### Padel Peer & Reedo ( **design-only, client-built** )
-
-- **Angle:** Redesign where you own UX/UI, handoff to client engineering — credibility via clarity of specs and rationale.
-- **Show:** Key screens that changed conversion narrative or product IA; fewer screens, stronger captions.
-- **Decision:** what was wrong with the old site/product; what you simplified or reframed.
-- **Impact:** "Shipped by client team" + outcome if client shares it; otherwise scope + learnings.
-- **Format:** Shorter pages OK — depth beats length. Same template, 2–3 hero visuals each.
-
-## Two templates on this site
-
-| Template | When |
-| --- | --- |
-| `CaseStudyPage` | Client work with problem → decision → deliverables → result |
-| Custom (Quillo) | Concepts needing interaction, multi-flow demos, or distinct art direction |
-
-Add a third custom page only when interaction or art direction demands it (e.g. MightyOcto could graduate to custom later if you add scroll-linked brand story).
+Every case study has its own page made from the shared parts. See `DESIGN_SYSTEM.md`.
 
 ## Homepage
 

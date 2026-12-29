@@ -1,0 +1,285 @@
+/* The 21 checks on the checklist page, and the A4 page they print. */
+
+.cl {
+	display: grid;
+	gap: 16px;
+}
+
+.cl-print {
+	display: none;
+}
+
+.cl-part {
+	padding: 30px 40px 12px;
+	border-radius: 32px;
+	background: var(--grey-100);
+}
+
+.cl-part__head {
+	display: flex;
+	align-items: center;
+	padding-bottom: 28px;
+}
+
+.cl-part__head span {
+	flex: 0 0 48px;
+	font: 500 13px/18px var(--mono);
+	color: var(--soft);
+}
+
+.ld .cl-part__head h2 {
+	font-size: 30px;
+	line-height: 38px;
+	letter-spacing: -0.027em;
+}
+
+.cl-item {
+	position: relative;
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr);
+	column-gap: 20px;
+	row-gap: 6px;
+	padding: 19px 0 22px;
+	border-top: 1px solid var(--line);
+	cursor: pointer;
+}
+
+.cl-item input {
+	grid-row: 1 / span 2;
+	width: 28px;
+	height: 28px;
+	margin: 2px 0 0;
+	border: 1px solid var(--shape-dark);
+	border-radius: 8px;
+	background: var(--grey-100);
+	appearance: none;
+	cursor: pointer;
+	transition:
+		background-color var(--fast),
+		border-color var(--fast);
+}
+
+.cl-item input:checked {
+	border-color: var(--ink);
+	background: var(--ink);
+}
+
+.cl-item input:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
+}
+
+.cl-item__mark {
+	position: absolute;
+	left: 7px;
+	top: 28px;
+	width: 14px;
+	height: 14px;
+	color: var(--grey-100);
+	stroke-width: 2;
+	pointer-events: none;
+}
+
+.cl-item__mark path {
+	stroke-dasharray: 1 1.1;
+	stroke-dashoffset: 1.05;
+	transition: stroke-dashoffset var(--fast) var(--ease-soft);
+}
+
+.cl-item input:checked + svg path {
+	stroke-dashoffset: 0;
+}
+
+.cl-item__check {
+	max-width: 780px;
+	font-size: 22px;
+	line-height: 30px;
+	letter-spacing: -0.014em;
+	transition: color var(--fast);
+}
+
+.cl-item input:checked ~ .cl-item__check {
+	color: var(--second);
+}
+
+.cl-item__why {
+	max-width: 720px;
+	font-size: var(--size-ui);
+	line-height: 25px;
+	color: var(--soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.cl-item:hover input {
+		border-color: var(--ink);
+	}
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 1023px) {
+	.cl {
+		gap: 8px;
+	}
+
+	.cl-part {
+		padding: 24px 16px 8px;
+		border-radius: 24px;
+	}
+
+	.cl-part__head {
+		display: block;
+		padding-bottom: 20px;
+	}
+
+	.cl-part__head span {
+		display: block;
+		margin-bottom: 6px;
+	}
+
+	.ld .cl-part__head h2 {
+		font-size: 24px;
+		line-height: 30px;
+	}
+
+	.cl-item {
+		column-gap: 16px;
+		padding: 15px 0 18px;
+	}
+
+	.cl-item__mark {
+		top: 24px;
+	}
+
+	.cl-item__check {
+		font-size: var(--size-lead);
+		line-height: 25px;
+	}
+
+	.cl-item__why {
+		font-size: var(--size-note);
+		line-height: 23px;
+	}
+}
+
+/* ---------- Saved as PDF: one A4 page (Dev spec 03) ---------- */
+
+@media print {
+	@page {
+		size: A4;
+		margin: 10mm 12.7mm 8mm;
+	}
+
+	html:has(.cl) body {
+		background: var(--grey-100);
+	}
+
+	.cl {
+		display: block;
+	}
+
+	.cl-print {
+		display: block;
+	}
+
+	.cl-print--head {
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 20px;
+	}
+
+	.cl-print--head p {
+		font-weight: 500;
+	}
+
+	.cl-print--head .cl-print__title {
+		margin: 16px 0 20px;
+		font-size: 26px;
+		line-height: 32px;
+		letter-spacing: -0.023em;
+	}
+
+	.cl-print--foot {
+		margin-top: 14px;
+		font-size: 11px;
+		font-weight: 500;
+		line-height: 16px;
+	}
+
+	.cl .cl-part {
+		padding: 7px 0 6px;
+		border-top: 1px solid var(--ink);
+		border-radius: 0;
+		break-inside: avoid;
+	}
+
+	.cl .cl-part__head {
+		display: flex;
+		align-items: baseline;
+		padding-bottom: 6px;
+	}
+
+	.cl .cl-part__head span {
+		flex: 0 0 22px;
+		margin: 0;
+		font: 500 13px/18px var(--sans);
+		color: var(--ink);
+	}
+
+	.ld .cl .cl-part__head h2 {
+		font-size: 13px;
+		line-height: 18px;
+		letter-spacing: 0;
+	}
+
+	.cl .cl-item {
+		grid-template-columns: 11px minmax(0, 1fr);
+		column-gap: 11px;
+		row-gap: 0;
+		padding: 0 0 6px;
+		border: 0;
+	}
+
+	.cl li:last-child .cl-item {
+		padding-bottom: 4px;
+	}
+
+	.cl .cl-item input {
+		width: 11px;
+		height: 11px;
+		margin: 3px 0 0;
+		border-color: var(--soft);
+		border-radius: 3px;
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
+		transition: none;
+	}
+
+	.cl .cl-item input:checked {
+		border-color: var(--ink);
+	}
+
+	.cl .cl-item__mark {
+		left: 1px;
+		top: 4px;
+		width: 9px;
+		height: 9px;
+	}
+
+	.cl .cl-item__check {
+		max-width: none;
+		font-size: 11.5px;
+		line-height: 16px;
+		letter-spacing: 0;
+	}
+
+	.cl .cl-item input:checked ~ .cl-item__check {
+		color: var(--ink);
+	}
+
+	.cl .cl-item__why {
+		max-width: none;
+		font-size: 9.5px;
+		line-height: 13px;
+	}
+}

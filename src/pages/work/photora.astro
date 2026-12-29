@@ -1,0 +1,204 @@
+---
+/**
+ * Photora case study. Figma "Faruq Portfolio V Xn", page "Case studies":
+ * desktop 210:348505, phone 296:20739. The portraits come from the live site; people and projects there are sample content.
+ */
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import MagButton from '../../components/home/MagButton.astro';
+import Opening from '../../components/case/Opening.astro';
+import Facts from '../../components/case/Facts.astro';
+import PartHead from '../../components/case/PartHead.astro';
+import Choice from '../../components/case/Choice.astro';
+import Numbers from '../../components/case/Numbers.astro';
+import SeeItLive from '../../components/case/SeeItLive.astro';
+import { edges, photos } from '../../data/photora';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../../styles/photora.css';
+
+const img = (name: string) => `/images/work/photora/${name}.webp`;
+const face = (n: number) => img(`face-${n}`);
+const site = 'https://photora-six.vercel.app';
+const line = 'A concept portfolio for a portrait photographer. I wanted to see how far an AI-first way of working could go.';
+---
+
+<CaseLayout
+	name="Photora"
+	description={line}
+	path="/work/photora"
+	image="/images/work/all/photora-1400.webp"
+	more={['power-craft', 'plumbify', 'luxora-hotel', 'clay-eats']}
+	class="ph"
+	theme="--ink:#151217;--body:#544f56;--tint:linear-gradient(#1b1626, #0d0c0f);--tint-label:#e5b567;--tint-text:#cfc9d6"
+>
+	<Opening label="Photora · Portfolio website · Side project" title="A photographer’s site made without opening Figma" line={line} dark>
+		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
+			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" class="ph-gold" />
+		</div>
+		<div class="cp-open__behind" slot="behind">
+			{
+				photos.map((p, i) => (
+					<img
+						class:list={['ph-photo', { 'm-only': p.x === undefined }]}
+						style={`--x:${p.x ?? 0};--y:${p.y ?? 0};--tilt:${p.tilt ?? 0}deg;--mx:${p.mx};--my:${p.my};--mtilt:${p.mtilt}deg;--i:${i}`}
+						src={face(p.face)}
+						width="360"
+						height="440"
+						alt=""
+					/>
+				))
+			}
+			<img class="at ph-screen" style="--x:94;--y:492;--w:1220;--h:763;--mx:16;--my:678;--mw:342;--mh:214;--mr:16;--r:28" src={img('screen')} width="1366" height="853" alt="The site’s first screen: “I capture visual stories.” over the word PORTFOLIO, spelled in tiny portraits" fetchpriority="high" />
+		</div>
+	</Opening>
+
+	<Facts
+		cols="250fr 250fr 320fr 240fr 220fr"
+		stack
+		items={[
+			['Project for', 'Myself, an exploration'],
+			['My role', 'Direction, design and build, working with AI'],
+			['Built with', 'ChatGPT, Codex, Three.js, GSAP'],
+			['Timeline', '3 days, July 2026'],
+			['Status', 'Live, code open'],
+		]}
+	/>
+
+	<section class="cp-part" aria-labelledby="no-figma">
+		<PartHead id="no-figma" label="No Figma" heading="Every time I got stuck, I stayed out of Figma">
+			As a designer, that honestly felt weird. So I went back and forth between two tools instead.
+		</PartHead>
+		<div class="ph-steps cp-panel" data-rise>
+			<ol class="cp-swipe" data-group tabindex="0" aria-label="Three steps">
+				<li data-rise>
+					<div class="ph-step ph-step--prompt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+					<p>1</p>
+					<h3>A prompt</h3>
+					<p>From Lafys, close to what I had in mind.</p>
+				</li>
+				<li data-rise>
+					<div class="ph-step ph-step--pick">{[8, 11, 4, 2].map((f) => <img src={face(f)} width="360" height="440" alt="" loading="lazy" decoding="async" />)}</div>
+					<p>2</p>
+					<h3>Picture the idea</h3>
+					<p>Image concepts in ChatGPT, refined until they felt right.</p>
+				</li>
+				<li data-rise>
+					<div class="ph-step ph-step--code" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+					<p>3</p>
+					<h3>Build it</h3>
+					<p>Straight into Codex, then round again.</p>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="opening">
+		<PartHead id="opening" label="The opening" heading="The faces used to be a heart. Now they spell the word">
+			I kept the portraits and changed what they do.
+		</PartHead>
+		<figure class="ph-draft cp-panel" data-rise>
+			<img src={img('first-draft')} width="1900" height="1121" alt="The first draft: portraits gathered into a heart, on top of the headline" loading="lazy" decoding="async" />
+			<figcaption class="ph-tag">First draft</figcaption>
+		</figure>
+		<div class="ph-final cp-panel" data-word data-dark>
+			<p class="ph-tag ph-tag--gold">Final</p>
+			<p class="sr-only">The word PORTFOLIO, spelled with 128 portraits</p>
+			<img class="ph-final__small m-only" src={img('word')} width="2560" height="306" alt="" loading="lazy" decoding="async" />
+			<img class="ph-final__word" src={img('word')} width="2560" height="306" alt="" loading="lazy" decoding="async" />
+			<canvas aria-hidden="true"></canvas>
+		</div>
+		<Choice
+			items={[
+				['The problem', 'The portraits gathered right on top of the headline, and you couldn’t read it.'],
+				['What I chose', 'The headline gets its own space, and the same portraits spell PORTFOLIO under it. Now they say what the page is.'],
+				['What it costs', 'Each face is tiny at the start. You meet the photographer first, and the photos one scroll later.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" aria-labelledby="scroll">
+		<PartHead id="scroll" label="The scroll" heading="One scroll takes the word apart">
+			128 portraits drift out until they fill the screen, following your pointer. Scroll back and they find their places again.
+		</PartHead>
+		<figure class="ph-scattered cp-panel" data-rise>
+			<img src={img('scattered')} width="1900" height="1159" alt="The portraits scattered over the whole screen, with a last few still together in the middle" loading="lazy" decoding="async" />
+			<figcaption class="ph-tag ph-tag--gold">19 July, halfway through the build</figcaption>
+		</figure>
+		<ul class="ph-cards cp-wrap" data-group>
+			<li data-rise style="background:#f6eedf"><h3>Keys and swipes</h3><p>Arrow keys and swipes do the same as the scroll.</p></li>
+			<li data-rise style="background:#ece8f3"><h3>Less motion</h3><p>People who prefer less motion get a calmer opening.</p></li>
+			<li data-rise style="background:#f1f0ee"><h3>No ordinary page</h3><p>About and Contact open as panels from the menu.</p></li>
+		</ul>
+	</section>
+
+	<section class="cp-part" aria-labelledby="work">
+		<PartHead id="work" label="The work" heading="You click a face, and that face opens its story">
+			It grows from where it was into a full project. The next one slides in from the side, so you never go back.
+		</PartHead>
+		<div class="ph-open cp-panel" data-rise data-dark>
+			{edges.map((e) => <img class="ph-photo ph-photo--dim" style={`--x:${e.x};--y:${e.y};--tilt:${e.tilt}deg`} src={face(e.face)} width="360" height="440" alt="" loading="lazy" decoding="async" />)}
+			<div class="ph-story">
+				<img src={img('face-open')} width="720" height="880" alt="A portrait of a young woman with long red hair, in warm light" loading="lazy" decoding="async" />
+				<div>
+					<p class="ph-story__kind">Client commission</p>
+					<h3>Soft light, <em>strong presence.</em></h3>
+					<p>A portrait series built around natural gestures and restrained colour.</p>
+					<dl>
+						{[['Client', 'Northline Studio'], ['Role', 'Photography + direction'], ['Year', '2026'], ['Location', 'London']].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+					</dl>
+					<p class="ph-story__turn" aria-hidden="true"><i>←</i><i>→</i><span>1 / 4</span></p>
+				</div>
+			</div>
+		</div>
+		<p class="cp-caption cp-wrap">The portrait is from the site, the panel is redrawn. People and projects are sample content.</p>
+	</section>
+
+	<section class="cp-part ph-broke" aria-labelledby="broke">
+		<div class="ph-lost cp-panel" data-rise>
+			<div class="ph-lost__head">
+				<div>
+					<p class="cp-label">The day it broke</p>
+					<h2 id="broke">One “go back” wiped out five hours of work</h2>
+				</div>
+				<p>I asked the AI tool to revert to how it looked before. It went back to my last save, five hours earlier.</p>
+			</div>
+			<div class="ph-hours" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i style={`--k:${i}`}></i>)}</div>
+			<p class="ph-lost__ends"><span>My last save</span><span>20 minutes ago</span></p>
+			<ul>
+				<li><h3>What I meant</h3><p>How the page looked 20 minutes ago.</p></li>
+				<li><h3>What it did</h3><p>Restored the last saved version.</p></li>
+				<li><h3>The way back</h3><p>Screenshots, plus small scripts to replay the lost edits.</p></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="away">
+		<PartHead id="away" label="What I took away" heading="Figma is no longer the only place an idea can start">
+			AI was the brainstorming partner here, and the art director too. I don’t think Figma is disappearing anytime soon.
+		</PartHead>
+		<Numbers
+			items={[
+				{ value: 3, label: 'days from first commit to sharing it', fill: '#f6eedf', ink: '#8a5f14' },
+				{ value: 128, label: 'portraits placed on the opening screen', fill: '#ece8f3', ink: '#4b3a72' },
+				{ value: 0, label: 'times I opened Figma', fill: '#f8dcd3', ink: '#8a3a22' },
+			]}
+		/>
+	</section>
+
+	<div class="ph-live" data-dark>
+		<SeeItLive
+			heading="Scroll, and watch the faces move"
+			text="The portraits gather, spell a word and open up as you go down the page."
+			href={site}
+			address="photora-six.vercel.app"
+			src={img('live')}
+			w={1319}
+			h={912}
+			alt="The live site’s first screen: “I capture visual stories.”"
+		/>
+	</div>
+</CaseLayout>
+
+<script>
+	import '../../scripts/photora';
+</script>

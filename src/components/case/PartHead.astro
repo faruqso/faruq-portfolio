@@ -1,0 +1,16 @@
+---
+/**
+ * Label, heading on the left, intro on the right. Inside a panel it takes the panel's own padding.
+ * A page with its own kind of label puts it in the "label" slot.
+ */
+type Props = { label?: string; heading: string; id: string; inPanel?: boolean };
+const { label, heading, id, inPanel = false } = Astro.props;
+---
+
+<div class:list={['cp-head', { 'cp-wrap': !inPanel }]} data-group>
+	<div class="cp-head__title" data-rise>
+		<slot name="label"><p class="cp-label">{label}</p></slot>
+		<h2 id={id}>{heading}</h2>
+	</div>
+	<p class="cp-head__intro" data-rise><slot /></p>
+</div>

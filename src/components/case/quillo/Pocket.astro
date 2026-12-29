@@ -1,0 +1,66 @@
+---
+/** Quillo's pocket, straight from Figma (213:15578). Drawn on a 416 × 500 box. */
+type Props = { class?: string; style?: string };
+const { class: className, style } = Astro.props;
+---
+
+<svg class:list={["pocket", className]} style={style} viewBox="40 46 416 500" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMin meet" overflow="visible">
+	<defs>
+		<linearGradient id="pocket-fill" x1="248" y1="46" x2="248" y2="516" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#3F6BFF"></stop>
+			<stop offset="1" stop-color="#2447EB"></stop>
+		</linearGradient>
+		{/* The stitches are drawn dashes; a solid line in this mask uncovers them, all the way round. */}
+		<mask id="pocket-thread" maskUnits="userSpaceOnUse" x="40" y="46" width="416" height="500">
+			<g stroke="#fff" stroke-width="12" stroke-linecap="round">
+				<path pathLength="1" d="M68 58H428"></path>
+				<path pathLength="1" d="M428 88H68"></path>
+				<path pathLength="1" d="M58 112V380.5C58 388.6 62.5 396.2 69.7 400L237.7 488.6C244 491.9 252 491.9 258.3 488.6L426.3 400C433.5 396.2 438 388.6 438 380.5V112"></path>
+			</g>
+		</mask>
+	</defs>
+	<path d="M40 82C40 62.1178 56.1178 46 76 46H420C439.882 46 456 62.1178 456 82V373.197C456 385.961 449.241 397.771 438.236 404.236L266.236 505.286C254.978 511.9 241.022 511.9 229.764 505.286L57.7642 404.236C46.7588 397.771 40 385.961 40 373.197V82Z" fill="url(#pocket-fill)"></path>
+	<path d="M40 82C40 62.1177 56.1178 46 76 46H420C439.882 46 456 62.1178 456 82V100H40V82Z" fill="#1F40DB"></path>
+	<g mask="url(#pocket-thread)">
+		<path d="M68 58H73M428 58H423M81 58H91M99 58H109M117 58H127M135 58H145M153 58H163M171 58H181M189 58H199M207 58H217M225 58H235M243 58H253M261 58H271M279 58H289M297 58H307M315 58H325M333 58H343M351 58H361M369 58H379M387 58H397M405 58H415" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#C8F25A"></path>
+		<path d="M68 88H73M428 88H423M81 88H91M99 88H109M117 88H127M135 88H145M153 88H163M171 88H181M189 88H199M207 88H217M225 88H235M243 88H253M261 88H271M279 88H289M297 88H307M315 88H325M333 88H343M351 88H361M369 88H379M387 88H397M405 88H415" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#C8F25A"></path>
+		<path d="M58 112V116.973M438 112V116.973M58 124.929V134.875M58 142.831V152.777M58 160.733V170.679M58 178.635V188.581M58 196.537V206.483M58 214.439V224.385M58 232.341V242.287M58 250.243V260.189M58 268.145V278.091M58 286.047V295.993M58 303.949V313.895M58 321.851V331.797M58 339.753V349.699M58 357.655V367.601M58 375.557V380.53C58 382.78 58.3434 384.979 58.992 387.064M64.421 396.065C65.9625 397.611 67.7474 398.94 69.7375 399.99L73.98 402.227M80.7678 405.807L89.2527 410.282M96.0406 413.861L104.525 418.336M111.313 421.916L119.798 426.39M126.586 429.97L135.071 434.445M141.859 438.024L150.344 442.499M157.131 446.079L165.616 450.553M172.404 454.133L180.889 458.608M187.677 462.188L196.162 466.662M202.95 470.242L211.435 474.717M218.222 478.296L226.707 482.771M233.495 486.351L237.738 488.588C239.511 489.523 241.38 490.2 243.292 490.619M252.708 490.619C254.62 490.2 256.489 489.523 258.262 488.588L262.505 486.351M269.293 482.771L277.778 478.296M284.565 474.717L293.05 470.242M299.838 466.662L308.323 462.188M315.111 458.608L323.596 454.133M330.384 450.553L338.869 446.079M345.656 442.499L354.141 438.024M360.929 434.445L369.414 429.97M376.202 426.39L384.687 421.916M391.475 418.336L399.959 413.861M406.747 410.282L415.232 405.807M422.02 402.227L426.262 399.99C428.253 398.94 430.037 397.611 431.579 396.065M437.008 387.064C437.657 384.979 438 382.78 438 380.53V375.557M438 367.601V357.655M438 349.699V339.753M438 331.797V321.851M438 313.895V303.949M438 295.993V286.047M438 278.091V268.145M438 260.189V250.243M438 242.287V232.341M438 224.385V214.439M438 206.483V196.537M438 188.581V178.635M438 170.679V160.733M438 152.777V142.831M438 134.875V124.929" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#C8F25A"></path>
+	</g>
+	<path d="M279.2 260.4C284 255.2 286.8 248.8 286.8 241.6C286.8 234.8 284 228 279.2 222.8C274 218 267.2 215.2 260.4 215.2C253.2 215.2 246.8 218 241.6 222.8L212 252.8V290H249.6L279.2 260.4Z" fill="white"></path>
+	<path d="M262.4 239.2L218.4 283.2" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" stroke="#3D6BFF"></path>
+	<path d="M213.2 289.2L201.6 300.8" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"></path>
+	<path d="M292.8 281.2L274.4 303.2H290.8L289.2 318L307.6 296H290.8L292.8 281.2Z" fill="#C8F25A"></path>
+</svg>
+
+<style is:global>
+	.pocket {
+		max-width: none;
+		filter: drop-shadow(0 -6px 20px rgb(15 26 64 / 0.3));
+		animation: pocket-dip 0.25s var(--ease-soft) 1.2s;
+	}
+
+	/* The phone lands 1.2s after the page opens; then the pocket gives a little and gets its stitches. */
+	@keyframes pocket-dip {
+		40% {
+			transform: translateY(6px);
+		}
+	}
+
+	.pocket mask path {
+		stroke-dasharray: 1 1.1;
+		animation: pocket-thread 0.9s var(--ease-soft) 1.25s backwards;
+	}
+
+	@keyframes pocket-thread {
+		from {
+			stroke-dashoffset: 1.05;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pocket,
+		.pocket mask path {
+			animation: none;
+		}
+	}
+</style>

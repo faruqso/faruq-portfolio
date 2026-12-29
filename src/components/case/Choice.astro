@@ -1,0 +1,16 @@
+---
+type Props = { items: [title: string, text: string][] };
+const { items } = Astro.props;
+---
+
+<div class="cp-choice cp-wrap" data-rise>
+	<p class="cp-label">The choice</p>
+	{
+		items.map(([title, text]) => (
+			<div>
+				<h3>{title}</h3>
+				<p>{text}</p>
+			</div>
+		))
+	}
+</div>

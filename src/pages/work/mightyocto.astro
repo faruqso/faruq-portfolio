@@ -1,0 +1,542 @@
+---
+/**
+ * MightyOcto web app case study. Figma "Faruq Portfolio V Xn", page "Case study · MightyOcto":
+ * desktop 209:319791, phone 285:22420. Screens are MightyOcto's own design files.
+ */
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import Opening from '../../components/case/Opening.astro';
+import Facts from '../../components/case/Facts.astro';
+import PartHead from '../../components/case/PartHead.astro';
+import Choice from '../../components/case/Choice.astro';
+import Numbers from '../../components/case/Numbers.astro';
+import SeeItLive from '../../components/case/SeeItLive.astro';
+import MagButton from '../../components/home/MagButton.astro';
+import Arms from '../../components/case/mightyocto/Arms.astro';
+import BrandType from '../../components/case/mightyocto/BrandType.astro';
+import Figure from '../../components/case/mightyocto/Figure.astro';
+import Head from '../../components/case/mightyocto/Head.astro';
+import Icon from '../../components/case/mightyocto/Icon.astro';
+import Octo from '../../components/case/mightyocto/Octo.astro';
+import PartsBar from '../../components/case/mightyocto/PartsBar.astro';
+import Pill from '../../components/case/mightyocto/Pill.astro';
+import Steps from '../../components/case/mightyocto/Steps.astro';
+import { parts } from '../../data/mightyocto';
+import '../../styles/mightyocto.css';
+
+const line = 'Muci had the idea. I designed the brand first, then more than 100 screens of the web app with the team.';
+const site = 'https://mightyocto.ai';
+const pic = (name: string, w: number, h: number, alt: string) => ({ src: `/images/work/mightyocto/${name}.webp`, w, h, alt });
+const big = (name: string, alt: string, h = 1764) => ({ ...pic(name, 2480, h, alt), small: `/images/work/mightyocto/${name}-sm.webp` });
+const part = (i: number) => ({ icon: parts[i].icon, n: i + 1, name: parts[i].name, tone: parts[i].tone });
+
+const problems = [
+	{ title: 'Secrets leak', text: 'You can only share a whole document, so someone always sees a part that wasn’t meant for them.', octo: 'sentinel', answer: 'Access down to a single section', tone: 'rose' },
+	{ title: 'Knowledge walks out', text: 'Someone leaves the team, and the reasons behind their work leave with them.', octo: 'guide', answer: 'Reasons saved beside the text', tone: 'sun' },
+	{ title: 'Approvals stall', text: 'A document waits for a yes, and nobody can say whose turn it is.', octo: 'analyst', answer: 'Approvers in order, each with a time limit', tone: 'sky' },
+] as const;
+
+const characters = [
+	['sentinel', 'Sentinel', 'Security'],
+	['spark', 'Spark', 'Ideas'],
+	['guide', 'Guide', 'Structure'],
+	['phantom', 'Phantom', 'Gaps'],
+	['analyst', 'Analyst', 'Workflows'],
+] as const;
+
+const card = [744, 548] as [number, number];
+const flow = [
+	{ title: 'Start', text: 'From scratch, or with Octo AI', tone: 'sun', pic: 'start', phone: [652, 288], alt: 'Two buttons: Start from scratch, and Start with Octo AI' },
+	{ title: 'Write', text: 'One section at a time', tone: 'sky', pic: 'write', phone: [652, 464], alt: 'A section open in the editor' },
+	{ title: 'Ask Octo', text: 'For an edit, a summary or a version for you', tone: 'lilac', pic: 'ask', phone: [652, 692], alt: 'The Talk to Octo menu: Edit, Tailor This for Me, Summarise' },
+	{ title: 'Send for review', text: 'The approvers take turns', tone: 'sky', pic: 'send', phone: [652, 400], alt: 'The Send for Review button at the top of the document' },
+	{ title: 'Decide', text: 'Approve, reject or send it back', tone: 'rose', pic: 'decide', phone: [652, 400], alt: 'The approver’s buttons: Send Back for Revision, Reject, Approve' },
+	{ title: 'Keep the history', text: 'Every version stays, with its date', tone: 'sun', pic: 'versions-card', phone: [652, 500], alt: 'Version History, newest first' },
+].map((s) => ({ ...s, size: card, phone: s.phone as [number, number] }));
+
+const reasons = [
+	{ title: 'Right-click a paragraph', text: '“Add Reasoning” sits at the top of the menu.', pic: 'reason-1', phone: [652, 486], alt: 'The menu over a paragraph: Add Reasoning, Talk to Octo AI, Comment' },
+	{ title: 'Write one line', text: 'A small box, not a form. Say why, and carry on writing.', pic: 'reason-2', phone: [652, 270], alt: 'A one-line box that says “Enter your reasoning here”' },
+	{ title: 'It stays there', text: 'The paragraph keeps a small mark. Anyone can open it and reply.', pic: 'reason-3', phone: [652, 546], alt: 'The saved reason open beside its paragraph, with a reply box' },
+].map((s) => ({ ...s, tone: 'sun', size: [776, 752] as [number, number], phone: s.phone as [number, number] }));
+
+const ways = [
+	{ title: 'From the toolbar', text: 'Edit, tailor this for me, or summarise.', pic: 'way-toolbar', mh: 726, alt: 'The Talk to Octo menu in the toolbar' },
+	{ title: 'From a right-click', text: 'Select a paragraph and ask about just that.', pic: 'way-click', mh: 510, alt: 'Talk to Octo AI in the right-click menu' },
+	{ title: 'From the dashboard', text: 'Start with a question before there is a document.', pic: 'way-dash', mh: 580, alt: 'A new chat with three starter questions' },
+];
+
+const numbers = [
+	{ value: 8, label: 'parts of one app', fill: 'var(--sky)', ink: 'var(--sky-ink)' },
+	{ value: 100, suffix: '+', label: 'desktop screens', fill: 'var(--sun)', ink: 'var(--sun-ink)' },
+	{ value: 5, label: 'Octo characters', fill: 'var(--lilac)', ink: 'var(--lilac-ink)' },
+	{ value: 5, label: 'months, March to July 2025', fill: 'var(--rose)', ink: 'var(--rose-ink)' },
+];
+---
+
+<CaseLayout
+	name="MightyOcto"
+	description={line}
+	path="/work/mightyocto"
+	image="/images/work/covers/mightyocto.webp"
+	more={['quillo', 'tape', 'quillo-website']}
+	class="mo"
+	theme="--ink:#0f1622;--tint:linear-gradient(#c4f1fd,#e6faff);--tint-label:#006879;--tint-text:#33525b;--deep:#0f1622"
+>
+	<Opening label="MightyOcto · Web app" title="An AI workspace where documents get written, approved and remembered" line={line}>
+		<div class="cp-open__behind" slot="behind">
+			<Icon name="octo" class="at mo-open__mark" style="--x:760;--y:-90;--w:900;--h:900;--mx:150;--my:-40;--mw:450;--mh:450" />
+		</div>
+		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
+			<MagButton href={site} label="Visit the public site" arrow="↗" variant="light" note="opens in a new tab" class="mo-open__live" />
+		</div>
+		<div class="cp-art" style="--h:682;--mh:448">
+			<Octo name="guide" class="at mo-open__octo" style="--x:1030;--y:-254;--w:275;--h:550;--mx:212;--my:-8;--mw:138;--mh:275" />
+			<picture class="at mo-open__screen" style="--x:94;--y:0;--w:1220;--h:682;--mx:16;--my:86;--mw:342;--mh:362">
+				<source media="(max-width: 767px)" srcset="/images/work/mightyocto/dash-m.webp" width="860" height="940" />
+				<img src="/images/work/mightyocto/dash.webp" width="2440" height="1364" alt="The MightyOcto dashboard: start a document from scratch or with Octo AI, recent projects under it, Octo’s chat on the right" fetchpriority="high" />
+			</picture>
+		</div>
+	</Opening>
+
+	<Facts
+		cols="250fr 250fr 310fr 250fr 220fr"
+		items={[
+			['Project for', 'Muci, founder of MightyOcto'],
+			['My role', 'Brand and product designer'],
+			['Worked with', 'The founder, a product lead and front-end developers'],
+			['Timeline', 'March to July 2025'],
+			['Status', 'Launched'],
+		]}
+	/>
+
+	<section class="cp-part" aria-labelledby="idea">
+		<PartHead id="idea" label="The idea" heading="Teams write a lot down. The trouble starts after that.">
+			Muci came with an idea for documentation and three problems worth solving. Each one turned into a part of the app.
+		</PartHead>
+		<ul class="mo-problems cp-wrap" data-group>
+			{
+				problems.map((p) => (
+					<li style={`--tone:var(--${p.tone});--tone-ink:var(--${p.tone}-ink)`} data-rise>
+						<h3>{p.title}</h3>
+						<p>{p.text}</p>
+						<Octo name={p.octo} class="mo-problems__octo" />
+						<strong>{p.answer}</strong>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="cp-part" aria-labelledby="brand">
+		<PartHead id="brand" label="The brand" heading="Before any screen, it needed a face">
+			We agreed to do the brand first, so every screen after it would speak the same language. The octopus became the mark, and its colours run through the whole app.
+		</PartHead>
+		<div class="mo-brand" data-group>
+			<div class="mo-brand__mark" data-rise><Icon name="octo" /></div>
+			<div class="mo-brand__colours" aria-hidden="true" data-rise>
+				{['#006879', '#0f1622', '#ff6a76', '#a8edff', '#cfc7ff', '#ffe8a0'].map((c, i) => <i style={`background:${c};--k:${i}`} />)}
+			</div>
+			<BrandType />
+			<div class="mo-brand__cast" data-rise>
+				<div>
+					<h3>Which one should we pick, or should we just use them all?</h3>
+					<p>I drew five characters and gave each a part of the product to look after.</p>
+				</div>
+				<ul>
+					{
+						characters.map(([key, name, job], i) => (
+							<li style={`--k:${i}`}>
+								<Octo name={key} />
+								<strong>{name}</strong>
+								<span>{job}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="cp-part mo-people cp-wrap" aria-labelledby="people">
+		<div class="mo-people__left">
+			<div class="mo-people__words" data-rise>
+				<p class="cp-label">Who opens it</p>
+				<h2 id="people">One person wants to write a page. Another is running a launch.</h2>
+				<p>I kept both of them on the board while I worked. The first opens a document, writes, and leaves. The second has a project with many parts, people and dates.</p>
+			</div>
+			<p class="mo-people__so" data-rise>So the app is built like boxes inside boxes. You can start at the document and ignore the rest, or start at the project and see everything under it.</p>
+			<ul class="mo-people__two" data-group>
+				<li style="--tone:var(--sun);--tone-ink:var(--sun-ink)" data-rise>
+					<Octo name="spark" />
+					<h3>The light user</h3>
+					<p>Goes straight to a document</p>
+				</li>
+				<li style="--tone:var(--sky);--tone-ink:var(--sky-ink)" data-rise>
+					<Octo name="analyst" />
+					<h3>The pro user</h3>
+					<p>Works across whole projects</p>
+				</li>
+			</ul>
+		</div>
+		<div class="mo-box mo-box--1" data-rise>
+			<p><small>Workspace</small>Everything a company writes</p>
+			<div class="mo-box mo-box--2">
+				<p><small>Project</small>Product launch strategy</p>
+				<span class="mo-box__tag">Pro users start here</span>
+				<div class="mo-box mo-box--3">
+					<p><small>Sub-project</small>Brand and Product Development</p>
+					<div class="mo-box mo-box--4">
+						<p><small>Document</small>Project Overview &amp; Goals</p>
+						<span class="mo-box__tag mo-box__tag--sun">Light users start here</span>
+						<div class="mo-box mo-box--5">
+							<p><small>Section</small></p>
+							<img src="/images/work/mightyocto/section.webp" width="976" height="792" alt="One section of a document, open in the editor" loading="lazy" decoding="async" />
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="cp-part mo-eight" id="eight-parts" aria-labelledby="whole-app" data-dark>
+		<div class="cp-panel" data-rise>
+			<PartHead id="whole-app" label="The whole app" heading="One octopus, eight arms" inPanel>
+				The app grew into eight parts. The rest of this page goes through them one by one: how each works, and one choice that shaped it.
+			</PartHead>
+			<Arms />
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="flow">
+		<PartHead id="flow" label="The main flow" heading="One document goes from first word to final yes in six steps">
+			This is the path I designed around. Everything else in the app is there to support it.
+		</PartHead>
+		<Steps steps={flow} arrows />
+	</section>
+
+	<section class="cp-part" id={parts[0].id} aria-labelledby="dashboard-h" data-part>
+		<Head id="dashboard-h" part={part(0)} heading="The first screen asks one question">
+			“Want to start a new documentation?” You answer with one of two buttons: start from scratch, or start with Octo AI. Everything else on the screen is for getting back into work you’ve already started.
+		</Head>
+		<Figure
+			tone="var(--rose)"
+			screen={big('dash-work', 'The dashboard with work suggestions open in the side panel')}
+			details={[
+				{ title: 'Start', text: 'The question comes first, because an empty page is the hardest part of writing.', phone: pic('dash-start-m', 684, 302, 'Close-up: “Want to start a new documentation?” and its two buttons') },
+				{ title: 'Carry on', text: 'Recent projects sit below it, with who is on them and when they last changed.', phone: pic('dash-list-m', 684, 364, 'Close-up: the list of recent projects') },
+				{ title: 'Get a nudge', text: 'Octo’s chat and work suggestions share the side panel, so only one asks for attention at a time.', phone: pic('dash-nudge-m', 684, 862, 'Close-up: active work suggestions') },
+			]}
+		/>
+		<Choice
+			items={[
+				['What I weighed', 'Fill the dashboard with everything the app can do, or keep it to the next piece of work.'],
+				['What I chose', 'One question, one list and one side panel. The rest lives inside each project.'],
+				['What it costs', 'People have to open a project to see its details.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" id={parts[1].id} aria-labelledby="projects-h" data-part>
+		<Head id="projects-h" part={part(1)} heading="Setting up a project takes four small steps">
+			The basics, the team, the sub-projects, then a review. The list of steps stays on the right the whole time, so you always know how much is left. Sub-projects are optional, and the screen says so.
+		</Head>
+		<Figure
+			tone="var(--sky)"
+			screen={big('step-3', 'Create a new project, step three: adding sub-projects, with the four steps listed on the right')}
+			closeUps={[pic('steps-m', 684, 544, 'Close-up: the four steps, with the third one marked')]}
+		/>
+
+		<Head small heading="Check it once, then fix only what’s wrong">
+			The review page shows everything you entered. Each block has one small pencil. It opens that block in a side panel, with the rest of the project still behind it, and the button says Update.
+		</Head>
+		<div class="mo-review cp-wrap" data-group>
+			<picture class="mo-shot" data-rise>
+				<source media="(max-width: 767px)" srcset="/images/work/mightyocto/review-m.webp" width="684" height="748" />
+				<img src="/images/work/mightyocto/review.webp" width="1240" height="2044" alt="Review and submit: every answer on one page, a pencil on each block" loading="lazy" decoding="async" />
+			</picture>
+			<div data-rise>
+				<picture class="mo-shot">
+					<source media="(max-width: 767px)" srcset="/images/work/mightyocto/edit-m.webp" width="684" height="660" />
+					<img src="/images/work/mightyocto/edit.webp" width="1240" height="882" alt="Basic project info open in a side panel over the review page" loading="lazy" decoding="async" />
+				</picture>
+				<h4>One block at a time</h4>
+				<p>You change the basics without walking back through the four steps.</p>
+			</div>
+			<div data-rise>
+				<picture class="mo-shot">
+					<source media="(max-width: 767px)" srcset="/images/work/mightyocto/created-m.webp" width="684" height="544" />
+					<img src="/images/work/mightyocto/created.webp" width="1240" height="600" alt="“Congratulations on creating your new project, how would you like to continue?”" loading="lazy" decoding="async" />
+				</picture>
+				<h4>Then straight to work</h4>
+				<p>A finished project asks what you want next: the dashboard, or the first document.</p>
+			</div>
+		</div>
+
+		<Head small heading="A big project needs a map">
+			A launch can hold naming, testing, training and a campaign, each with its own documents. Project Structure draws the whole tree on one screen, so nobody has to dig to find where something lives.
+		</Head>
+		<div class="mo-map cp-panel" data-rise data-dark>
+			<Icon name="octo" class="mo-map__mark" />
+			<picture class="mo-shot mo-map__map" data-rise-in>
+				<source media="(max-width: 767px)" srcset="/images/work/mightyocto/map-sm.webp" width="760" height="533" />
+				<img src="/images/work/mightyocto/map.webp" width="1800" height="1262" alt="Project Structure: a launch at the top, its sub-projects as a tree under it" loading="lazy" decoding="async" />
+			</picture>
+			<div class="mo-map__one">
+				<img class="mo-close m-only" src="/images/work/mightyocto/map-m.webp" width="684" height="754" alt="Close-up: the project, and the sub-project Product Testing under it" loading="lazy" decoding="async" />
+				<h4>The map</h4>
+				<p>Every sub-project, with its number of documents.</p>
+			</div>
+			<div class="mo-map__two">
+				<picture class="mo-shot mo-map__room">
+					<source media="(max-width: 767px)" srcset="/images/work/mightyocto/room-m.webp" width="684" height="408" />
+					<img src="/images/work/mightyocto/room.webp" width="1800" height="1280" alt="Inside a sub-project: each document with its sections as small cards" loading="lazy" decoding="async" />
+				</picture>
+				<h4>The room</h4>
+				<p>Inside a sub-project, a document shows its sections before you open it. Octo can summarise them all.</p>
+			</div>
+		</div>
+
+		<div class="mo-pick cp-wrap" data-rise>
+			<div class="mo-pick__words">
+				<p class="cp-label">The choice</p>
+				<h3>How should an empty project start?</h3>
+				<p>I drew it two ways. In one, a single button opens a pop-up that asks about structure first. In the other, both ways to start sit on the page.</p>
+				<p>We took the second. You see both answers before you click, and there is no question to get past.</p>
+			</div>
+			<figure class="mo-pick__no">
+				<figcaption>Not taken</figcaption>
+				<img src="/images/work/mightyocto/not-taken.webp" width="700" height="782" alt="A pop-up over the page: “Define your project structure”" loading="lazy" decoding="async" />
+			</figure>
+			<figure class="mo-pick__yes">
+				<figcaption>Taken</figcaption>
+				<img src="/images/work/mightyocto/taken.webp" width="700" height="782" alt="The empty project page asks “How would you like to start?” with two buttons" loading="lazy" decoding="async" />
+			</figure>
+		</div>
+	</section>
+
+	<section class="cp-part" id={parts[2].id} aria-labelledby="editor-h" data-part>
+		<Head id="editor-h" part={part(2)} heading="A quiet page, with the tools close by">
+			A document is a stack of sections. Each has its own title, its own people and its own menu, which is also what makes it possible to share one section and keep the next one private.
+		</Head>
+		<Figure
+			tone="var(--sun)"
+			screen={big('editor', 'The document editor: one section open, its toolbar above the text')}
+			details={[
+				{ title: 'Look without leaving', text: 'The outline opens on the left, and a small preview floats over it while you write.', pic: pic('outline', 1240, 882, 'The outline open on the left, with a small preview over it'), phone: pic('outline-m', 684, 840, '') },
+				{ title: 'Read it as someone else', text: 'The full preview can switch between the normal version, a summary, and one tailored to the reader. Export sits right there.', pic: pic('preview', 1240, 882, 'The full preview over the editor, in tailored mode'), phone: pic('preview-m', 684, 572, '') },
+			]}
+		/>
+		<div style="--card:#fffaf0">
+			<Choice
+				items={[
+					['What I weighed', 'A preview on its own page, or one that stays beside the writing.'],
+					['What I chose', 'Both sizes. A small one for a quick look, and a full one for reading and exporting.'],
+					['What it costs', 'The small window covers part of the outline while it’s open.'],
+				]}
+			/>
+		</div>
+		<div class="mo-toolbar cp-panel" data-rise data-dark>
+			<h3>Tools on the left, Octo on the right</h3>
+			<p>The toolbar stays with the section you’re in. Octo has its own colour, so it never looks like just another button.</p>
+			<img class="d-only" src="/images/work/mightyocto/toolbar.webp" width="2560" height="408" alt="The editor toolbar: text tools on the left, Talk to Octo in its own colour on the right" loading="lazy" decoding="async" />
+			<img class="m-only" src="/images/work/mightyocto/toolbar-1-m.webp" width="668" height="102" alt="The left half of the toolbar: text style, alignment, colour" loading="lazy" decoding="async" />
+			<img class="m-only" src="/images/work/mightyocto/toolbar-2-m.webp" width="668" height="106" alt="The right half: links and pictures, then Talk to Octo in its own colour" loading="lazy" decoding="async" />
+		</div>
+	</section>
+
+	<section class="cp-part" id={parts[3].id} aria-labelledby="octo-h" data-part>
+		<div class="mo-octo cp-panel" data-rise>
+			<div class="cp-head">
+				<div class="cp-head__title">
+					<Pill {...part(3)} tone="white" />
+					<h2 id="octo-h">One helper, always in the same place</h2>
+				</div>
+				<p class="cp-head__intro">People want help with a project, a section, a paragraph or a comment. A separate tool for each would fill every screen with buttons. So there is one Octo, and it already knows what you selected.</p>
+			</div>
+			<picture class="mo-shot mo-octo__chat" data-rise-in>
+				<source media="(max-width: 767px)" srcset="/images/work/mightyocto/chat-sm.webp" width="760" height="541" />
+				<img src="/images/work/mightyocto/chat.webp" width="2480" height="1764" alt="Octo’s chat open beside the document, with the selected words already in it" loading="lazy" decoding="async" />
+			</picture>
+			<img class="mo-close m-only" src="/images/work/mightyocto/words-m.webp" width="684" height="308" alt="Close-up: the selected words above the chat box" loading="lazy" decoding="async" />
+			<div class="mo-octo__three">
+				<h3>Three ways in, one place to talk</h3>
+				<Octo name="spark" />
+			</div>
+			<ul class="mo-octo__ways" data-group>
+				{
+					ways.map((w) => (
+						<li data-rise>
+							<picture class="mo-shot">
+								<source media="(max-width: 767px)" srcset={`/images/work/mightyocto/${w.pic}-m.webp`} width="684" height={w.mh} />
+								<img src={`/images/work/mightyocto/${w.pic}.webp`} width="808" height="840" alt={w.alt} loading="lazy" decoding="async" />
+							</picture>
+							<h4>{w.title}</h4>
+							<p>{w.text}</p>
+						</li>
+					))
+				}
+			</ul>
+			<div class="mo-octo__choice" style="--card:#fff">
+				<Choice
+					items={[
+						['What I weighed', 'An AI button on every item, or one helper that follows your selection.'],
+						['What I chose', 'One helper. The words you selected arrive in the chat, so you don’t explain them again.'],
+						['What it costs', 'It’s one click away, so it is easier to miss than a big button.'],
+					]}
+				/>
+			</div>
+			<div class="mo-octo__lost">
+				<div>
+					<h3>Nothing Octo said gets lost</h3>
+					<p>Old chats sit in one list, grouped by date. An answer from three weeks ago is still one click away.</p>
+				</div>
+				<picture class="mo-shot" data-rise>
+					<source media="(max-width: 767px)" srcset="/images/work/mightyocto/history-m.webp" width="684" height="788" />
+					<img src="/images/work/mightyocto/history.webp" width="1408" height="960" alt="Chat History with Octo AI, grouped by date" loading="lazy" decoding="async" />
+				</picture>
+			</div>
+		</div>
+	</section>
+
+	<section class="cp-part" id={parts[4].id} aria-labelledby="reasoning-h" data-part>
+		<Head id="reasoning-h" part={part(4)} heading="The reason stays beside the sentence">
+			A document tells you what was decided. The why often lives in one person’s head, and it goes when they go. This is the part that answers that problem most directly.
+		</Head>
+		<div class="mo-reasons"><Steps steps={reasons} /></div>
+		<Figure
+			tone="linear-gradient(#ffe8a0, #d9f7e4)"
+			screen={big('bank', 'The Reasoning Bank open beside the document, newest reason first')}
+			closeUps={[pic('bank-m', 684, 980, 'Close-up: the Reasoning Bank’s list')]}
+		/>
+		<div style="--card:#fffaf0">
+			<Choice
+				items={[
+					['What I weighed', 'Keep reasons in ordinary comments, or give them a place of their own.'],
+					['What I chose', 'A place of their own. The Reasoning Bank lists every reason, newest first, so a new teammate can catch up.'],
+					['What it costs', 'Someone has to stop and write the reason down. The box is small to make that easy.'],
+				]}
+			/>
+		</div>
+	</section>
+
+	<section class="cp-part" id={parts[5].id} aria-labelledby="approvals-h" data-part>
+		<Head id="approvals-h" part={part(5)} heading="You can always see whose turn it is">
+			Someone sets the order once: who approves first, who goes next, and how many days each of them has. After that the document moves along the line by itself.
+		</Head>
+		<Figure
+			tone="var(--rose)"
+			screen={big('setup', 'Setting up a workflow: the approvers in order, each with a number of days', 2286)}
+			closeUps={[
+				pic('level-m', 684, 414, 'Close-up: a workflow for a project or for a sub-project'),
+				pic('approvers-m', 684, 576, 'Close-up: the approvers by level, seven days each'),
+			]}
+			details={[
+				{ title: 'The line, drawn as a line', text: 'Each project shows its approvers in order, so you can read the path at a glance.', pic: pic('workflows', 1240, 882, 'The list of workflows, with the approvers of each drawn as a line'), phone: pic('workflows-m', 684, 302, '') },
+				{ title: 'Your own list', text: 'Everything waiting for your yes, with who asked and when.', pic: pic('pending', 1240, 882, 'Pending approvals: each document with who requested it'), phone: pic('pending-m', 684, 416, '') },
+			]}
+		/>
+		<div class="mo-decide cp-panel" data-rise data-dark>
+			<h3>Deciding happens inside the document</h3>
+			<p>The approver opens the same page the writer worked on. Only the buttons change: approve, reject, or send it back with a reason.</p>
+			{
+				[
+					['buttons', 2560, 500, 316, 'Send Back for Revision, Reject and Approve at the top of the document'],
+					['send-back', 1260, 700, 536, '“Send Back for Revision” asks for a reason'],
+					['versions', 1260, 700, 526, 'Version History: every version with its date'],
+				].map(([name, w, h, mh, alt]) => (
+					<picture class={`mo-shot mo-decide__${name}`}>
+						<source media="(max-width: 767px)" srcset={`/images/work/mightyocto/${name}-m.webp`} width="684" height={mh} />
+						<img src={`/images/work/mightyocto/${name}.webp`} width={w} height={h} alt={alt as string} loading="lazy" decoding="async" />
+					</picture>
+				))
+			}
+		</div>
+		<Choice
+			items={[
+				['What I weighed', 'Let anyone approve at any time, or ask people one after another.'],
+				['What I chose', 'One after another, with a number of days for each. Strict or flexible is set when the project is made.'],
+				['What it costs', 'Setting it up takes a few minutes before the first document can move.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" id={parts[6].id} aria-labelledby="inviting-h" data-part>
+		<Head id="inviting-h" part={part(6)} heading="Invite someone to exactly as much as they need">
+			A person can join a whole project, one sub-project, or a single document. The invite looks the same in all three places, so you only learn it once.
+		</Head>
+		<Figure
+			tone="var(--lilac)"
+			screen={big('invite', 'The Invite Member pop-up over a document')}
+			details={[
+				{ title: 'Inside or outside', text: 'Internal Member or Guest is the first thing you pick, so nobody becomes a teammate by accident.', pic: pic('inside', 832, 420, 'Internal Member and Guest Member as two choices'), phone: pic('member-m', 684, 400, '') },
+				{ title: 'Pick a role', text: 'The role says what they can do, and the list below shows who is already in.', pic: pic('role', 832, 420, 'The list of invited members with their roles'), phone: pic('role-m', 684, 224, '') },
+				{ title: 'Or just send a link', text: 'Copy URL sits at the top for the times you don’t have an email address.', pic: pic('link', 832, 420, 'The Copy URL button at the top of the pop-up'), phone: pic('link-m', 684, 168, '') },
+			]}
+		/>
+		<Choice
+			items={[
+				['What I weighed', 'Three different invite screens, or one that travels.'],
+				['What I chose', 'One pop-up everywhere. Only what you are sharing changes.'],
+				['What it costs', 'You have to know where you are before you invite.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" id={parts[7].id} aria-labelledby="settings-h" data-part>
+		<Head id="settings-h" part={part(7)} heading="One table answers “who can see what?”">
+			Teams lives in settings, away from daily work. Each person has one row that counts their projects, sub-projects, documents and sections. Open a count to change it.
+		</Head>
+		<Figure
+			tone="var(--sky)"
+			screen={big('team', 'Team Management: one row per person, with counts of what they can open', 1712)}
+			closeUps={[pic('person-m', 684, 384, 'Close-up: one person’s row, with four counts')]}
+			details={[
+				{ title: 'A limit you can see coming', text: 'AI usage shows two lines: where you should slow down, and where it stops.', pic: pic('usage', 1240, 856, 'My AI Usage: a chart with two limit lines'), phone: pic('usage-m', 684, 348, '') },
+				{ title: 'Quiet when you need it', text: 'Each kind of notification has its own switch, and Do Not Disturb covers the lot.', pic: pic('prefs', 1240, 856, 'Preferences: a switch for each kind of notification'), phone: pic('prefs-m', 684, 684, '') },
+			]}
+		/>
+		<Choice
+			items={[
+				['What I weighed', 'Manage access inside each project, or show everyone in one place.'],
+				['What I chose', 'Both. You invite where you work, and check the whole picture in settings.'],
+				['What it costs', 'The same access can be changed in two places, so both have to agree.'],
+			]}
+		/>
+	</section>
+
+	<section class="mo-wall cp-panel" aria-labelledby="wall" data-rise data-dark data-wall>
+		<PartHead id="wall" label="Everything side by side" heading="More than 100 screens, one language" inPanel>
+			Eight parts, drawn with the same colours, the same corners and the same two buttons.
+		</PartHead>
+		<picture>
+			<source media="(max-width: 767px)" srcset="/images/work/mightyocto/wall-m.webp" width="748" height="1180" />
+			<img src="/images/work/mightyocto/wall.webp" width="2816" height="1620" alt="A dozen screens of the app laid out side by side" loading="lazy" decoding="async" data-wall-layer />
+		</picture>
+	</section>
+
+	<section class="cp-part" aria-labelledby="took-away">
+		<PartHead id="took-away" label="What I took away" heading="Follow one document, and the rest falls into place">
+			Once the path from first word to final yes was clear, every other part had something to serve. Next time I’d put that path in front of real users sooner, to see where they slow down.
+		</PartHead>
+		<Numbers items={numbers} />
+	</section>
+
+	<div class="mo-live">
+		<SeeItLive
+			heading="Meet MightyOcto in public"
+			text="The public site shows the app and takes applications for a free trial."
+			href={site}
+			address="mightyocto.ai"
+			button="Visit the public site"
+			src="/images/work/mightyocto/live.webp"
+			w={1392}
+			h={964}
+			alt="The top of the MightyOcto website: “The Ultimate AI-Powered Document Management Solution!”"
+		/>
+	</div>
+	<PartsBar />
+</CaseLayout>
+
+<script>
+	import '../../scripts/mightyocto';
+</script>

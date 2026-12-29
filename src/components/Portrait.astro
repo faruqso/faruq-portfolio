@@ -1,0 +1,8 @@
+---
+/** The one photo of Faruq used across the site. Change the file in data/home.ts and it changes everywhere. */
+import { portrait } from '../data/home';
+type Props = { class?: string; alt?: string; [attribute: string]: unknown };
+const { alt = '', ...rest } = Astro.props;
+---
+
+<img src={portrait} alt={alt} width="400" height="560" {...rest} />

@@ -1,0 +1,16 @@
+---
+/** Heading and intro of a part, with the pill instead of the plain label. */
+import type { IconName } from './Icon.astro';
+import Pill from './Pill.astro';
+type Props = { id?: string; heading: string; small?: boolean; part?: { icon: IconName; n: number; name: string; tone: string } };
+const { id, heading, small, part } = Astro.props;
+const Tag = small ? 'h3' : 'h2';
+---
+
+<div class:list={['cp-head cp-wrap mo-head', { 'mo-head--small': small }]} data-group>
+	<div class="cp-head__title" data-rise>
+		{part && <Pill {...part} />}
+		<Tag id={id}>{heading}</Tag>
+	</div>
+	<p class="cp-head__intro" data-rise><slot /></p>
+</div>

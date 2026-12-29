@@ -67,11 +67,11 @@ export const versions = [
 						title: '**Security SaaS platform** (DotTut)',
 						dates: 'Oct 2025',
 						bullets: [
-							'Designed a dark-theme dashboard and its workflows in Figma, then built the designs in semantic HTML, CSS and JavaScript.',
+							'Designed a dark-theme dashboard in Figma, then built it in HTML, CSS and JavaScript.',
 						],
 					},
 					{
-						title: '**Other work:** UI/UX for a newspaper games site (Arkadium), a loyalty rewards iOS app, admin, workspace and super-admin panels, a mobile-first padel club website in Belgium, and Webflow and Framer builds.',
+						title: '**Other work:** a newspaper games site (Arkadium), a loyalty rewards iOS app, Webflow and Framer builds.',
 					},
 				],
 				quote: {
@@ -86,16 +86,27 @@ export const versions = [
 						title: '**Quillo** (mobile app for editing any headless CMS from a phone)',
 						dates: '2026',
 						bullets: [
-							'Designed the brand, 24 app screens, the landing page and the launch videos. Worked out the Sanity connection flow (a Studio plugin with a QR code, with a pasted token as the fallback).',
+							'Designed the brand, 24 app screens and the landing page. Worked out the Sanity connection flow (a Studio plugin with a QR code, with a pasted token as the fallback).',
 						],
+					},
+					{
+						title: '**Tape** (Android app that saves ideas by voice, photo or text)',
+						dates: 'Dec 2026',
+						bullets: [
+							'Led the idea, product decisions and design direction, and cut 18 planned screens to 10. Built with Claude Code, in testing on my phone.',
+						],
+					},
+					{
+						title: '**Clay Eats** (Android demo that shows a food delivery in a live 3D city)',
+						dates: 'Dec 2026',
+						bullets: ['Designed 16 screens, then built the app with Claude Code. From Figma to my phone in about two days.'],
 					},
 				],
 			},
 			{
 				heading: 'Skills',
 				list: [
-					'**Product design:** user flows, wireframes, prototyping, SaaS dashboards and complex workflows, mobile UI, UX audits',
-					'**Brand:** identity systems and brand guidelines',
+					'**Design:** user flows, wireframes, prototyping, SaaS dashboards, mobile UI, UX audits, brand identity and guidelines',
 					'**Tools:** Figma, Framer, Webflow, Figma AI, Claude, Claude Code, Codex, Cursor',
 					'**Build:** HTML, CSS, JavaScript, React and Next.js',
 				],
@@ -156,7 +167,7 @@ export const versions = [
 						title: '**Framer and Webflow builds**',
 						dates: '2025 – 2026',
 						bullets: [
-							'Webflow design, CMS setup and a custom code embed (Empirior), responsive and image fixes on a live Framer site (PHIMES), and mobile-first UI for a padel club website in Belgium.',
+							'Webflow design, CMS setup and a custom code embed (Empirior), and responsive and image fixes on a live Framer site (PHIMES).',
 						],
 					},
 					{
@@ -169,7 +180,7 @@ export const versions = [
 					{
 						title: '**Ishasplace** (spa and beauty business, direct client)',
 						bullets: [
-							'Created the brand, then designed and built the ecommerce and appointment-booking website and two admin dashboards in Next.js and Node. Live at ishasplace.ng.',
+							'Created the brand, then designed and built the ecommerce and appointment-booking website and two admin dashboards in Next.js and Node. Live at [ishasplace.ng](https://ishasplace.ng).',
 						],
 					},
 				],
@@ -183,7 +194,9 @@ export const versions = [
 				list: [
 					'**Portfolio site:** designed and built in Astro, deployed on Cloudflare with auto-deploy on every push from GitHub: faruqso.com',
 					'**Quillo** (self-initiated, 2026): a mobile app for editing any headless CMS. Designed 24 app screens and the landing page, and worked out the Sanity connection flow (a Studio plugin with a QR code, with a pasted token as the fallback).',
-					'**AI explorations on Vercel:** Luxora Hotel (interactive 3D hotel tour), Photora (photographer portfolio) and img2threejs (demo gallery).',
+					'**Kujera** (self-initiated, Jun 2026): an open-source furniture shop, taken from a free Figma template to a live site in about two days. Two files change its brand, menu and currency, and Decap CMS runs the products. Live at [kujera-furniture-starter.vercel.app](https://kujera-furniture-starter.vercel.app).',
+					'**Luxora Hotel** (self-initiated, Aug 2026): a 3D hotel you walk around to pick your room, in Three.js and Next.js. Designed and built with AI tools in six days, with a 24-hour light slider and five kinds of weather. Live at [3d-hotel-booking.vercel.app](https://3d-hotel-booking.vercel.app).',
+					'**More self-initiated AI work on Vercel:** Photora (photographer portfolio) and img2threejs (demo gallery).',
 				],
 			},
 			{
@@ -197,7 +210,7 @@ export const versions = [
 			},
 			{
 				heading: 'Proof of build',
-				list: ['Live: ishasplace.ng, mightyocto.ai, faruqso.com', 'Code: github.com/faruqso'],
+				list: ['Live: [ishasplace.ng](https://ishasplace.ng), [mightyocto.ai](https://mightyocto.ai), [faruqso.com](https://faruqso.com)', 'Code: [github.com/faruqso](https://github.com/faruqso)'],
 			},
 			{ heading: 'Also', list: [research] },
 			education,

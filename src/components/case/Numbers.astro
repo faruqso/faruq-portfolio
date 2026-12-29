@@ -1,0 +1,18 @@
+---
+/** Number cards. The final value is in the HTML; the script counts up to it once. */
+type Props = { items: { value: number; prefix?: string; suffix?: string; label: string; fill: string; ink: string }[] };
+const { items } = Astro.props;
+---
+
+<ul class="cp-numbers cp-wrap" style={`--n:${items.length}`} data-group>
+	{
+		items.map((n) => (
+			<li style={`background:${n.fill}`} data-rise>
+				<p class="cp-numbers__value" style={`color:${n.ink}`}>
+					{n.prefix}<span data-count-to={n.value}>{n.value}</span>{n.suffix}
+				</p>
+				<p>{n.label}</p>
+			</li>
+		))
+	}
+</ul>

@@ -1,0 +1,22 @@
+---
+/** A numbered form field: label, one line to write on, and room for a hint or an error. */
+type Props = {
+	id: string;
+	/** Shown before the label, like 01. */
+	number: string;
+	label: string;
+	/** Grows with the answer instead of staying one line. */
+	long?: boolean;
+	/** Adds an empty line under the field that the script can fill. */
+	help?: boolean;
+	[attribute: string]: unknown;
+};
+const { id, number, label, long, help, ...rest } = Astro.props;
+const attributes = { id, ...(help ? { 'aria-describedby': `${id}-help` } : {}), ...rest };
+---
+
+<div class="field">
+	<label for={id}><small aria-hidden="true">{number}</small>{label}</label>
+	{long ? <textarea rows="1" {...attributes}></textarea> : <input {...attributes} />}
+	{help && <p id={`${id}-help`} data-help></p>}
+</div>

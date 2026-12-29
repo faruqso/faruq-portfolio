@@ -1,0 +1,25 @@
+---
+/** Signature: the power bank in six plates. The script stacks them first and slides them apart (PC 04). */
+import { layers } from '../../../data/power-craft';
+const lights = [[93.4, 271.6], [99.7, 262.7], [109.4, 257.7], [120.2, 257.7], [129.9, 262.7], [136.2, 271.6]];
+---
+
+<ol class="pc-layers" data-layers>
+	{
+		layers.map((name, i) => (
+			<li style={`--x:${67.3 + i * 211.2};--mx:${24 + (i % 2) * 176};--my:${24 + Math.floor(i / 2) * 304}`}>
+				<svg class="pc-plate" viewBox="0 0 229.6 361.2" aria-hidden="true" focusable="false">
+					<rect width="229.6" height="361.2" rx="42.9" fill={['#1a1e25', '#0a0c10', '#1f5fa8', '#24435f', '#fff', '#fff'][i]} fill-opacity={i > 3 ? 0.05 : 1} />
+					<rect x=".8" y=".8" width="228" height="359.6" rx="42.1" fill="none" stroke="#fff" stroke-opacity={i > 3 ? 0.25 : 0.22} stroke-width="1.5" />
+					{i === 0 && <circle cx="114.8" cy="146.9" r="57.4" fill="none" stroke="#8a929b" stroke-width="7.7" />}
+					{i === 0 && <rect x="110.2" y="226.5" width="9.2" height="42.9" rx="4.6" fill="#8a929b" />}
+					{i === 1 && [183.7, 223.4, 263.2].map((y) => <rect x="-1.5" y={y} width="12.2" height="27.5" rx="6.1" fill="#12c9b0" />)}
+					{i === 4 && <circle cx="114.8" cy="280" r="35.2" fill="none" stroke="#73b9df" stroke-width="6.1" />}
+					{i === 4 && lights.map(([x, y]) => <circle cx={x} cy={y} r="3" fill="#fff" />)}
+					{i === 5 && <text x="205" y="52.6" font-size="23" font-weight="600" text-anchor="end" fill="#fff">Your brand</text>}
+				</svg>
+				<p><span>{`0${i + 1}`}</span> {name}</p>
+			</li>
+		))
+	}
+</ol>

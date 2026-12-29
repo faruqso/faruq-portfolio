@@ -1,0 +1,1152 @@
+/* Launch Website Sprint (Figma page "Sprint"). Desktop numbers are for 1440, phone numbers for 390. */
+
+/* ---------- Title and price ticket ---------- */
+
+.sp__top {
+	display: grid;
+	grid-template-columns: minmax(0, 900px) minmax(360px, 408px);
+	justify-content: space-between;
+	gap: 36px;
+	width: min(100% - var(--pad) - 16px, 1344px);
+	margin-inline: auto;
+	padding-top: 140px;
+	translate: 32px 0;
+}
+
+.sp__top header {
+	padding-top: 8px;
+}
+
+.sp h1 {
+	margin-top: 18px;
+}
+
+.sp h1 span {
+	display: block;
+	max-width: 8.3em;
+}
+
+.sp__top .ld-lead {
+	max-width: 620px;
+	margin-top: 24px;
+}
+
+.sp-ticket {
+	align-self: start;
+	padding: 32px;
+	border-radius: var(--round-card);
+	background: var(--ink);
+	color: var(--grey-100);
+	animation: sp-drop 0.6s var(--ease-pop) 0.15s backwards;
+}
+
+@keyframes sp-drop {
+	from {
+		opacity: 0;
+		transform: translateY(-48px) rotate(3deg);
+	}
+}
+
+.sp-ticket__who {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.sp-ticket__who img {
+	width: 44px;
+	height: 44px;
+}
+
+.sp-ticket strong,
+.sp-bar strong {
+	display: block;
+	font-weight: 500;
+}
+
+.sp-ticket__who strong {
+	font-size: var(--size-note);
+	line-height: 21px;
+}
+
+.sp-ticket__who span {
+	display: block;
+	font-size: 13px;
+	line-height: 18px;
+	color: var(--grey-54);
+}
+
+.sp-ticket__price {
+	margin-top: 36px;
+	font-size: 24px;
+	line-height: 30px;
+	color: var(--grey-54);
+}
+
+.sp-ticket__price strong {
+	margin-bottom: 4px;
+	font-size: 60px;
+	line-height: 68px;
+	letter-spacing: -0.04em;
+	white-space: nowrap;
+	color: var(--grey-100);
+}
+
+.sp-ticket__stub {
+	display: grid;
+	gap: 12px;
+	margin: 38px -22px 0;
+	padding: 40px 22px 0;
+	background: repeating-linear-gradient(90deg, var(--grey-29) 0 7px, transparent 7px 13px) 0 0 / 100% 1px no-repeat;
+}
+
+/* ---------- What you get ---------- */
+
+.sp-get {
+	padding-top: 120px;
+}
+
+.sp .sp-get ul {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+	margin: 40px auto 0;
+	border-radius: 0;
+}
+
+.sp-get li {
+	padding: 3px 3px 26px;
+	border-radius: 32px;
+	background: var(--grey-100);
+}
+
+.sp-pic {
+	container-type: inline-size;
+}
+
+.sp-pic__in {
+	--u: calc(100cqw / 694);
+	position: relative;
+	height: calc(336 * var(--u));
+	overflow: hidden;
+	border-radius: 29px;
+	background: var(--tile);
+}
+
+.sp-sheet {
+	overflow: hidden;
+	background: var(--grey-100);
+}
+
+.sp-sheet--dark {
+	background: var(--ink);
+}
+
+.sp-pic b {
+	font-size: calc(22 * var(--u));
+	font-weight: 500;
+	line-height: calc(34 * var(--u));
+	white-space: nowrap;
+}
+
+.sp-row,
+.sp-url,
+.sp-chip {
+	padding: 0 calc(12 * var(--u));
+	background: var(--tile);
+	font-size: calc(12 * var(--u));
+	line-height: calc(28 * var(--u));
+	white-space: nowrap;
+	color: var(--soft);
+}
+
+.sp-url {
+	text-align: center;
+}
+
+.sp-row--dark,
+.sp-chip {
+	background: var(--ink);
+	color: var(--grey-100);
+}
+
+.sp-row--dark {
+	padding: 0;
+	line-height: calc(32 * var(--u));
+	text-align: center;
+}
+
+.sp-chip {
+	display: flex;
+	align-items: center;
+	gap: calc(6 * var(--u));
+	padding: 0 0 0 calc(12 * var(--u));
+	font-size: calc(13 * var(--u));
+}
+
+.sp-chip svg {
+	flex: none;
+	width: calc(16 * var(--u));
+	height: calc(16 * var(--u));
+}
+
+.sp-chip path {
+	stroke-dasharray: 1 1.1;
+}
+
+.sp-phone {
+	border: calc(3 * var(--u)) solid var(--ink);
+	background: var(--grey-100);
+}
+
+/* Its shapes are measured from the outer edge. */
+.sp-phone i {
+	margin: calc(-3 * var(--u)) 0 0 calc(-3 * var(--u));
+}
+
+.sp-pic .sp-edit {
+	padding-left: calc(8 * var(--u));
+	outline: calc(1.5 * var(--u)) solid var(--ink);
+	font-size: calc(28 * var(--u));
+	line-height: calc(46 * var(--u));
+}
+
+.sp-play {
+	display: grid;
+	place-items: center;
+	background: var(--grey-100);
+}
+
+.sp-play svg {
+	width: calc(26 * var(--u));
+	height: calc(26 * var(--u));
+}
+
+.sp-face {
+	border: calc(3 * var(--u)) solid var(--grey-100);
+	object-fit: cover;
+	object-position: 50% 42%;
+}
+
+.sp-get__text {
+	display: grid;
+	grid-template-columns: 48px minmax(0, 540px);
+	align-items: center;
+	padding: 23px 37px 0;
+}
+
+.sp-get__text > span {
+	font: 500 13px/18px var(--mono);
+	color: var(--soft);
+}
+
+.sp-get h3 {
+	font-size: 30px;
+	line-height: 38px;
+	letter-spacing: -0.027em;
+}
+
+.sp-get__text p {
+	grid-column: 2;
+	margin-top: 12px;
+	font-size: var(--size-body);
+	line-height: 27px;
+	color: var(--grey-36);
+}
+
+/* Each picture plays once when the pointer arrives. */
+@media (hover: hover) and (pointer: fine) {
+	.sp-get li:hover .sp-row {
+		animation: sp-slide 0.5s var(--ease-soft) calc(var(--i) * 70ms) backwards;
+	}
+
+	.sp-get li:hover .sp-phone {
+		animation: sp-up 0.7s var(--ease-soft) backwards;
+	}
+
+	.sp-get li:hover .sp-chip {
+		animation: sp-chip 0.4s var(--ease-pop) calc(var(--i) * 140ms) backwards;
+	}
+
+	.sp-get li:hover .sp-chip path {
+		animation: sp-tick 0.35s var(--ease-soft) calc(var(--i) * 140ms + 0.2s) backwards;
+	}
+
+	.sp-get li:hover .sp-play {
+		animation: sp-pulse 0.9s ease-out;
+	}
+}
+
+@keyframes sp-slide {
+	from {
+		opacity: 0;
+		transform: translateX(-28px);
+	}
+}
+
+@keyframes sp-up {
+	from {
+		transform: translateY(110%);
+	}
+}
+
+@keyframes sp-chip {
+	from {
+		opacity: 0;
+		transform: scale(0.85);
+	}
+}
+
+@keyframes sp-tick {
+	from {
+		stroke-dashoffset: 1.05;
+	}
+}
+
+@keyframes sp-pulse {
+	0% {
+		transform: none;
+		box-shadow: 0 0 0 0 rgb(255 255 255 / 0.7);
+	}
+
+	35% {
+		transform: scale(1.1);
+	}
+
+	100% {
+		transform: none;
+		box-shadow: 0 0 0 28px rgb(255 255 255 / 0);
+	}
+}
+
+/* ---------- The two weeks ---------- */
+
+.sp-weeks {
+	margin-top: 128px;
+	padding: 64px;
+	background: var(--ink);
+	color: var(--grey-100);
+}
+
+.sp .sp-weeks ol {
+	display: grid;
+	grid-template-columns: repeat(14, minmax(0, 1fr));
+	gap: 8px;
+	margin-top: 60px;
+}
+
+.sp-weeks li {
+	display: flex;
+	flex-direction: column;
+	grid-column: span var(--days);
+}
+
+.sp-days {
+	display: flex;
+	gap: 8px;
+}
+
+.sp-days i {
+	position: relative;
+	flex: 1;
+	height: 16px;
+	margin-top: 28px;
+	overflow: visible;
+	border-radius: 4px;
+	background: var(--grey-20);
+}
+
+.sp-days i::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 4px;
+	background: var(--grey-100);
+	scale: 0 1;
+	transform-origin: 0 0;
+	transition: scale var(--quick) var(--ease-soft);
+}
+
+.sp-days i.is-full::before {
+	scale: 1;
+}
+
+.sp-days span {
+	position: absolute;
+	left: 4px;
+	bottom: calc(100% + 10px);
+	font: 500 13px/18px var(--mono);
+	color: var(--grey-54);
+}
+
+.sp-step {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 316px;
+	margin-top: 32px;
+	padding: 20px 16px;
+	border-radius: var(--round-box);
+	background: var(--grey-11);
+	transition:
+		background-color var(--quick),
+		color var(--quick);
+}
+
+.sp-step .ld-label {
+	font-size: 12px;
+	line-height: 17px;
+	color: var(--grey-54);
+	transition: color var(--quick);
+}
+
+.sp-step h3 {
+	margin: 11px 0 auto;
+	font-size: 22px;
+	line-height: 27px;
+	letter-spacing: -0.018em;
+}
+
+.sp-step h3 + p {
+	margin-top: 16px;
+	font-size: var(--size-small);
+	line-height: 21px;
+	color: var(--grey-64);
+	transition: color var(--quick);
+}
+
+.is-now .sp-step {
+	background: var(--tile);
+	color: var(--ink);
+}
+
+.is-now .sp-step .ld-label {
+	color: var(--soft);
+}
+
+.is-now .sp-step h3 + p {
+	color: var(--grey-36);
+}
+
+/* ---------- Who it fits ---------- */
+
+.sp-fit {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-top: 120px;
+}
+
+.sp-fit > div {
+	min-height: 480px;
+	padding: 56px 56px 40px;
+	border-radius: var(--round-panel);
+	background: var(--grey-100);
+}
+
+.ld .sp-fit h2 {
+	font-size: 36px;
+	line-height: 44px;
+	letter-spacing: -0.033em;
+}
+
+.sp .sp-fit ul {
+	margin-top: 40px;
+}
+
+.sp-fit li {
+	display: flex;
+	gap: 20px;
+	padding: 23px 0 27px;
+	border-top: 1px solid var(--line);
+	font-size: 19px;
+	line-height: 29px;
+}
+
+.sp-fit li:last-child {
+	padding-bottom: 0;
+}
+
+.sp-fit .ld-tick {
+	flex: none;
+	width: 32px;
+	height: 32px;
+}
+
+.sp-fit svg {
+	width: 18px;
+	height: 18px;
+}
+
+.sp-fit .is-bad {
+	background: #e8e8e5;
+	color: var(--grey-36);
+}
+
+.is-bad li {
+	padding-bottom: 23px;
+	border-color: #d2d2ce;
+}
+
+.is-bad .ld-tick {
+	background: var(--grey-100);
+	color: var(--second);
+}
+
+/* ---------- Quote, example, questions ---------- */
+
+.sp-proof,
+.sp-faq {
+	display: flex;
+	justify-content: space-between;
+	gap: 48px;
+	width: min(100% - var(--pad) - 16px, 1344px);
+	margin: 140px auto 0;
+	translate: 32px 0;
+}
+
+.sp-proof figure {
+	flex: 0 1 760px;
+}
+
+.sp-proof blockquote {
+	font-size: 36px;
+	font-weight: 500;
+	line-height: 47px;
+	letter-spacing: -0.03em;
+}
+
+.sp-proof figcaption {
+	margin-top: 28px;
+	font-size: var(--size-note);
+	line-height: 21px;
+	color: var(--soft);
+}
+
+.sp-example {
+	position: relative;
+	flex: 0 1 504px;
+	align-self: start;
+	min-width: 360px;
+	padding: 8px 8px 31px;
+	border-radius: 32px;
+	background: var(--grey-100);
+}
+
+.sp-example img {
+	width: 100%;
+	height: auto;
+	border-radius: 24px;
+	filter: grayscale(1);
+	transition: filter var(--quick);
+}
+
+.sp-example > :not(img) {
+	margin-inline: 24px;
+}
+
+.sp-example .ld-label {
+	margin-top: 32px;
+	font-size: 12px;
+	line-height: 17px;
+}
+
+.sp-example .ld-label + p {
+	margin-top: 11px;
+	font-size: 19px;
+	line-height: 29px;
+}
+
+.sp-example a {
+	display: inline-block;
+	margin-top: 20px;
+	font-size: var(--size-note);
+	font-weight: 500;
+	line-height: 21px;
+}
+
+/* The whole card opens the link. */
+.sp-example a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 32px;
+}
+
+.sp-example a:focus-visible {
+	outline: 0;
+}
+
+.sp-example a:focus-visible::after {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
+}
+
+.sp-example a span {
+	display: inline-block;
+	transition: translate var(--fast) var(--ease-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.sp-example:hover img {
+		filter: none;
+	}
+
+	.sp-example:hover a span {
+		translate: 4px 0;
+	}
+}
+
+.sp-faq > div {
+	display: grid;
+	flex: 0 1 872px;
+	gap: 8px;
+}
+
+.sp-q {
+	border-radius: 24px;
+	background: var(--grey-100);
+}
+
+.sp .sp-q button {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	width: 100%;
+	min-height: 88px;
+	padding: 24px;
+	padding-left: 32px;
+	border: 0;
+	border-radius: 24px;
+	background: none;
+	font-size: 22px;
+	font-weight: 500;
+	line-height: 30px;
+	text-align: left;
+}
+
+.sp-q button:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
+
+.sp-q button i {
+	flex: 0 0 40px;
+	height: 40px;
+	border-radius: 50%;
+	background:
+		linear-gradient(currentColor, currentColor) 50% / 11.6px 1.67px no-repeat,
+		var(--tile);
+	position: relative;
+}
+
+.sp-q button i::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(currentColor, currentColor) 50% / 1.67px 11.6px no-repeat;
+	transition: scale 0.35s var(--ease-curve);
+}
+
+.sp-q.is-open button i::after {
+	scale: 1 0;
+}
+
+.sp-q__answer {
+	display: grid;
+	grid-template-rows: 1fr;
+	/* The answer sits closer to an open question. */
+	margin-top: -13px;
+	transition:
+		grid-template-rows 0.35s var(--ease-curve),
+		margin 0.35s var(--ease-curve),
+		visibility 0.35s;
+}
+
+.js .sp-q:not(.is-open) .sp-q__answer {
+	grid-template-rows: 0fr;
+	margin-top: 0;
+	visibility: hidden;
+}
+
+.sp-q__answer p {
+	max-width: 784px;
+	min-height: 0;
+	padding: 0 32px;
+	overflow: hidden;
+	font-size: var(--size-body);
+	line-height: 27px;
+	color: var(--grey-36);
+}
+
+.sp-q__answer p::after {
+	content: '';
+	display: block;
+	height: 32px;
+}
+
+/* ---------- Have a launch coming up? ---------- */
+
+/* The price bar leaves before this panel. */
+.sp-end {
+	margin-top: 148px;
+}
+
+.sp-two {
+	flex: none;
+	padding: 24px;
+	border-radius: 24px;
+	background: var(--grey-11);
+}
+
+.sp-two .ld-label {
+	font-size: 12px;
+	line-height: 17px;
+	color: var(--grey-54);
+}
+
+.sp-two div {
+	display: grid;
+	grid-template-columns: repeat(7, 44px);
+	gap: 12px 6px;
+	margin-top: 19px;
+}
+
+.sp-two i {
+	display: flex;
+	align-items: flex-end;
+	height: 112px;
+	padding: 14px;
+	border-radius: 12px;
+	background: #2a2a2a;
+	font: 500 13px/18px var(--mono);
+	color: var(--grey-54);
+}
+
+.sp-two i:last-child {
+	background: var(--grey-100);
+	color: var(--ink);
+}
+
+.js .sp-two:not(.is-seen) i:last-child {
+	background: #2a2a2a;
+	color: var(--grey-54);
+}
+
+/* Each day lights up in turn and lets go. The last one stays. */
+.sp-two.is-seen i {
+	animation: sp-day 0.6s ease-out calc(var(--i) * 40ms) backwards;
+}
+
+.sp-two.is-seen i:last-child {
+	animation: sp-last 0.2s ease-out calc(var(--i) * 40ms) backwards;
+}
+
+@keyframes sp-day {
+	0% {
+		background: #2a2a2a;
+	}
+
+	30% {
+		background: var(--grey-100);
+		color: var(--ink);
+	}
+}
+
+@keyframes sp-last {
+	from {
+		background: #2a2a2a;
+		color: var(--grey-54);
+	}
+}
+
+.sp-bar {
+	display: none;
+}
+
+/* ---------- Narrower desktops ---------- */
+
+@media (max-width: 1279px) {
+	.sp__top,
+	.sp-proof,
+	.sp-faq {
+		width: calc(100% - 56px);
+		translate: 12px 0;
+	}
+
+	.sp-ticket {
+		padding: 28px;
+	}
+
+	.sp-ticket__price strong {
+		font-size: 52px;
+	}
+
+	.sp-get__text {
+		padding-inline: 25px;
+	}
+
+	.sp-weeks {
+		padding: 48px 24px 24px;
+	}
+
+	.sp-fit > div {
+		padding-inline: 32px;
+	}
+
+	.sp-proof blockquote {
+		font-size: 28px;
+		line-height: 38px;
+	}
+
+	.sp-two div {
+		grid-template-columns: repeat(7, 34px);
+	}
+
+	.sp-two i {
+		padding: 9px;
+	}
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 1023px) {
+	.sp__top,
+	.sp-proof,
+	.sp-faq {
+		display: block;
+		width: min(100% - 16px, var(--col));
+		translate: none;
+	}
+
+	.sp__top {
+		padding-top: 104px;
+	}
+
+	.sp__top header,
+	.sp-proof figure,
+	.sp-faq h2 {
+		padding-inline: 12px;
+	}
+
+	.sp__top header {
+		padding-top: 0;
+	}
+
+	.sp h1 {
+		margin-top: 11px;
+	}
+
+	.sp__top .ld-lead {
+		margin-top: 16px;
+	}
+
+	.sp-ticket {
+		margin-top: 24px;
+		padding: 32px 16px;
+	}
+
+	.sp-ticket__price {
+		margin-top: 35px;
+	}
+
+	.sp-ticket__price strong {
+		font-size: 60px;
+	}
+
+	.sp-ticket__stub {
+		margin-inline: -6px;
+		padding-inline: 6px;
+	}
+
+	.sp-get {
+		padding-top: 64px;
+	}
+
+	.sp .sp-get ul {
+		grid-template-columns: 1fr;
+		margin-top: 24px;
+	}
+
+	.sp-get li {
+		padding-bottom: 24px;
+		border-radius: 24px;
+	}
+
+	.sp-pic__in {
+		border-radius: 21px;
+	}
+
+	.sp-get__text {
+		grid-template-columns: 30px 1fr;
+		padding: 18px 13px 0;
+	}
+
+	.sp-get__text > span {
+		font-size: 12px;
+	}
+
+	.sp-get h3 {
+		font-size: 22px;
+		line-height: 28px;
+		letter-spacing: -0.018em;
+	}
+
+	.sp-get__text p {
+		grid-column: 1 / -1;
+		font-size: var(--size-ui);
+		line-height: 25px;
+	}
+
+	/* The two weeks stand up: longer steps are taller. */
+	.sp-weeks {
+		margin-top: 64px;
+		padding: 28px 16px 16px;
+	}
+
+	.ld .sp-weeks h2 {
+		font-size: 30px;
+		line-height: 36px;
+	}
+
+	.sp .sp-weeks ol {
+		grid-template-columns: 1fr;
+		margin-top: 24px;
+	}
+
+	.sp-weeks li {
+		flex-direction: row;
+		grid-column: auto;
+		gap: 8px;
+		min-height: max(124px, calc(var(--days) * 34px));
+	}
+
+	.sp-days {
+		flex: 0 0 16px;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.sp-days i {
+		height: auto;
+		margin: 0;
+	}
+
+	.sp-days i::before {
+		scale: 1 0;
+	}
+
+	.sp-days span {
+		display: none;
+	}
+
+	.sp-step {
+		min-height: 0;
+		margin: 0;
+		padding: 14px 16px 10px;
+		border-radius: 16px;
+	}
+
+	.sp-step h3 {
+		margin: 5px 0 0;
+		font-size: 19px;
+		line-height: 24px;
+		letter-spacing: 0;
+	}
+
+	.sp-step h3 + p {
+		margin-top: 6px;
+	}
+
+	.sp-fit {
+		grid-template-columns: 1fr;
+		margin-top: 56px;
+	}
+
+	.sp-fit > div {
+		min-height: 0;
+		padding: 28px 16px 26px;
+		border-radius: var(--round-card);
+	}
+
+	.ld .sp-fit h2 {
+		font-size: 26px;
+		line-height: 32px;
+	}
+
+	.sp .sp-fit ul {
+		margin-top: 20px;
+	}
+
+	.sp-fit li {
+		gap: 12px;
+		padding: 16px 0 19px;
+		font-size: var(--size-body);
+		line-height: 26px;
+	}
+
+	.sp-fit .ld-tick {
+		width: 24px;
+		height: 24px;
+		margin-top: 1px;
+	}
+
+	.sp-fit svg {
+		width: 14px;
+		height: 14px;
+	}
+
+	.sp-proof {
+		margin-top: 72px;
+	}
+
+	.sp-proof blockquote {
+		font-size: 24px;
+		line-height: 33px;
+		letter-spacing: -0.025em;
+	}
+
+	.sp-proof figcaption {
+		margin-top: 16px;
+		font-size: var(--size-small);
+		line-height: 20px;
+	}
+
+	.sp-example {
+		min-width: 0;
+		margin-top: 28px;
+		padding-bottom: 24px;
+		border-radius: 24px;
+	}
+
+	.sp-example img {
+		border-radius: 16px;
+	}
+
+	.sp-example > :not(img) {
+		margin-inline: 8px;
+	}
+
+	.sp-example .ld-label {
+		margin-top: 20px;
+	}
+
+	.sp-example .ld-label + p {
+		margin-top: 9px;
+		font-size: var(--size-body);
+		line-height: 26px;
+	}
+
+	.sp-example a {
+		margin-top: 16px;
+	}
+
+	.sp-faq {
+		margin-top: 72px;
+	}
+
+	.sp-faq > div {
+		margin-top: 20px;
+	}
+
+	.sp-q,
+	.sp .sp-q button {
+		border-radius: 20px;
+	}
+
+	.sp .sp-q button {
+		min-height: 68px;
+		padding: 16px;
+		font-size: var(--size-lead);
+		line-height: 26px;
+	}
+
+	.sp-q button i {
+		flex-basis: 36px;
+		height: 36px;
+	}
+
+	.sp-q__answer {
+		margin-top: -2px;
+	}
+
+	.sp-q__answer p {
+		padding: 0 16px;
+		font-size: var(--size-ui);
+		line-height: 25px;
+	}
+
+	.sp-q__answer p::after {
+		height: 20px;
+	}
+
+	.sp-end {
+		margin-top: 64px;
+	}
+
+	.sp-two {
+		display: none;
+	}
+
+	/* The price follows once the ticket has gone. */
+	.sp-bar {
+		position: fixed;
+		z-index: 30;
+		left: 50%;
+		bottom: calc(12px + env(safe-area-inset-bottom));
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 5px;
+		width: min(100% - 16px, var(--col));
+		height: 88px;
+		padding: 0 16px 0 20px;
+		border-radius: var(--round-card);
+		background: var(--ink);
+		color: var(--grey-100);
+		box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
+		translate: -50% calc(100% + 40px);
+		visibility: hidden;
+		transition:
+			translate 0.45s var(--ease-soft),
+			visibility 0s 0.45s;
+	}
+
+	.sp-bar.is-on {
+		translate: -50% 0;
+		visibility: visible;
+		transition: translate var(--calm) var(--ease-soft);
+	}
+
+	.sp-bar strong {
+		font-size: 22px;
+		line-height: 28px;
+		letter-spacing: -0.027em;
+		white-space: nowrap;
+	}
+
+	.sp-bar span {
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--grey-54);
+	}
+
+	.sp-bar a {
+		flex: none;
+		padding: 0 27px;
+		border-radius: 28px;
+		background: var(--grey-100);
+		font-size: var(--size-note);
+		font-weight: 500;
+		line-height: 56px;
+		white-space: nowrap;
+		color: var(--ink);
+	}
+}
+
+@media (max-width: 379px) {
+	.sp-bar a {
+		padding-inline: 16px;
+	}
+}

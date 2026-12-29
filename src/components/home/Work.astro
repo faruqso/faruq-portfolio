@@ -1,5 +1,5 @@
 ---
-import { sideProjects, work } from '../../data/home';
+import { links, sideProjects, work } from '../../data/home';
 import MagButton from './MagButton.astro';
 
 const two = (n: number) => String(n).padStart(2, '0');
@@ -41,23 +41,17 @@ const two = (n: number) => String(n).padStart(2, '0');
 							</div>
 						</div>
 						<div class="screen" aria-hidden="true">
-							<div class="screen__bar">
-								<i />
-								<i />
-								<i />
-							</div>
-							<span class="screen__side" />
-							<span class="screen__hero" />
-							<span class="screen__line" style="--w:69%" />
-							<span class="screen__line" style="--w:50%" />
-							<span class="screen__line" style="--w:84%" />
-							<span class="screen__line" style="--w:40%" />
+							<img src={item.image.src} alt="" width="1500" height="1116" loading="lazy" decoding="async" style={`object-position:${item.image.position}`} />
 						</div>
 					</li>
 				))
 			}
 		</ol>
 	</div>
+
+	<p class="wk__all" data-all-work>
+		<MagButton href={links.allWork} label="See all work" arrow="→" variant="outline-dark" />
+	</p>
 
 	<div class="side" data-side>
 		<header class="wk__head wk__head--side">
@@ -68,11 +62,11 @@ const two = (n: number) => String(n).padStart(2, '0');
 			{
 				sideProjects.map((p, i) => (
 					<li class="fan__item" style={`--c:${i - (sideProjects.length - 1) / 2}`} data-c={i - (sideProjects.length - 1) / 2}>
-						<article class="fan__card">
-							<div class="fan__image" />
+						<a class="fan__card" href={p.href}>
+							<img class="fan__image" src={p.cover} alt="" width="720" height="463" loading="lazy" decoding="async" />
 							<h3>{p.title}</h3>
 							<p>[ {p.tag} ]</p>
-						</article>
+						</a>
 					</li>
 				))
 			}

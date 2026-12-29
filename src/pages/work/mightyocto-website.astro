@@ -1,0 +1,383 @@
+---
+/**
+ * MightyOcto website case study. Figma "Faruq Portfolio V Xn", page "Case studies":
+ * desktop 239:24201, phone 283:19522. The pictures are the page Faruq drew and built for MightyOcto.
+ */
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import Opening from '../../components/case/Opening.astro';
+import Facts from '../../components/case/Facts.astro';
+import InShort from '../../components/case/InShort.astro';
+import PartHead from '../../components/case/PartHead.astro';
+import Choice from '../../components/case/Choice.astro';
+import Dash from '../../components/case/Dash.astro';
+import Numbers from '../../components/case/Numbers.astro';
+import SeeItLive from '../../components/case/SeeItLive.astro';
+import MagButton from '../../components/home/MagButton.astro';
+import Icon from '../../components/case/mightyocto/Icon.astro';
+import Octo from '../../components/case/mightyocto/Octo.astro';
+import { bars, buttons, dates, features, months, problems, rounds, sections, site } from '../../data/mightyocto-website';
+import '../../styles/mightyocto-website.css';
+
+const line = 'MightyOcto wanted its first 100 people before the app was ready. I designed the page in Figma, then built it in Framer.';
+const pic = (name: string) => `/images/work/mightyocto-website/${name}.webp`;
+const box = ([x, y, w, h]: number[], [mx, my, mw, mh]: number[]) => `--x:${x};--y:${y};--w:${w};--h:${h};--mx:${mx};--my:${my};--mw:${mw};--mh:${mh}`;
+
+const numbers = [
+	{ value: 8, label: 'sections, in the order people ask', fill: '#d7f6ff', ink: '#004e5b' },
+	{ value: 3, label: 'problems, each with its answer', fill: '#fff3cf', ink: '#5c4700' },
+	{ value: 9, label: 'buttons, all worded differently', fill: '#e6e2ff', ink: '#3a2f86' },
+	{ value: 1, label: 'designer, who also built it', fill: '#ffedec', ink: '#8a2230' },
+];
+const path = {
+	desk: 'M300 70C520 70 900 90 1020 140C1130 190 900 220 700 220C480 220 260 250 330 310C400 360 900 300 1010 360C1090 420 820 430 640 440C500 450 470 485 560 500C650 512 704 510 704 538',
+	phone: 'M113.5 52C113.5 86 232 86 232 120C232 154 132.5 154 132.5 188C132.5 222 230.5 222 230.5 256C230.5 290 143.5 290 143.5 324C143.5 358 222.5 358 222.5 392C222.5 426 145 426 145 460C145 494 187 494 187 528C187 560 187 560 187 592',
+};
+---
+
+<CaseLayout
+	name="MightyOcto website"
+	description={line}
+	path="/work/mightyocto-website"
+	image="/images/work/all/mightyocto-website-1400.webp"
+	more={['mightyocto', 'quillo-website']}
+	class="mw"
+	theme="--ink:#0f1622;--tint:linear-gradient(#8be7f7,#14bfd9);--tint-label:#004e5b;--tint-text:#0a3d49;--deep:#0f1622"
+>
+	<Opening label="MightyOcto · Website" title="One page to sell a tool still being built" line={line}>
+		<div class="cp-open__behind mw-open__rings" slot="behind">
+			<i class="at" style="--x:114;--y:30;--w:1180;--h:1180;--mx:-73;--my:326;--mw:520;--mh:520"></i>
+			<i class="at" style="--x:254;--y:170;--w:900;--h:900;--mx:-3;--my:396;--mw:380;--mh:380"></i>
+		</div>
+		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
+			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" />
+		</div>
+		<div class="cp-art" style="--h:982;--mh:285">
+			<img class="at mw-open__octo" style="--x:960;--y:-374;--w:384;--h:568;--mx:222;--my:-190;--mw:140;--mh:207" src={pic('octopus')} width="768" height="1136" alt="" fetchpriority="high" />
+			<picture class="at mw-open__page" style="--x:94;--y:0;--w:1220;--h:942;--mx:8;--my:0;--mw:358;--mh:277">
+				<source media="(max-width: 767px)" srcset={pic('page-sm')} width="860" height="664" />
+				<img src={pic('page')} width="2440" height="1884" alt="The MightyOcto page: “Build Brilliance Into Every Workflow, Free for the First 100 Pioneers!”, with the app under the headline" fetchpriority="high" />
+			</picture>
+		</div>
+	</Opening>
+
+	<Facts
+		cols="250fr 250fr 320fr 240fr 220fr"
+		items={[
+			['Project for', 'Muci, founder of MightyOcto'],
+			['My role', 'Designer and Framer developer'],
+			['Worked with', 'The founder, who led the words, and a product lead'],
+			['Timeline', 'May to October 2025'],
+			['Status', 'Live'],
+		]}
+	/>
+
+	<InShort
+		lines={[
+			'The app was still being designed, so nobody could try it. The page had to earn an application on its own.',
+			'It names three problems before it names a feature, and each problem meets its answer further down.',
+			'I drew every section in Figma and then built it myself, so the page people opened was the page I designed.',
+		]}
+	/>
+
+	<section class="cp-part" aria-labelledby="whole-page">
+		<PartHead id="whole-page" label="The whole page" heading="Eight sections, each one answering the next question">
+			I put the sections in the order a careful visitor would ask. This is the page itself, from top to bottom.
+		</PartHead>
+		<ol class="mw-map cp-wrap">
+			{
+				sections.map((s, i) => (
+					<li data-ask>
+						<div class="mw-map__words" data-rise>
+							<svg class="mw-map__line" viewBox="0 0 68 12" fill="none" aria-hidden="true">
+								<path d="M1 6H56" stroke="#00798c" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6" />
+								<circle cx="60" cy="6" r="6" fill="#00b8d4" />
+							</svg>
+							<span class="cp-label" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+							<h3>{s.ask}</h3>
+							<p>{s.text}</p>
+							{i === 3 && (
+								<div class="mw-map__close">
+									<img src={pic('close-1')} width="1120" height="472" alt="Close-up: the co-pilot’s window over its bright blue panel" loading="lazy" decoding="async" />
+									<img src={pic('close-3')} width="1120" height="472" alt="Close-up: the approvals window over its olive panel" loading="lazy" decoding="async" />
+								</div>
+							)}
+						</div>
+						<div class="mw-map__pic" data-rise style="--d:1">
+							<img src={pic(`map-${i + 1}`)} width="1240" height={s.h} alt={s.alt} loading="lazy" decoding="async" />
+							{i === 6 && <img class="m-only" src={pic('answers-m')} width="716" height="831" alt="Close-up: the six questions, with the first answer open" loading="lazy" decoding="async" />}
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section class="cp-part" aria-labelledby="headline">
+		<PartHead id="headline" label="The headline" heading="The brand had already written the first half">
+			The guideline I made before any screen has a tagline: build brilliance into every workflow. It went straight to the top of the page.
+		</PartHead>
+		<div class="mw-line cp-panel" data-rise data-dark>
+			<div class="cp-art" style="--h:560;--mh:628">
+				<p class="cp-label at" style="--x:64;--y:518;--w:400;--h:20;--mx:20;--my:22;--mw:200;--mh:18">The guideline</p>
+				<div class="at mw-line__board" style="--x:64;--y:56;--w:415;--h:448;--r:24;--mx:20;--my:54;--mw:334;--mh:188;--mr:14">
+					<img src={pic('tagline')} width="830" height="896" alt="A page of the brand guideline. Primary tagline: “Build brilliance into every workflow.”" loading="lazy" decoding="async" />
+				</div>
+				<p class="at mw-line__tag m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:20;--my:252;--mw:334;--mh:92;--mr:18"><img src={pic('tagline')} width="830" height="896" alt="" loading="lazy" decoding="async" /></p>
+				<Dash id="mw-line" class="at d-only" style="--x:492;--y:255;--w:118;--h:48" w={118} h={48} d="M2 24C40 -12 78 58 116 20" head="M116 20L103 20M116 20L112 33" />
+				<Dash id="mw-line-m" class="at m-only" style="--x:0;--y:0;--w:1;--h:1;--mx:177;--my:358;--mw:21;--mh:64" w={21} h={64} d="M10 2C34 22 -10 34 10 62" head="M10 62L2 53M10 62L19 54" />
+				<p class="cp-label at" style="--x:640;--y:518;--w:400;--h:20;--mx:20;--my:444;--mw:200;--mh:18">The page</p>
+				<div class="at mw-line__headline" style="--x:612;--y:162;--w:752;--h:236;--mx:14;--my:482;--mw:346;--mh:109">
+					{[196, 124, 152].map((h, i) => (
+						<img style={`--k:${i}`} src={pic(`headline-${i + 1}`)} width="1504" height={h} alt={i ? '' : 'Build Brilliance Into Every Workflow — Free for the First 100 Pioneers!'} loading="lazy" decoding="async" />
+					))}
+				</div>
+			</div>
+		</div>
+		<Choice
+			items={[
+				['What I weighed', 'A line about qualifying for a free year, or one that names the 100 pioneers.'],
+				['What I chose', 'The pioneers. I wanted people to meet that idea in the headline, before they scroll.'],
+				['What it costs', 'A longer headline. It takes three lines on a laptop.'],
+			]}
+		/>
+	</section>
+
+	<section class="cp-part" aria-labelledby="words">
+		<PartHead id="words" label="The words" heading="Name the trouble first, then answer it">
+			Muci sharpened the words until they named three things teams really worry about. I made sure each one meets its answer in the very next section.
+		</PartHead>
+		<div class="mw-meet cp-panel" data-rise>
+			<ul>
+				{
+					problems.map((p, i) => (
+						<li style={`--k:${i}`}>
+							<p class="mw-meet__problem"><img src={pic(`problem-${i + 1}`)} width="776" height="342" alt={p.problem} loading="lazy" decoding="async" /></p>
+							<Dash id={`mw-meet-${i}`} class="d-only" w={41} h={110} d="M9 2C9 30 39 28 39 56C39 84 9 84 9 108" head="M9 108L2 99M9 108L17 99" />
+							<Dash id={`mw-meet-m-${i}`} class="m-only" w={18} h={34} dash="5 5" d="M9 2C9 12 17 14 9 32" head="M9 32L2 25M9 32L16 25" />
+							<p class="mw-meet__answer"><img src={pic(`answer-${i + 1}`)} width="788" height="100" alt={p.answer} loading="lazy" decoding="async" /></p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<div class="mw-sides cp-panel" data-rise>
+			<picture>
+				<source media="(max-width: 767px)" srcset={pic('solution-sm')} width="860" height="339" />
+				<img src={pic('before')} width="2816" height="1110" alt="Before MightyOcto: six worries, from sensitive sections shared with the wrong people to hours lost looking for things. The octopus winks beside the list." loading="lazy" decoding="async" />
+			</picture>
+			<img class="mw-sides__with d-only" src={pic('with')} width="884" height="862" alt="With MightyOcto: six answers, starting with section-level security, AI knowledge preservation and smart approval workflows" loading="lazy" decoding="async" />
+		</div>
+		<div class="mw-sides__m m-only">
+			<img src={pic('before-m')} width="716" height="716" alt="Close-up: Before MightyOcto, six worries" loading="lazy" decoding="async" data-rise />
+			<img src={pic('with-m')} width="716" height="698" alt="Close-up: With MightyOcto, six answers" loading="lazy" decoding="async" data-rise />
+		</div>
+		<p class="mw-caption cp-wrap"><span class="d-only">Before on the left, with MightyOcto on the right. </span>The three answers sit in the first three rows.</p>
+	</section>
+
+	<section class="mw-trust cp-panel" aria-labelledby="trust" data-rise>
+		<div>
+			<p class="cp-label">Trust</p>
+			<h2 id="trust">No customers yet, so the page says so</h2>
+			<p>A row of borrowed logos would have been easy. “Trusted by… us first” is truer, and it sounds like the brand: a little brave, and never too serious.</p>
+		</div>
+		<img src={pic('trusted')} width="1568" height="754" alt="The section on the page: “Trusted by …Us First (because we’re not crazy)”" loading="lazy" decoding="async" data-rise-in />
+	</section>
+
+	<section class="cp-part" aria-labelledby="rounds">
+		<PartHead id="rounds" label="Three rounds" heading="From a white page to the deep end">
+			The order of the sections held from the first round. The mood took three.
+		</PartHead>
+		<ol class="mw-rounds cp-wrap">
+			{
+				rounds.map((r, i) => (
+					<li data-rise style={`--d:${i * 2}`}>
+						<img src={pic(r.src)} width={r.w} height={r.h} alt={r.alt} loading="lazy" decoding="async" />
+						<h3>{r.name}</h3>
+						<p>{r.text}</p>
+					</li>
+				))
+			}
+		</ol>
+		<div class="mw-rounds__choice" style="--card:#eefafe">
+			<Choice
+				items={[
+					['What I weighed', 'The octopus as the first thing you see, or the app.'],
+					['What I chose', 'The app. The octopus waits one section down, right beside the answer.'],
+					['What it costs', 'The friendliest face on the page is no longer the first one.'],
+				]}
+			/>
+		</div>
+		<div class="mw-real" data-rise data-dark>
+			<h3>A real document in the window</h3>
+			<p>Muci asked for real content where placeholder text had been. You can read what the tool is for before you scroll.</p>
+			<figure>
+				<figcaption>Placeholder</figcaption>
+				<img src={pic('placeholder')} width="1184" height="542" alt="The app’s window with “Heading 1, Heading 2, Heading 3” in it" loading="lazy" decoding="async" />
+			</figure>
+			<figure>
+				<figcaption>Real</figcaption>
+				<img src={pic('real')} width="1184" height="542" alt="The same window with a project overview in it: system description and core technical capabilities" loading="lazy" decoding="async" />
+			</figure>
+		</div>
+	</section>
+
+	<section class="mw-body cp-panel" aria-labelledby="octopus" data-rise>
+		<div class="mw-body__words">
+			<p class="cp-label">The octopus</p>
+			<h2 id="octopus">In the app it’s a drawing. Here it has a body.</h2>
+			<p>Same octopus, two jobs. In the app it sits quietly beside your work. On the website it has a few seconds to make you like it.</p>
+		</div>
+		<figure class="mw-body__app">
+			<figcaption>The app</figcaption>
+			<Octo name="spark" />
+		</figure>
+		<figure class="mw-body__site">
+			<figcaption>The website</figcaption>
+			<img src={pic('octopus')} width="768" height="1136" alt="The octopus as a soft grey 3D figure, winking" loading="lazy" decoding="async" />
+		</figure>
+	</section>
+
+	<section class="cp-part" aria-labelledby="look">
+		<PartHead id="look" label="The look" heading="Four features, four pairs of colour">
+			Every feature gets a deep colour for its panel and a pale one for its edge. You can tell where you are without reading a word.
+		</PartHead>
+		<ul class="mw-pairs cp-wrap" data-group>
+			{
+				features.map((f, i) => (
+					<li style={`--deep:${f.deep};--pale:${f.pale}`} data-rise>
+						<img src={pic(`feature-${i + 1}`)} width="1168" height="492" alt={`${f.name}: a window of the app over its coloured panel`} loading="lazy" decoding="async" />
+						<h3>{f.name}</h3>
+						<span class="mw-pairs__dots" aria-hidden="true"><i /><i /></span>
+					</li>
+				))
+			}
+		</ul>
+		<div class="mw-family" data-rise data-dark>
+			<div>
+				<h3>You meet them again inside the app</h3>
+				<p>Four round buttons sit on the edge of every document. They come from the same family of colours.</p>
+			</div>
+			<img class="mw-family__doc" src={pic('document')} width="1400" height="996" alt="A MightyOcto document, with four round buttons down its right edge" loading="lazy" decoding="async" />
+			<p class="mw-family__four">
+				{['The reasoning button, yellow', 'The preview button, lilac', 'The workflow button, coral', 'The Octo button, blue'].map((alt, i) => (
+					<img src={pic(`round-button-${i + 1}`)} width="128" height="128" alt={alt} loading="lazy" decoding="async" />
+				))}
+			</p>
+		</div>
+		<div class="mw-details cp-wrap" data-group>
+			<figure class="mw-details__curve" data-rise>
+				<img src={pic('curve')} width="1696" height="474" alt="A pale blue section that starts on a curve" loading="lazy" decoding="async" />
+				<figcaption>Sections meet on a curve, like a waterline</figcaption>
+			</figure>
+			<figure class="mw-details__sticker" data-rise>
+				<img src={pic('sticker')} width="832" height="564" alt="Two tilted stickers: “Docs that adapt to each team member’s role” and “The end of ‘where did I put that document?’”" loading="lazy" decoding="async" />
+				<figcaption>Promises come as stickers</figcaption>
+			</figure>
+			<figure class="mw-details__edge" data-rise>
+				<picture>
+					<source media="(max-width: 767px)" srcset={pic('feature-2')} width="1168" height="492" />
+					<img src={pic('edges')} width="2560" height="580" alt="Panels with a rough edge, as if cut from paper" loading="lazy" decoding="async" />
+				</picture>
+				<figcaption>Panels have a rough, cut-paper edge</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="way-in">
+		<PartHead id="way-in" label="The way in" heading="Nine buttons, and none of them says Submit">
+			The way in changes its words to fit what you just read. At the bottom there is one short form: a name and an email.
+		</PartHead>
+		<div class="mw-nine cp-panel" data-rise data-nine>
+			<div class="cp-art" style="--h:1040;--mh:1002">
+				<i class="at mw-nine__ring" style="--x:7;--y:23;--w:1394;--h:1394;--mx:-123;--my:250;--mw:620;--mh:620"></i>
+				<Dash id="mw-nine" class="at d-only mw-nine__path" style="--x:0;--y:0;--w:1408;--h:560" w={1408} h={560} dash="7 8" d={path.desk} head="M697 528L704 538L711 528" />
+				<Dash id="mw-nine-m" class="at m-only mw-nine__path" style="--x:0;--y:0;--w:1;--h:1;--mx:0;--my:0;--mw:374;--mh:598" w={374} h={598} d={path.phone} head="M180 584L187 592L194 584" />
+				<ul aria-label="The buttons on the page">
+					{
+						buttons.map((b) => (
+							<li class="at" style={box(b.desk, b.phone)} data-at={b.at.join(' ')}>
+								<img src={pic(`btn-${b.src}`)} width={b.size[0]} height={b.size[1]} alt={b.says} loading="lazy" decoding="async" />
+							</li>
+						))
+					}
+				</ul>
+				<picture class="at mw-nine__form" style="--x:0;--y:540;--w:1408;--h:500;--mx:0;--my:596;--mw:374;--mh:406">
+					<source media="(max-width: 767px)" srcset={pic('form-m')} width="748" height="812" />
+					<img src={pic('form')} width="2816" height="1000" alt="The form at the bottom of the page: your name, your email, and the ninth button, “Apply for Pioneer Access”" loading="lazy" decoding="async" />
+				</picture>
+			</div>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="build">
+		<PartHead id="build" label="The build" heading="Then I built the page I had drawn">
+			Muci needed someone to recreate the Figma design with any no-code tool. I chose Framer and did it myself, while the last design changes were still coming in.
+		</PartHead>
+		<div class="mw-time cp-panel" data-rise data-dark>
+			<ul class="mw-time__months" aria-hidden="true">
+				{months.map((m) => <li style={`--x:${m.x};--mx:${m.mx}`}><span class="d-only">{m.name}</span><span class="m-only">{m.short}</span></li>)}
+			</ul>
+			<ul class="mw-time__bars">
+				{
+					bars.map((b, i) => (
+						<li style={`--x:${b.x};--w:${b.w};--mx:${b.mx};--mw:${b.mw};--fill:${b.fill};--on:${b.ink};--k:${i}`}>
+							<i />
+							<span>{b.name}<span class="sr-only">, {b.when} 2025</span></span>
+						</li>
+					))
+				}
+			</ul>
+			<ul class="mw-time__dates">
+				{
+					dates.map((d) => (
+						<li style={`--x:${d.x};--dot:${d.dot};--k:${d.after}`}>
+							<strong>{d.day}</strong>
+							<span>{d.what}</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<div class="mw-social cp-wrap" data-rise>
+			<div>
+				<h3>The look kept going after the page</h3>
+				<p>Eight social templates in Canva: four channels, each in light and dark.</p>
+			</div>
+			<ul>
+				{
+					['Google Business', 'Instagram', 'Facebook', 'LinkedIn'].map((name) => (
+						<li>
+							<span aria-hidden="true"><Icon name="octo" /></span>
+							<span aria-hidden="true"><Icon name="octo" /></span>
+							{name}
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="took-away">
+		<PartHead id="took-away" label="What I took away" heading="Build it yourself and the small things survive">
+			Curves, rough edges and colour pairs are easy to lose when a page changes hands. This one never changed hands.
+		</PartHead>
+		<Numbers items={numbers} />
+	</section>
+
+	<div class="mw-live">
+		<SeeItLive
+			heading="See the page as it is today"
+			text="The headline has been reworded since the version shown above."
+			href={site}
+			address="mightyocto.ai"
+			src={pic('live')}
+			w={1392}
+			h={964}
+			alt="The top of the site today: “The Ultimate AI-Powered Document Management Solution!”"
+		/>
+	</div>
+</CaseLayout>
+
+<script>
+	import '../../scripts/mightyocto-website';
+</script>

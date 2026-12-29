@@ -1,0 +1,14 @@
+---
+/** The dark panel that ends a page: a question, a line and the buttons. The default slot is the drawing beside it. */
+type Props = { title: string; text: string; class?: string; [attribute: string]: unknown };
+const { title, text, class: className, ...rest } = Astro.props;
+---
+
+<section class:list={['ld-end', 'ld-panel', className]} data-dark {...rest}>
+	<div>
+		<h2>{title}</h2>
+		<p class="ld-lead">{text}</p>
+		<div class="ld-end__buttons"><slot name="buttons" /></div>
+	</div>
+	<slot />
+</section>

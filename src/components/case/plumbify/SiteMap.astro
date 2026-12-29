@@ -1,0 +1,38 @@
+---
+/** One page became 21 (PL 08): Home, an arrow, then three groups that fill in one page at a time. */
+import { groups } from '../../../data/plumbify';
+const before = (g: number) => groups.slice(0, g).reduce((n, [, , pages]) => n + pages + 1, 0);
+---
+
+<div class="pl-map cp-panel" data-rise>
+	<div class="pl-map__home">
+		<div aria-hidden="true">
+			<i class="pl-q pl-q--tl"></i>
+			<img src="/images/work/plumbify/plumber.webp" width="503" height="434" alt="" loading="lazy" decoding="async" />
+			<b></b><b></b><s></s><s></s>
+		</div>
+		<h3>Home</h3>
+		<p>The one-day plan</p>
+	</div>
+	<svg class="pl-arrow" viewBox="0 0 61 20" aria-hidden="true"><path d="M2 10h56m-9-8 9 8-9 8"></path></svg>
+	<ul>
+		{
+			groups.map(([name, count, pages, colour], g) => (
+				<li>
+					<h3>{name}</h3>
+					<p>{count}</p>
+					<div aria-hidden="true">
+						{Array.from({ length: pages + 1 }, (_, i) => (
+							<svg viewBox={i ? '0 0 73 104' : '0 0 110 141'} style={`--k:${before(g) + i}`}>
+								<rect x=".8" y=".8" width={i ? 71.4 : 108.4} height={i ? 102.4 : 139.4} rx="8.5" fill="#fff" stroke="#d3dee6" stroke-width="1.5" />
+								<rect x="9" y="9" width={i ? 55 : 92} height={i ? 44 : 59} rx="5" fill={colour} />
+								<rect x="9" y={i ? 64 : 79} width={i ? 44 : 66} height="6" rx="3" fill="#c3cfd9" />
+								<rect x="9" y={i ? 77 : 93} width={i ? 31 : 46} height="6" rx="3" fill="#dde5ec" />
+							</svg>
+						))}
+					</div>
+				</li>
+			))
+		}
+	</ul>
+</div>

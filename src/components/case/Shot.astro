@@ -1,0 +1,19 @@
+---
+/** A picture of the work, with its own crop for phones when there is one. */
+type Pic = { src: string; w: number; h: number };
+type Props = { src: string; w: number; h: number; alt: string; phone?: Pic; eager?: boolean; class?: string; style?: string };
+const { src, w, h, alt, phone, eager = false, class: className, style } = Astro.props;
+---
+
+<picture class:list={['cp-shot', className]} style={style}>
+	{phone && <source media="(max-width: 767px)" srcset={phone.src} width={phone.w} height={phone.h} />}
+	<img
+		src={src}
+		width={w}
+		height={h}
+		alt={alt}
+		loading={eager ? 'eager' : 'lazy'}
+		fetchpriority={eager ? 'high' : undefined}
+		decoding="async"
+	/>
+</picture>

@@ -1,6 +1,5 @@
 @import '@fontsource-variable/inter';
 @import './tokens.css';
-@import './forms.css';
 
 *,
 *::before,
@@ -61,62 +60,6 @@ a {
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 	}
-}
-
-/* Layout */
-.container {
-	width: min(100% - 2 * var(--container-padding), var(--container-max));
-	margin-inline: auto;
-}
-
-.section {
-	padding-block: var(--space-10);
-}
-
-.section--band {
-	background: var(--color-bg-subtle);
-}
-
-/* Section intro: eyebrow + heading */
-.section-intro {
-	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
-}
-
-.eyebrow {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--space-2);
-	font-size: var(--text-caption);
-	letter-spacing: var(--tracking-eyebrow);
-	text-transform: uppercase;
-	color: var(--color-text-secondary);
-	line-height: normal;
-}
-
-.eyebrow::before {
-	content: '';
-	width: 6px;
-	height: 6px;
-	background: var(--color-accent);
-	flex-shrink: 0;
-}
-
-.text-display {
-	font-size: var(--text-display);
-	line-height: var(--leading-display);
-	letter-spacing: var(--tracking-display);
-}
-
-.text-lead {
-	font-size: var(--text-lead);
-	line-height: var(--leading-body);
-	color: var(--color-text-secondary);
-}
-
-.text-accent {
-	color: var(--color-accent);
 }
 
 .sr-only {

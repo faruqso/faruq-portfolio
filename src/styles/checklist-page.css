@@ -1,0 +1,345 @@
+/* Launch checklist page (Figma page "Checklist"). The checks themselves are in checklist.css. */
+
+.ck__top {
+	padding-top: 148px;
+}
+
+.ck h1 {
+	max-width: 860px;
+	margin-top: 18px;
+}
+
+.ck__top .ld-lead {
+	max-width: 620px;
+	margin-top: 24px;
+}
+
+.ck__buttons,
+.ck-bar {
+	display: none;
+}
+
+.ck__main {
+	display: grid;
+	grid-template-columns: minmax(300px, 360px) minmax(0, 928px);
+	gap: 40px;
+	/* The list reaches 48px past the text column on the right. */
+	width: min(100% - var(--pad) - 32px, 1328px);
+	margin: 64px auto 0;
+	translate: 24px 0;
+}
+
+.ld .ck-btn {
+	min-height: 44px;
+	padding: 0 30px;
+	border: 0;
+	border-radius: var(--round-pill);
+	background: var(--grey-100);
+	font-size: var(--size-small);
+	font-weight: 500;
+	line-height: 20px;
+	white-space: nowrap;
+	color: var(--ink);
+	transition: background-color var(--fast);
+}
+
+.ld .ck-btn--line {
+	flex: 1;
+	background: none;
+	box-shadow: inset 0 0 0 1px var(--grey-29);
+	font-weight: 400;
+	color: var(--grey-100);
+}
+
+.ld .ck-btn--dark {
+	background: var(--ink);
+	color: var(--grey-100);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.ld .ck-btn:hover {
+		background: var(--grey-86);
+	}
+
+	.ld .ck-btn--line:hover {
+		background: var(--grey-17);
+	}
+}
+
+.ck button:focus-visible {
+	outline: 2px solid var(--second);
+	outline-offset: 3px;
+}
+
+/* ---------- Score ---------- */
+
+.ck-rail {
+	position: sticky;
+	/* On a short window it slides up, so its buttons stay reachable. */
+	top: min(24px, 100vh - 604px);
+	align-self: start;
+	padding: 24px 32px 32px;
+	border-radius: 32px;
+	background: var(--ink);
+	color: var(--grey-100);
+}
+
+.ck-roll {
+	position: relative;
+	display: inline-block;
+	overflow: clip;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+.ck-roll span {
+	display: block;
+}
+
+.ck-rail__count .ck-roll {
+	display: block;
+	width: fit-content;
+	margin-left: -4px;
+	padding-inline: 4px;
+	font-size: 136px;
+	line-height: 150px;
+	letter-spacing: -0.044em;
+	transform-origin: 0 60%;
+}
+
+.ck-rail__count > span {
+	display: block;
+	margin: 2px 0 0 2px;
+	font-size: var(--size-lead);
+	line-height: 25px;
+	color: var(--grey-64);
+}
+
+.ck .ck-rail ul {
+	display: grid;
+	gap: 16px;
+	margin-top: 31px;
+}
+
+.ck-rail li p {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: var(--size-small);
+	line-height: 20px;
+}
+
+.ck-rail li span {
+	font: 500 12px/20px var(--mono);
+	color: var(--grey-54);
+}
+
+.ck-rail li div {
+	display: flex;
+	gap: 4px;
+	margin-top: 8px;
+}
+
+.ck-rail i,
+.ck-bar i {
+	flex: 1;
+	height: 8px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: var(--grey-20);
+}
+
+.ck-rail i::after,
+.ck-bar i b {
+	content: '';
+	display: block;
+	height: 100%;
+	border-radius: 4px;
+	background: var(--grey-100);
+	scale: 0 1;
+	transform-origin: 0 0;
+	transition: scale 0.25s var(--ease-soft);
+}
+
+.ck-rail i.is-full::after {
+	scale: 1 1;
+}
+
+.ck-rail__buttons {
+	display: flex;
+	gap: 8px;
+	margin-top: 28px;
+}
+
+/* ---------- Want a second pair of eyes? ---------- */
+
+.ck-more {
+	margin-top: 96px;
+}
+
+.ck-more .ld-lead {
+	max-width: 640px;
+}
+
+.ck-more__photo {
+	position: absolute;
+	right: 122px;
+	top: 81px;
+	width: 210px;
+	height: 294px;
+	padding: 6px;
+	border-radius: 15px;
+	rotate: 5deg;
+}
+
+@media (max-width: 1279px) {
+	.ck__main {
+		grid-template-columns: 300px minmax(0, 1fr);
+		gap: 24px;
+		width: calc(100% - 64px);
+		translate: none;
+	}
+
+	.ck-rail {
+		padding-inline: 24px;
+	}
+
+	.ck .ck-rail .ck-btn {
+		padding-inline: 20px;
+	}
+
+	.ck-more__photo {
+		right: 56px;
+	}
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 1023px) {
+	.ck {
+		--col: 720px;
+	}
+
+	.ck__top {
+		padding-top: 104px;
+	}
+
+	.ck h1 {
+		margin-top: 11px;
+	}
+
+	.ck__top .ld-lead {
+		margin-top: 16px;
+	}
+
+	.ck__buttons {
+		display: flex;
+		gap: 8px;
+		margin-top: 24px;
+	}
+
+	.ck__buttons .ck-btn {
+		min-height: 48px;
+	}
+
+	.ck__buttons .ck-btn:not(.ck-btn--dark) {
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+
+	.ck__main {
+		display: block;
+		width: min(100% - 16px, var(--col));
+		margin-top: 32px;
+	}
+
+	.ck-rail {
+		display: none;
+	}
+
+	.ck-bar {
+		position: fixed;
+		z-index: 30;
+		left: 50%;
+		bottom: calc(12px + env(safe-area-inset-bottom));
+		display: flex;
+		align-items: center;
+		gap: 13px;
+		width: min(100% - 16px, var(--col));
+		height: 88px;
+		padding: 0 16px 0 20px;
+		border-radius: var(--round-card);
+		background: var(--ink);
+		color: var(--grey-100);
+		box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
+		translate: -50% calc(100% + 40px);
+		visibility: hidden;
+		transition:
+			translate 0.45s var(--ease-soft),
+			visibility 0s 0.45s;
+	}
+
+	.ck-bar.is-on {
+		translate: -50% 0;
+		visibility: visible;
+		transition: translate var(--calm) var(--ease-soft);
+	}
+
+	.ck-bar > div {
+		flex: 1;
+	}
+
+	.ck-bar p {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+		font-size: var(--size-small);
+		line-height: 46px;
+		color: var(--grey-64);
+	}
+
+	.ck-bar .ck-roll {
+		font-size: 40px;
+		line-height: 46px;
+		letter-spacing: -0.04em;
+		color: var(--grey-100);
+	}
+
+	.ck-bar__parts {
+		display: flex;
+		gap: 4px;
+		margin-top: 8px;
+	}
+
+	.ck-bar i {
+		height: 5px;
+	}
+
+	.ck-bar .ck-btn {
+		min-height: 48px;
+		padding: 0 20px;
+	}
+
+	.ck-more {
+		margin-top: 56px;
+	}
+
+	.ck-more__photo {
+		display: none;
+	}
+}
+
+@media print {
+	.ck > :not([data-checklist]),
+	.ck__top,
+	.ck-rail,
+	.ck-bar {
+		display: none !important;
+	}
+
+	.ck .ck__main {
+		display: block;
+		width: 100%;
+		margin: 0;
+		translate: none;
+	}
+}

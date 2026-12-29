@@ -1,117 +1,105 @@
 ---
+/** Launch checklist (Figma page "Checklist", Dev spec 00 to 03). */
 import Layout from '../layouts/Layout.astro';
-import PageIntro from '../components/PageIntro.astro';
 import Checklist from '../components/Checklist.astro';
-import Button from '../components/Button.astro';
-import { subpageNavItems } from '../data/site';
+import ClosingPanel from '../components/ClosingPanel.astro';
+import Portrait from '../components/Portrait.astro';
+import MagButton from '../components/home/MagButton.astro';
 import { checklist } from '../data/leads';
+import { twoTone } from '../lib/two-tone';
 import { absoluteUrl, webPageJsonLd } from '../lib/seo';
+import '../styles/lead.css';
+import '../styles/checklist.css';
+import '../styles/checklist-page.css';
 
 const total = checklist.sections.reduce((sum, section) => sum + section.items.length, 0);
 const pageTitle = `${checklist.title} — a free ${total}-point checklist`;
 const pageDescription = `${total} checks to run before your AI startup homepage goes live: the first 5 seconds, explaining the AI, proof, next steps and the basics.`;
+const [first, second] = twoTone(checklist.title, 'Before you launch your');
 ---
 
 <Layout
 	title={pageTitle}
 	description={pageDescription}
-	navItems={subpageNavItems}
 	jsonLd={webPageJsonLd({ title: pageTitle, description: pageDescription, url: absoluteUrl('/checklist') })}
+	class="ld ck"
 >
-	<div class="container page">
-		<PageIntro eyebrow={checklist.eyebrow} title={checklist.title} lead={checklist.lead} />
+	<div data-checklist>
+		<header class="ck__top ld-text">
+			<p class="ld-label ld-rise">{checklist.eyebrow}</p>
+			<h1 class="ld-rise" style="--i:1">{first} <span>{second}</span></h1>
+			<p class="ld-lead ld-rise" style="--i:2">{checklist.lead}</p>
+			<div class="ck__buttons">
+				<button type="button" class="ck-btn ck-btn--dark" data-print>Save as PDF</button>
+				<button type="button" class="ck-btn" data-reset>Clear ticks</button>
+			</div>
+		</header>
 
-		<Checklist />
+		<div class="ck__main" data-list>
+			<aside class="ck-rail" aria-label="Your score">
+				<p class="ck-rail__count" aria-hidden="true">
+					<b class="ck-roll" data-count><span>0</span></b>
+					<span>of {total} done</span>
+				</p>
+				<ul aria-hidden="true">
+					{
+						checklist.sections.map((section, part) => (
+							<li>
+								<p>
+									{section.title}
+									<span data-part-count={part}>0/{section.items.length}</span>
+								</p>
+								<div>
+									{section.items.map(() => (
+										<i data-segment={part} />
+									))}
+								</div>
+							</li>
+						))
+					}
+				</ul>
+				<div class="ck-rail__buttons">
+					<button type="button" class="ck-btn" data-print>Save as PDF</button>
+					<button type="button" class="ck-btn ck-btn--line" data-reset>Clear ticks</button>
+				</div>
+			</aside>
+			<Checklist />
+		</div>
 
-		<aside class="cta">
-			<h2 class="cta__title">{checklist.cta.title}</h2>
-			<p class="cta__description">{checklist.cta.description}</p>
-			<Button href={checklist.cta.href}>{checklist.cta.label}</Button>
-		</aside>
+		<div class="ck-bar" data-bar>
+			<div aria-hidden="true">
+				<p><b class="ck-roll" data-count><span>0</span></b> of {total} done</p>
+				<div class="ck-bar__parts">
+					{checklist.sections.map((section, part) => <i style={`flex:${section.items.length}`}><b data-part-fill={part} /></i>)}
+				</div>
+			</div>
+			<button type="button" class="ck-btn" data-print>Save as PDF</button>
+		</div>
+		<p class="sr-only" role="status" data-said></p>
 	</div>
+
+	<ClosingPanel title={checklist.cta.title} text={checklist.cta.description} class="ck-more">
+		<MagButton slot="buttons" href={checklist.cta.href} label={checklist.cta.label} variant="light" class="ld-btn" />
+		<div class="print ck-more__photo"><Portrait loading="lazy" /></div>
+	</ClosingPanel>
 </Layout>
 
-<style>
-	.page {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-8);
-		padding-block: 88px var(--space-10);
-	}
+<script>
+	import { $, setUpFrame, setUpMagnets } from '../scripts/shared';
+	import { setUpChecklists } from '../scripts/checklist';
 
-	.cta {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--space-5);
-		margin-top: var(--space-6);
-		padding: var(--space-8);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface-inverse);
-		color: #ffffff;
-	}
+	setUpChecklists();
+	setUpFrame();
+	setUpMagnets();
 
-	.cta__title {
-		font-size: var(--text-display);
-		line-height: var(--leading-display);
-		letter-spacing: var(--tracking-display);
-	}
-
-	.cta__description {
-		max-width: 38rem;
-		font-size: var(--text-lead);
-		line-height: var(--leading-body);
-		color: var(--color-text-on-inverse);
-	}
-
-	@media (max-width: 47.99rem) {
-		.page {
-			gap: var(--space-7);
-			padding-top: var(--space-7);
-		}
-
-		.cta {
-			margin-top: 0;
-			padding: var(--space-6);
-		}
-
-		.cta :global(.ds-button) {
-			width: 100%;
-		}
-	}
-
-	@media print {
-		:global(.site-header),
-		:global(.site-footer),
-		:global(.skip-link),
-		.cta :global(.ds-button) {
-			display: none !important;
-		}
-
-		.page {
-			padding-block: 0;
-			gap: var(--space-6);
-		}
-
-		.cta {
-			padding: var(--space-5);
-			background: none;
-			color: var(--color-text);
-			border: 1px solid var(--color-border);
-			break-inside: avoid;
-		}
-
-		.cta__title {
-			font-size: var(--text-service);
-		}
-
-		.cta__description {
-			color: var(--color-text-secondary);
-		}
-
-		.cta__description::after {
-			content: ' faruqso.com/audit';
-			color: var(--color-accent);
-		}
-	}
-</style>
+	// Phones: the bar is there while the list is.
+	const list = $('[data-list]')!;
+	const bar = $('[data-bar]')!;
+	const place = () => {
+		const r = list.getBoundingClientRect();
+		bar.classList.toggle('is-on', r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.5);
+	};
+	addEventListener('scroll', place, { passive: true });
+	addEventListener('resize', place);
+	place();
+</script>

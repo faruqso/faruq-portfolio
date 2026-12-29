@@ -1,6 +1,6 @@
 // Builds the two resume PDFs in public/resume from resume-data.mjs.
 // Run: node scripts/resume/build-resume-pdfs.mjs
-// Needs Microsoft Edge or Google Chrome (headless print-to-PDF).
+// Needs Microsoft Edge or Google Chrome (headless print-to-PDF). CHROME_PATH points to one kept somewhere else.
 import { writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
@@ -18,18 +18,22 @@ const fontDir = resolve(root, 'node_modules/@fontsource-variable/inter/files');
 const font = (f) => pathToFileURL(resolve(fontDir, f)).href;
 
 const browsers = [
+	process.env.CHROME_PATH,
 	'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
 	'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
 	'C:/Program Files/Google/Chrome/Application/chrome.exe',
 	'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
 	'/usr/bin/google-chrome',
 ];
-const browser = browsers.find((b) => existsSync(b));
+const browser = browsers.find((b) => b && existsSync(b));
 if (!browser) throw new Error('No Edge or Chrome found for printing.');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-// **bold** inside strings
-const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+// **bold** and [label](link) inside strings
+const md = (s) =>
+	esc(s)
+		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+		.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
 
 function contactHtml(items) {
 	return items
@@ -71,6 +75,7 @@ h1{font-size:25pt;font-weight:400;letter-spacing:-0.035em;line-height:1.05}
 .contact{margin-top:8pt;font-size:8.6pt;color:var(--grey)}
 .contact a{color:var(--acc)}
 .contact a,.contact span:not(.sep){white-space:nowrap}
+li a{white-space:nowrap}
 .sep{margin:0 6pt;color:#b3b5b0}
 section{margin-top:${v.compact?'8pt':'11pt'}}
 h2{break-after:avoid}

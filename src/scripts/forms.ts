@@ -15,6 +15,10 @@ export function wireForms() {
 			status.dataset.state = state ?? '';
 		};
 
+		/** Lets a page show more than the status line. The audit page listens for it. */
+		const tell = (state: 'sending' | 'sent' | 'failed') =>
+			form.dispatchEvent(new CustomEvent('enquiry', { detail: state }));
+
 		const openMailClient = () => {
 			const data = new FormData(form);
 			const lines: string[] = [];
@@ -36,6 +40,7 @@ export function wireForms() {
 
 			if (submit) submit.disabled = true;
 			say(form.dataset.sending ?? 'Sending…');
+			tell('sending');
 
 			try {
 				const response = await fetch(form.action, {
@@ -48,11 +53,14 @@ export function wireForms() {
 				if (response.ok && result.success) {
 					form.reset();
 					say(form.dataset.success ?? 'Thanks — your message is on its way.', 'ok');
+					tell('sent');
 				} else {
 					say(form.dataset.error ?? 'That didn’t send.', 'error');
+					tell('failed');
 				}
 			} catch {
 				say(form.dataset.error ?? 'That didn’t send.', 'error');
+				tell('failed');
 			} finally {
 				if (submit) submit.disabled = false;
 			}

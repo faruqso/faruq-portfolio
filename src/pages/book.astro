@@ -1,0 +1,217 @@
+---
+/** Book a call (Figma page "Book a call", Dev spec 00 to 13). Request mode: frames 11, 04 and 12. */
+import Layout from '../layouts/Layout.astro';
+import Field from '../components/Field.astro';
+import Portrait from '../components/Portrait.astro';
+import MagButton from '../components/home/MagButton.astro';
+import { beforeWeTalk, booking, callParts } from '../data/booking';
+import { links } from '../data/home';
+import { formAccessKey } from '../data/site';
+import '../styles/book.css';
+
+const total = callParts.reduce((sum, p) => sum + p.minutes, 0);
+const marks = callParts.reduce<number[]>((list, p) => [...list, list[list.length - 1] + p.minutes], [0]);
+const hours = Array.from({ length: 6 }, (_, i) => i * 4);
+const mail = `mailto:${links.email}`;
+---
+
+<Layout
+	title="Book a call"
+	description="Find 30 minutes that suit us both. Pick up to three times, see them on both our clocks, and Faruq confirms one by email."
+	footer={{ ask: { question: ['Rather write', 'than talk?'], answer: 'Email me.', cta: { label: 'Email me', href: mail } } }}
+	class="bk" data-book data-step="times"
+>
+	<section class="bk__top">
+		<h1 tabindex="-1" data-headline>Find 30 minutes<br /><span>that suit us both.</span></h1>
+		<p class="bk__lead" data-lead>
+			<span class="bk-d">Show me the part of your product that confuses people. Pick a time below and you see it on both our clocks.</span>
+			<span class="bk-m">Show me the part that confuses people. You see every time on both our clocks.</span>
+		</p>
+		<div class="bk__cards" aria-hidden="true">
+			<div class="print bk-photo bk-photo--guest">
+				<div class="bk-photo__in" data-guest-card><span>You</span><b data-initials></b></div>
+			</div>
+			<div class="print bk-photo bk-photo--faruq"><div class="bk-photo__in"><Portrait /></div></div>
+		</div>
+	</section>
+
+	<section class="bk__panel" aria-label="Pick times for a call" data-panel>
+		<div class="bk__left">
+			{/* Step 1: times */}
+			<div class="bk__step bk__step--times" data-times-step>
+				<div class="bk__bar">
+					<h2 data-month>&nbsp;</h2>
+					<div class="bk-zone">
+						<button type="button" class="bk-zone__pill" aria-haspopup="dialog" aria-expanded="false" aria-controls="bk-zones" data-zone>
+							<span data-zone-name>&nbsp;</span>
+							<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+						</button>
+						<div class="bk-dim" data-zone-dim></div>
+						<div class="bk-zones" id="bk-zones" role="dialog" aria-label="Your time zone" data-zones hidden>
+							<p class="bk-zones__title">Your time zone</p>
+							<input type="search" placeholder="Search a city" aria-label="Search a city" autocomplete="off" data-zone-search />
+							<ul data-zone-list></ul>
+							<div class="bk-zones__clock">
+								<span id="bk-clock">Clock</span>
+								<div role="radiogroup" aria-labelledby="bk-clock" class="bk-toggle" data-clock>
+									<button type="button" role="radio" aria-checked="true" data-hours="12">12h</button>
+									<button type="button" role="radio" aria-checked="false" data-hours="24">24h</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="bk-weeks">
+						<button type="button" aria-label="Earlier days" data-earlier>
+							<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4L6 8l4 4"></path></svg>
+						</button>
+						<button type="button" aria-label="Later days" data-later>
+							<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"></path></svg>
+						</button>
+					</div>
+				</div>
+
+				<div class="bk-days" role="radiogroup" aria-label="Day" data-days></div>
+
+				{/* A picture of the same choice, so screen readers skip it. */}
+				<div class="bk-clocks" aria-hidden="true" data-clocks>
+					<p data-you>You</p>
+					<div class="bk-clocks__bars" data-bars>
+						<div class="bk-bar"><div class="bk-bar__strip">{hours.map((h) => <span style={`--h:${h}`} data-hour={h} />)}</div></div>
+						<div class="bk-bar bk-bar--his">
+							<div class="bk-bar__strip" data-his>
+								{[0, 1, 2].map((d) => hours.map((h) => <span style={`--h:${h + 24 * d}`} data-hour={h} />))}
+							</div>
+						</div>
+						<div class="bk-slots" data-slots></div>
+						<div class="bk-handles" data-handles></div>
+						<div class="bk-ghost" data-ghost><b></b><i></i><b></b></div>
+					</div>
+					<p>Faruq, {booking.city}</p>
+				</div>
+
+				<div class="bk__pick">
+					<h3 id="bk-pick">
+						Pick up to three <span class="bk-d-in">times </span>that work
+					</h3>
+					<p class="bk-d">I confirm one of them by email</p>
+				</div>
+				<div class="bk-times" role="group" aria-labelledby="bk-pick" data-times></div>
+				<button type="button" class="bk-more" data-more hidden></button>
+			</div>
+
+			{/* Step 2: details. Without JavaScript this is the whole form. */}
+			<form
+				class="bk__step bk__step--details"
+				action="https://api.web3forms.com/submit"
+				method="POST"
+				novalidate
+				data-details
+			>
+				<input type="hidden" name="access_key" value={formAccessKey} />
+				<input type="hidden" name="subject" value="Call request from faruqso.com" />
+				<input type="checkbox" name="botcheck" class="bk-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+				<button type="button" class="bk-back" data-back>
+					<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4L6 8l4 4"></path></svg>
+					Change the time
+				</button>
+				<h2>Who am I meeting?</h2>
+				<Field id="bk-name" number="01" label="What is your name?" name="name" autocomplete="name" required help />
+				<Field id="bk-email" number="02" label="Where do I send the invite?" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" required help />
+				<Field id="bk-about" number="03" label="What confuses people right now? A link or a few words is enough." name="message" maxlength="1200" long />
+				<noscript>
+					<Field id="bk-when" number="04" label="Which days and times suit you? Say your city too." name="times" />
+					<button class="btn btn--dark" type="submit">Send</button>
+					<p>Or write to <a href={mail}>{links.email}</a>.</p>
+				</noscript>
+				<p class="bk-note" data-note>Skip 03 if you like. It only helps me prepare.</p>
+			</form>
+
+			{/* Step 3: request sent */}
+			<div class="bk__step bk__step--sent" data-sent hidden>
+				<p class="bk-sent__line" data-sent-line></p>
+				<MagButton href={links.allWork} label="See my work" variant="dark" class="bk-sent__cta" />
+				<h2>Before we talk</h2>
+				<ol>
+					{beforeWeTalk.map((line, i) => <li><small aria-hidden="true">0{i + 1}</small>{line}</li>)}
+				</ol>
+				<p class="bk-sent__plans">Plans changed? <a href={mail}>Email me</a></p>
+			</div>
+		</div>
+
+		<div class="bk-ticket" data-ticket data-dark>
+			<div class="bk-ticket__main">
+				<div class="bk-ticket__who">
+					<Portrait class="face" />
+					<p><strong>Call with Faruq</strong><span>{booking.minutes} minutes on {booking.place}</span></p>
+				</div>
+				<p class="bk-ticket__when" data-when><span>Pick a day</span><span>and a time</span></p>
+				<dl data-rows>
+					{
+						[1, 2, 3].map((n) => (
+							<div>
+								<dt>{n}</dt>
+								<dd>{n === 1 ? 'Not set yet' : 'If you like'}</dd>
+							</div>
+						))
+					}
+				</dl>
+			</div>
+			<div class="bk-ticket__stub">
+				<button type="button" class="btn btn--light bk-next" data-magnetic="pill" aria-disabled="true" data-next>
+					<span class="fill" aria-hidden="true"></span>
+					<span class="btn__label" data-mag-inner data-next-label>Pick a time first</span>
+				</button>
+				<p data-next-note>No account needed</p>
+				<strong class="bk-ticket__stamp">Request sent</strong>
+			</div>
+		</div>
+	</section>
+
+	<div class="bk-dock" data-dock>
+		<p><strong data-dock-line>Pick a time</strong><span data-dock-note>You see it on both clocks</span></p>
+		<button type="button" aria-disabled="true" data-next>Next</button>
+	</div>
+	<p class="sr-only" role="status" data-said></p>
+
+	<section class="bk-call" aria-labelledby="bk-call-heading">
+		<p class="bk-label">THE CALL</p>
+		<div class="bk-call__head">
+			<h2 id="bk-call-heading">What we do with the {booking.minutes} minutes</h2>
+			<p>You talk first. I ask questions until I get it.</p>
+		</div>
+		<div class="bk-ruler" style={`--total:${total}`} data-ruler>
+			<div class="bk-ruler__ticks" aria-hidden="true">
+				{
+					Array.from({ length: total + 1 }, (_, m) => (
+						<i class:list={{ 'is-mark': marks.includes(m) }} style={`--m:${m}`}>
+							{marks.includes(m) && <span>{m === total ? `${m} min` : m}</span>}
+						</i>
+					))
+				}
+			</div>
+			<ol>
+				{
+					callParts.map((p, i) => (
+						<li style={`--min:${p.minutes}`} data-part={marks[i]}>
+							<h3>
+								{p.title}
+								<span class="sr-only">, {p.minutes} minutes</span>
+							</h3>
+							<p>{p.text}</p>
+						</li>
+					))
+				}
+			</ol>
+			<div class="bk-ruler__handle" aria-hidden="true" data-ruler-handle></div>
+		</div>
+	</section>
+
+	<figure class="bk-quote">
+		<blockquote>“He asks a lot of questions until he’s sure he gets you.”</blockquote>
+		<figcaption><strong>Mutiu Oyekunle</strong><span>Reedo Technologies Limited</span></figcaption>
+	</figure>
+</Layout>
+
+<script>
+	import '../scripts/book';
+</script>

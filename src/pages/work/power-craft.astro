@@ -1,0 +1,222 @@
+---
+/**
+ * Power Craft case study. Figma "Faruq Portfolio V Xn", page "Case studies":
+ * desktop 213:15605, phone 295:20533. The panels are pictures of the live site; the power banks are drawn.
+ */
+import CaseLayout from '../../components/case/CaseLayout.astro';
+import MagButton from '../../components/home/MagButton.astro';
+import Opening from '../../components/case/Opening.astro';
+import Facts from '../../components/case/Facts.astro';
+import PartHead from '../../components/case/PartHead.astro';
+import Choice from '../../components/case/Choice.astro';
+import Numbers from '../../components/case/Numbers.astro';
+import SeeItLive from '../../components/case/SeeItLive.astro';
+import Bank from '../../components/case/power/Bank.astro';
+import Layers from '../../components/case/power/Layers.astro';
+import { four, sizes } from '../../data/power-craft';
+import '@fontsource-variable/inter/index.css';
+import '../../styles/power-craft.css';
+
+const img = (name: string) => `/images/work/power-craft/${name}.webp`;
+const site = 'https://img2threejs-test-3.vercel.app';
+const line = 'A business designs its own power bank, turns it around in 3D and places the order, all on one page.';
+---
+
+<CaseLayout
+	name="Power Craft"
+	description={line}
+	path="/work/power-craft"
+	image="/images/work/all/power-craft-1400.webp"
+	more={['plumbify', 'kujera', 'photora', 'luxora-hotel']}
+	class="pc"
+	theme="--ink:#0f1720;--body:#46525c;--tint:linear-gradient(#d5f1ee, #eef8f3);--tint-label:#0b7d70;--tint-text:#33474a"
+>
+	<Opening label="Power Craft · 3D customiser · Side project" title="One power bank that can carry any brand’s name" line={line}>
+		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
+			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" />
+		</div>
+		<div class="cp-open__behind" slot="behind">
+			<div class="pc-words" aria-hidden="true"><p data-drift>YOUR NAME HERE YOUR NAME HERE</p><p data-drift>YOUR NAME HERE YOUR NAME HERE</p></div>
+			{four.map((b, i) => <div class="at pc-four" style={`${b.at};--k:${i}`}><Bank id={`four-${b.finish}`} finish={b.finish} name={b.name} /></div>)}
+		</div>
+	</Opening>
+
+	<Facts
+		cols="250fr 250fr 320fr 240fr 220fr"
+		stack
+		items={[
+			['Project for', 'Myself, an exploration'],
+			['My role', 'Idea, design and build, working with AI'],
+			['Built with', 'Codex, img2threejs, Three.js'],
+			['Timeline', '4 days, July 2026'],
+			['Status', 'Live, open source'],
+		]}
+	/>
+
+	<section class="cp-part" aria-labelledby="idea">
+		<PartHead id="idea" label="The idea" heading="One LinkedIn post and one YouTube video led to this">Put together, they asked one question.</PartHead>
+		<div class="pc-idea" data-group>
+			<ul class="cp-swipe" tabindex="0" aria-label="What led to this">
+				<li data-rise>
+					<div class="pc-idea__art" aria-hidden="true">
+						<svg viewBox="0 0 140 170"><rect x="42" y="4" width="56" height="60" rx="10" fill="none" stroke="#9aa5ab" stroke-width="8" /><rect y="40" width="140" height="130" rx="22" fill="#b9c3c8" />{[26, 53, 80, 107].map((x) => <rect x={x} y="56" width="5" height="98" rx="2.5" fill="#9aa5ab" />)}</svg>
+						<p class="pc-dots"><i style="--k:0;background:#e2694a"></i><i style="--k:1;background:#2f6fd0"></i><i style="--k:2;background:#e8b23c"></i></p>
+					</div>
+					<h3>A suitcase customiser</h3>
+					<p>Emmanuel Edokpa’s post. You make it yours before you order it.</p>
+				</li>
+				<li data-rise>
+					<div class="pc-idea__art" aria-hidden="true">
+						<svg class="pc-idea__becomes" viewBox="0 0 214 120"><rect width="96" height="120" rx="12" fill="#fff" /><rect x="22" y="20" width="52" height="80" rx="10" fill="#8b979d" /><path d="M112 60h18m-7-7 7 7-7 7" fill="none" stroke="#9aa5ab" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><rect x="146" y="18" width="60" height="92" rx="12" fill="#5d6a71" /><rect x="154" y="10" width="60" height="92" rx="12" fill="#8b979d" /></svg>
+					</div>
+					<h3>A picture becomes 3D</h3>
+					<p>Gary Simon’s video about a skill called img2threejs.</p>
+				</li>
+			</ul>
+			<div class="pc-question" data-rise data-dark>
+				<p>Could AI make customisers like that much quicker to build, for almost anything with a name on it?</p>
+				<p class="pc-tag">So I tried one</p>
+				<Bank id="asked" finish="blue" />
+			</div>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="model">
+		<PartHead id="model" label="The model" heading="One flat picture became parts I could change one by one">
+			Colour, ring, ports and name are each a piece of their own, so one can change without touching the rest.
+		</PartHead>
+		<div class="pc-apart cp-panel" data-dark><Layers /></div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="camera">
+		<PartHead id="camera" label="The camera" heading="The product turns to show you what you’re changing">
+			So the thing you just changed is always the thing you’re looking at.
+		</PartHead>
+		<div class="pc-site cp-panel" data-rise>
+			<img class="at pc-site__art" style="--x:59;--y:60;--w:1290;--h:897;--r:28" src={img('live')} width="1312" height="908" alt="The live customiser: body colour, gloss and name on the left, capacity, charging features and order summary on the right" loading="lazy" decoding="async" />
+			<div class="at pc-site__bank" style="--x:530;--y:206;--w:359;--h:558;--mx:82;--my:24;--mw:210;--mh:327"><Bank id="site" /></div>
+			<ul class="cp-swipe pc-site__panels m-only" tabindex="0" aria-label="Panels from the live site">
+				<li><img src={img('panel-left')} width="303" height="336" alt="Body colour, surface gloss and personalisation" loading="lazy" decoding="async" /></li>
+				<li><img src={img('panel-right')} width="294" height="304" alt="Capacity size and wattage output" loading="lazy" decoding="async" /></li>
+			</ul>
+		</div>
+		<ul class="pc-turns cp-wrap" data-group>
+			<li data-rise>
+				<div aria-hidden="true"><svg class="pc-side" viewBox="0 0 60 190"><rect width="60" height="190" rx="20" fill="#23282f" /><rect x="8" y="8" width="6" height="174" rx="3" fill="#3a424c" /><rect x="22" y="144" width="16" height="30" rx="8" fill="#0b0d10" stroke="#59636e" /></svg></div>
+				<h3>Add a USB-C port</h3>
+				<p>It swings round to its side.</p>
+			</li>
+			<li data-rise>
+				<div aria-hidden="true"><Bank id="rear" rear class="pc-back" /></div>
+				<h3>Switch on MagSafe</h3>
+				<p>You see the back.</p>
+			</li>
+			<li data-rise>
+				<div class="pc-close" aria-hidden="true"><div><Bank id="close" /></div></div>
+				<h3>Type a name</h3>
+				<p>The camera moves in close on the engraving.</p>
+			</li>
+		</ul>
+		<p class="pc-drag cp-wrap" data-rise>The moving camera fought with people dragging the model. Now your drag always wins.</p>
+		<p class="cp-caption cp-wrap">The panels are the live site. The power bank is drawn, because the 3D model doesn’t show in a screenshot.</p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="sizes">
+		<PartHead id="sizes" label="The sizes" heading="A bigger battery makes a bigger object, not a bigger logo">
+			From 5,000 to 120,000 mAh the model grows taller and thicker, so people see what they’re asking for.
+		</PartHead>
+		<div class="pc-sizes cp-panel" data-rise>
+			<ol tabindex="0" aria-label="Six sizes and their prices">
+				{
+					sizes.map(([mah, price, height, depth], i) => (
+						<li style={`--tall:${height};--deep:${depth};--k:${i}`}>
+							<div class="pc-size" aria-hidden="true">
+								<span>Your brand</span>
+								<svg viewBox="0 0 55 55"><circle cx="27.5" cy="27.5" r="25.6" fill="#15171b" stroke="#8a929b" stroke-width="3.8" />{[[11.7, 21.2], [16.3, 14.7], [23.5, 11], [31.5, 11], [38.7, 14.7], [43.3, 21.2]].map(([x, y]) => <circle cx={x} cy={y} r="1.6" fill="#fff" />)}</svg>
+							</div>
+							<h3>{mah} <small>mAh</small></h3>
+							<p>{price}</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+		<div class="pc-tries cp-wrap" data-group>
+			<div data-rise style="background:#fbe3dc">
+				<h3 style="color:#8a3a22">My first try</h3>
+				<p>Everything stretched with the body, and the name went wide and strange.</p>
+				<div class="pc-try" aria-hidden="true"><svg viewBox="0 0 250 300"><text x="28" y="46" font-size="19" font-weight="500" textLength="196" lengthAdjust="spacingAndGlyphs" fill="#e6ebee">Your brand</text><ellipse cx="125" cy="204" rx="79" ry="44" fill="none" stroke="#7b8790" stroke-width="8" /></svg></div>
+			</div>
+			<div data-rise style="background:#dff3f1">
+				<h3 style="color:#0b7d70">Now</h3>
+				<p>The body grows. The name, ring, lights and ports keep their size.</p>
+				<div class="pc-try" aria-hidden="true"><svg viewBox="0 0 250 300"><text x="222" y="46" font-size="18" font-weight="500" text-anchor="end" fill="#e6ebee">Your brand</text><circle cx="125" cy="217" r="51" fill="none" stroke="#7b8790" stroke-width="8" /></svg></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="cp-part" aria-labelledby="phone">
+		<PartHead id="phone" label="On a phone" heading="The product stays and the choices slide up">
+			When the sheet goes down, the model grows to fill the room it gets back.
+		</PartHead>
+		<div class="pc-phones cp-panel" data-rise>
+			<div class="pc-phones__row" tabindex="0" role="group" aria-label="Two phones">
+				<figure>
+					<div class="pc-phone pc-phone--down">
+						<img class="pc-phone__top" src={img('phone-top')} width="485" height="68" alt="" loading="lazy" decoding="async" />
+						<Bank id="down" finish="blue" name="Your team" />
+						<div class="pc-sheet" aria-hidden="true"><i></i><b>Start customising</b></div>
+					</div>
+					<figcaption>Sheet down, the model grows to fill the room.</figcaption>
+				</figure>
+				<figure>
+					<div class="pc-phone">
+						<img class="pc-phone__all" src={img('phone')} width="485" height="985" alt="The live site on a phone: a sheet with body colour, gloss and personalisation under the power bank" loading="lazy" decoding="async" />
+						<Bank id="up" />
+					</div>
+					<figcaption>Sheet up, it stays in view while you choose.</figcaption>
+				</figure>
+			</div>
+		</div>
+		<Choice
+			items={[
+				['The problem', 'Stacking everything would have pushed the power bank off the screen the moment you changed something.'],
+				['What I chose', 'It sits on top, and the options live in a sheet you can pull up, scroll and swipe away.'],
+			]}
+		/>
+		<p class="cp-caption cp-wrap"><span class="d-only">The right phone is the live site. The left one, and both power banks, are drawn.</span><span class="m-only">The second phone is the live site. The first one, and both power banks, are drawn.</span></p>
+	</section>
+
+	<section class="cp-part" aria-labelledby="away">
+		<PartHead id="away" label="What I took away" heading="The model is the quick part now. The choices around it are the design">
+			Today it’s a power bank. Tomorrow it could be a hoodie, a mug or a water bottle. The orders in the demo are not real ones.
+		</PartHead>
+		<Numbers
+			items={[
+				{ value: 1, label: 'reference picture behind the whole model', fill: '#e9eef0', ink: '#33474a' },
+				{ value: 4, label: 'days from first commit to sharing it', fill: '#dff3f1', ink: '#0b7d70' },
+				{ value: 6, label: 'sizes, from 5,000 to 120,000 mAh', fill: '#f3eadd', ink: '#7a5a2c' },
+				{ value: 4, label: 'body colours, and any name you type', fill: '#dfe7f5', ink: '#23447f' },
+			]}
+		/>
+	</section>
+
+	<div class="pc-live">
+		<SeeItLive
+			heading="Put your name on one"
+			text="Pick a colour and a size, type up to ten characters, then turn the power bank round."
+			href={site}
+			address="img2threejs-test-3.vercel.app"
+			src={img('live')}
+			w={1312}
+			h={908}
+			alt="The live customiser, with panels for colour, name, capacity and order"
+		>
+			<Bank id="live" name="Your brand" />
+		</SeeItLive>
+	</div>
+</CaseLayout>
+
+<script>
+	import '../../scripts/power-craft';
+</script>

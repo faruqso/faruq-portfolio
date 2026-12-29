@@ -1,0 +1,23 @@
+---
+/** The project's public site: words on the left, a picture of it in a browser window (Shared note 11). */
+import MagButton from '../home/MagButton.astro';
+
+type Props = { heading: string; text: string; href: string; address: string; button?: string; src: string; w: number; h: number; alt: string };
+const { heading, text, href, address, button = 'Visit the live site', src, w, h, alt } = Astro.props;
+---
+
+<section class="cp-live cp-panel" aria-labelledby="see-it-live" data-rise>
+	<div class="cp-live__words">
+		<p class="cp-label">See it live</p>
+		<h2 id="see-it-live">{heading}</h2>
+		<p class="cp-live__text">{text}</p>
+		<MagButton href={href} label={button} arrow="↗" variant="dark" note="opens in a new tab" />
+		<p class="cp-live__address">{address}</p>
+	</div>
+	<div class="cp-live__window" data-rise-in>
+		<div>
+			<img src={src} width={w} height={h} alt={alt} loading="lazy" decoding="async" />
+			<slot />
+		</div>
+	</div>
+</section>

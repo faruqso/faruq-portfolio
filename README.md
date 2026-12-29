@@ -13,11 +13,11 @@ Open the URL shown in the terminal (usually `http://localhost:4321`).
 
 ## Project structure
 
-- `src/styles/tokens.css` — design tokens (map from Figma variables here).
-- `src/styles/global.css` — base styles and utilities.
-- `src/data/site.ts` — site copy, nav, projects.
+- `src/styles/system.css` — shared colours, type, spacing and timing.
+- `src/styles/site.css` — the header, menu, footer and buttons every page shares.
+- `src/data/site.ts` — site details, links, projects.
 - `src/components/` — reusable UI.
-- `docs/design-system.md` — how tokens, Figma, and extension fit together.
+- `DESIGN_SYSTEM.md` — the design rules and the list of components. Read it before changing a page.
 
 ## Contact form
 
@@ -45,11 +45,6 @@ config in `wrangler.jsonc`).
   3. In a terminal: `gh secret set CLOUDFLARE_API_TOKEN --repo faruqso/faruq-portfolio`,
      then paste the token when asked.
   4. Re-run the last workflow: `gh workflow run deploy.yml --repo faruqso/faruq-portfolio`.
-
-## Next steps
-
-1. Write the remaining **case studies** in `src/data/caseStudies.ts` (only MightyOcto is complete).
-2. Add real **case-study imagery** under `public/images/case/`.
 
 Design reference: [My Portfolio (Figma)](https://www.figma.com/design/vhlLgMolyG4hGXv8VqLcl0/My-Portfolio?node-id=4042-185337)
 
