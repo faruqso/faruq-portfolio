@@ -1,9 +1,11 @@
 ---
-/** Frame for every case study: header, menu, footer, shared styles and script (Shared notes 01, 05, 13). */
+/**
+ * Frame for every case study: header, menu, footer and script (Shared notes 01, 05, 13).
+ * Each page's own stylesheet starts with `@import './case.css'`, so the page's rules always come after the shared ones.
+ */
 import '@fontsource-variable/dm-sans/opsz.css';
 import '@fontsource/dm-mono/500.css';
 import '../../styles/home.css';
-import '../../styles/case.css';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../home/Header.astro';
 import Footer from '../home/Footer.astro';
