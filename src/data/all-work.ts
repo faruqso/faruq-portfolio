@@ -105,15 +105,6 @@ export const works: Work[] = [
 		madeFor: 'Side project',
 		shows: ['websites', 'side'],
 	}),
-	work('tafiya', 'tafiya', {
-		name: 'Tafiya',
-		type: 'Travel website',
-		line: 'Four languages, two directions',
-		short: 'Travel site · Four languages',
-		date: 'Jun 2026',
-		madeFor: 'Side project',
-		shows: ['websites', 'side'],
-	}),
 	work('mightyocto-website', 'mightyocto-website', {
 		name: 'MightyOcto website',
 		type: 'Website',
