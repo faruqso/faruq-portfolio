@@ -29,7 +29,7 @@ const two = (n: number) => String(n).padStart(2, '0');
 								<p class="case__desc">{item.description}</p>
 							</div>
 							<div class="case__bottom">
-								<dl>
+								<dl data-meta>
 									{item.meta.map((m) => (
 										<div>
 											<dt>{m.label}</dt>
@@ -41,7 +41,7 @@ const two = (n: number) => String(n).padStart(2, '0');
 							</div>
 						</div>
 						<div class="screen" aria-hidden="true">
-							<img src={item.image.src} alt="" width="1500" height="1116" loading="lazy" decoding="async" style={`object-position:${item.image.position}`} />
+							<img src={item.image.src} alt="" width="1500" height="1116" loading="lazy" decoding="async" style={`--zoom:${item.image.zoom}%;--left:${item.image.left}%;--top:${item.image.top}%`} />
 						</div>
 					</li>
 				))
@@ -60,8 +60,8 @@ const two = (n: number) => String(n).padStart(2, '0');
 		</header>
 		<ul class="fan" data-fan>
 			{
-				sideProjects.map((p, i) => (
-					<li class="fan__item" style={`--c:${i - (sideProjects.length - 1) / 2}`} data-c={i - (sideProjects.length - 1) / 2}>
+				sideProjects.map((p) => (
+					<li class="fan__item" style={`--x:${p.place[0]};--y:${p.place[1]};--r:${p.place[2]}deg`}>
 						<a class="fan__card" href={p.href}>
 							<img class="fan__image" src={p.cover} alt="" width="720" height="463" loading="lazy" decoding="async" />
 							<h3>{p.title}</h3>
@@ -71,6 +71,9 @@ const two = (n: number) => String(n).padStart(2, '0');
 				))
 			}
 		</ul>
+		<p class="wk__lab">
+			<MagButton href={links.lab} label="See the Lab" arrow="arrow-right" variant="outline-dark" />
+		</p>
 	</div>
 
 	<div class="dome dome--bottom dome--work" aria-hidden="true" data-dome="b"></div>

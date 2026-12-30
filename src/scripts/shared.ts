@@ -554,10 +554,47 @@ export function straightenCurve() {
 
 /* ---------- Header and round menu button ---------- */
 
-/** For pages other than home: everything around the content. */
-export function setUpFrame() {
+/** Hiding starts after this many pixels down, showing after this many up. */
+const AWAY_AFTER = 24;
+const BACK_AFTER = 8;
+
+/** The round button on every page: when it shows, and its colour. `covers`: the menu's sheet is behind it. */
+export function setUpMenuButton(covers: () => boolean) {
 	const header = $('.hd')!;
 	const button = $('[data-menu-button]')!;
+	let turn = scrollY; // where the visitor last turned round
+	let away = false;
+
+	return {
+		/** The height of its middle on the screen. */
+		middle: () => button.offsetTop + button.offsetWidth / 2,
+		update(overDark: boolean) {
+			const show = phone.matches || scrollY > header.offsetHeight || covers();
+			if (show !== button.classList.contains('is-shown')) {
+				button.classList.toggle('was-shown', !show);
+				button.classList.toggle('is-shown', show);
+			}
+
+			// Phones: it leaves while you read down, and is back as soon as you scroll up. site.css keeps it for keyboard focus.
+			// iPhones scroll a little past both ends and back; that is not a turn.
+			const y = clamp(scrollY, 0, document.documentElement.scrollHeight - innerHeight);
+			turn = away ? Math.max(turn, y) : Math.min(turn, y);
+			if (!phone.matches || covers() || y <= AWAY_AFTER || (away && turn - y >= BACK_AFTER)) {
+				if (away) turn = y;
+				away = false;
+			} else if (!away && y - turn > AWAY_AFTER) {
+				away = true;
+				turn = y;
+			}
+			if (covers()) turn = y;
+			button.classList.toggle('is-away', away);
+			button.classList.toggle('is-light', covers() || overDark);
+		},
+	};
+}
+
+/** For pages other than home: everything around the content. */
+export function setUpFrame() {
 	const dark = $$('[data-dark]');
 	let queued = false;
 	const schedule = () => {
@@ -566,21 +603,18 @@ export function setUpFrame() {
 		requestAnimationFrame(update);
 	};
 	const menu = setUpMenu(schedule);
+	const button = setUpMenuButton(menu.covers);
 
 	function update() {
 		queued = false;
-		const show = phone.matches || scrollY > header.offsetHeight || menu.covers();
-		if (show !== button.classList.contains('is-shown')) {
-			button.classList.toggle('was-shown', !show);
-			button.classList.toggle('is-shown', show);
-		}
 		// White over dark or strong panels, dark over the rest.
-		const cy = button.offsetTop + button.offsetWidth / 2;
-		const over = dark.some((el) => {
-			const r = el.getBoundingClientRect();
-			return cy > r.top && cy < r.bottom;
-		});
-		button.classList.toggle('is-light', menu.covers() || over);
+		const cy = button.middle();
+		button.update(
+			dark.some((el) => {
+				const r = el.getBoundingClientRect();
+				return cy > r.top && cy < r.bottom;
+			}),
+		);
 
 		straightenCurve();
 	}

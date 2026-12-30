@@ -1,6 +1,6 @@
 ---
-import Icon from '../Icon.astro';
 import { bio } from '../../data/home';
+import Icon from '../Icon.astro';
 
 /** One entry per word so the scroll fill can colour them in reading order. */
 const words = (text: string) => text.split(/(\s+)/).filter(Boolean);
@@ -34,11 +34,12 @@ const words = (text: string) => text.split(/(\s+)/).filter(Boolean);
 				</p>
 			</div>
 		</div>
+		{/* Follows the pointer over a project's name. The script fetches the pictures before the first hover. */}
 		<div class="ptag ptag--preview" aria-hidden="true" data-preview-card>
 			{
 				bio.filter((part) => part.preview).map((part) => (
 					<div data-for={part.text}>
-						<img src={part.preview} alt="" width="256" height="150" loading="lazy" decoding="async" />
+						<img data-src={part.preview} alt="" width="256" height="150" />
 						<span>{part.text} · View case study <Icon name="arrow-right" size={16} stroke-width="1.5" /></span>
 					</div>
 				))

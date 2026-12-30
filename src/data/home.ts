@@ -14,6 +14,7 @@ export const links = {
 	upwork: social('Upwork').href,
 	/** Every “See all work” link. */
 	allWork: '/work/',
+	lab: '/lab/',
 	socials: ['LinkedIn', 'X', 'Upwork', 'Contra'].map(social),
 };
 
@@ -28,7 +29,7 @@ export const sitemap = [
 	[
 		{ label: 'Home', href: '/' },
 		{ label: 'Work', href: links.allWork },
-		{ label: 'Lab', href: '/lab/' },
+		{ label: 'Lab', href: links.lab },
 		{ label: 'About', href: '/#about' },
 		{ label: 'Contact', href: '#contact' },
 	],
@@ -68,8 +69,8 @@ export type WorkCard = {
 	tag: string;
 	description: string;
 	href: string;
-	/** Card visual in /public/images/home, and the edge to keep when it is cropped. */
-	image: { src: string; position: string };
+	/** Card visual in /public/images/home. Phones and tablets show part of it, larger: its width, left and top in % of the frame. */
+	image: { src: string; zoom: number; left: number; top: number };
 	/** Only what is known — nothing here is filled in by guesswork. */
 	meta: { label: string; value: string }[];
 };
@@ -80,7 +81,7 @@ export const work: WorkCard[] = [
 		tag: 'AI · SaaS',
 		description: 'A web app where AI agents help teams write software docs, with the AI beside the writer, not in their place.',
 		href: '/work/mightyocto/',
-		image: { src: '/images/home/mightyocto.webp', position: 'left top' },
+		image: { src: '/images/home/mightyocto.webp', zoom: 122.4, left: -1.3, top: -1.5 },
 		meta: [
 			{ label: 'ROLE', value: 'Product design' },
 			{ label: 'YEAR', value: '2025' },
@@ -88,11 +89,23 @@ export const work: WorkCard[] = [
 		],
 	},
 	{
+		title: 'Tape',
+		tag: 'Voice · Android app',
+		description: 'A pocket tape recorder for raw ideas. It catches a thought by voice, photo or text, then helps plan a month of posts.',
+		href: '/work/tape/',
+		image: { src: '/images/home/tape.webp', zoom: 160, left: -30, top: -1.4 },
+		meta: [
+			{ label: 'ROLE', value: 'Product direction' },
+			{ label: 'YEAR', value: '2026' },
+			{ label: 'STAGE', value: 'In testing' },
+		],
+	},
+	{
 		title: 'Quillo website',
 		tag: 'Mobile CMS · Website',
 		description: 'The landing page for Quillo, a mobile app for editing a headless-CMS website from your phone.',
 		href: '/work/quillo-website/',
-		image: { src: '/images/home/quillo-website.webp', position: 'center top' },
+		image: { src: '/images/home/quillo-website.webp', zoom: 157.9, left: -28.8, top: -14.7 },
 		meta: [
 			{ label: 'ROLE', value: 'Web design' },
 			{ label: 'YEAR', value: '2026' },
@@ -100,23 +113,11 @@ export const work: WorkCard[] = [
 		],
 	},
 	{
-		title: 'MightyOcto website',
-		tag: 'AI · Website',
-		description: 'A launch site and waitlist that gave a new AI documentation product a face people could trust.',
-		href: '/work/mightyocto-website/',
-		image: { src: '/images/home/mightyocto-website.webp', position: 'center top' },
-		meta: [
-			{ label: 'ROLE', value: 'Design + build' },
-			{ label: 'YEAR', value: '2025' },
-			{ label: 'BUILT IN', value: 'Framer' },
-		],
-	},
-	{
 		title: 'Quillo app',
 		tag: 'Mobile · App',
 		description: 'Edit a headless-CMS website from your phone. Strategy, brand and 24 iOS screens, designed from zero.',
 		href: '/work/quillo/',
-		image: { src: '/images/home/quillo.webp', position: 'center' },
+		image: { src: '/images/home/quillo.webp', zoom: 157, left: -28.5, top: 0 },
 		meta: [
 			{ label: 'ROLE', value: 'Product + brand' },
 			{ label: 'YEAR', value: '2026' },
@@ -125,21 +126,21 @@ export const work: WorkCard[] = [
 	},
 ];
 
-const side = (id: string, tag: string) => {
+const side = (id: string, tag: string, place: [x: number, y: number, turn: number]) => {
 	const w = works.find((x) => x.id === id)!;
-	return { title: w.name, tag, href: w.href, cover: `${w.cover}-720.webp` };
+	return { title: w.name, tag, href: w.href, cover: `${w.cover}-720.webp`, place };
 };
 
-/** The fan of cards under the selected work. Each opens its case study. */
+/** The fan of cards under the selected work. Each opens its case study. The place is the card's middle on desktop, from the middle of the fan, and its turn. */
 export const sideProjects = [
-	side('luxora-hotel', 'EXPLORATION'),
-	side('photora', 'SIDE PROJECT'),
-	side('kujera', 'SIDE PROJECT'),
-	side('clay-eats', '3D · ANDROID'),
+	side('luxora-hotel', 'EXPLORATION', [-354, 45, -9]),
+	side('photora', 'SIDE PROJECT', [-118, 7, -3]),
+	side('kujera', 'SIDE PROJECT', [130, 0, 3]),
+	side('clay-eats', '3D · ANDROID', [390, 23, 9]),
 ];
 
-/** Big rotating quotes — from contra.com/faruq_so_qqpt2w2u/reviews, word for word. */
-export const featuredQuotes = [
+/** Big rotating quotes — from contra.com/faruq_so_qqpt2w2u/reviews, word for word. “…” marks a shortened quote. `logoFills`: the logo has its own colour to the edge of its box. */
+export const featuredQuotes: { quote: string; name: string; role: string; logo: string; logoFills?: boolean }[] = [
 	{
 		quote: 'Faruq was excellent to work with – highly professional, communicative, and reliable, delivering high-quality product design for our AI film editing software on time, and even under tight deadlines.',
 		name: 'Khaldun Nombamba',
@@ -147,10 +148,17 @@ export const featuredQuotes = [
 		logo: '/images/home/logos/ipmg.webp',
 	},
 	{
-		quote: 'Faruq pays attention to details, also always does his best to give you the best work, he enjoys what he does . He asks a lot of questions until he’s sure he gets you.',
+		quote: 'Faruq is truly one of a kind. His UX and UI designs for Mentra were thoughtful, intuitive, and genuinely beautiful. …',
+		name: 'Adenike Omo',
+		role: 'Mentra',
+		logo: '/images/logos/client-mentra.webp',
+	},
+	{
+		quote: 'Faruq pays attention to details, also always does his best to give you the best work, he enjoys what he does. He asks a lot of questions until he’s sure he gets you.',
 		name: 'Mutiu Oyekunle',
 		role: 'Reedo Technologies Limited',
 		logo: '/images/home/logos/reedo.webp',
+		logoFills: true,
 	},
 	{
 		quote: '… He has been simply amazing, extremely responsive, and more importantly, has become somewhat of a design consultant guiding the company through design best practices and standards. …',
@@ -184,6 +192,7 @@ export const stats = [
 	{ value: 5, suffix: '+', label: 'Years designing products' },
 ];
 
+/** `preview` is the picture on the card that follows the pointer (256 × 150, at 2x). */
 export const bio: { text: string; href?: string; preview?: string }[] = [
 	{ text: 'I’m Faruq, a product designer in Lagos. For five years I’ve helped startups and growing teams ship products people understand on first use. Now I’m focused on AI, turning confusing AI products into clear ones, and building ' },
 	{ text: 'Quillo', href: '/work/quillo/', preview: '/images/home/previews/quillo.webp' },

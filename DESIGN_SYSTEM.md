@@ -84,6 +84,8 @@ In code, with no Figma component yet:
 
 Shared behaviour (menu, magnetic buttons, clock) is in `src/scripts/shared.ts`. Forms are in `src/scripts/forms.ts`.
 
+On phones the menu button leaves after 24px of scrolling down and is back after 8px up (`setUpMenuButton` in `shared.ts`). It always shows at the top of a page, on keyboard focus and while the menu is open. Links in the menu and footer are at least 44px tall to tap; the extra is padding, so the look stays the same.
+
 ## Case study sizes
 Taken from Figma at 1440 and 390 wide.
 - `--u` is one Figma pixel inside a panel. It grows and shrinks with the panel. `--frame` is the panel's width in Figma: 1408 on desktop (1392 on Tape) and 374 on phones. Place and size drawings with it.

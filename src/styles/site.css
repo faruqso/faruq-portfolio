@@ -557,6 +557,24 @@ body:has(.home) {
 	}
 }
 
+/* Phones: out of the way while reading down (setUpMenuButton in scripts/shared.ts). A keyboard can still reach it. */
+@media (max-width: 767px) {
+	.mbtn {
+		transition:
+			background-color 0.15s,
+			color 0.15s,
+			opacity 0.25s var(--ease-soft),
+			transform 0.25s var(--ease-soft);
+	}
+
+	.js .mbtn.is-away:not(:focus-visible) {
+		opacity: 0;
+		transform: translateY(-12px);
+		pointer-events: none;
+		animation: none;
+	}
+}
+
 /* ---------- Menu (Dev spec 04) ---------- */
 
 .menu {
@@ -650,6 +668,13 @@ body:has(.home) {
 	padding-top: 32px;
 	font-size: var(--size-note);
 	color: var(--text-on-dark-quiet);
+}
+
+/* Room for a finger, at least 44px high, without moving anything. */
+.menu__socials a {
+	display: block;
+	margin-block: -13px;
+	padding-block: 13px;
 }
 
 .menu__socials a:hover {
@@ -833,6 +858,15 @@ body:has(.home) {
 	line-height: 22px;
 }
 
+/* Room for a finger, at least 44px high, without moving anything. */
+.ft__sitemap a {
+	--room: 11px;
+	display: inline-block;
+	margin-block: calc(-1 * var(--room));
+	padding-block: var(--room);
+	vertical-align: top;
+}
+
 .ft__sitemap a:hover,
 .ft__mail:hover {
 	color: var(--ink);
@@ -847,11 +881,19 @@ body:has(.home) {
 
 .ft__contact li a {
 	display: block;
+	position: relative;
 	padding: 10px 16px;
 	border: 1px solid var(--grey-84);
 	border-radius: var(--radius-box);
 	font-size: var(--size-small);
 	line-height: 18px;
+}
+
+/* The pill is drawn 40px high; this makes the tap area 44px. */
+.ft__contact li a::after {
+	content: '';
+	position: absolute;
+	inset: -3px 0;
 }
 
 .ft__contact li a:hover {
@@ -860,7 +902,8 @@ body:has(.home) {
 
 .ft__mail {
 	display: inline-block;
-	margin-top: 20px;
+	margin: 9px 0 -11px;
+	padding-block: 11px;
 	font-size: var(--size-body);
 	line-height: 22px;
 	color: var(--text-nav);
@@ -943,7 +986,7 @@ body:has(.home) {
 		right: 32px;
 	}
 
-	/* The question takes three lines here. */
+	/* The question takes three lines here, and the answer starts on its own line below: one block, one line height. */
 	.ft .ft__title {
 		line-height: 1.06;
 	}
@@ -1161,17 +1204,27 @@ body:has(.home) {
 		line-height: 29px;
 	}
 
+	.ft__sitemap a {
+		--room: 8px;
+	}
+
 	.home .ft__contact ul {
 		gap: 0 11px;
 	}
 
 	.ft__contact li a {
-		padding: 7px 0;
+		margin-block: -6px;
+		padding: 13px 0;
 		border: 0;
 	}
 
+	.ft__contact li a::after {
+		content: none;
+	}
+
 	.ft__mail {
-		margin-top: 5px;
+		margin: -8px 0 -13px;
+		padding-block: 13px;
 		font-size: var(--size-small);
 		line-height: 18px;
 	}

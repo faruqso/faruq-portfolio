@@ -14,13 +14,12 @@ const two = (n: number) => String(n).padStart(2, '0');
 
 	<div class="quote wrap" data-quote>
 		<div class="quote__slides">
-			<span class="quote__mark" aria-hidden="true">“</span>
 			{
 				featuredQuotes.map((q, i) => (
 					<figure class:list={['quote__slide', { 'is-active': i === 0 }]}>
 						<blockquote data-split>{q.quote}</blockquote>
 						<figcaption>
-							<span class="quote__logo"><img src={q.logo} alt="" width="42" height="42" loading="lazy" decoding="async" /></span>
+							<span class="quote__logo"><img class={q.logoFills ? 'is-full' : undefined} src={q.logo} alt="" width="52" height="52" loading="lazy" /></span>
 							<span class="quote__who">
 								<strong>{q.name}</strong>
 								<span>{q.role}</span>
@@ -39,9 +38,9 @@ const two = (n: number) => String(n).padStart(2, '0');
 				{featuredQuotes.map(() => <span><i /></span>)}
 			</div>
 			<div class="quote__arrows">
+				<IconButton icon={['pause', 'play']} label="Pause the reviews" variant="light" data-pause />
 				<IconButton icon="arrow-left" label="Previous review" variant="light" data-prev />
 				<IconButton icon="arrow-right" label="Next review" variant="dark" data-next />
-				<IconButton icon={['pause', 'play']} label="Pause reviews" variant="light" data-pause />
 			</div>
 		</div>
 	</div>
