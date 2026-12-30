@@ -12,6 +12,7 @@ import {
 	phone,
 	reduced,
 	setUpClock,
+	setUpFooterMark,
 	setUpLogo,
 	setUpMagnets,
 	setUpMenu,
@@ -429,6 +430,7 @@ function init() {
 	setUpStats();
 	setUpClock();
 	setUpLogo();
+	setUpFooterMark();
 	document.fonts.ready.then(() => dispatchEvent(new Event('resize')));
 	update();
 }

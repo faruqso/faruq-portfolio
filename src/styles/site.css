@@ -791,21 +791,56 @@ body:has(.home) {
 
 .ft__mark {
 	display: grid;
-	place-content: start center;
-	padding-top: 99px;
+	place-items: center;
+	/* Lifts it 11px above the middle, as drawn. */
+	padding-bottom: 23px;
 	border-left: 1px solid var(--grey-84);
 }
 
-.ft__mark span {
-	display: grid;
-	place-items: center;
-	width: 300px;
-	height: 300px;
-	border: 6px solid var(--ink);
-	border-radius: 50%;
-	font-size: 150px;
-	font-weight: 700;
-	line-height: 1;
+/* The F that opens onto "faruq" and "so." (Dev spec 15). The button is the line's box and stays still; the drawing moves in it. */
+.fmark {
+	display: block;
+	width: 342px;
+	padding: 0;
+	border: 0;
+	border-radius: 40px;
+	background: none;
+	touch-action: manipulation;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.home .fmark {
+	color: var(--ink);
+}
+
+.fmark svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.fmark path {
+	stroke-dasharray: 1 2;
+}
+
+.fmark text {
+	font: 700 20px var(--sans);
+	/* The cut the letters' places were measured in. */
+	font-variation-settings: 'opsz' 14;
+	letter-spacing: 0;
+	fill: currentColor;
+	stroke: none;
+}
+
+.fmark .fmark__grey {
+	fill: var(--grey-54);
+}
+
+.fmark__still {
+	opacity: 0;
 }
 
 /* ---------- 768–1279px: the desktop layout, tightened (not designed in Figma) ---------- */
@@ -828,10 +863,12 @@ body:has(.home) {
 		grid-template-columns: 1fr;
 	}
 
-	.ft__mark span {
-		width: 220px;
-		height: 220px;
-		font-size: 110px;
+	.ft__mark {
+		padding-bottom: 0;
+	}
+
+	.fmark {
+		width: 206px;
 	}
 
 	.ft__page {
@@ -900,8 +937,9 @@ body:has(.home) {
 
 	.ft__card {
 		display: flex;
+		position: relative;
 		flex-direction: column;
-		min-height: 736px;
+		min-height: 0;
 	}
 
 	.ft .ft__title {
@@ -928,10 +966,9 @@ body:has(.home) {
 
 	.ft__info {
 		display: flex;
-		flex: 1;
 		flex-direction: column;
 		gap: 26px;
-		padding: 29px 24px 30px;
+		padding: 29px 24px 20px;
 	}
 
 	.ft__sitemap {
@@ -968,10 +1005,22 @@ body:has(.home) {
 		line-height: 18px;
 	}
 
+	/* The F has its own row, between the email and this line. */
+	.ft__mark {
+		padding: 21px 0 66px;
+		border-top: 1px solid var(--grey-84);
+		border-left: 0;
+	}
+
+	.fmark {
+		width: 267px;
+	}
+
 	.home .ft__legal {
+		position: absolute;
+		inset: auto 24px 30px;
 		display: flex;
 		justify-content: space-between;
-		margin-top: auto;
 		padding-right: 14px;
 		font-size: var(--size-label);
 	}
@@ -1041,6 +1090,19 @@ body:has(.home) {
 
 	.logo.is-open .logo__letter,
 	.logo.is-open .logo__stop {
+		opacity: 1;
+	}
+
+	/* The footer's F and its name crossfade. */
+	.fmark g {
+		transition: opacity 0.15s;
+	}
+
+	.fmark[aria-expanded='true'] [data-mark] {
+		opacity: 0;
+	}
+
+	.fmark[aria-expanded='true'] .fmark__still {
 		opacity: 1;
 	}
 

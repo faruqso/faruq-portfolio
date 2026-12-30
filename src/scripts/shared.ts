@@ -444,6 +444,95 @@ export function setUpMenu(onToggle: () => void) {
 	return { covers: () => open || covers };
 }
 
+/* ---------- Footer F: "f." opens onto "faruq" and "so." (Dev spec 15) ---------- */
+
+/** How long it takes to open, in seconds. Closing runs FOLD_SPEED times faster. */
+const MARK_OPEN = 1.05;
+/** Where the end of the line waits under the f, and the middle of the full stop it turns into. */
+const MARK_LINE = { x: 15.83, y: 42.6 };
+const MARK_STOP = { x: 39.53, y: 43.69 };
+
+const easeGlide = bezier(0.5, 0, 0.2, 1);
+
+export function setUpFooterMark() {
+	const button = $('[data-footer-mark]')!;
+	const mark = $<SVGElement>('[data-mark]', button)!;
+	const path = $<SVGPathElement>('path', mark)!;
+	const dot = $<SVGElement>('[data-mark-dot]', mark)!;
+	const stop = $<SVGElement>('[data-mark-stop]', mark)!;
+	const letters = $$<SVGElement>('[data-mark-letter]', mark);
+	const starts = [0.15, 0.2, 0.25, 0.3, 0.6, 0.68];
+
+	/** Any moment of the opening: 0 is "f.", MARK_OPEN is the name. */
+	const draw = (t: number) => {
+		const part = (start: number, length: number) => clamp((t - start) / length);
+
+		// The whole mark moves, so the name ends in the middle.
+		const glide = easeGlide(part(0.1, 0.7));
+		mark.setAttribute('transform', `translate(${-18.9 * glide} ${-7.7 * glide})`);
+
+		const own = easeOut(part(0, 0.12));
+		dot.style.opacity = String(1 - own);
+		dot.setAttribute('transform', `translate(25.5 27.2) scale(${1 - 0.8 * own}) translate(-25.5 -27.2)`);
+
+		path.style.strokeDashoffset = String(0.988 * easeLetters(part(0.1, 0.45)));
+		path.style.opacity = t < 0.555 ? '1' : '0';
+
+		letters.forEach((letter, i) => {
+			const below = i > 3; // "so", on the second line
+			const p = easeLetters(part(starts[i], below ? 0.35 : 0.4));
+			letter.style.opacity = String(p);
+			letter.setAttribute('transform', `translate(0 ${(below ? 3 : 6) * (1 - p)})`);
+		});
+
+		const left = 1 - easeLetters(part(0.55, 0.45));
+		const x = MARK_STOP.x + (MARK_LINE.x - MARK_STOP.x) * left;
+		const y = MARK_STOP.y + (MARK_LINE.y - MARK_STOP.y) * left;
+		stop.style.opacity = String(part(0.52, 0.03));
+		stop.setAttribute(
+			'transform',
+			`translate(${x} ${y}) scale(${1 - 0.5 * left}) translate(${-MARK_STOP.x} ${-MARK_STOP.y})`,
+		);
+	};
+
+	let open = false;
+	let t = 0;
+	let last = 0;
+	let frame = 0;
+
+	const step = (now: number) => {
+		const passed = Math.max(now - last, 0) / 1000;
+		last = now;
+		t = clamp(t + (open ? passed : -passed * FOLD_SPEED), 0, MARK_OPEN);
+		// With reduced motion the stylesheet fades between the two.
+		draw(reduced.matches ? 0 : t);
+		frame = t === (open ? MARK_OPEN : 0) ? 0 : requestAnimationFrame(step);
+	};
+	const turn = (next: boolean) => {
+		if (next === open) return;
+		open = next;
+		button.setAttribute('aria-expanded', String(open));
+		if (frame) return;
+		last = performance.now();
+		frame = requestAnimationFrame(step);
+	};
+	reduced.addEventListener('change', () => draw(reduced.matches ? 0 : t));
+
+	// Go by the pointer, not the screen: a mouse opens it by hovering, a finger, a pen or a key by pressing.
+	let pressedBy = '';
+	button.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && turn(true));
+	button.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && turn(false));
+	button.addEventListener('pointerdown', (e) => (pressedBy = e.pointerType));
+	button.addEventListener('click', (e) => {
+		// `detail` is 0 for Enter and Space.
+		if (pressedBy !== 'mouse' || e.detail === 0) turn(!open);
+		pressedBy = '';
+	});
+
+	// A tap leaves it open, until the footer has left the screen.
+	new IntersectionObserver(([entry]) => !entry.isIntersecting && turn(false)).observe($('[data-footer]')!);
+}
+
 /* ---------- Footer clock ---------- */
 
 export function setUpClock() {
@@ -501,5 +590,6 @@ export function setUpFrame() {
 	reduced.addEventListener('change', schedule);
 	setUpClock();
 	setUpLogo();
+	setUpFooterMark();
 	update();
 }

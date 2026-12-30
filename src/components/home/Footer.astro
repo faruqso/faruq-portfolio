@@ -1,5 +1,6 @@
 ---
 import { links, sitemap } from '../../data/home';
+import FooterMark from './FooterMark.astro';
 import MagButton from './MagButton.astro';
 
 type Props = {
@@ -51,6 +52,6 @@ const {
 				<span>Lagos · <span data-time>--:--</span><span class="d-only"> WAT</span></span>
 			</p>
 		</div>
-		<div class="ft__mark d-only" aria-hidden="true"><span>f.</span></div>
+		<div class="ft__mark"><FooterMark /></div>
 	</div>
 </footer>
