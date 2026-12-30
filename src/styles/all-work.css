@@ -17,6 +17,7 @@ body:has(.aw) {
 }
 
 .aw .hd {
+	--logo-soft: var(--grey-60);
 	z-index: 2;
 }
 

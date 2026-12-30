@@ -265,9 +265,10 @@ body:has(.home) {
 .logo__line path {
 	stroke-dasharray: 1 1.01;
 	stroke-dashoffset: 0;
-	transition:
-		stroke-dashoffset 0.75s cubic-bezier(0.215, 0.61, 0.355, 1),
-		opacity 0s;
+}
+
+/* Only the header's line draws itself on arrival; the menu's is already drawn. */
+.hd .logo__line path {
 	animation: logo-draw var(--slow) var(--ease-soft);
 }
 
@@ -277,91 +278,47 @@ body:has(.home) {
 	}
 }
 
+/* Shown at rest, "f.". scripts/shared.ts opens it into "faruqso." (Dev spec 14). */
 .logo__word {
 	position: absolute;
 	left: 15px;
 	top: 9px;
-	display: flex;
 	font-size: var(--size-name);
 	font-weight: 700;
+	/* The cut the letters' places were measured in. */
+	font-variation-settings: 'opsz' 14;
 	line-height: 26px;
 }
 
-.logo__letter {
+.logo__word span {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.logo__word .logo__letter,
+.logo__word .logo__stop {
 	opacity: 0;
-	transform: translateY(4px);
-	transition:
-		opacity 0.15s,
-		transform 0.15s;
 }
 
 .logo__letter--grey {
-	color: var(--grey-54);
+	color: var(--logo-soft, var(--grey-54));
 }
 
+/* The f's own dot, and the full stop the line turns into. Both turn and grow round the middle of the dot itself. */
+.logo__word .logo__dot {
+	left: 7.03px;
+}
+
+.logo__word .logo__stop {
+	left: 74.38px;
+	/* Not `top`: browsers round text to whole pixels there. */
+	translate: 0 -0.5px;
+}
+
+.logo__dot,
 .logo__stop {
-	transform: translateX(var(--dx, -62px));
-	transition: transform 0.35s cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-
-.logo__dot {
-	position: absolute;
-	left: 14.2px;
-	top: 40.5px;
-	width: 2.4px;
-	height: 2.4px;
-	border-radius: 50%;
-	background: currentColor;
-	opacity: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-	.logo:hover .logo__line path {
-		stroke-dashoffset: 1;
-		opacity: 0;
-		transition:
-			stroke-dashoffset 0.45s cubic-bezier(0.215, 0.61, 0.355, 1),
-			opacity 0s 0.45s;
-		animation: none;
-	}
-
-	.logo:hover .logo__letter {
-		opacity: 1;
-		transform: none;
-		transition:
-			opacity 0.4s ease-out calc(0.05s + var(--i) * 0.05s),
-			transform 0.4s ease-out calc(0.05s + var(--i) * 0.05s);
-	}
-
-	.logo:hover .logo__stop {
-		transform: none;
-		transition: transform 0.5s ease-out;
-	}
-
-	.logo:hover .logo__dot {
-		animation: logo-dot 0.7s ease-out both;
-	}
-}
-
-/* The dot left under the f waits, then glides onto the full stop and fades into it. */
-@keyframes logo-dot {
-	0%,
-	40% {
-		opacity: 0;
-		translate: 0 0;
-	}
-
-	41%,
-	64% {
-		opacity: 1;
-		translate: 0 0;
-		animation-timing-function: ease-out;
-	}
-
-	100% {
-		opacity: 0;
-		translate: var(--gx, 90px) var(--gy, -13px);
-	}
+	transform-origin: 2.5px 18.5px;
 }
 
 /* ---------- Round menu button ---------- */
@@ -525,22 +482,22 @@ body:has(.home) {
 	transition: opacity 0.25s;
 }
 
-.menu__brand {
+/* As big as the screen; the script cuts it to the sheet's shape, curved edge included. */
+.menu__name {
 	position: absolute;
-	left: 86px;
-	top: 43px;
-	font-size: var(--size-name);
-	font-weight: 700;
-	color: var(--grey-100);
-	opacity: 0;
-	transform: translateY(12px);
-	transition:
-		opacity 0.2s,
-		transform 0.2s;
+	z-index: 1;
+	inset: 0;
+	pointer-events: none;
 }
 
-.menu__brand span {
-	color: var(--grey-60);
+/* The f lines up with the links (65 + 15 = 80px into the panel) and with the middle of the cross. */
+.menu .menu__brand {
+	--logo-soft: var(--grey-60);
+	position: absolute;
+	left: calc(100% - 535px);
+	top: 38px;
+	color: var(--grey-100);
+	pointer-events: auto;
 }
 
 .menu__panel {
@@ -569,7 +526,7 @@ body:has(.home) {
 	align-items: flex-start;
 	height: 100%;
 	overflow-y: auto;
-	padding: 128px 40px 78px 120px;
+	padding: 128px 40px 78px 80px;
 }
 
 .menu__kicker {
@@ -621,12 +578,10 @@ body:has(.home) {
 	opacity: 1;
 }
 
-.menu.is-open .menu__brand {
-	opacity: 1;
-	transform: none;
-	transition:
-		opacity 0.4s var(--ease-soft) 0.2s,
-		transform 0.4s var(--ease-soft) 0.2s;
+/* Closing: the page lights up again as the sheet goes, after the name has folded. */
+.menu.is-leaving .menu__dim {
+	opacity: 0;
+	transition: opacity 0.45s ease-out;
 }
 
 .menu.is-open .menu__in {
@@ -1025,11 +980,10 @@ body:has(.home) {
 		width: 100%;
 	}
 
-	.menu__brand {
-		z-index: 1;
-		left: 24px;
-		top: 28px;
-		font-size: var(--size-lead);
+	/* Exactly where the header's F sits. */
+	.menu .menu__brand {
+		left: 20px;
+		top: 20px;
 	}
 
 	.menu__body {
@@ -1072,28 +1026,37 @@ body:has(.home) {
 		animation: none !important;
 	}
 
+	/* No line, drop or letter motion: "f." fades into "faruqso.". */
 	.logo__line,
-	.logo__letter,
-	.logo__stop {
-		transition: opacity 0.15s !important;
-		transition-delay: 0s !important;
+	.logo__word .logo__dot,
+	.logo__word .logo__letter,
+	.logo__word .logo__stop {
+		transition: opacity 0.15s;
 	}
 
-	.logo__dot {
-		display: none;
+	.logo.is-open .logo__line,
+	.logo.is-open .logo__dot {
+		opacity: 0;
+	}
+
+	.logo.is-open .logo__letter,
+	.logo.is-open .logo__stop {
+		opacity: 1;
 	}
 
 	.fill {
 		display: none;
 	}
 
-	.menu__panel {
+	.menu__panel,
+	.menu__name {
 		transform: none;
 		opacity: 0;
 		transition: opacity 0.15s !important;
 	}
 
-	.menu.is-open .menu__panel {
+	.menu.is-open .menu__panel,
+	.menu.is-open .menu__name {
 		opacity: 1;
 	}
 
@@ -1101,8 +1064,7 @@ body:has(.home) {
 		display: none;
 	}
 
-	.menu__in,
-	.menu__brand {
+	.menu__in {
 		transition-delay: 0s !important;
 	}
 }

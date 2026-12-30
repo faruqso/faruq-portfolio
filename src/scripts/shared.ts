@@ -19,6 +19,8 @@ export const easeInOut = (p: number) => p * p * (3 - 2 * p);
 export function bezier(x1: number, y1: number, x2: number, y2: number) {
 	const at = (t: number, a: number, b: number) => 3 * a * t * (1 - t) ** 2 + 3 * b * t ** 2 * (1 - t) + t ** 3;
 	return (x: number) => {
+		// Exactly 0 and 1 at the ends, so things land where they should.
+		if (x <= 0 || x >= 1) return clamp(x);
 		let lo = 0;
 		let hi = 1;
 		for (let i = 0; i < 22; i++) {
@@ -31,22 +33,190 @@ export function bezier(x1: number, y1: number, x2: number, y2: number) {
 }
 export const easeCurve = bezier(0.76, 0, 0.24, 1);
 export const easeSoft = bezier(0.22, 1, 0.36, 1);
+const easeOut = bezier(0, 0, 0.58, 1);
+/** power3.out, as the films draw it. */
+const easeLetters = bezier(0.22, 0.61, 0.35, 1);
 
-/* ---------- Logo: measure how far the full stop and the dot travel ---------- */
+/* ---------- Logo: "f." opens into "faruqso." (Dev spec 14) ---------- */
 
+/** How long the unfold takes, in seconds. */
+const UNFOLD = 0.95;
+/** Leaving is the same thing backwards, this much faster. */
+const FOLD_SPEED = 1.4;
+/** From the full stop's place to the start of the line, under the f. */
+const LINE_START = { x: -76.03, y: 14.76 };
+
+const easeStopUp = bezier(0.6, 0, 0.4, 1);
+
+/** Draws one copy of the logo at any moment `t` of the unfold: 0 is "f.", UNFOLD is "faruqso.". */
+function logoDrawer(logo: HTMLElement) {
+	const line = $<SVGElement>('.logo__line', logo)!;
+	const path = $<SVGPathElement>('path', line)!;
+	const letters = $$('.logo__letter', logo);
+	const dot = $('.logo__dot', logo)!;
+	const stop = $('.logo__stop', logo)!;
+	const part = (t: number, start: number, length: number) => clamp((t - start) / length);
+
+	return (t: number) => {
+		if (reduced.matches) {
+			// The stylesheet fades between the two.
+			logo.classList.toggle('is-open', t > 0);
+			for (const el of [line, path, dot, stop, ...letters]) {
+				for (const name of ['opacity', 'transform', 'stroke-dashoffset', 'animation']) el.style.removeProperty(name);
+			}
+			return;
+		}
+		logo.classList.remove('is-open');
+
+		const own = easeOut(part(t, 0, 0.12));
+		dot.style.opacity = String(1 - own);
+		dot.style.transform = own ? `scale(${1 - 0.8 * own})` : '';
+
+		// Winds back to 1.2% of its length, a dot, which the full stop then takes over.
+		if (t > 0) path.style.animation = 'none';
+		path.style.strokeDashoffset = String(0.988 * easeLetters(part(t, 0.1, 0.45)));
+		line.style.opacity = String(1 - part(t, 0.55, 0.01));
+
+		letters.forEach((letter, i) => {
+			const p = easeLetters(part(t, 0.15 + i * 0.05, 0.4));
+			letter.style.opacity = String(p);
+			letter.style.transform = p < 1 ? `translateY(${6 * (1 - p)}px)` : '';
+		});
+
+		const across = easeLetters(part(t, 0.55, 0.4));
+		const up = easeStopUp(part(t, 0.55, 0.35));
+		stop.style.opacity = String(part(t, 0.52, 0.03));
+		// No transform once it lands, so it is as sharp as the letters.
+		stop.style.transform =
+			across < 0.9999
+				? `translate(${LINE_START.x * (1 - across)}px, ${LINE_START.y * (1 - up)}px) scale(${0.5 + 0.5 * across})`
+				: '';
+	};
+}
+
+/** The header's F, on hover. Phones have no hover; there the menu moves it. */
 export function setUpLogo() {
 	const logo = $('[data-logo]')!;
-	const letters = $$('.logo__letter', logo);
-	const stop = $('.logo__stop', logo)!;
-	const dot = $('.logo__dot', logo)!;
-	const width = letters.reduce((sum, el) => sum + el.offsetWidth, 0);
-	const word = stop.parentElement!;
-	logo.style.setProperty('--dx', `${-width}px`);
-	// Centre of the full stop in its hovered place, relative to the dot's resting spot.
-	const x = word.offsetLeft + stop.offsetLeft + stop.offsetWidth / 2;
-	const y = word.offsetTop + word.offsetHeight * 0.71;
-	logo.style.setProperty('--gx', `${x - (dot.offsetLeft + 1.2)}px`);
-	logo.style.setProperty('--gy', `${y - (dot.offsetTop + 1.2)}px`);
+	const draw = logoDrawer(logo);
+	let over = false;
+	let t = 0;
+	let last = 0;
+	let frame = 0;
+
+	const step = (now: number) => {
+		const passed = Math.max(now - last, 0) / 1000;
+		last = now;
+		t = reduced.matches ? (over ? UNFOLD : 0) : clamp(t + (over ? passed : -passed * FOLD_SPEED), 0, UNFOLD);
+		draw(t);
+		frame = t === (over ? UNFOLD : 0) ? 0 : requestAnimationFrame(step);
+	};
+	const turn = (next: boolean) => {
+		if (next === over) return;
+		over = next;
+		if (frame) return;
+		last = performance.now();
+		frame = requestAnimationFrame(step);
+	};
+	// Ask the pointer itself, as the magnetic buttons do.
+	logo.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && !phone.matches && turn(true));
+	logo.addEventListener('pointerleave', () => turn(false));
+}
+
+/** The menu's name: the same F, moved by the menu opening and closing. All times count from the tap, in seconds. */
+function setUpMenuName(menu: HTMLElement) {
+	const logo = $('[data-menu-logo]', menu)!;
+	const header = $('[data-logo]')!;
+	const drawName = logoDrawer(logo);
+	const drawHeader = logoDrawer(header);
+	const easeLift = bezier(0.64, 0, 0.78, 0);
+	const ABOVE = -80;
+	let t = 0; // the unfold
+	let y = 0; // how far the logo is from its place
+	let from = 0; // where it began
+	let shared = false; // phones, F in view: the page's copy moves too
+	let frame = 0;
+
+	/** Where the header's F is now, seen from the menu's place for it. */
+	const home = () => {
+		if (!phone.matches) return ABOVE;
+		const r = header.getBoundingClientRect();
+		return r.bottom <= 0 ? ABOVE : Math.min(r.top - logo.offsetTop, 0);
+	};
+
+	const draw = () => {
+		drawName(t);
+		logo.style.transform = y ? `translateY(${y}px)` : '';
+		if (!shared) return;
+		drawHeader(t);
+		header.style.transform = y !== from ? `translateY(${y - from}px)` : '';
+	};
+
+	const run = (tick: (at: number, passed: number) => boolean) => {
+		cancelAnimationFrame(frame);
+		const start = performance.now();
+		let last = start;
+		const step = (now: number) => {
+			const more = tick(Math.max(now - start, 0) / 1000, Math.max(now - last, 0) / 1000);
+			last = Math.max(now, last);
+			draw();
+			if (more) frame = requestAnimationFrame(step);
+		};
+		frame = requestAnimationFrame(step);
+	};
+
+	return {
+		/** `fresh` is false when the menu was still closing: then it goes on from where it is. */
+		open(fresh: boolean) {
+			if (fresh) {
+				header.style.transform = '';
+				t = 0;
+				y = from = reduced.matches ? 0 : home();
+				shared = !reduced.matches && phone.matches && from > ABOVE;
+			}
+			if (reduced.matches) {
+				cancelAnimationFrame(frame);
+				t = UNFOLD;
+				y = 0;
+				return draw();
+			}
+			draw();
+			const gone = from === ABOVE;
+			const dropAt = fresh && gone ? 0.4 : 0;
+			const unfoldAt = !fresh ? 0 : gone ? 0.65 : 0.2;
+			const y0 = y;
+			run((at, passed) => {
+				y = y0 * (1 - easeSoft(clamp((at - dropAt) / 0.55)));
+				// Only the part of this frame after the start counts.
+				t = clamp(t + Math.min(passed, Math.max(at - unfoldAt, 0)), 0, UNFOLD);
+				return t < UNFOLD || y !== 0;
+			});
+		},
+		/** Folds, then goes back up. Returns how long the sheet waits, in ms, so the fold is seen. */
+		close(): number {
+			if (reduced.matches) return 0;
+			const wait = 550 * (t / UNFOLD);
+			let y0 = y;
+			let to = 0;
+			let liftAt = -1;
+			run((at, passed) => {
+				t = clamp(t - passed * FOLD_SPEED, 0, UNFOLD);
+				if (t > 0) return true;
+				if (liftAt < 0) {
+					liftAt = at;
+					y0 = y;
+					// A link to a part of this page may have scrolled the header away.
+					to = home() === ABOVE ? ABOVE : from;
+				}
+				const p = clamp((at - liftAt) / 0.4);
+				y = y0 + (to - y0) * easeLift(p);
+				if (p < 1) return true;
+				// Both copies rest again, wherever the page is now.
+				y = from;
+				return false;
+			});
+			return wait;
+		},
+	};
 }
 
 /* ---------- Magnetic buttons (Dev spec 02) ---------- */
@@ -169,16 +339,29 @@ export function setUpMenu(onToggle: () => void) {
 	const bow = $<SVGSVGElement>('.menu__bow', menu)!;
 	const path = $<SVGPathElement>('path', bow)!;
 	const outside = $$('.home > :not([data-menu]):not([data-menu-button]), .skip-link');
+	const clip = $('[data-menu-name]', menu)!;
+	const name = setUpMenuName(menu);
 	let open = false;
 	let progress = 0; // 0 = off screen, 1 = landed
 	let frame = 0;
+	let timer = 0;
+	let covers = false; // the sheet is behind the round button
 
 	/** `bulge` is the curve point of the panel's left edge: 170 bowed, 0 straight. */
 	const draw = (p: number, bulge: number) => {
-		if (!reduced.matches) panel.style.transform = `translateX(calc((100% + 170px) * ${1 - p}))`;
 		const h = panel.clientHeight;
+		const width = menu.clientWidth;
+		const edge = width - panel.offsetWidth + (panel.offsetWidth + 170) * (1 - p);
+		const covering = open || (progress > 0 && edge < button.offsetLeft + button.offsetWidth / 2);
+		if (!reduced.matches) panel.style.transform = `translateX(calc((100% + 170px) * ${1 - p}))`;
 		bow.setAttribute('viewBox', `0 0 171 ${h}`);
 		path.setAttribute('d', `M171 0H170Q${170 - bulge} ${h / 2} 170 ${h}H171Z`);
+		// The name is cut to the same shape, so it changes colour exactly at the sheet's edge.
+		clip.style.clipPath = reduced.matches ? '' : `path('M${width + 200} 0H${edge}Q${edge - bulge} ${h / 2} ${edge} ${h}H${width + 200}Z')`;
+		if (covering !== covers) {
+			covers = covering;
+			onToggle();
+		}
 	};
 
 	const tween = (to: number, duration: number, done?: () => void) => {
@@ -204,37 +387,39 @@ export function setUpMenu(onToggle: () => void) {
 		$('.sr-only', button)!.textContent = open ? 'Close menu' : 'Menu';
 		document.documentElement.classList.toggle('is-locked', open);
 		for (const el of outside) el.inert = open;
+		clearTimeout(timer);
 		if (open) {
+			const fresh = menu.hidden;
 			menu.hidden = false;
-			draw(progress, 170 * (1 - progress));
-			if (t < 1) frame = requestAnimationFrame(step);
-			else done?.();
-		};
-		frame = requestAnimationFrame(step);
-	};
-
-	function set(next: boolean) {
-		if (next === open) return;
-		open = next;
-		button.setAttribute('aria-expanded', String(open));
-		$('.sr-only', button)!.textContent = open ? 'Close menu' : 'Menu';
-		document.documentElement.classList.toggle('is-locked', open);
-		for (const el of outside) el.inert = open;
-		if (open) {
-			menu.hidden = false;
-			// The wordmark sits over the page, so match whatever is behind it.
-			const behind = document.elementsFromPoint(100, 56).find((el) => !menu.contains(el));
-			menu.classList.toggle('on-dark', !!behind?.closest('[data-dark]'));
+			name.open(fresh);
 			draw(progress, 170 * (1 - progress));
 			void menu.offsetWidth;
+			menu.classList.remove('is-leaving');
 			menu.classList.add('is-open');
 			tween(1, 800);
 			$<HTMLElement>('.menu__link', menu)!.focus({ preventScroll: true });
 		} else {
-			menu.classList.remove('is-open');
-			const finish = () => (menu.hidden = true);
-			if (reduced.matches) setTimeout(finish, 150);
-			else tween(0, 600, finish);
+			const landed = progress === 1;
+			const wait = name.close();
+			const finish = () => {
+				menu.hidden = true;
+				menu.classList.remove('is-open', 'is-leaving');
+			};
+			if (reduced.matches) {
+				cancelAnimationFrame(frame);
+				progress = 0;
+				covers = false;
+				menu.classList.remove('is-open');
+				timer = window.setTimeout(finish, 150);
+			} else {
+				const leave = () => {
+					menu.classList.add('is-leaving');
+					tween(0, 600, finish);
+				};
+				// The name folds first. A sheet still on its way in turns back at once.
+				if (landed) timer = window.setTimeout(leave, wait);
+				else leave();
+			}
 			button.focus({ preventScroll: true });
 		}
 		onToggle();
@@ -255,7 +440,8 @@ export function setUpMenu(onToggle: () => void) {
 		focusable[(i + (e.shiftKey ? -1 : 1) + focusable.length) % focusable.length].focus();
 	});
 
-	return { isOpen: () => open };
+	/** `covers` stays true while the closing sheet is still behind the round button. */
+	return { covers: () => open || covers };
 }
 
 /* ---------- Footer clock ---------- */
@@ -294,7 +480,7 @@ export function setUpFrame() {
 
 	function update() {
 		queued = false;
-		const show = phone.matches || scrollY > header.offsetHeight || menu.isOpen();
+		const show = phone.matches || scrollY > header.offsetHeight || menu.covers();
 		if (show !== button.classList.contains('is-shown')) {
 			button.classList.toggle('was-shown', !show);
 			button.classList.toggle('is-shown', show);
@@ -305,7 +491,7 @@ export function setUpFrame() {
 			const r = el.getBoundingClientRect();
 			return cy > r.top && cy < r.bottom;
 		});
-		button.classList.toggle('is-light', menu.isOpen() || over);
+		button.classList.toggle('is-light', menu.covers() || over);
 
 		straightenCurve();
 	}
@@ -314,6 +500,6 @@ export function setUpFrame() {
 	addEventListener('resize', schedule);
 	reduced.addEventListener('change', schedule);
 	setUpClock();
-	document.fonts.ready.then(setUpLogo);
+	setUpLogo();
 	update();
 }

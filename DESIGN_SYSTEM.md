@@ -32,7 +32,8 @@ Phones: case studies, the Header and Footer change at 767px, lead pages below 10
 ## Components: Figma and code
 | Figma | Code |
 | --- | --- |
-| Header, Menu, Menu button, Logo · outline unfold | `src/components/home/Header.astro` |
+| Header, Menu, Menu button | `src/components/home/Header.astro` |
+| Logo · outline unfold (Dev spec 14) | `src/components/home/Logo.astro`, moved by `setUpLogo` and `setUpMenu` in `src/scripts/shared.ts` |
 | Footer | `src/components/home/Footer.astro` |
 | Footer curve | `src/components/FooterCurve.astro` |
 | Motion button | `src/components/home/MagButton.astro` |

@@ -403,7 +403,7 @@ function init() {
 		bio.fill();
 
 		/* The round button takes over once the header has scrolled away. */
-		const show = phone.matches || scrollY > header.offsetHeight || menu.isOpen();
+		const show = phone.matches || scrollY > header.offsetHeight || menu.covers();
 		if (show !== button.classList.contains('is-shown')) {
 			button.classList.toggle('was-shown', !show);
 			button.classList.toggle('is-shown', show);
@@ -413,7 +413,7 @@ function init() {
 		const size = button.offsetWidth;
 		const cy = button.offsetTop + size / 2;
 		const panel = work.getBoundingClientRect();
-		button.classList.toggle('is-light', menu.isOpen() || (cy > panel.top && cy < panel.bottom));
+		button.classList.toggle('is-light', menu.covers() || (cy > panel.top && cy < panel.bottom));
 	}
 
 	addEventListener('scroll', schedule, { passive: true });
@@ -428,10 +428,8 @@ function init() {
 	setUpMarquee();
 	setUpStats();
 	setUpClock();
-	document.fonts.ready.then(() => {
-		setUpLogo();
-		dispatchEvent(new Event('resize'));
-	});
+	setUpLogo();
+	document.fonts.ready.then(() => dispatchEvent(new Event('resize')));
 	update();
 }
 
