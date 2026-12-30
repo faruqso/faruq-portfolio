@@ -1,5 +1,6 @@
 ---
 import { bio } from '../../data/home';
+import Icon from '../Icon.astro';
 
 /** One entry per word so the scroll fill can colour them in reading order. */
 const words = (text: string) => text.split(/(\s+)/).filter(Boolean);
@@ -20,7 +21,7 @@ const words = (text: string) => text.split(/(\s+)/).filter(Boolean);
 					{
 						bio.map((part, p) =>
 							part.href ? (
-								<a class="ab__link w" href={part.href} data-preview={part.preview} data-name={part.text}>
+								<a class="ab__link w" href={part.href} data-project={part.text}>
 									{part.text}
 								</a>
 							) : (
@@ -33,6 +34,21 @@ const words = (text: string) => text.split(/(\s+)/).filter(Boolean);
 				</p>
 			</div>
 		</div>
-		<div class="ptag ptag--preview" aria-hidden="true" data-preview-card><small></small><span></span></div>
+		{/* Follows the pointer over a project's name. The script fetches the pictures before the first hover. */}
+		<div class="peek" aria-hidden="true" data-peek>
+			{
+				bio.map(
+					(part) =>
+						part.preview && (
+							<div data-peek-of={part.text}>
+								<img data-src={part.preview} alt="" width="256" height="150" />
+								<p>
+									{part.text}<i>·</i>View case study<Icon name="arrow-right" size={16} />
+								</p>
+							</div>
+						),
+				)
+			}
+		</div>
 	</section>
 </div>

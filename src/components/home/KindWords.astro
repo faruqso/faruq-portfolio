@@ -1,5 +1,6 @@
 ---
 import { featuredQuotes, links, stats, upworkReviews } from '../../data/home';
+import Icon from '../Icon.astro';
 import MagButton from './MagButton.astro';
 
 const two = (n: number) => String(n).padStart(2, '0');
@@ -13,13 +14,12 @@ const two = (n: number) => String(n).padStart(2, '0');
 
 	<div class="quote wrap" data-quote>
 		<div class="quote__slides">
-			<span class="quote__mark" aria-hidden="true">“</span>
 			{
 				featuredQuotes.map((q, i) => (
 					<figure class:list={['quote__slide', { 'is-active': i === 0 }]}>
 						<blockquote data-split>{q.quote}</blockquote>
 						<figcaption>
-							<span class="quote__logo" aria-hidden="true">{q.initials}</span>
+							<span class="quote__logo"><img class={q.logoFills ? 'is-full' : undefined} src={q.logo} alt="" width="52" height="52" loading="lazy" /></span>
 							<span class="quote__who">
 								<strong>{q.name}</strong>
 								<span>{q.role}</span>
@@ -38,13 +38,17 @@ const two = (n: number) => String(n).padStart(2, '0');
 				{featuredQuotes.map(() => <span><i /></span>)}
 			</div>
 			<div class="quote__arrows">
-				<button type="button" class="round round--light" data-prev data-magnetic="round" aria-label="Previous quote">
+				<button type="button" class="round round--light quote__pause" data-pause data-magnetic="round" aria-label="Pause the reviews">
 					<span class="fill" aria-hidden="true"></span>
-					<span data-mag-inner>←</span>
+					<span data-mag-inner><Icon name="pause" /><Icon name="play" /></span>
 				</button>
-				<button type="button" class="round round--dark" data-next data-magnetic="round" aria-label="Next quote">
+				<button type="button" class="round round--light" data-prev data-magnetic="round" aria-label="Previous review">
 					<span class="fill" aria-hidden="true"></span>
-					<span data-mag-inner>→</span>
+					<span data-mag-inner><Icon name="arrow-left" /></span>
+				</button>
+				<button type="button" class="round round--dark" data-next data-magnetic="round" aria-label="Next review">
+					<span class="fill" aria-hidden="true"></span>
+					<span data-mag-inner><Icon name="arrow-right" /></span>
 				</button>
 			</div>
 		</div>
@@ -97,6 +101,6 @@ const two = (n: number) => String(n).padStart(2, '0');
 				))
 			}
 		</ul>
-		<MagButton href={links.upwork} label="See my Upwork profile" arrow="↗" variant="dark" />
+		<MagButton href={links.upwork} label="See my Upwork profile" icon="external" iconSize={16} variant="dark" />
 	</div>
 </section>

@@ -1,10 +1,16 @@
 ---
+import type { ComponentProps } from 'astro/types';
+import Icon from '../Icon.astro';
+
 type Props = {
 	/** Without it, this is a real button (a form's send button). */
 	href?: string;
 	label: string;
 	variant: 'dark' | 'light' | 'outline-dark';
 	arrow?: '↓' | '→' | '↗';
+	/** A drawn icon after the label, in place of `arrow`. */
+	icon?: ComponentProps<typeof Icon>['name'];
+	iconSize?: number;
 	class?: string;
 	/** Saves the file under this name instead of opening it. */
 	download?: string;
@@ -13,7 +19,7 @@ type Props = {
 	[attribute: string]: unknown;
 };
 
-const { href, label, variant, arrow, download, note, class: className, ...rest } = Astro.props;
+const { href, label, variant, arrow, icon, iconSize, download, note, class: className, ...rest } = Astro.props;
 const external = href?.startsWith('http');
 const Tag = href ? 'a' : 'button';
 ---
@@ -29,8 +35,8 @@ const Tag = href ? 'a' : 'button';
 	<span class="fill" aria-hidden="true"></span>
 	<span class="btn__label" data-mag-inner>
 		<span class="btn__roll">
-			<span>{label}{arrow && <i aria-hidden="true">{arrow}</i>}</span>
-			<span aria-hidden="true">{label}{arrow && <i>{arrow}</i>}</span>
+			<span>{label}{arrow && <i aria-hidden="true">{arrow}</i>}{icon && <Icon name={icon} size={iconSize} />}</span>
+			<span aria-hidden="true">{label}{arrow && <i>{arrow}</i>}{icon && <Icon name={icon} size={iconSize} />}</span>
 		</span>
 	</span>
 	{note && <span class="sr-only">, {note}</span>}

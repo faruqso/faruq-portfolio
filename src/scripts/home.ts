@@ -16,6 +16,7 @@ import {
 	setUpLogo,
 	setUpMagnets,
 	setUpMenu,
+	setUpMenuButton,
 	straightenCurve,
 } from './shared';
 import { playHello } from './hello';
@@ -57,6 +58,8 @@ function follower(tag: HTMLElement) {
 function setUpHero() {
 	const hero = $('[data-hero]')!;
 	const inner = $('.hero__inner', hero)!;
+	const hola = $('.hero__hi', hero)!;
+	const proof = $$('[data-proof] li', hero);
 	const stage = $('[data-stage]')!;
 	const tag = $('[data-tag]')!;
 	const photos = $$('.photo', stage);
@@ -66,11 +69,38 @@ function setUpHero() {
 		$('span', tag)!.textContent = photo.dataset.label!;
 	};
 
+	let picked: HTMLElement | undefined;
+	/** Without a photo, all of them go back. */
+	const pick = (photo?: HTMLElement) => {
+		if (photo === picked) return;
+		for (const p of photos) {
+			p.classList.toggle('is-picked', p === photo);
+			$('button', p)!.setAttribute('aria-pressed', String(p === photo));
+		}
+		picked = photo;
+		if (!photo) return follow.hide();
+		fill(photo);
+		// Where the photo will be, straight and lifted, whatever it is doing now.
+		const zoom = Number(inner.style.getPropertyValue('--fit')) || 1;
+		const box = stage.getBoundingClientRect();
+		const style = getComputedStyle(photo);
+		const lift = phone.matches ? 20 : 12;
+		const middle = box.left + box.width / 2 + parseFloat(style.getPropertyValue('--x')) * zoom;
+		const bottom = box.top + (parseFloat(style.getPropertyValue('--y')) - lift + photo.offsetHeight * 1.04) * zoom;
+		const left = clamp(middle - tag.offsetWidth / 2, 8, innerWidth - tag.offsetWidth - 8);
+		// Over the photo's lower edge, and always clear of "Hola, I'm Faruq.".
+		const top = Math.min(bottom - 30, hola.getBoundingClientRect().top - tag.offsetHeight - 6);
+		tag.style.translate = `${left}px ${top}px`;
+		tag.classList.add('is-on');
+	};
+
 	// Short viewports: shrink the whole composition so it still fits one screen.
 	const fit = () => {
 		inner.style.setProperty('--fit', '1');
 		const needed = inner.scrollHeight + 32;
 		inner.style.setProperty('--fit', String(Math.min(1, hero.clientHeight / needed)));
+		// When the proof wraps, the first on each line has no dot before it.
+		proof.forEach((li, i) => li.classList.toggle('is-first', !i || li.offsetTop > proof[i - 1].offsetTop + 4));
 	};
 	fit();
 	addEventListener('resize', fit);
@@ -82,24 +112,24 @@ function setUpHero() {
 
 	for (const photo of photos) {
 		photo.addEventListener('pointermove', (e) => {
+			// A finger's own moves are part of a tap, below.
+			if (e.pointerType === 'touch') return;
 			if (!finePointer.matches || !stage.classList.contains('can-hover')) return follow.hide();
+			pick();
 			fill(photo);
 			follow.move(e);
 		});
-		photo.addEventListener('pointerleave', () => finePointer.matches && follow.hide());
-		// Phones: a tap shows the tag under that photo.
-		photo.addEventListener('click', () => {
-			if (finePointer.matches) return;
-			fill(photo);
-			const r = photo.getBoundingClientRect();
-			tag.classList.add('is-on');
-			const left = clamp(r.left + r.width / 2 - tag.offsetWidth / 2, 8, innerWidth - tag.offsetWidth - 8);
-			tag.style.translate = `${left}px ${r.bottom + 8}px`;
+		photo.addEventListener('pointerleave', (e) => e.pointerType !== 'touch' && finePointer.matches && follow.hide());
+		// A tap (or Enter) brings that photo to the front with its label over it. A second one puts it back.
+		photo.addEventListener('click', (e) => {
+			if ((e as PointerEvent).pointerType === 'mouse' || !stage.classList.contains('can-hover')) return;
+			pick(photo === picked ? undefined : photo);
 		});
 	}
 	document.addEventListener('click', (e) => {
-		if (!finePointer.matches && !stage.contains(e.target as Node)) follow.hide();
+		if (picked && !(e.target as Element).closest('.photo')) pick();
 	});
+	addEventListener('resize', () => pick());
 
 	return {
 		/** p = how far the work panel has climbed over the pinned hero (0–1). */
@@ -110,7 +140,8 @@ function setUpHero() {
 			hero.classList.toggle('is-covered', p >= 1);
 			const hoverable = p < 0.2 && stage.classList.contains('is-spread');
 			stage.classList.toggle('can-hover', hoverable);
-			if (!hoverable || (p > 0 && !finePointer.matches)) follow.hide();
+			if (picked && p > 0) pick();
+			if (!hoverable) follow.hide();
 		},
 	};
 }
@@ -139,10 +170,14 @@ function setUpAllWork() {
 function setUpQuotes() {
 	const root = $('[data-quote]')!;
 	const slides = $$('.quote__slide', root);
+	const slideArea = $('.quote__slides', root)!;
+	const pause = $('[data-pause]', root)!;
 	const bars = $$('.quote__bars i', root);
 	let index = 0;
 	let elapsed = 0;
-	let paused = false;
+	let hovered = false;
+	let focused = false; // by keyboard
+	let stopped = false; // by the pause button or an arrow, until play is pressed
 	let visible = false;
 	let last = 0;
 
@@ -180,24 +215,44 @@ function setUpQuotes() {
 		$('[data-count]', root)!.textContent = String(index + 1).padStart(2, '0');
 		paint();
 	};
-	const paint = () =>
-		bars.forEach((bar, i) => {
-			bar.style.transform = `scaleX(${i < index ? 1 : i > index ? 0 : reduced.matches ? 1 : elapsed / 6000})`;
-		});
+	const paint = () => {
+		// Standing still on a review that has not started counting: its bar is full.
+		const own = reduced.matches || (stopped && !elapsed) ? 1 : elapsed / 6000;
+		bars.forEach((bar, i) => (bar.style.transform = `scaleX(${i < index ? 1 : i > index ? 0 : own})`));
+	};
+	const stop = (next: boolean) => {
+		stopped = next;
+		pause.classList.toggle('is-stopped', stopped);
+		pause.setAttribute('aria-label', stopped ? 'Play the reviews' : 'Pause the reviews');
+		// Read out only what the visitor asked for.
+		slideArea.setAttribute('aria-live', stopped || reduced.matches ? 'polite' : 'off');
+	};
 
 	setLines();
+	stop(false);
 	paint();
-	$('[data-prev]', root)!.addEventListener('click', () => show(index - 1));
-	$('[data-next]', root)!.addEventListener('click', () => show(index + 1));
-	const slideArea = $('.quote__slides', root)!;
-	slideArea.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && (paused = true));
-	slideArea.addEventListener('pointerleave', () => (paused = false));
+	const step = (by: number) => {
+		stop(true);
+		show(index + by);
+	};
+	$('[data-prev]', root)!.addEventListener('click', () => step(-1));
+	$('[data-next]', root)!.addEventListener('click', () => step(1));
+	pause.addEventListener('click', () => {
+		stop(!stopped);
+		// Play means play, even with the keyboard still on the button.
+		if (!stopped) focused = false;
+		paint();
+	});
+	slideArea.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && (hovered = true));
+	slideArea.addEventListener('pointerleave', () => (hovered = false));
+	root.addEventListener('focusin', (e) => (focused = (e.target as Element).matches(':focus-visible')));
+	root.addEventListener('focusout', () => (focused = false));
 	new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), { threshold: 0.4 }).observe(root);
 
 	const tick = (now: number) => {
 		const delta = Math.min(now - (last || now), 100);
 		last = now;
-		if (visible && !paused && !reduced.matches) {
+		if (visible && !hovered && !focused && !stopped && !reduced.matches) {
 			elapsed += delta;
 			if (elapsed >= 6000) show(index + 1);
 			else paint();
@@ -307,18 +362,29 @@ function setUpStats() {
 
 function setUpBio() {
 	const bio = $('[data-bio]')!;
-	const card = $('[data-preview-card]')!;
+	const card = $('[data-peek]')!;
+	const peeks = $$('[data-peek-of]', card);
 	const follow = follower(card);
 
 	new IntersectionObserver(([entry]) => entry.isIntersecting && bio.classList.add('is-in-view'), {
 		threshold: 0.1,
 	}).observe(bio);
 
+	// The pictures come a screen or two early, and only where there is a pointer to hover with.
+	const near = new IntersectionObserver(
+		([entry]) => {
+			if (!entry.isIntersecting || !finePointer.matches) return;
+			near.disconnect();
+			for (const img of $$<HTMLImageElement>('img', card)) img.src = img.dataset.src!;
+		},
+		{ rootMargin: '200% 0px' },
+	);
+	near.observe(bio);
+
 	for (const link of $$('.ab__link', bio)) {
 		link.addEventListener('pointermove', (e) => {
-			if (!finePointer.matches) return;
-			$('small', card)!.textContent = link.dataset.name!;
-			$('span', card)!.textContent = link.dataset.preview!;
+			if (!finePointer.matches || e.pointerType === 'touch') return;
+			for (const peek of peeks) peek.classList.toggle('is-shown', peek.dataset.peekOf === link.dataset.project);
 			follow.move(e);
 		});
 		link.addEventListener('pointerleave', follow.hide);
@@ -341,8 +407,6 @@ function setUpBio() {
 /* ---------- One scroll pass for everything tied to scroll position ---------- */
 
 function init() {
-	const header = $('.hd')!;
-	const button = $('[data-menu-button]')!;
 	const work = $('[data-work]')!;
 	const kw = $('[data-kw]')!;
 	const domes = { a: $('[data-dome="a"]')!, b: $('[data-dome="b"]')! };
@@ -360,6 +424,22 @@ function init() {
 		requestAnimationFrame(update);
 	};
 	const menu = setUpMenu(schedule);
+	const button = setUpMenuButton(menu.covers);
+
+	/** Short screens: at least 24px between the words and the facts, or no facts; still no room, smaller words. */
+	const fitCards = () => {
+		for (const card of cards) {
+			card.classList.remove('is-short', 'is-shorter');
+			const words = $('.case__top', card)!;
+			const rest = $('.case__bottom', card)!;
+			// offset sizes ignore the scale of a covered card.
+			const tight = () => rest.offsetTop - words.offsetTop - words.offsetHeight < 24;
+			if (tight()) card.classList.add('is-short');
+			if (tight()) card.classList.add('is-shorter');
+		}
+	};
+	fitCards();
+	addEventListener('resize', fitCards);
 
 	function update() {
 		queued = false;
@@ -378,7 +458,7 @@ function init() {
 		domes.b.style.transform = `scaleY(${still ? 0 : bulge(kw)})`;
 		straightenCurve();
 
-		/* Stacked cards: the covered one steps back to 94% and 45%. */
+		/* Stacked cards: a covered one steps back and goes dark, but stays solid. 50% under one card, 70% under more. */
 		// offsetHeight/computed top ignore the scale we apply, so the maths stays stable.
 		const covered = cards.map((card) => {
 			const stick = parseFloat(getComputedStyle(card).top);
@@ -386,35 +466,26 @@ function init() {
 		});
 		cards.forEach((card, i) => {
 			const depth = covered.slice(i + 1).reduce((a, b) => a + b, 0);
-			const scale = depth <= 1 ? 1 - 0.06 * depth : 0.94 - 0.03 * (depth - 1);
-			const opacity = depth <= 1 ? 1 - 0.55 * depth : 0.45 * 0.8 ** (depth - 1);
-			card.style.scale = depth ? String(scale) : '';
-			card.style.opacity = depth ? String(opacity) : '';
+			const first = phone.matches ? 0.03 : 0.06;
+			card.style.scale = depth ? String(1 - first * Math.min(depth, 1) - 0.03 * Math.max(depth - 1, 0)) : '';
+			card.style.setProperty('--shade', String(0.5 * Math.min(depth, 1) + 0.2 * clamp(depth - 1)));
 		});
 
 		/* Side projects fan out of a closed deck over about 40% of a screen. */
 		const open = still ? 1 : clamp((vh * 0.85 - fan.getBoundingClientRect().top) / (vh * 0.4));
-		for (const item of fanItems) {
-			const distance = Math.abs(Number(item.dataset.c));
+		fanItems.forEach((item, i) => {
+			const distance = Math.abs(i - maxC);
 			item.style.setProperty('--o', String(easeSoft(open)));
 			item.style.setProperty('--delay', `${Math.round(distance) * 60}ms`);
 			item.style.zIndex = String(10 - Math.round((distance / Math.max(maxC, 1)) * 5));
-		}
+		});
 
 		bio.fill();
 
-		/* The round button takes over once the header has scrolled away. */
-		const show = phone.matches || scrollY > header.offsetHeight || menu.covers();
-		if (show !== button.classList.contains('is-shown')) {
-			button.classList.toggle('was-shown', !show);
-			button.classList.toggle('is-shown', show);
-		}
-
-		/* White over the dark panel, dark over light sections. */
-		const size = button.offsetWidth;
-		const cy = button.offsetTop + size / 2;
+		/* The round button: white over the dark panel, dark over light sections. */
+		const cy = button.middle();
 		const panel = work.getBoundingClientRect();
-		button.classList.toggle('is-light', menu.covers() || (cy > panel.top && cy < panel.bottom));
+		button.update(cy > panel.top && cy < panel.bottom);
 	}
 
 	addEventListener('scroll', schedule, { passive: true });
