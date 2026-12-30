@@ -91,7 +91,7 @@ New portfolio pages are **designed in Figma first, approved by Faruq, then built
 - Live URL: **https://faruqso.com/work/quillo** (Astro site, deployed to Cloudflare, auto-deploys on push to `main`).
 - Repo: `C:\Users\HP\Documents\Faruq So\Codes\Faruq Portfolio`
 - Homepage card: **second**, after MightyOcto, labelled self-initiated, links via the optional `href` on Project (`src/data/site.ts`).
-- Card images: `public/images/work/quillo.webp`, `quillo-mobile.webp`. OG image: `public/images/og/quillo.png`/`.svg`.
+- Card images: `public/images/work/quillo.webp`, `quillo-mobile.webp`. OG images: `public/images/og/quillo.jpg` and `quillo-website.jpg`.
 
 ### Page sections (copy in `src/data/quillo.ts`)
 01 The problem · 02 The decision ("A companion, not a copy") · 03 The constraint ("Designing around a missing login") · 04 The core flow ("From pocket to published": Home → Editor → Camera → Publish → Published) · 05 Real conditions (offline, review changes, notifications, lock screen) · 06 The business (white-label for agencies) · 07 Brand system · 08 Landing page · 09 Where it stands ("Designed, not shipped. Yet.")

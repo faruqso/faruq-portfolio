@@ -9,8 +9,8 @@
 | `src/lib/seo.ts` | Title helper, absolute URLs, structured data builders |
 | `public/robots.txt` | Crawl rules + sitemap pointer |
 | `public/site.webmanifest` | PWA name, icons, theme (install / browser chrome) |
-| `public/images/og/default.png` | Default social preview (1200×630) |
-| `public/images/og/quillo.png` | Quillo case study preview |
+| `public/images/og/default.jpg` | Default social preview (1200×630) |
+| `public/images/og/<project>.jpg` | One preview per project page |
 | `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Tab and home-screen icons |
 | `public/humans.txt`, `public/llms.txt` | Optional human / LLM-oriented site notes |
 | `@astrojs/sitemap` | `sitemap-index.xml` at build time |
@@ -23,7 +23,7 @@ Each route passes `title`, `description`, and optional `image`, `type`, and `jso
 | Route | Structured data |
 | --- | --- |
 | `/` | `Person`, `WebSite`, `ProfessionalService` |
-| `/work/quillo` | `Article` + custom OG image |
+| `/work/quillo` | `Article` + own OG image |
 | `/sprint`, `/checklist`, `/audit` | `WebPage` |
 | `404` | `WebPage` + `noindex` |
 
@@ -32,7 +32,7 @@ Each route passes `title`, `description`, and optional `image`, `type`, and `jso
 1. Set unique `title` and `description` on the new `Layout` usage.
 2. Add the route to `public/llms.txt` (optional but helpful).
 3. Run `npm run build` and confirm the URL appears in `dist/sitemap-0.xml`.
-4. Customize an OG PNG under `public/images/og/` (1200×630) when a page needs its own share card — edit the SVG source and re-export with sharp if needed.
+4. A page that needs its own share card gets a 1200×630 image under `public/images/og/`, designed on the Figma page "Share images and icons" and exported from there.
 
 ## Production checks (manual)
 

@@ -3,9 +3,9 @@ import type { SocialLink, Testimonial } from '../lib/types';
 export const site = {
 	name: 'Faruq So',
 	wordmark: 'faruq so',
-	title: 'Websites that help startups look credible and convert',
+	title: 'I turn confusing AI products into clear ones.',
 	description:
-		'UI/UX product designer with 5+ years of experience. I design and build your website, from the first idea to launch.',
+		'UI/UX product designer with 5+ years and 40+ businesses behind me. I partner with AI founders.',
 	url: 'https://faruqso.com',
 	tagline: 'Clear ideas. Considered design.',
 	availability: 'Open for work',
@@ -17,7 +17,7 @@ export const seo = {
 	language: 'en',
 	twitterHandle: '@faruq_so',
 	jobTitle: 'UI/UX Product Designer',
-	defaultOgImage: '/images/og/default.png',
+	defaultOgImage: '/images/og/default.jpg',
 	profileImage: '/images/faruq.jpg',
 	themeColor: '#fafaf8',
 	themeColorDark: '#181a1b',

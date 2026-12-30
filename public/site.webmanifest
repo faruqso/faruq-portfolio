@@ -1,13 +1,13 @@
 {
 	"name": "Faruq So",
 	"short_name": "Faruq So",
-	"description": "UI/UX product designer. Websites that help startups look credible and convert.",
+	"description": "UI/UX product designer. I turn confusing AI products into clear ones.",
 	"start_url": "/",
 	"scope": "/",
 	"id": "/",
 	"display": "standalone",
 	"background_color": "#fafaf8",
-	"theme_color": "#294fe8",
+	"theme_color": "#121212",
 	"lang": "en",
 	"icons": [
 		{
@@ -19,12 +19,6 @@
 		{
 			"src": "/apple-touch-icon.png",
 			"sizes": "180x180",
-			"type": "image/png",
-			"purpose": "any"
-		},
-		{
-			"src": "/images/og/default.png",
-			"sizes": "1200x630",
 			"type": "image/png",
 			"purpose": "any"
 		}
