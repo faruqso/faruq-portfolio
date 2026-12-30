@@ -192,7 +192,9 @@
 	margin: 20px 0 0 !important;
 	font-size: 76px;
 	line-height: 82px;
-	letter-spacing: -0.4px;
+	/* Figma's -4.4px is drawn at optical size 14. Without it the letters are narrower and crowd. */
+	font-variation-settings: 'opsz' 14;
+	letter-spacing: -4.4px;
 	color: var(--black);
 }
 
@@ -1290,6 +1292,8 @@
 		margin-top: 16px !important;
 		font-size: 42px;
 		line-height: 46px;
+		/* The phone drawing matches the browser's own optical size. */
+		font-variation-settings: normal;
 		letter-spacing: -1.2px;
 	}
 
@@ -1371,7 +1375,9 @@
 		display: none;
 	}
 
-	.case h3 {
+	/* Short phones keep this size too: .is-shorter would make the title bigger. */
+	.case h3,
+	.case.is-shorter h3 {
 		font-size: 28px;
 		line-height: 32px;
 	}
