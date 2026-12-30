@@ -1,6 +1,5 @@
 /* What every page shares: reset, buttons, header, menu, footer. Layout.astro loads it. Values are in system.css, small parts in parts.css. */
-@import '@fontsource-variable/dm-sans/opsz.css';
-@import '@fontsource/dm-mono/500.css';
+@import './fonts.css';
 @import './global.css';
 @import './system.css';
 @import './parts.css';

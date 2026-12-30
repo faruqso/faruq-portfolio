@@ -6,6 +6,8 @@
  */
 import '../styles/site.css';
 import '../styles/move.css';
+import sansFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2?url';
+import monoFont from '@fontsource/dm-mono/files/dm-mono-latin-500-normal.woff2?url';
 import type { SeoProps } from '../lib/seo';
 import Arrive from '../components/Arrive.astro';
 import Seo from '../components/Seo.astro';
@@ -51,6 +53,9 @@ const {
 			noindex={noindex}
 			jsonLd={jsonLd}
 		/>
+		{/* Fetched with the stylesheet, not after it, so the words don't wait or change font (styles/fonts.css). */}
+		<link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
 		<Arrive />
 		<slot name="head" />
 	</head>
