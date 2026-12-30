@@ -19,6 +19,7 @@ import {
 	straightenCurve,
 } from './shared';
 import { playHello } from './hello';
+import { playStack } from './stack';
 
 /* ---------- Pointer tags ---------- */
 
@@ -78,7 +79,7 @@ function setUpHero() {
 	const spread = () => stage.classList.add('is-spread', 'can-hover');
 	// From another page the photos arrive stacked and open once the page has landed.
 	const arriving = 'arrive' in document.documentElement.dataset;
-	if (!playHello(spread)) setTimeout(spread, reduced.matches ? 0 : arriving ? 1000 : 500);
+	if (!playHello(spread) && !playStack(spread)) setTimeout(spread, reduced.matches ? 0 : arriving ? 1000 : 500);
 
 	for (const photo of photos) {
 		photo.addEventListener('pointermove', (e) => {

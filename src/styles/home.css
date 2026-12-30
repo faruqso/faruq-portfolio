@@ -64,6 +64,11 @@
 	transform: translate(var(--sx), var(--sy)) rotate(var(--sr));
 }
 
+/* A refresh: the photos land on the pile one by one (scripts/stack.ts). */
+.is-stacking .photo__card {
+	opacity: 0;
+}
+
 .photo--1 {
 	--x: -228px;
 	--y: 36px;

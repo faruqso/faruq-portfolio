@@ -10,25 +10,23 @@ import '../styles/home.css';
 ---
 
 <Layout title={site.title} description={site.description} jsonLd={homeJsonLd()}>
-	{/* Decided before the first paint. The hello loader plays once per browser session, on a plain arrival. */}
+	{/* Decided before the first paint. The hello loader plays once per browser session, on a plain arrival. Other plain
+	    loads, such as a refresh, stack the photos instead (scripts/stack.ts). Page transitions bring their own opening. */}
 	<script is:inline slot="head">
 		(() => {
 			const page = document.documentElement;
+			if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+			let opening = 'is-stacking';
 			try {
-				if (
-					sessionStorage.getItem('hello') ||
-					location.hash ||
-					document.referrer.startsWith(location.origin + '/') ||
-					matchMedia('(prefers-reduced-motion: reduce)').matches
-				)
-					return;
-				sessionStorage.setItem('hello', '1');
-			} catch {
-				return;
-			}
-			page.classList.add('is-hello');
+				if (!sessionStorage.getItem('hello') && !location.hash && !document.referrer.startsWith(location.origin + '/')) {
+					sessionStorage.setItem('hello', '1');
+					opening = 'is-hello';
+				}
+			} catch {}
+			if (opening === 'is-stacking' && 'arrive' in page.dataset) return;
+			page.classList.add(opening);
 			// If the page's script never arrives, show the hero anyway.
-			setTimeout(() => page.dataset.playing || page.classList.remove('is-hello'), 4000);
+			setTimeout(() => page.dataset.playing || page.classList.remove(opening), 4000);
 		})();
 	</script>
 	<div class="pin">
