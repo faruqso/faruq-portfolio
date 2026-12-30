@@ -11,7 +11,8 @@ import {
 	finePointer,
 	phone,
 	reduced,
-	setUpFooter,
+	setUpClock,
+	setUpFooterMark,
 	setUpLogo,
 	setUpMagnets,
 	setUpMenu,
@@ -65,7 +66,7 @@ function setUpHero() {
 		$('span', tag)!.textContent = photo.dataset.label!;
 	};
 
-	// Short viewports: shrink the whole composition so it still fits one screen.
+	// Short viewports: shrink the whole composition so it still fits one screen. Hero.astro does the same sum before the first paint.
 	const fit = () => {
 		inner.style.setProperty('--fit', '1');
 		const needed = inner.scrollHeight + 32;
@@ -439,8 +440,9 @@ function init() {
 	setUpQuotes();
 	setUpMarquee();
 	setUpStats();
-	setUpFooter();
+	setUpClock();
 	setUpLogo();
+	setUpFooterMark();
 	document.fonts.ready.then(() => dispatchEvent(new Event('resize')));
 	update();
 }

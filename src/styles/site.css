@@ -880,89 +880,52 @@ body:has(.home) {
 	place-content: start center;
 	padding-top: 99px;
 	border-left: 1px solid var(--grey-84);
-	font-size: min(123px, 8.542vw);
 }
 
-/* The button keeps the ring's own box, so the hover area stays put while the mark inside glides. */
+/* The F that opens onto "faruq" and "so." (Dev spec 15). The button is the line's box and stays still; the drawing moves in it. */
 .fmark {
-	position: relative;
 	display: block;
-	width: 2.7805em;
-	height: 2.439em;
+	width: min(342px, 23.75vw);
 	padding: 0;
 	border: 0;
-	border-radius: 40%;
+	border-radius: 40px;
 	background: none;
-	color: var(--text-deep);
-	letter-spacing: 0;
+	touch-action: manipulation;
+	user-select: none;
+	-webkit-user-select: none;
 	-webkit-tap-highlight-color: transparent;
 }
 
-.ft .fmark {
-	font-size: inherit;
+.home .fmark {
+	color: var(--text-deep);
 }
 
-.fmark:focus-visible {
-	outline: 2px solid var(--ink);
-	outline-offset: 4px;
-}
-
-.fmark__in {
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-}
-
-.fmark__line {
-	position: absolute;
-	inset: 0;
+.fmark svg {
+	display: block;
 	width: 100%;
-	height: 100%;
+	height: auto;
 	overflow: visible;
 }
 
-.fmark__line path {
-	stroke-dasharray: 1 1.01;
+.fmark path {
+	stroke-dasharray: 1 2;
 }
 
-.fmark__word {
-	position: absolute;
-	left: 1.0362em;
-	top: 0.5545em;
-	font-weight: 700;
+.fmark text {
+	font: 700 20px var(--sans);
 	/* The cut the letters' places were measured in. */
 	font-variation-settings: 'opsz' 14;
-	line-height: 1.302;
+	letter-spacing: 0;
+	fill: currentColor;
+	stroke: none;
 }
 
-.fmark__word span {
-	position: absolute;
-	left: 0;
-	top: 0;
+.fmark .fmark__grey {
+	fill: var(--text-muted);
 }
 
-.fmark__word .fmark__letter,
-.fmark__word .fmark__stop {
+.fmark__still {
 	opacity: 0;
-}
-
-.fmark__word .fmark__letter--grey {
-	color: var(--text-muted);
-}
-
-.fmark__word .fmark__dot {
-	left: 0.4em;
-}
-
-.fmark__word .fmark__stop {
-	left: 1.102em;
-	top: 0.825em;
-}
-
-/* Round the middle of the dot itself. */
-.fmark__dot,
-.fmark__stop {
-	transform-origin: 0.125em 0.925em;
 }
 
 /* ---------- 768–1279px: the desktop layout, tightened (not designed in Figma) ---------- */
@@ -1039,7 +1002,10 @@ body:has(.home) {
 
 	.ft__mark {
 		padding-top: 119px;
-		font-size: 74px;
+	}
+
+	.fmark {
+		width: 206px;
 	}
 }
 
@@ -1173,7 +1139,6 @@ body:has(.home) {
 		padding-top: 20px;
 		border-top: 1px solid var(--grey-84);
 		border-left: 0;
-		font-size: min(96px, 24.6vw);
 	}
 
 	.ft__sitemap {
@@ -1209,6 +1174,10 @@ body:has(.home) {
 		margin-top: 5px;
 		font-size: var(--size-small);
 		line-height: 18px;
+	}
+
+	.fmark {
+		width: min(267px, 68.4vw);
 	}
 
 	.home .ft__legal {
@@ -1275,18 +1244,6 @@ body:has(.home) {
 		transition: opacity 0.15s;
 	}
 
-	.fmark.is-open :is(.fmark__line, .fmark__dot) {
-		opacity: 0;
-	}
-
-	.fmark.is-open :is(.fmark__letter, .fmark__stop) {
-		opacity: 1;
-	}
-
-	.fmark.is-open .fmark__in {
-		translate: -0.945em -0.385em;
-	}
-
 	.logo.is-open .logo__line,
 	.logo.is-open .logo__dot {
 		opacity: 0;
@@ -1294,6 +1251,19 @@ body:has(.home) {
 
 	.logo.is-open .logo__letter,
 	.logo.is-open .logo__stop {
+		opacity: 1;
+	}
+
+	/* The footer's F and its name crossfade. */
+	.fmark g {
+		transition: opacity 0.15s;
+	}
+
+	.fmark[aria-expanded='true'] [data-mark] {
+		opacity: 0;
+	}
+
+	.fmark[aria-expanded='true'] .fmark__still {
 		opacity: 1;
 	}
 

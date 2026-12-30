@@ -53,7 +53,7 @@ Phones: case studies, the Header and Footer change at 767px (the Footer also has
 | Header, Menu, Menu button | `src/components/home/Header.astro` |
 | Logo · outline unfold (Dev spec 14) | `src/components/home/Logo.astro`, moved by `setUpLogo` and `setUpMenu` in `src/scripts/shared.ts` |
 | Footer | `src/components/home/Footer.astro` |
-| Footer F (Dev spec 15) | `src/components/home/FooterMark.astro`, moved by `setUpFooter` in `src/scripts/shared.ts` |
+| Footer F (Dev spec 15) | `src/components/home/FooterMark.astro`, moved by `setUpFooterMark` in `src/scripts/shared.ts`. The hand-drawn line it shares with the Logo is `LogoLine.astro` |
 | Footer curve | `src/components/FooterCurve.astro` |
 | Button, Live button, Motion button | `src/components/home/MagButton.astro`, styles in `site.css` |
 | Icon button | `src/components/IconButton.astro`, `.round` in `site.css` |
