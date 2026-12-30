@@ -105,8 +105,13 @@ html[data-leave='menu'] .mbtn {
 
 @keyframes move-links {
 	to {
-		opacity: 0;
 		transform: translateY(-150px);
+	}
+}
+
+@keyframes move-links-fade {
+	to {
+		opacity: 0;
 	}
 }
 
@@ -129,12 +134,12 @@ html[data-arrive]::view-transition-group(*) {
 	animation: none;
 }
 
-/* The old page moves up and darkens, 0 to 0.9s. */
+/* The old page moves up, 0 to 0.9s. It darkens in 0.4s, ahead of the curve, so the curve's edge shows from the start. */
 html[data-arrive='move']::view-transition-group(page-old) {
 	background: var(--edges);
 	animation:
 		move-out 0.9s var(--ease-curve) both,
-		move-dim 0.8s var(--ease-curve) both;
+		move-dim 0.4s var(--ease-soft) both;
 }
 
 html[data-arrive]::view-transition-old(page-old) {
@@ -147,11 +152,10 @@ html[data-arrive='move']::view-transition-old(page-old) {
 	animation: move-narrow 0.9s var(--ease-curve) both;
 }
 
-/* The wash is there before the curve has gone far, or the first part of it would be dark on dark. */
 html[data-arrive='move'][data-shade='wash']::view-transition-group(page-old) {
 	animation:
 		move-out 0.9s var(--ease-curve) both,
-		move-wash 0.3s linear both;
+		move-wash 0.4s var(--ease-soft) both;
 }
 
 /* The curve is the frame the new page travels in, 0 to 0.85s. */
@@ -165,9 +169,13 @@ html[data-arrive]::view-transition-new(page-new) {
 	animation: move-in 0.9s var(--ease-curve) 0.1s both;
 }
 
-/* The menu stays still under the curve and gets the wash; only its links leave. */
+/* The menu stays still under the curve and gets the dim or the wash; only its links leave. */
+html[data-arrive='menu']::view-transition-old(page-old) {
+	animation: move-dim 0.4s var(--ease-soft) both;
+}
+
 html[data-arrive='menu'][data-shade='wash']::view-transition-old(page-old) {
-	animation: move-wash 0.3s linear both;
+	animation: move-wash 0.4s var(--ease-soft) both;
 }
 
 /* A slow page's curve is already up, so the page rises straight over it. */
@@ -189,7 +197,9 @@ html[data-arrive='menu']::view-transition-group(menu-button) {
 html[data-arrive='menu']::view-transition-old(menu-links),
 html[data-arrive='menu']::view-transition-old(menu-name),
 html[data-arrive='menu']::view-transition-old(menu-button) {
-	animation: move-links 0.4s var(--ease-curve) both;
+	animation:
+		move-links 0.8s var(--ease-curve) both,
+		move-links-fade 0.4s ease-out both;
 }
 
 /* Reduced motion: a crossfade and nothing else. */
@@ -212,23 +222,14 @@ html[data-arrive='plain'] .home {
 	outline: none;
 }
 
-/* ---------- A slow page: the curve rises alone and holds the page's name ---------- */
+/* ---------- A slow page: the curve rises alone and holds as a plain colour, with nothing on it ---------- */
 
 .move {
 	position: fixed;
 	z-index: 200;
 	inset: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
 	background: var(--band);
-	color: var(--ink);
-	font-family: var(--sans);
 	animation: move-curve 0.85s var(--ease-curve) both;
-}
-
-html[data-band='dark'] .move {
-	color: var(--grey-100);
 }
 
 /* The page behind that curve gets its dim or wash as well. */
@@ -239,40 +240,14 @@ body:has(> .move:not([hidden]))::after {
 	inset: 0;
 	background: #000;
 	opacity: 0.5;
-	animation: move-fade 0.8s var(--ease-curve);
+	animation: move-fade 0.4s var(--ease-soft);
 }
 
 html[data-shade='wash'] body:has(> .move:not([hidden]))::after {
 	background: var(--grey-100);
 	opacity: 0.16;
-	animation: move-fade 0.3s linear;
 }
 
 .move[hidden] {
 	display: none;
-}
-
-.move__name {
-	display: flex;
-	align-items: center;
-	gap: 0.36em;
-	font-size: 44px;
-	font-weight: 400;
-	line-height: 1.2;
-	letter-spacing: -0.02em;
-	animation: move-fade 0.3s 0.45s linear both;
-}
-
-.move__name::before {
-	content: '';
-	width: 0.2em;
-	height: 0.2em;
-	border-radius: 50%;
-	background: currentColor;
-}
-
-@media (max-width: 767px) {
-	.move__name {
-		font-size: 32px;
-	}
 }

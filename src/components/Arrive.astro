@@ -78,7 +78,7 @@
 				const tall = el.offsetHeight > 400;
 				const timing = { delay: delay + Math.min(i, 4) * 50 - late, fill: 'backwards' };
 				el.animate([{ translate: `0 ${tall ? 120 : 70}px` }, {}], { ...timing, duration: 850, easing: soft });
-				if (!tall) el.animate([{ opacity: 0 }, {}], { ...timing, duration: 300 });
+				if (!tall) el.animate([{ opacity: 0 }, {}], { ...timing, duration: 300, easing: 'ease-out' });
 			});
 		};
 
