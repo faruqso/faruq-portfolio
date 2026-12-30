@@ -1,10 +1,16 @@
 ---
+/** Button, Live button and Motion button (Dev spec 02): the fill rises and the label rolls. Sizes and colours are in site.css. */
+import Icon, { type IconName } from '../Icon.astro';
+
 type Props = {
 	/** Without it, this is a real button (a form's send button). */
 	href?: string;
 	label: string;
-	variant: 'dark' | 'light' | 'outline-dark';
-	arrow?: '↓' | '→' | '↗';
+	/** `outline` is white with a line; `outline-dark` is the same button on a dark panel. */
+	variant: 'dark' | 'light' | 'outline' | 'outline-dark';
+	/** `large` for lead pages and forms, `live` for the link to a project's own site, `pill` for the menu and footer. */
+	size?: 'small' | 'large' | 'live' | 'pill';
+	arrow?: Extract<IconName, 'arrow-right' | 'arrow-down' | 'external'>;
 	class?: string;
 	/** Saves the file under this name instead of opening it. */
 	download?: string;
@@ -13,13 +19,14 @@ type Props = {
 	[attribute: string]: unknown;
 };
 
-const { href, label, variant, arrow, download, note, class: className, ...rest } = Astro.props;
+const { href, label, variant, size = 'small', arrow, download, note, class: className, ...rest } = Astro.props;
 const external = href?.startsWith('http');
 const Tag = href ? 'a' : 'button';
+const icon: IconName | undefined = size === 'live' ? 'live' : arrow;
 ---
 
 <Tag
-	class:list={['btn', `btn--${variant}`, className]}
+	class:list={['btn', `btn--${variant}`, size !== 'small' && `btn--${size}`, className]}
 	href={href}
 	data-magnetic="pill"
 	download={download}
@@ -29,8 +36,8 @@ const Tag = href ? 'a' : 'button';
 	<span class="fill" aria-hidden="true"></span>
 	<span class="btn__label" data-mag-inner>
 		<span class="btn__roll">
-			<span>{label}{arrow && <i aria-hidden="true">{arrow}</i>}</span>
-			<span aria-hidden="true">{label}{arrow && <i>{arrow}</i>}</span>
+			<span>{label}{icon && <Icon name={icon} size={size === 'live' ? 12 : 16} />}</span>
+			<span aria-hidden="true">{label}{icon && <Icon name={icon} size={size === 'live' ? 12 : 16} />}</span>
 		</span>
 	</span>
 	{note && <span class="sr-only">, {note}</span>}

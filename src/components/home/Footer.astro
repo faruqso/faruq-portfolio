@@ -1,5 +1,6 @@
 ---
 import { links, sitemap } from '../../data/home';
+import FooterMark from './FooterMark.astro';
 import MagButton from './MagButton.astro';
 
 type Props = {
@@ -27,7 +28,7 @@ const {
 				<small>NEXT PAGE</small>
 				<span>{next.label}</span>
 			</a>
-			<MagButton href={ask.cta.href} label={ask.cta.label} variant="light" class="ft__cta" />
+			<MagButton href={ask.cta.href} label={ask.cta.label} variant="light" size="pill" class="ft__cta" />
 		</div>
 		<div class="ft__info">
 			<div class="ft__sitemap">
@@ -51,6 +52,6 @@ const {
 				<span>Lagos · <span data-time>--:--</span><span class="d-only"> WAT</span></span>
 			</p>
 		</div>
-		<div class="ft__mark d-only" aria-hidden="true"><span>f.</span></div>
+		<div class="ft__mark"><FooterMark /></div>
 	</div>
 </footer>

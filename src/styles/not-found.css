@@ -10,7 +10,7 @@
 	flex-direction: column;
 	align-items: center;
 	min-height: 900px;
-	padding: 536px var(--pad) 80px;
+	padding: 536px var(--layout-margin) 80px;
 	text-align: center;
 }
 
@@ -183,7 +183,4 @@
 		width: min(100%, 520px);
 	}
 
-	.nf__actions .btn {
-		min-height: 56px;
-	}
 }

@@ -27,7 +27,25 @@ One place for how this site looks. Read it before making or changing a page. Fig
 | `src/styles/hello.css` | The hello loader on the home page |
 | `src/styles/home.css` and one file per page | Only what that page alone has |
 
-Phones: case studies, the Header and Footer change at 767px, lead pages below 1024px. Case studies tighten below 1280px.
+## Values
+`system.css` uses Figma's own names for text, surfaces, lines, tones, corners, layout, speed and shadows, such as `--text-nav`, `--surface-card`, `--radius-panel` and `--layout-margin`. The numbered greys (`--grey-54`) are what the drawings use; new work takes the named ones.
+- Each case study page sets its project's five colours in `theme`: `--project-accent`, `--project-on-accent`, `--project-dark`, `--project-soft`, `--project-soft-text`. `--tint` is the opening panel's own background, `--pin` and `--pin-ink` colour the pins and tags, and `--live` and `--live-ink` colour the Live button.
+- `data-tone="dark"` on an element turns the `--tone-…` values dark for everything inside it.
+- `--fast`, `--quick`, `--calm` and `--slow` are exact times from the motion notes. Use the `--speed-…` values where a note gives no time.
+
+## Buttons
+| Figma | In code |
+| --- | --- |
+| Button, Small: 49 high | `<MagButton variant="dark" />`, or `light`, `outline-dark` |
+| Button, Large: 60 high, 56 below 1024px (60 on Sprint) | `size="large"`, with `dark`, `light`, `outline` or `outline-dark` |
+| Button, Waiting | `aria-disabled="true"` on a large button |
+| Live button: 56 high, 50 on phones | `size="live"`; its arrow comes with it |
+| Motion button: 160 × 52, menu and footer | `size="pill"` |
+| Icon button: 52, 44 on phones | `<IconButton icon="arrow-left" label="…" variant="light" />` |
+
+Arrows are drawn icons (`src/components/Icon.astro`), never a typed arrow character: use `arrow="arrow-right"`, `arrow-down` or `external`.
+
+Phones: case studies, the Header and Footer change at 767px (the Footer also has a tablet layout, 768 to 1023px), lead pages below 1024px. Case studies tighten below 1280px.
 
 ## Components: Figma and code
 | Figma | Code |
@@ -35,23 +53,28 @@ Phones: case studies, the Header and Footer change at 767px, lead pages below 10
 | Header, Menu, Menu button | `src/components/home/Header.astro` |
 | Logo · outline unfold (Dev spec 14) | `src/components/home/Logo.astro`, moved by `setUpLogo` and `setUpMenu` in `src/scripts/shared.ts` |
 | Footer | `src/components/home/Footer.astro` |
+| Footer F (Dev spec 15) | `src/components/home/FooterMark.astro`, moved by `setUpFooter` in `src/scripts/shared.ts` |
 | Footer curve | `src/components/FooterCurve.astro` |
-| Motion button | `src/components/home/MagButton.astro` |
-| Button | `.btn` in `site.css`, drawn by `MagButton.astro`; `.ld-btn` in `lead.css` sets the large size |
+| Button, Live button, Motion button | `src/components/home/MagButton.astro`, styles in `site.css` |
+| Icon button | `src/components/IconButton.astro`, `.round` in `site.css` |
+| Icons | `src/components/Icon.astro` |
+| Client review, Company logo | `src/components/home/KindWords.astro` |
+| Home work card, Side project card | `src/components/home/Work.astro` |
+| Project preview | `src/components/home/About.astro` |
+| Form field | `src/components/Field.astro` |
+| Project card | `src/components/case/MoreProjects.astro` |
 | Fact | `src/components/case/Facts.astro` |
 | Number card | `src/components/case/Numbers.astro` |
 | Choice card | `src/components/case/Choice.astro` |
 | Part heading | `src/components/case/PartHead.astro` |
 | In short | `src/components/case/InShort.astro` |
 | See it live | `src/components/case/SeeItLive.astro` |
-| Live button | `MagButton`, set by each case study page and inside `SeeItLive.astro` |
 | More projects | `src/components/case/MoreProjects.astro` |
-| Project card, Statement, Flow step, Stats row, Stat | No shared component in code yet. Make one the first time a page needs it. |
+| Statement, Flow step, Stats row, Stat | No shared component in code yet. Make one the first time a page needs it. |
 
 In code, with no Figma component yet:
 | Part | Code |
 | --- | --- |
-| Form field | `src/components/Field.astro` |
 | Closing panel (Sprint, Checklist) | `src/components/ClosingPanel.astro` |
 | Portrait | `src/components/Portrait.astro` |
 | Checklist | `src/components/Checklist.astro` and `src/scripts/checklist.ts` |
@@ -66,18 +89,18 @@ Taken from Figma at 1440 and 390 wide.
 - `--u` is one Figma pixel inside a panel. It grows and shrinks with the panel. `--frame` is the panel's width in Figma: 1408 on desktop (1392 on Tape) and 374 on phones. Place and size drawings with it.
 - Space between parts is set on the part, in the page: `--after` (desktop) and `--after-phone` below it, `--before` above it, `--top` inside its top edge, `--gap-head` under its heading.
 - `cp-part--last` is the last story part, before "See it live". `cp--lab` is on every Lab study.
-- Buttons: 56 high with 18px words on desktop, 50 high with 17px words on phones.
 - Page colours stay in the story. The Header, Menu, menu button, More projects and Footer use the site's black (`#121212`).
 - More projects: cards on `#f5f5f5`, one row to swipe on phones, a black "See all work" card.
-- The footer's corners are 20 on phones.
 - Phones narrower than 390px (a folded Galaxy Z Fold is about 344px): the opening's words shrink with its picture, so words never sit on a picture. Test every new page at 344px and 320px.
-- Tablet and open-Fold designs are version 2. Don't build them until they are drawn.
+- Tablet and open-Fold designs are version 2, apart from the Footer. Don't build them until they are drawn.
 
 ## Look alike, still different
 These have different sizes in the designs, so they were left as they are. Merge them once Figma settles on one.
 - Small labels: `cp-label`, `ld-label`, `rs-label`.
 - Panels on the lead pages and the case studies.
 - The small buttons on the checklist, `ck-btn`.
+- Tape's Facts and Choice card, and the phone Facts, Number cards and More projects of the MightyOcto website and Quillo pages.
+- The Pins on Luxora.
 - The caption on the MightyOcto website page, `mw-caption`.
 
 ## Base styles

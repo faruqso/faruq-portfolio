@@ -11,7 +11,7 @@ import {
 	finePointer,
 	phone,
 	reduced,
-	setUpClock,
+	setUpFooter,
 	setUpLogo,
 	setUpMagnets,
 	setUpMenu,
@@ -142,6 +142,7 @@ function setUpQuotes() {
 	let index = 0;
 	let elapsed = 0;
 	let paused = false;
+	let stopped = false;
 	let visible = false;
 	let last = 0;
 
@@ -186,8 +187,20 @@ function setUpQuotes() {
 
 	setLines();
 	paint();
-	$('[data-prev]', root)!.addEventListener('click', () => show(index - 1));
-	$('[data-next]', root)!.addEventListener('click', () => show(index + 1));
+	// The pause button, or an arrow, stops the reviews until play is pressed.
+	const pause = $('[data-pause]', root)!;
+	const stop = (next: boolean) => {
+		stopped = next;
+		pause.setAttribute('aria-label', stopped ? 'Play reviews' : 'Pause reviews');
+		pause.classList.toggle('is-stopped', stopped);
+	};
+	pause.addEventListener('click', () => stop(!stopped));
+	const turn = (by: number) => {
+		show(index + by);
+		stop(true);
+	};
+	$('[data-prev]', root)!.addEventListener('click', () => turn(-1));
+	$('[data-next]', root)!.addEventListener('click', () => turn(1));
 	const slideArea = $('.quote__slides', root)!;
 	slideArea.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && (paused = true));
 	slideArea.addEventListener('pointerleave', () => (paused = false));
@@ -196,7 +209,7 @@ function setUpQuotes() {
 	const tick = (now: number) => {
 		const delta = Math.min(now - (last || now), 100);
 		last = now;
-		if (visible && !paused && !reduced.matches) {
+		if (visible && !paused && !stopped && !reduced.matches) {
 			elapsed += delta;
 			if (elapsed >= 6000) show(index + 1);
 			else paint();
@@ -316,8 +329,7 @@ function setUpBio() {
 	for (const link of $$('.ab__link', bio)) {
 		link.addEventListener('pointermove', (e) => {
 			if (!finePointer.matches) return;
-			$('small', card)!.textContent = link.dataset.name!;
-			$('span', card)!.textContent = link.dataset.preview!;
+			for (const view of $$('[data-for]', card)) view.hidden = view.dataset.for !== link.dataset.name;
 			follow.move(e);
 		});
 		link.addEventListener('pointerleave', follow.hide);
@@ -427,7 +439,7 @@ function init() {
 	setUpQuotes();
 	setUpMarquee();
 	setUpStats();
-	setUpClock();
+	setUpFooter();
 	setUpLogo();
 	document.fonts.ready.then(() => dispatchEvent(new Event('resize')));
 	update();

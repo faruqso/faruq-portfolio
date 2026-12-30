@@ -330,7 +330,7 @@
 }
 
 .qa-steps img {
-	border-radius: var(--round-card);
+	border-radius: var(--radius-card-small);
 }
 
 .qa-steps h3 {
@@ -360,7 +360,7 @@
 .qa-scan {
 	position: relative;
 	overflow: hidden;
-	border-radius: var(--round-card);
+	border-radius: var(--radius-card-small);
 }
 
 .qa-scan i {

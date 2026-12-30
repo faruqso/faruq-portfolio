@@ -144,19 +144,19 @@ export const featuredQuotes = [
 		quote: 'Faruq was excellent to work with – highly professional, communicative, and reliable, delivering high-quality product design for our AI film editing software on time, and even under tight deadlines.',
 		name: 'Khaldun Nombamba',
 		role: 'IPMG Global Ltd',
-		initials: 'IPMG',
+		logo: '/images/home/logos/ipmg.webp',
 	},
 	{
 		quote: 'Faruq pays attention to details, also always does his best to give you the best work, he enjoys what he does . He asks a lot of questions until he’s sure he gets you.',
 		name: 'Mutiu Oyekunle',
 		role: 'Reedo Technologies Limited',
-		initials: 'RT',
+		logo: '/images/home/logos/reedo.webp',
 	},
 	{
 		quote: '… He has been simply amazing, extremely responsive, and more importantly, has become somewhat of a design consultant guiding the company through design best practices and standards. …',
 		name: 'Tom Kebbie',
 		role: 'Fataba',
-		initials: 'F',
+		logo: '/images/home/logos/fataba.webp',
 	},
 ];
 
@@ -186,8 +186,8 @@ export const stats = [
 
 export const bio: { text: string; href?: string; preview?: string }[] = [
 	{ text: 'I’m Faruq, a product designer in Lagos. For five years I’ve helped startups and growing teams ship products people understand on first use. Now I’m focused on AI, turning confusing AI products into clear ones, and building ' },
-	{ text: 'Quillo', href: '/work/quillo/', preview: 'Edit your headless-CMS website from your phone.' },
+	{ text: 'Quillo', href: '/work/quillo/', preview: '/images/home/previews/quillo.webp' },
 	{ text: ' and ' },
-	{ text: 'Tape', href: '/work/tape/', preview: 'Catch ideas on the go (working name).' },
+	{ text: 'Tape', href: '/work/tape/', preview: '/images/home/previews/tape.webp' },
 	{ text: ' on the side.' },
 ];

@@ -3,7 +3,7 @@
 /* Photora case study. Only what this page does its own way; the shared parts are in case.css. */
 
 .ph {
-	--gold: #e5b567;
+	--gold: var(--project-accent);
 	--night: linear-gradient(#1b1626, #0d0c0f);
 	--serif: 'Instrument Serif', Georgia, serif;
 }
@@ -20,16 +20,6 @@
 
 .ph figure {
 	margin-inline: auto;
-}
-
-.ph :is(.ph-gold, .ph-live .btn) {
-	background: var(--gold);
-	color: #151217;
-}
-
-.ph :is(.ph-gold, .ph-live .btn).is-in {
-	color: #151217;
-	box-shadow: none;
 }
 
 .ph-tag {
@@ -816,7 +806,7 @@
 	}
 
 	.ph-draft {
-		--round-panel: 24px;
+		--radius-panel: 24px;
 	}
 
 	.ph-draft img {

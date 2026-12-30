@@ -1,0 +1,40 @@
+---
+/**
+ * Footer F (Dev spec 15): "f." in a hand-drawn line, which opens into "faruqso." on two lines.
+ * `setUpFooter` in scripts/shared.ts moves it, and the styles are in site.css. Everything is sized in em, so the size of
+ * the f sets the size of the whole mark.
+ */
+
+/** Where each letter starts, in em from the f. The second line sits .85em lower. */
+const letters = [
+	['a', 0.351, 0],
+	['r', 0.937, 0],
+	['u', 1.346, 0],
+	['q', 1.962, 0],
+	['s', 0, 1],
+	['o', 0.531, 1],
+] as const;
+---
+
+<button class="fmark" type="button" aria-label="faruqso." aria-expanded="false" data-footer-mark>
+	<span class="fmark__in" aria-hidden="true">
+		<svg class="fmark__line" viewBox="0 0 342 300" fill="none">
+			<path
+				pathLength="1"
+				transform="translate(25.57 25.5)"
+				d="M106.866 244.237C95.304 239.502 55.022 230.092 37.556 215.763C20.028 201.433 6.314 179.232 1.886 158.137C-2.543 137.104 0.963 110.598 10.988 89.38C21.074 68.224 40.754 45.715 62.094 31.078C83.435 16.441 113.139 5.002 139.154 1.435C165.107 -2.132 195.549 1.066 217.997 9.738C240.444 18.409 262.031 35.26 273.962 53.464C285.893 71.607 291.858 96.822 289.521 118.777C287.184 140.794 275.684 166.44 259.817 185.382C243.888 204.262 218.796 221.482 194.073 232.306C169.412 243.13 138.662 250.879 111.54 250.326C84.48 249.711 44.936 232.429 31.59 228.862"
+				stroke="currentColor"
+				stroke-width="9.84"
+				stroke-linecap="round"
+				stroke-linejoin="round"></path>
+		</svg>
+		<span class="fmark__word">
+			<span>f</span>
+			{letters.map(([letter, x, line]) => (
+				<span class:list={['fmark__letter', { 'fmark__letter--grey': line }]} style={`left:${x}em;top:${line * 0.85}em`}>{letter}</span>
+			))}
+			<span class="fmark__dot">.</span>
+			<span class="fmark__stop">.</span>
+		</span>
+	</span>
+</button>

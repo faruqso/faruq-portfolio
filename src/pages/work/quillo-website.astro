@@ -61,7 +61,7 @@ const colours = [
 	image="/images/og/quillo.png"
 	more={['quillo', 'mightyocto', 'clay-eats']}
 	class="qw"
-	theme="--ink:#0b1020;--tint:linear-gradient(#dcebff,#8ec5ff);--tint-label:#1f40db;--tint-text:#2a3a5e;--accent:#c8f25a;--accent-ink:#0b1020;--deep:#0b1020;--deep-label:#8ec5ff"
+	theme="--project-accent:#c8f25a;--project-on-accent:#0b1020;--project-dark:#0b1020;--project-soft:#dcebff;--project-soft-text:#1f40db;--ink:#0b1020;--tint:linear-gradient(#dcebff,#8ec5ff);--tint-label:var(--project-soft-text);--tint-text:#2a3a5e;--pin:var(--project-accent);--pin-ink:var(--project-on-accent);--project-dark-label:#8ec5ff"
 >
 	<Opening label="Quillo · Website" title="One page that sells a CMS for your pocket" line={line}>
 		<div class="cp-art" style="--h:818;--mh:634">
@@ -646,7 +646,7 @@ const colours = [
 	}
 
 	.qw-reader {
-		--accent: #fff;
+		--pin: #fff;
 		position: absolute;
 		left: calc(114 * var(--u));
 		top: calc(56 * var(--u));
@@ -753,7 +753,7 @@ const colours = [
 		display: grid;
 		grid-template-columns: 688fr 344fr 344fr;
 		gap: 16px;
-		width: min(100% - 2 * var(--edge), 1680px);
+		width: min(100% - 2 * var(--layout-panel-margin), 1680px);
 		margin-inline: auto;
 	}
 
@@ -761,7 +761,7 @@ const colours = [
 		position: relative;
 		overflow: hidden;
 		min-height: 520px;
-		border-radius: var(--round-panel);
+		border-radius: var(--radius-panel);
 	}
 
 	.qw-look h3 {

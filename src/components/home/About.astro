@@ -1,4 +1,5 @@
 ---
+import Icon from '../Icon.astro';
 import { bio } from '../../data/home';
 
 /** One entry per word so the scroll fill can colour them in reading order. */
@@ -20,7 +21,7 @@ const words = (text: string) => text.split(/(\s+)/).filter(Boolean);
 					{
 						bio.map((part, p) =>
 							part.href ? (
-								<a class="ab__link w" href={part.href} data-preview={part.preview} data-name={part.text}>
+								<a class="ab__link w" href={part.href} data-name={part.text}>
 									{part.text}
 								</a>
 							) : (
@@ -33,6 +34,15 @@ const words = (text: string) => text.split(/(\s+)/).filter(Boolean);
 				</p>
 			</div>
 		</div>
-		<div class="ptag ptag--preview" aria-hidden="true" data-preview-card><small></small><span></span></div>
+		<div class="ptag ptag--preview" aria-hidden="true" data-preview-card>
+			{
+				bio.filter((part) => part.preview).map((part) => (
+					<div data-for={part.text}>
+						<img src={part.preview} alt="" width="256" height="150" loading="lazy" decoding="async" />
+						<span>{part.text} · View case study <Icon name="arrow-right" size={16} stroke-width="1.5" /></span>
+					</div>
+				))
+			}
+		</div>
 	</section>
 </div>

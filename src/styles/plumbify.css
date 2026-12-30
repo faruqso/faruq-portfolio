@@ -21,18 +21,9 @@
 	display: none;
 }
 
-.pl .pl-dark {
-	background: var(--ink);
-}
-
-.pl .pl-live .btn {
-	background: var(--orange);
-	color: var(--ink);
-}
-
-.pl .pl-live .btn.is-in {
-	color: var(--ink);
-	box-shadow: none;
+.pl .pl-live {
+	--live: var(--orange);
+	--live-ink: var(--ink);
 }
 
 .pl .at {

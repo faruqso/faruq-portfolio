@@ -8,7 +8,7 @@ body:has(.rs) {
 }
 
 .rs-wrap {
-	width: min(100% - 2 * var(--pad), 1280px);
+	width: min(100% - 2 * var(--layout-margin), 1280px);
 	margin-inline: auto;
 }
 
@@ -92,7 +92,7 @@ body:has(.rs) {
 .rs-proof {
 	position: relative;
 	z-index: 1;
-	width: min(100% - 2 * var(--pad), 1280px);
+	width: min(100% - 2 * var(--layout-margin), 1280px);
 	margin-inline: auto !important;
 }
 
@@ -155,8 +155,8 @@ body:has(.rs) {
 	position: relative;
 	display: flex;
 	padding: 5px;
-	border-radius: var(--round-pill);
-	background: var(--grey-90);
+	border-radius: var(--radius-pill);
+	background: #e4e4e2;
 }
 
 /* The white pill that slides to the other side. */
@@ -167,7 +167,7 @@ body:has(.rs) {
 	left: 5px;
 	width: 170px;
 	height: 43px;
-	border-radius: var(--round-pill);
+	border-radius: var(--radius-pill);
 	background: var(--grey-100);
 	box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
 	transition:
@@ -186,7 +186,7 @@ body:has(.rs) {
 	display: grid;
 	place-items: center;
 	height: 43px;
-	border-radius: var(--round-pill);
+	border-radius: var(--radius-pill);
 	font-size: var(--size-ui);
 	font-weight: 500;
 	letter-spacing: -0.3px;
@@ -313,7 +313,7 @@ body:has(.rs) {
 	z-index: 3;
 	margin-top: -100svh;
 	padding: 112px 0 244px;
-	border-radius: var(--radius, var(--round-panel)) var(--radius, var(--round-panel)) 0 0;
+	border-radius: var(--radius, var(--radius-panel)) var(--radius, var(--radius-panel)) 0 0;
 	background: var(--panel);
 	color: var(--grey-100);
 }
@@ -501,7 +501,7 @@ body:has(.rs) {
 	top: 24px;
 	width: calc((var(--b) - var(--a)) / var(--total) * 100%);
 	height: 40px;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	background: var(--on);
 	transition: background-color var(--fast) var(--turn, 0ms);
 }
@@ -624,7 +624,7 @@ body:has(.rs) {
 	min-height: 180px;
 	margin-bottom: 28px;
 	padding: 32px 32px 22px;
-	border-radius: var(--round-card);
+	border-radius: var(--radius-card-small);
 	background: var(--grey-8);
 	overflow: hidden;
 }
@@ -648,6 +648,10 @@ body:has(.rs) {
 
 .rs-did__text p + p {
 	margin-top: 14px;
+}
+
+.rs :is(.rs-did__text .btn, .rs-slot__btn):not(.is-in) {
+	box-shadow: none;
 }
 
 .rs-did__text .btn {
@@ -708,7 +712,7 @@ html:not(.js) .rs-did__pic {
 	bottom: calc(100% + 0px);
 	translate: -50% 0;
 	padding: 6px 14px;
-	border-radius: var(--round-tile);
+	border-radius: var(--radius-tile);
 	background: var(--grey-100);
 	font: var(--label);
 	letter-spacing: var(--label-space);
@@ -1008,7 +1012,7 @@ html:not(.js) .rs-say {
 	height: 744px;
 	margin-inline: auto;
 	padding: 0 72px 0 64px;
-	border-radius: var(--round-panel);
+	border-radius: var(--radius-panel);
 	overflow: hidden;
 	background: var(--ink);
 	color: var(--grey-100);
@@ -1060,7 +1064,7 @@ html:not(.js) .rs-say {
 	width: 320px;
 	height: 453px;
 	max-width: none;
-	border-radius: var(--round-small);
+	border-radius: var(--radius-small);
 	object-fit: cover;
 	object-position: 50% 0;
 	transition: bottom var(--calm) var(--ease-soft);

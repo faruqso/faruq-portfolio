@@ -3,9 +3,9 @@
 /* Tape case study. Only what this page does its own way; the shared parts are in case.css. */
 
 .tp {
-	--edge: 24px;
+	--layout-panel-margin: 24px;
 	--frame: 1392;
-	--round-panel: 32px;
+	--radius-panel: 32px;
 	--navy: #1f3f6b;
 	--night: #141b26;
 	--red: #d63a25;
@@ -1388,7 +1388,7 @@
 
 @media (max-width: 1279px) {
 	.tp {
-		--edge: 16px;
+		--layout-panel-margin: 16px;
 	}
 
 	.tp .cp-head {
@@ -1489,9 +1489,9 @@
 
 @media (max-width: 767px) {
 	.tp {
-		--edge: 8px;
+		--layout-panel-margin: 8px;
 		--frame: 374;
-		--round-panel: 28px;
+		--radius-panel: 28px;
 	}
 
 	.tp .d-only {

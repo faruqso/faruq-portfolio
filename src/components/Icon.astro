@@ -1,0 +1,35 @@
+---
+/** The site's drawn icons (Figma: Icons). Buttons and controls use these, never a typed arrow character. */
+const icons = {
+	'arrow-right': [20, 1.5, 'M4.17 10H15.83M10.83 5l5 5-5 5'],
+	'arrow-left': [20, 1.5, 'M15.83 10H4.17M9.17 5l-5 5 5 5'],
+	'arrow-down': [20, 1.5, 'M10 4.17V15.83M15 10.83l-5 5-5-5'],
+	external: [16, 1.33, 'M4.67 11.33L11.33 4.67M6 4.67h5.33V10'],
+	/** The Live button's own arrow. */
+	live: [12, 2, 'M1 11L11 1M3 1h8v8'],
+	pause: [20, 1.5, 'M7 5v10M13 5v10'],
+	play: [20, 1.5, 'M7 5l8 5-8 5z'],
+	'chevron-left': [16, 1.6, 'M10 4L6 8l4 4'],
+	'chevron-right': [16, 1.6, 'M6 4l4 4-4 4'],
+} as const;
+
+export type IconName = keyof typeof icons;
+type Props = { name: IconName; size?: number; class?: string; [attribute: string]: unknown };
+
+const { name, size, class: className, ...rest } = Astro.props;
+const [box, stroke, path] = icons[name];
+---
+
+<svg
+	class:list={['icon', className]}
+	width={size ?? box}
+	height={size ?? box}
+	style={`--icon:${size ?? box}px`}
+	viewBox={`0 0 ${box} ${box}`}
+	fill="none"
+	stroke="currentColor"
+	stroke-width={stroke}
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	aria-hidden="true"
+	{...rest}><path d={path}></path></svg>

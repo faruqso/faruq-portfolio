@@ -65,7 +65,7 @@ body:has(.home) {
 }
 
 .wrap {
-	width: min(100% - 2 * var(--pad), 1280px);
+	width: min(100% - 2 * var(--layout-margin), 1280px);
 	margin-inline: auto;
 }
 
@@ -86,18 +86,49 @@ body:has(.home) {
 	overflow: hidden;
 	isolation: isolate;
 	border: 0;
-	border-radius: var(--round-pill);
+	border-radius: var(--radius-pill);
 	padding: 0;
 	-webkit-tap-highlight-color: transparent;
 }
 
 .btn {
-	min-height: 50px;
+	min-height: 49px;
 	padding: 0 24px;
 	font-size: var(--size-ui);
 	font-weight: 500;
 	letter-spacing: -0.3px;
 	white-space: nowrap;
+}
+
+/* Forms, the lead pages and Book a call. */
+.btn--large {
+	min-height: 60px;
+	padding: 0 28px;
+	font-size: var(--size-body);
+	letter-spacing: -0.02em;
+}
+
+/* The link to a project's own site. A page gives it its colours with --live and --live-ink. */
+.btn--live {
+	min-height: 56px;
+	padding: 0 24px 0 28px;
+	font-size: var(--size-lead);
+	letter-spacing: 0;
+}
+
+/* The menu's and the footer's. */
+.btn--pill {
+	min-width: 160px;
+	min-height: 52px;
+	letter-spacing: 0;
+}
+
+/* Two classes, so a page's rule for its drawings never stretches one. */
+.home .icon {
+	display: block;
+	flex: none;
+	width: var(--icon);
+	height: var(--icon);
 }
 
 .fill {
@@ -123,8 +154,7 @@ body:has(.home) {
 }
 
 .btn__label,
-.mbtn__icon,
-.round [data-mag-inner] {
+.mbtn__icon {
 	display: block;
 }
 
@@ -138,8 +168,9 @@ body:has(.home) {
 
 .btn__roll > span {
 	display: flex;
+	align-items: center;
 	justify-content: center;
-	gap: 9px;
+	gap: 8px;
 	transition:
 		transform 0.45s var(--ease-soft),
 		color 0.25s ease;
@@ -150,6 +181,10 @@ body:has(.home) {
 	inset: 100% 0 auto;
 }
 
+.btn--live .btn__roll > span {
+	gap: 12px;
+}
+
 .is-in .btn__roll > span {
 	transform: translateY(-100%);
 }
@@ -157,7 +192,17 @@ body:has(.home) {
 .btn--dark,
 .round--dark {
 	background: var(--black);
-	color: var(--grey-100);
+	color: var(--text-on-dark);
+}
+
+.round--dark,
+.btn--dark.btn--large {
+	background: var(--ink);
+}
+
+.btn--dark.btn--live {
+	background: var(--live, var(--grey-8));
+	color: var(--live-ink, var(--text-on-dark));
 }
 
 .btn--dark > .fill,
@@ -167,30 +212,64 @@ body:has(.home) {
 
 .btn--dark.is-in,
 .round--dark.is-in {
-	color: var(--black);
-	box-shadow: inset 0 0 0 1px var(--grey-84);
+	color: var(--ink);
+	box-shadow: inset 0 0 0 1px var(--button-line);
 }
 
 .btn--light,
+.btn--outline,
 .round--light {
 	background: var(--grey-100);
 	color: var(--black);
-	box-shadow: inset 0 0 0 1px var(--grey-84);
+	box-shadow: inset 0 0 0 1px var(--button-line);
+}
+
+.btn--light:is(.btn--large, .btn--live) {
+	color: var(--ink);
+	box-shadow: none;
+}
+
+.btn--light.btn--live {
+	color: var(--live, var(--ink));
+}
+
+.btn--pill {
+	color: var(--ink);
+	box-shadow: inset 0 0 0 1px var(--line-footer);
+}
+
+.btn--outline {
+	color: var(--ink);
+	box-shadow: inset 0 0 0 1px var(--button-outline);
+}
+
+.round--light {
+	color: var(--ink);
+	box-shadow: inset 0 0 0 1px var(--icon-button-line);
 }
 
 .btn--light > .fill,
+.btn--outline > .fill,
 .round--light > .fill {
 	background: var(--ink);
 }
 
-.btn--light.is-in,
-.round--light.is-in {
-	color: var(--grey-100);
+:is(.btn--light, .btn--outline, .round--light).is-in {
+	color: var(--text-on-dark);
+}
+
+/* On a dark panel the button is as black as the panel once it fills, so it keeps an edge. */
+[data-dark] .btn--light.is-in {
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
 }
 
 .btn--outline-dark {
-	color: var(--grey-100);
+	color: var(--text-on-dark);
 	box-shadow: inset 0 0 0 1px var(--grey-23);
+}
+
+.btn--outline-dark.btn--large:not(.is-in) {
+	box-shadow: inset 0 0 0 1px var(--button-outline-dark);
 }
 
 .btn--outline-dark > .fill {
@@ -198,7 +277,23 @@ body:has(.home) {
 }
 
 .btn--outline-dark.is-in {
-	color: var(--black);
+	color: var(--ink);
+}
+
+/* Waiting: there is something to do first. */
+.btn[aria-disabled='true'] {
+	background: var(--button-waiting);
+	color: var(--button-waiting-text);
+	box-shadow: none;
+}
+
+.btn[aria-disabled='true'] > .fill {
+	display: none;
+}
+
+.round [data-mag-inner] {
+	display: grid;
+	place-items: center;
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -212,11 +307,11 @@ body:has(.home) {
 
 .pill {
 	padding: 5px 10px;
-	border: 1px solid var(--grey-86);
-	border-radius: var(--round-pill);
-	font: 500 11px/normal var(--mono);
-	letter-spacing: var(--label-space);
-	color: var(--grey-36);
+	border: 1px solid var(--line-hairline);
+	border-radius: var(--radius-pill);
+	font: 500 12px/16px var(--mono);
+	white-space: nowrap;
+	color: var(--text-nav);
 }
 
 /* ---------- Header and logo (Dev spec 03) ---------- */
@@ -238,7 +333,7 @@ body:has(.home) {
 	font-size: var(--size-ui);
 	font-weight: 500;
 	letter-spacing: -0.2px;
-	color: var(--grey-36);
+	color: var(--text-nav);
 	margin-right: 1px;
 }
 
@@ -251,7 +346,7 @@ body:has(.home) {
 	display: block;
 	width: 150px;
 	height: 44px;
-	color: var(--black);
+	color: var(--text-deep);
 }
 
 .logo__line {
@@ -302,7 +397,7 @@ body:has(.home) {
 }
 
 .logo__letter--grey {
-	color: var(--logo-soft, var(--grey-54));
+	color: var(--logo-soft, var(--text-muted));
 }
 
 /* The f's own dot, and the full stop the line turns into. Both turn and grow round the middle of the dot itself. */
@@ -531,7 +626,7 @@ body:has(.home) {
 
 .menu__kicker {
 	font: 500 12px/normal var(--mono);
-	color: var(--grey-60);
+	color: var(--text-on-dark-quiet);
 	margin-bottom: 55px !important;
 }
 
@@ -547,11 +642,6 @@ body:has(.home) {
 	flex: none;
 }
 
-.menu__cta .btn {
-	letter-spacing: 0;
-	min-width: 160px;
-}
-
 .home .menu__socials {
 	display: flex;
 	flex-wrap: wrap;
@@ -559,7 +649,7 @@ body:has(.home) {
 	margin-top: auto;
 	padding-top: 32px;
 	font-size: var(--size-note);
-	color: var(--grey-60);
+	color: var(--text-on-dark-quiet);
 }
 
 .menu__socials a:hover {
@@ -651,7 +741,6 @@ body:has(.home) {
 .round {
 	width: 52px;
 	height: 52px;
-	font-size: var(--size-lead);
 }
 
 /* ---------- Footer (Dev spec 10) ---------- */
@@ -669,7 +758,7 @@ body:has(.home) {
 	min-height: max(852px, calc(100svh - 48px));
 	overflow: hidden;
 	border-radius: 24px;
-	background: var(--grey-93);
+	background: var(--surface-footer);
 }
 
 /* .ft comes first so a page's own h2 rule never reaches this title. */
@@ -684,7 +773,7 @@ body:has(.home) {
 .ft .ft__title span {
 	display: block;
 	margin-top: -4px;
-	color: var(--grey-54);
+	color: var(--text-quiet);
 }
 
 .ft__next {
@@ -710,14 +799,11 @@ body:has(.home) {
 
 .ft small {
 	font: 500 13px/normal var(--mono);
-	color: var(--grey-54);
+	color: var(--text-nav);
 }
 
 .ft__cta {
-	min-width: 160px;
-	min-height: 52px;
 	margin-bottom: 17px;
-	letter-spacing: 0;
 }
 
 .ft__info {
@@ -763,7 +849,7 @@ body:has(.home) {
 	display: block;
 	padding: 10px 16px;
 	border: 1px solid var(--grey-84);
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	font-size: var(--size-small);
 	line-height: 18px;
 }
@@ -777,7 +863,7 @@ body:has(.home) {
 	margin-top: 20px;
 	font-size: var(--size-body);
 	line-height: 22px;
-	color: var(--grey-54);
+	color: var(--text-nav);
 	overflow-wrap: anywhere;
 }
 
@@ -786,7 +872,7 @@ body:has(.home) {
 	display: grid;
 	grid-template-columns: 572px 1fr;
 	font: 500 13px/normal var(--mono);
-	color: var(--grey-54);
+	color: var(--text-nav);
 }
 
 .ft__mark {
@@ -794,25 +880,96 @@ body:has(.home) {
 	place-content: start center;
 	padding-top: 99px;
 	border-left: 1px solid var(--grey-84);
+	font-size: min(123px, 8.542vw);
 }
 
-.ft__mark span {
-	display: grid;
-	place-items: center;
-	width: 300px;
-	height: 300px;
-	border: 6px solid var(--ink);
-	border-radius: 50%;
-	font-size: 150px;
+/* The button keeps the ring's own box, so the hover area stays put while the mark inside glides. */
+.fmark {
+	position: relative;
+	display: block;
+	width: 2.7805em;
+	height: 2.439em;
+	padding: 0;
+	border: 0;
+	border-radius: 40%;
+	background: none;
+	color: var(--text-deep);
+	letter-spacing: 0;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.ft .fmark {
+	font-size: inherit;
+}
+
+.fmark:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 4px;
+}
+
+.fmark__in {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.fmark__line {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.fmark__line path {
+	stroke-dasharray: 1 1.01;
+}
+
+.fmark__word {
+	position: absolute;
+	left: 1.0362em;
+	top: 0.5545em;
 	font-weight: 700;
-	line-height: 1;
+	/* The cut the letters' places were measured in. */
+	font-variation-settings: 'opsz' 14;
+	line-height: 1.302;
+}
+
+.fmark__word span {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.fmark__word .fmark__letter,
+.fmark__word .fmark__stop {
+	opacity: 0;
+}
+
+.fmark__word .fmark__letter--grey {
+	color: var(--text-muted);
+}
+
+.fmark__word .fmark__dot {
+	left: 0.4em;
+}
+
+.fmark__word .fmark__stop {
+	left: 1.102em;
+	top: 0.825em;
+}
+
+/* Round the middle of the dot itself. */
+.fmark__dot,
+.fmark__stop {
+	transform-origin: 0.125em 0.925em;
 }
 
 /* ---------- 768–1279px: the desktop layout, tightened (not designed in Figma) ---------- */
 
 @media (max-width: 1279px) {
 	body:has(.home) {
-		--pad: 40px;
+		--layout-margin: 40px;
 	}
 
 	.hd {
@@ -823,19 +980,73 @@ body:has(.home) {
 		right: 32px;
 	}
 
-	.ft__info,
-	.ft__legal {
-		grid-template-columns: 1fr;
+	/* The question takes three lines here. */
+	.ft .ft__title {
+		line-height: 1.06;
 	}
 
-	.ft__mark span {
-		width: 220px;
-		height: 220px;
-		font-size: 110px;
+	.ft .ft__title span {
+		margin-top: 0;
+	}
+
+	.ft__info {
+		grid-template-columns: 1fr;
+		grid-template-rows: 1fr auto auto;
+	}
+
+	.ft__legal {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		margin-top: 10px;
+	}
+}
+
+/* The footer's tablet drawing, at 768. */
+@media (min-width: 768px) and (max-width: 1023px) {
+	.ft__card {
+		grid-template-columns: 480fr 240fr;
+		min-height: 952px;
+	}
+
+	.ft .ft__title {
+		padding-right: 24px;
+		font-size: 47px;
+		line-height: 50px;
+	}
+
+	.ft .ft__title span {
+		margin-top: 0;
+	}
+
+	.ft__next {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		padding: 44px 24px 38px 29px;
 	}
 
 	.ft__page {
-		font-size: var(--size-quote);
+		flex: 1;
+		justify-content: flex-start;
+		gap: 57px;
+		font-size: 42px;
+	}
+
+	.ft__cta {
+		margin-bottom: 0;
+	}
+
+	.ft__mark {
+		padding-top: 119px;
+		font-size: 74px;
+	}
+}
+
+/* The lead pages turn into their phone layout here, and the large button with them. */
+@media (max-width: 1023px) {
+	.btn--large {
+		min-height: 56px;
 	}
 }
 
@@ -843,7 +1054,7 @@ body:has(.home) {
 
 @media (max-width: 767px) {
 	body:has(.home) {
-		--pad: 16px;
+		--layout-margin: 16px;
 	}
 
 	/* :root makes hiding win, whatever a page's own rules say. */
@@ -894,6 +1105,21 @@ body:has(.home) {
 		height: 44px;
 	}
 
+	.home .round .icon {
+		width: 18px;
+		height: 18px;
+	}
+
+	.btn--live {
+		min-height: 50px;
+		padding: 0 20px 0 24px;
+		font-size: var(--size-body);
+	}
+
+	.btn--live .btn__roll > span {
+		gap: 10px;
+	}
+
 	.ft {
 		padding: 12px;
 	}
@@ -901,7 +1127,8 @@ body:has(.home) {
 	.ft__card {
 		display: flex;
 		flex-direction: column;
-		min-height: 736px;
+		min-height: 1000px;
+		border-radius: 20px;
 	}
 
 	.ft .ft__title {
@@ -927,14 +1154,30 @@ body:has(.home) {
 	}
 
 	.ft__info {
-		display: flex;
-		flex: 1;
-		flex-direction: column;
-		gap: 26px;
-		padding: 29px 24px 30px;
+		display: contents;
+	}
+
+	.ft__sitemap,
+	.ft__contact,
+	.home .ft__legal {
+		margin-inline: 24px;
+	}
+
+	.ft__contact {
+		margin-top: 25px;
+		padding-bottom: 23px;
+	}
+
+	/* The mark stands between the contact lines and the small print. */
+	.ft__mark {
+		padding-top: 20px;
+		border-top: 1px solid var(--grey-84);
+		border-left: 0;
+		font-size: min(96px, 24.6vw);
 	}
 
 	.ft__sitemap {
+		margin-top: 29px;
 		display: grid;
 		grid-template-columns: 146fr 172fr;
 		gap: 14px 0;
@@ -970,9 +1213,11 @@ body:has(.home) {
 
 	.home .ft__legal {
 		display: flex;
+		flex-direction: row;
+		order: 1;
 		justify-content: space-between;
 		margin-top: auto;
-		padding-right: 14px;
+		padding: 21px 14px 30px 0;
 		font-size: var(--size-label);
 	}
 
@@ -1004,10 +1249,6 @@ body:has(.home) {
 		margin-top: 43px;
 	}
 
-	.menu__cta .btn {
-		min-height: 52px;
-	}
-
 	.home .menu__socials {
 		gap: 14px;
 		font-size: var(--size-small);
@@ -1032,6 +1273,18 @@ body:has(.home) {
 	.logo__word .logo__letter,
 	.logo__word .logo__stop {
 		transition: opacity 0.15s;
+	}
+
+	.fmark.is-open :is(.fmark__line, .fmark__dot) {
+		opacity: 0;
+	}
+
+	.fmark.is-open :is(.fmark__letter, .fmark__stop) {
+		opacity: 1;
+	}
+
+	.fmark.is-open .fmark__in {
+		translate: -0.945em -0.385em;
 	}
 
 	.logo.is-open .logo__line,

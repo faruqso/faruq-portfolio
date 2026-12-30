@@ -135,7 +135,7 @@
 .photo__card img {
 	width: 100%;
 	height: 100%;
-	border-radius: var(--round-small);
+	border-radius: var(--radius-small);
 	object-fit: cover;
 }
 
@@ -265,7 +265,7 @@
 	--card: min(640px, calc(100svh - var(--stick) - 16px));
 	/* Header and cards release together once the last card has pinned. */
 	--release: calc(var(--stick) + var(--card) + (var(--n) - 1) * 10px - var(--head) - 72px);
-	width: min(100% - 2 * var(--pad), 1280px);
+	width: min(100% - 2 * var(--layout-margin), 1280px);
 	margin-inline: auto;
 }
 
@@ -330,7 +330,7 @@
 	margin-bottom: calc((var(--n) - 1 - var(--k)) * 10px);
 	padding: 40px;
 	border: 1px solid var(--grey-15);
-	border-radius: var(--round-card);
+	border-radius: var(--radius-card-small);
 	background: var(--grey-8);
 	transform-origin: 50% 0;
 }
@@ -348,12 +348,12 @@
 	align-items: center;
 	gap: 12px;
 	font: 500 13px/normal var(--mono);
-	color: var(--grey-54);
+	color: var(--text-on-dark-quiet);
 }
 
 .case__index b {
 	padding: 5px 10px;
-	border-radius: var(--round-pill);
+	border-radius: var(--radius-pill);
 	background: var(--grey-15);
 	font-size: var(--size-label);
 	font-weight: 500;
@@ -370,7 +370,7 @@
 .case__desc {
 	font-size: var(--size-lead);
 	line-height: 27px;
-	color: var(--grey-60);
+	color: var(--text-on-dark-quiet);
 }
 
 .case__bottom {
@@ -386,27 +386,26 @@
 }
 
 .case dt {
-	font: 500 11px/normal var(--mono);
+	font: 500 12px/normal var(--mono);
 	letter-spacing: var(--label-space);
-	color: var(--grey-42);
+	color: var(--text-on-dark-quiet);
 }
 
 .home .case dd {
-	margin-top: 5px;
+	margin-top: 6px;
 	font-size: var(--size-note);
 	font-weight: 500;
 	line-height: normal;
 	color: var(--grey-90);
 }
 
+.home .case__btn:not(.is-in) {
+	box-shadow: none;
+}
+
 .case__btn {
 	min-height: 47px;
 	padding: 0 20px;
-}
-
-/* White buttons on the dark panel keep an edge once they fill black. */
-.wk .btn.is-in {
-	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
 }
 
 /* Keeps the visual’s own shape, so its sides are never cut off. */
@@ -458,7 +457,7 @@
 }
 
 .wk__head--side {
-	width: min(100% - 2 * var(--pad), 1280px);
+	width: min(100% - 2 * var(--layout-margin), 1280px);
 	margin-inline: auto;
 }
 
@@ -487,8 +486,8 @@
 
 .home .fan__card {
 	display: block;
-	padding: 12px 12px 18px;
-	border-radius: var(--round-box);
+	padding: 12px;
+	border-radius: 18px;
 	background: var(--grey-100);
 	color: var(--ink);
 	box-shadow: 0 10px 30px rgb(0 0 0 / 0.3);
@@ -497,21 +496,22 @@
 .fan__image {
 	width: 100%;
 	height: auto;
-	aspect-ratio: 214 / 216;
-	border-radius: 12px;
+	aspect-ratio: 216 / 244;
+	border-radius: 10px;
 	object-fit: cover;
 	background: var(--grey-84);
 }
 
 .fan__card h3 {
-	margin: 16px 0 12px !important;
+	margin: 8px 0 !important;
 	font-size: var(--size-name);
+	line-height: 28px;
 	letter-spacing: -0.4px;
 }
 
 .fan__card p {
-	font: 500 11px/normal var(--mono);
-	color: var(--grey-47);
+	font: 500 12px/18px var(--mono);
+	color: var(--text-nav);
 }
 
 .home .fan__card:focus-visible {
@@ -584,8 +584,7 @@
 	grid-area: 2 / 1;
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
-	gap: 16px;
+	gap: 28px;
 	margin-top: 16px;
 	visibility: hidden;
 }
@@ -595,11 +594,12 @@
 }
 
 .quote blockquote {
+	min-height: 200px;
 	font-size: var(--size-quote);
 	font-weight: 500;
 	line-height: 50px;
 	letter-spacing: -1.4px;
-	color: var(--black);
+	color: var(--text-primary);
 }
 
 .quote__slide.is-active blockquote .q {
@@ -625,26 +625,27 @@
 	place-items: center;
 	width: 52px;
 	height: 52px;
-	border: 1px solid var(--grey-86);
-	border-radius: var(--round-tile);
-	background: var(--grey-93);
-	font: 500 10px var(--mono);
-	color: var(--grey-47);
+	flex: none;
+	border: 1px solid var(--line-hairline);
+	border-radius: var(--radius-tile);
+	background: var(--grey-100);
 }
 
 .quote__who {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
+	width: 240px;
 	font-size: var(--size-note);
-	line-height: normal;
-	color: var(--grey-36);
+	line-height: 20px;
+	color: var(--text-nav);
 }
 
 .quote__who strong {
 	font-size: var(--size-body);
 	font-weight: 500;
-	color: var(--black);
+	line-height: 22px;
+	color: var(--text-primary);
 }
 
 .quote__controls {
@@ -682,6 +683,18 @@
 .quote__arrows {
 	display: flex;
 	gap: 10px;
+}
+
+.home [data-pause]:not(.is-stopped) [data-icon='play'],
+.home [data-pause].is-stopped [data-icon='pause'] {
+	display: none;
+}
+
+/* Nothing moves by itself, so there is nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+	.quote [data-pause] {
+		display: none;
+	}
 }
 
 .kw__label {
@@ -740,7 +753,7 @@
 	min-height: 236px;
 	margin-right: 20px;
 	padding: 24px;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	background: #f4f4f4;
 	transition:
 		translate 0.25s var(--ease-soft),
@@ -844,12 +857,6 @@
 	background: var(--grey-86);
 }
 
-.proof .btn {
-	min-height: 48px;
-	padding-inline: 22px;
-	font-size: var(--size-note);
-}
-
 .proof strong {
 	font-size: 48px;
 	font-weight: 500;
@@ -936,17 +943,28 @@
 }
 
 .ptag--preview {
-	width: 220px;
-	white-space: normal;
+	padding: 12px;
+	border: 1px solid var(--line-hairline);
+	border-radius: 16px;
+	background: var(--grey-100);
+	color: var(--text-primary);
 }
 
-.ptag--preview::before {
-	content: '';
+.ptag--preview img {
 	display: block;
-	height: 100px;
-	margin-bottom: 6px;
-	border-radius: 6px;
-	background: var(--grey-15);
+	width: 256px;
+	height: 150px;
+	border-radius: 10px;
+	object-fit: cover;
+}
+
+.ptag--preview span {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 10px;
+	font-weight: 500;
+	line-height: 20px;
 }
 
 /* ---------- 768–1279px: the desktop layout, tightened (not designed in Figma) ---------- */
@@ -1090,7 +1108,7 @@
 	}
 
 	.hero__ctas .btn {
-		min-height: 52px;
+		min-height: 51px;
 	}
 
 	.hero__proof-m {
@@ -1150,11 +1168,11 @@
 	}
 
 	.case__index b {
-		font-size: 11px;
+		padding: 4px 8px;
 	}
 
-	.case__btn,
-	.proof .btn {
+	.case__btn {
+		min-height: 48px;
 		font-size: var(--size-note);
 		letter-spacing: 0;
 	}
@@ -1240,7 +1258,7 @@
 	}
 
 	.fan__image {
-		aspect-ratio: 194 / 216;
+		aspect-ratio: 196 / 236;
 	}
 
 	.fan__item:nth-child(even) {
@@ -1282,8 +1300,19 @@
 
 	.quote blockquote {
 		font-size: 26px;
+		min-height: 224px;
 		line-height: 32px;
-		letter-spacing: -0.8px;
+		letter-spacing: -0.6px;
+	}
+
+	.home .quote__slide {
+		gap: 24px;
+	}
+
+	.quote__who {
+		width: auto;
+		flex: 0 1 184px;
+		min-width: 0;
 	}
 
 	.quote__controls {
@@ -1346,7 +1375,7 @@
 		width: 6px;
 		height: 6px;
 		border-radius: 3px;
-		background: #d0d0d0;
+		background: #d1d1d1;
 		transition: width var(--fast);
 	}
 

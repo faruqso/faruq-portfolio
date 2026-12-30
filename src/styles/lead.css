@@ -61,33 +61,14 @@
 
 /* Text column, and the panels that reach further out. */
 .ld-text {
-	width: min(100% - 2 * var(--pad), var(--wide));
+	width: min(100% - 2 * var(--layout-margin), var(--wide));
 	margin-inline: auto;
 }
 
 .ld-panel {
 	width: min(100% - 32px, 1408px);
 	margin-inline: auto;
-	border-radius: var(--round-panel);
-}
-
-.ld .ld-btn {
-	min-height: 60px;
-	font-size: var(--size-body);
-	letter-spacing: -0.02em;
-}
-
-.ld .btn--outline-dark:not(.is-in) {
-	color: var(--grey-100);
-	box-shadow: inset 0 0 0 1px var(--grey-29);
-}
-
-.ld .btn__roll > span {
-	gap: 0.12em;
-}
-
-.ld .btn--dark {
-	background: var(--ink);
+	border-radius: var(--radius-panel);
 }
 
 .ld-tick {
@@ -176,7 +157,7 @@
 
 	.ld-panel {
 		width: min(100% - 16px, var(--col));
-		border-radius: var(--round-card);
+		border-radius: var(--radius-card-small);
 	}
 
 	.ld-end {

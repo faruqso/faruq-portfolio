@@ -1,5 +1,6 @@
 ---
 import { featuredQuotes, links, stats, upworkReviews } from '../../data/home';
+import IconButton from '../IconButton.astro';
 import MagButton from './MagButton.astro';
 
 const two = (n: number) => String(n).padStart(2, '0');
@@ -19,7 +20,7 @@ const two = (n: number) => String(n).padStart(2, '0');
 					<figure class:list={['quote__slide', { 'is-active': i === 0 }]}>
 						<blockquote data-split>{q.quote}</blockquote>
 						<figcaption>
-							<span class="quote__logo" aria-hidden="true">{q.initials}</span>
+							<span class="quote__logo"><img src={q.logo} alt="" width="42" height="42" loading="lazy" decoding="async" /></span>
 							<span class="quote__who">
 								<strong>{q.name}</strong>
 								<span>{q.role}</span>
@@ -38,14 +39,9 @@ const two = (n: number) => String(n).padStart(2, '0');
 				{featuredQuotes.map(() => <span><i /></span>)}
 			</div>
 			<div class="quote__arrows">
-				<button type="button" class="round round--light" data-prev data-magnetic="round" aria-label="Previous quote">
-					<span class="fill" aria-hidden="true"></span>
-					<span data-mag-inner>←</span>
-				</button>
-				<button type="button" class="round round--dark" data-next data-magnetic="round" aria-label="Next quote">
-					<span class="fill" aria-hidden="true"></span>
-					<span data-mag-inner>→</span>
-				</button>
+				<IconButton icon="arrow-left" label="Previous review" variant="light" data-prev />
+				<IconButton icon="arrow-right" label="Next review" variant="dark" data-next />
+				<IconButton icon={['pause', 'play']} label="Pause reviews" variant="light" data-pause />
 			</div>
 		</div>
 	</div>
@@ -97,6 +93,6 @@ const two = (n: number) => String(n).padStart(2, '0');
 				))
 			}
 		</ul>
-		<MagButton href={links.upwork} label="See my Upwork profile" arrow="↗" variant="dark" />
+		<MagButton href={links.upwork} label="See my Upwork profile" arrow="external" variant="dark" />
 	</div>
 </section>

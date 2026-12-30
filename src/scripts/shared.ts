@@ -444,9 +444,109 @@ export function setUpMenu(onToggle: () => void) {
 	return { covers: () => open || covers };
 }
 
-/* ---------- Footer clock ---------- */
+/* ---------- Footer: the clock and "faruqso." (Dev spec 15) ---------- */
 
-export function setUpClock() {
+export function setUpFooter() {
+	setUpClock();
+	setUpFooterMark();
+}
+
+/** How long the footer's mark takes to open, in seconds. Closing is the same backwards, FOLD_SPEED faster. */
+const MARK_OPEN = 1.05;
+const easeGlide = bezier(0.5, 0, 0.2, 1);
+
+function setUpFooterMark() {
+	const mark = $('[data-footer-mark]')!;
+	const whole = $('.fmark__in', mark)!;
+	const line = $<SVGElement>('.fmark__line', mark)!;
+	const path = $<SVGPathElement>('path', line)!;
+	const letters = $$('.fmark__letter', mark);
+	const dot = $('.fmark__dot', mark)!;
+	const stop = $('.fmark__stop', mark)!;
+	const moved = [whole, line, path, dot, stop, ...letters];
+	let hovered = false;
+	let pressed = false; // by a tap or the keyboard
+	let open = false;
+	let t = 0;
+	let last = 0;
+	let frame = 0;
+
+	const draw = () => {
+		const part = (start: number, length: number) => clamp((t - start) / length);
+		const glide = easeGlide(part(0.1, 0.7));
+		whole.style.transform = glide ? `translate(${-0.945 * glide}em, ${-0.385 * glide}em)` : '';
+		dot.style.opacity = String(1 - easeOut(part(0, 0.12)));
+
+		// Winds back to a dot, which then runs along the second line and becomes the full stop.
+		path.style.strokeDashoffset = String(0.988 * easeLetters(part(0.1, 0.45)));
+		line.style.opacity = String(1 - part(0.55, 0.01));
+		letters.forEach((letter, i) => {
+			const second = i > 3;
+			const p = easeLetters(second ? part(0.6 + (i - 4) * 0.08, 0.35) : part(0.15 + i * 0.05, 0.4));
+			letter.style.opacity = String(p);
+			letter.style.transform = p < 1 ? `translateY(${(second ? 0.15 : 0.3) * (1 - p)}em)` : '';
+		});
+		const run = easeLetters(part(0.55, 0.45));
+		stop.style.opacity = String(part(0.54, 0.01));
+		// No transform once it lands, so it is as sharp as the letters.
+		stop.style.transform = run < 0.9999 ? `translate(${-1.186 * (1 - run)}em, ${-0.11 * (1 - run)}em) scale(${0.5 + 0.5 * run})` : '';
+	};
+
+	const step = (now: number) => {
+		const passed = Math.max(now - last, 0) / 1000;
+		last = now;
+		t = clamp(t + (open ? passed : -passed * FOLD_SPEED), 0, MARK_OPEN);
+		draw();
+		frame = t === (open ? MARK_OPEN : 0) ? 0 : requestAnimationFrame(step);
+	};
+
+	const update = () => {
+		if ((hovered || pressed) === open) return;
+		open = !open;
+		mark.setAttribute('aria-expanded', String(open));
+		if (reduced.matches) {
+			// Only a short crossfade between the two.
+			cancelAnimationFrame(frame);
+			frame = 0;
+			t = open ? MARK_OPEN : 0;
+			for (const el of moved) for (const name of ['opacity', 'transform', 'stroke-dashoffset']) el.style.removeProperty(name);
+			mark.classList.toggle('is-open', open);
+			whole.animate([{ opacity: 0 }, { opacity: 1 }], 150);
+			return;
+		}
+		mark.classList.remove('is-open');
+		if (frame) return;
+		last = performance.now();
+		frame = requestAnimationFrame(step);
+	};
+
+	mark.addEventListener('pointerenter', (e) => {
+		hovered = e.pointerType !== 'touch';
+		update();
+	});
+	mark.addEventListener('pointerleave', () => {
+		hovered = false;
+		update();
+	});
+	// A mouse opens it by pointing, so its click does nothing. A tap, Enter and Space turn it over.
+	mark.addEventListener('click', (e) => {
+		if (hovered && e.detail) return;
+		pressed = !open;
+		hovered = false;
+		update();
+	});
+	mark.addEventListener('blur', () => {
+		pressed = false;
+		update();
+	});
+	new IntersectionObserver(([entry]) => {
+		if (entry.isIntersecting) return;
+		pressed = false;
+		update();
+	}).observe(mark);
+}
+
+function setUpClock() {
 	const el = $('[data-time]')!;
 	const format = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Lagos', hour: 'numeric', minute: '2-digit' });
 	const tick = () => (el.textContent = format.format(new Date()));
@@ -499,7 +599,7 @@ export function setUpFrame() {
 	addEventListener('scroll', schedule, { passive: true });
 	addEventListener('resize', schedule);
 	reduced.addEventListener('change', schedule);
-	setUpClock();
+	setUpFooter();
 	setUpLogo();
 	update();
 }

@@ -3,7 +3,7 @@
 /* Luxora Hotel case study. Only what this page does its own way; the shared parts are in case.css. */
 
 .lx {
-	--gold: #e2b768;
+	--gold: var(--project-accent);
 	--serif: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
 }
 
@@ -24,17 +24,6 @@
 	font-family: var(--serif);
 	font-weight: 500;
 	letter-spacing: 0;
-}
-
-/* The live site's gold, on both of its buttons (Shared note 11). */
-.lx :is(.lx-gold, .lx-live .btn) {
-	background: var(--gold);
-	color: #12182a;
-}
-
-.lx :is(.lx-gold, .lx-live .btn).is-in {
-	color: #12182a;
-	box-shadow: none;
 }
 
 /* ---------- Opening (LX 02) ---------- */

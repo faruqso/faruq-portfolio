@@ -30,11 +30,11 @@ const cloud = 'M9 33a11 11 0 0 1 0-22 17 17 0 0 1 31-2 12 12 0 0 1 2 24Z';
 	image="/images/work/all/luxora-hotel-1400.webp"
 	more={['photora', 'power-craft', 'clay-eats', 'tape']}
 	class="lx"
-	theme="--ink:#12182a;--tint:linear-gradient(#0c1530, #1c2c50);--tint-label:#e2b768;--tint-text:#c9d2e6;--accent:#12182a;--accent-ink:#e2b768"
+	theme="--project-accent:#e2b768;--project-on-accent:#12182a;--project-dark:#12182a;--project-soft:#f3ece0;--project-soft-text:#7a5416;--ink:#12182a;--tint:linear-gradient(#0c1530, #1c2c50);--tint-label:var(--project-accent);--tint-text:#c9d2e6;--pin:var(--project-dark);--pin-ink:var(--project-accent);--live:var(--project-accent);--live-ink:var(--project-on-accent)"
 >
 	<Opening label="Luxora Hotel · 3D booking · Side project" title="A hotel you walk around before you book it" line={line} dark>
 		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
-			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" class="lx-gold" />
+			<MagButton href={site} label="Visit the live site" size="live" variant="dark" note="opens in a new tab" />
 		</div>
 		<div class="cp-open__behind" slot="behind">
 			<svg class="lx-stars" viewBox="0 0 1408 1000" preserveAspectRatio="xMidYMin slice" fill="#fff" aria-hidden="true">

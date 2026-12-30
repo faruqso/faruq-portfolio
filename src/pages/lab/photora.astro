@@ -29,11 +29,11 @@ const line = 'A concept portfolio for a portrait photographer. I wanted to see h
 	image="/images/work/all/photora-1400.webp"
 	more={['power-craft', 'plumbify', 'luxora-hotel', 'clay-eats']}
 	class="ph"
-	theme="--ink:#151217;--body:#544f56;--tint:linear-gradient(#1b1626, #0d0c0f);--tint-label:#e5b567;--tint-text:#cfc9d6"
+	theme="--project-accent:#e5b567;--project-on-accent:#151217;--project-dark:#151217;--project-soft:#f6eedf;--project-soft-text:#8a5f14;--ink:#151217;--body:#544f56;--tint:linear-gradient(#1b1626, #0d0c0f);--tint-label:var(--project-accent);--tint-text:#cfc9d6;--live:var(--project-accent);--live-ink:var(--project-on-accent)"
 >
 	<Opening label="Photora · Portfolio website · Side project" title="A photographer’s site made without opening Figma" line={line} dark>
 		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
-			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" class="ph-gold" />
+			<MagButton href={site} label="Visit the live site" size="live" variant="dark" note="opens in a new tab" />
 		</div>
 		<div class="cp-open__behind" slot="behind">
 			{

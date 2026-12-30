@@ -42,7 +42,7 @@
 
 @media (max-width: 767px) {
 	body:has(:is(.qa, .qw)) {
-		--pad: 16px;
+		--layout-margin: 16px;
 	}
 
 	:is(.qa, .qw) .cp-swipe {
