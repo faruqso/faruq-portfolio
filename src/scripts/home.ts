@@ -94,7 +94,7 @@ function setUpHero() {
 		tag.classList.add('is-on');
 	};
 
-	// Short viewports: shrink the whole composition so it still fits one screen.
+	// Short viewports: shrink the whole composition so it still fits one screen. Hero.astro does the same sum before the first paint.
 	const fit = () => {
 		inner.style.setProperty('--fit', '1');
 		const needed = inner.scrollHeight + 32;

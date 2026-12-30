@@ -37,6 +37,14 @@ import MagButton from './MagButton.astro';
 		</ul>
 		<p class="hero__proof-m m-only">5+ years · 40+ businesses<br />100% Job Success Score on Upwork</p>
 	</div>
+	{/* Before the first paint: on short screens the words would otherwise show big, then shrink. Same sum as `fit` in scripts/home.ts. */}
+	<script is:inline>
+		(() => {
+			const inner = document.querySelector('.hero__inner');
+			const height = inner.parentElement.clientHeight;
+			inner.style.setProperty('--fit', String(Math.min(1, height / (inner.scrollHeight + 32))));
+		})();
+	</script>
 	<Hello />
 	<div class="hero__dim" aria-hidden="true"></div>
 	<div class="ptag" aria-hidden="true" data-tag><small></small><span></span></div>
