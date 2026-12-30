@@ -23,6 +23,7 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
 <Layout
 	title={title}
 	description={description}
+	image="/images/og/resume.jpg"
 	jsonLd={webPageJsonLd({ title, description, url: absoluteUrl('/resume') })}
 	class="rs" data-resume data-as="designer" style={`--total:${total.toFixed(3)}`}
 >
