@@ -646,13 +646,12 @@
 	flex: 0 1 940px;
 }
 
-/* All reviews share one cell, so the tallest sets the height and nothing moves between them. */
+/* All reviews share the same two rows, words and client, so the tallest sets each height and nothing moves between them. */
 .home .quote__slide {
-	grid-area: 1 / 1;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	gap: 28px;
+	grid-area: 1 / 1 / span 2;
+	display: grid;
+	grid-template-rows: subgrid;
+	row-gap: 28px;
 	visibility: hidden;
 }
 
@@ -669,8 +668,12 @@
 	color: var(--black);
 }
 
-.quote__slide.is-active blockquote .q {
+/* In the hidden ones too, so every review wraps the same way when it is measured. */
+.quote__slide blockquote .q {
 	display: inline-block;
+}
+
+.quote__slide.is-active blockquote .q {
 	animation: rise 0.32s var(--ease-soft) calc(var(--line, 0) * 40ms) both;
 }
 
@@ -1488,7 +1491,7 @@
 	}
 
 	.home .quote__slide {
-		gap: 24px;
+		row-gap: 24px;
 	}
 
 	.quote__who {

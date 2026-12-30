@@ -47,6 +47,11 @@ Phones: case studies, the Header and Footer change at 767px, lead pages below 10
 | See it live | `src/components/case/SeeItLive.astro` |
 | Live button | `MagButton`, set by each case study page and inside `SeeItLive.astro` |
 | More projects | `src/components/case/MoreProjects.astro` |
+| Icons | `src/components/Icon.astro`. The home page draws every arrow with it; other pages still type theirs |
+| Icon button | `.round` in `home.css`, used by the reviews in `KindWords.astro` |
+| Client review, Company logo | `.quote__slide` and `.quote__logo` in `src/components/home/KindWords.astro`; words and logos in `featuredQuotes`, `src/data/home.ts` |
+| Home work card, Side project card | `.case` and `.fan__card` in `src/components/home/Work.astro`; lists in `src/data/home.ts` |
+| Project preview | `.peek` in `src/components/home/About.astro` |
 | Project card, Statement, Flow step, Stats row, Stat | No shared component in code yet. Make one the first time a page needs it. |
 
 In code, with no Figma component yet:
@@ -61,6 +66,8 @@ In code, with no Figma component yet:
 | Hello loader (Dev spec 12) | `src/components/home/Hello.astro` and `src/scripts/hello.ts` |
 
 Shared behaviour (menu, magnetic buttons, clock) is in `src/scripts/shared.ts`. Forms are in `src/scripts/forms.ts`.
+
+On phones the menu button leaves after 24px of scrolling down and is back after 8px up (`setUpMenuButton` in `shared.ts`). It always shows at the top of a page, on keyboard focus and while the menu is open. Links in the menu and footer are at least 44px tall to tap; the extra is padding, so the look stays the same.
 
 ## Case study sizes
 Taken from Figma at 1440 and 390 wide.
