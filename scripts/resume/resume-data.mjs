@@ -29,7 +29,7 @@ export const versions = [
 		sections: [
 			{
 				heading: 'Summary',
-				text: 'Product designer with 5+ years of experience and 40+ businesses served across AI, SaaS, insurance and fintech. I take products from brand and user flows to finished interfaces, and I build the marketing site myself in Framer or Next.js. $60K+ earned across 42 Upwork contracts, with a 100% Job Success Score and clients who keep hiring me again.',
+				text: 'Product designer with 5+ years of experience and 40+ businesses served across AI, SaaS, insurance and fintech. I take products from brand and user flows to finished interfaces, and I build the marketing site myself in Framer or Next.js. Top Rated Plus across 42 Upwork contracts, with a 100% Job Success Score and clients who keep hiring me again.',
 			},
 			{
 				heading: 'Experience',
@@ -124,7 +124,7 @@ export const versions = [
 		sections: [
 			{
 				heading: 'Summary',
-				text: 'Designer with a Computer Engineering degree who builds what I design. I take products from Figma to working front ends in React and Next.js, semantic HTML, CSS and JavaScript, Framer and Webflow, using AI tools like Claude Code, Codex and Cursor to move fast. 5+ years, 40+ businesses, $60K+ across 42 Upwork contracts and a 100% Job Success Score.',
+				text: 'Designer with a Computer Engineering degree who builds what I design. I take products from Figma to working front ends in React and Next.js, semantic HTML, CSS and JavaScript, Framer and Webflow, using AI tools like Claude Code, Codex and Cursor to move fast. 5+ years, 40+ businesses, Top Rated Plus across 42 Upwork contracts and a 100% Job Success Score.',
 			},
 			{
 				heading: 'Experience',

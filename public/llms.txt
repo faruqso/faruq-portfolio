@@ -1,21 +1,38 @@
 # Faruq So — faruqso.com
 
-> UI/UX product designer. I design and build startup websites from idea to launch (Figma, Framer, Next.js when needed).
+> Faruq Soremekun (Faruq So) is a UI/UX product designer in Lagos who works with AI founders and startups. 5+ years, 40+ businesses, 100% Job Success Score on Upwork. Designs in Figma and builds in Framer or Next.js.
 
 ## Main pages
-- https://faruqso.com/ — portfolio, services, process, contact
-- https://faruqso.com/work — Client products and my own
-- https://faruqso.com/lab — Explorations
-- https://faruqso.com/work/mightyocto — MightyOcto case study
-- https://faruqso.com/work/quillo — Quillo case study (mobile CMS editing concept)
-- https://faruqso.com/sprint — Launch Website Sprint offer
-- https://faruqso.com/checklist — Free AI startup homepage checklist
-- https://faruqso.com/audit — Free 5-minute homepage audit
+- https://faruqso.com/ — Home: work, services, reviews and contact
+- https://faruqso.com/work/ — Client products and his own
+- https://faruqso.com/lab/ — Explorations made to try an idea, with no client behind them
+- https://faruqso.com/sprint/ — Launch Website Sprint: message, Figma design and Framer build, live in about 2 weeks, from $2,000
+- https://faruqso.com/audit/ — Free 5-minute video audit of a startup homepage, within 48 hours
+- https://faruqso.com/checklist/ — Free 21-point checklist to run before an AI startup homepage goes live
+- https://faruqso.com/book/ — Book a 30-minute call
+- https://faruqso.com/resume/ — Résumé: experience, tools, own projects and a copy to download
+
+## Case studies
+- https://faruqso.com/work/mightyocto/ — MightyOcto web app: brand first, then more than 100 screens with the team
+- https://faruqso.com/work/mightyocto-website/ — MightyOcto website: designed in Figma, built in Framer
+- https://faruqso.com/work/quillo/ — Quillo app, his own startup: product, brand and app
+- https://faruqso.com/work/quillo-website/ — Quillo website: explaining a new kind of app in one scroll
+- https://faruqso.com/work/tape/ — Tape: an Android app that catches a thought by voice, photo or text
+
+## Lab
+- https://faruqso.com/lab/clay-eats/ — Clay Eats: an Android demo that turns a delivery wait into a live 3D scene
+- https://faruqso.com/lab/luxora-hotel/ — Luxora Hotel: pick a room off a 3D building
+- https://faruqso.com/lab/power-craft/ — Power Craft: design a power bank in 3D and order it on one page
+- https://faruqso.com/lab/kujera/ — Kujera: a Figma template taken to a live shop
+- https://faruqso.com/lab/photora/ — Photora: a concept portfolio for a portrait photographer
+- https://faruqso.com/lab/plumbify/ — Plumbify: a website for a made-up plumbing company
 
 ## Contact
 - Email: faruq.soremekun@gmail.com
 - LinkedIn: https://www.linkedin.com/in/faruq-so
 - X: https://x.com/faruq_so
+- Upwork: https://www.upwork.com/freelancers/~01b79af6022dec159d
+- Contra: https://contra.com/faruq_so_qqpt2w2u
 
 ## Optional
 - humans.txt: https://faruqso.com/humans.txt
