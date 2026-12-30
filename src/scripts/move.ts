@@ -9,7 +9,7 @@ type Kind = 'move' | 'menu' | 'hold' | 'fade';
 
 const page = document.documentElement;
 const cover = $('[data-move]')!;
-const names: Record<string, [name: string, top: string]> = JSON.parse(cover.dataset.move!);
+const tops: Record<string, string> = JSON.parse(cover.dataset.move!);
 const plain = (path: string) => path.replace(/\/$/, '') || '/';
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -61,7 +61,7 @@ for (const name of ['pointerover', 'touchstart', 'focusin']) {
 
 /** Work, Lab, or an edge-to-edge dark section that fills most of the screen right now, such as Selected work on Home. */
 const onDark = () =>
-	names[plain(location.pathname)]?.[1] === 'dark' ||
+	tops[plain(location.pathname)] === 'dark' ||
 	$$('[data-dark]').some((el) => {
 		const r = el.getBoundingClientRect();
 		const shown = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
@@ -89,7 +89,7 @@ document.addEventListener(
 async function go(url: URL, fromMenu: boolean) {
 	leaving = true;
 	let kind: Kind = reduced.matches ? 'fade' : fromMenu && phone.matches ? 'menu' : 'move';
-	const [name, top] = names[plain(url.pathname) + url.hash] ?? names[plain(url.pathname)] ?? ['', 'grey'];
+	const top = tops[plain(url.pathname) + url.hash] ?? tops[plain(url.pathname)] ?? 'grey';
 	// The open phone menu is dark and covers the screen, so it counts as a dark page.
 	const shade = top === 'dark' && (kind === 'menu' || onDark()) ? 'wash' : 'dim';
 	page.dataset.band = top;
@@ -97,7 +97,6 @@ async function go(url: URL, fromMenu: boolean) {
 	const ready = load(url);
 	const quick = await Promise.race([ready.then(() => true), wait(200).then(() => false)]);
 	if (!quick && kind !== 'fade') {
-		$('.move__name', cover)!.textContent = name;
 		cover.hidden = false;
 		kind = 'hold';
 		// Never hold longer than 8s; the browser's own loading takes over.

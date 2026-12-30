@@ -12,7 +12,7 @@ import Seo from '../components/Seo.astro';
 import Header from '../components/home/Header.astro';
 import FooterCurve from '../components/FooterCurve.astro';
 import Footer from '../components/home/Footer.astro';
-import { pageNames } from '../data/page-names';
+import { pageTops } from '../data/page-tops';
 import { site } from '../data/site';
 import type { ComponentProps } from 'astro/types';
 
@@ -67,9 +67,7 @@ const {
 				<Footer {...footer} />
 			</div>
 		</main>
-		<div class="move" aria-hidden="true" hidden data-move={JSON.stringify(pageNames)}>
-			<p class="move__name"></p>
-		</div>
+		<div class="move" aria-hidden="true" hidden data-move={JSON.stringify(pageTops)}></div>
 	</body>
 </html>
 
