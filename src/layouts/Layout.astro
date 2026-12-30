@@ -86,12 +86,15 @@ const {
 		color: #ffffff;
 		font-weight: 600;
 		font-size: var(--text-small);
+		/* Not only moved away: on Android, the page transition's picture also shows the strip above the page. */
+		opacity: 0;
 		transform: translateY(-200%);
 		transition: transform var(--duration-fast) var(--ease-out);
 		z-index: 1000;
 	}
 
 	.skip-link:focus {
+		opacity: 1;
 		transform: translateY(0);
 		outline: none;
 		box-shadow: 0 0 0 3px var(--color-focus-ring);
