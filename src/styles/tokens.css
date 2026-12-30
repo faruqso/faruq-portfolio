@@ -31,7 +31,6 @@
 
 	/* Radius */
 	--radius-md: 0.75rem; /* 12px buttons */
-	--radius-pill: 999px;
 
 	/* Motion */
 	--duration-instant: 100ms;

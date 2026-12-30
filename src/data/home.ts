@@ -145,7 +145,7 @@ export const featuredQuotes: { quote: string; name: string; role: string; logo: 
 		quote: 'Faruq was excellent to work with – highly professional, communicative, and reliable, delivering high-quality product design for our AI film editing software on time, and even under tight deadlines.',
 		name: 'Khaldun Nombamba',
 		role: 'IPMG Global Ltd',
-		logo: '/images/logos/client-ipmg.webp',
+		logo: '/images/home/logos/ipmg.webp',
 	},
 	{
 		quote: 'Faruq is truly one of a kind. His UX and UI designs for Mentra were thoughtful, intuitive, and genuinely beautiful. …',
@@ -157,14 +157,14 @@ export const featuredQuotes: { quote: string; name: string; role: string; logo: 
 		quote: 'Faruq pays attention to details, also always does his best to give you the best work, he enjoys what he does. He asks a lot of questions until he’s sure he gets you.',
 		name: 'Mutiu Oyekunle',
 		role: 'Reedo Technologies Limited',
-		logo: '/images/logos/client-reedo.webp',
+		logo: '/images/home/logos/reedo.webp',
 		logoFills: true,
 	},
 	{
 		quote: '… He has been simply amazing, extremely responsive, and more importantly, has become somewhat of a design consultant guiding the company through design best practices and standards. …',
 		name: 'Tom Kebbie',
 		role: 'Fataba',
-		logo: '/images/logos/client-fataba.webp',
+		logo: '/images/home/logos/fataba.webp',
 	},
 ];
 
@@ -195,8 +195,8 @@ export const stats = [
 /** `preview` is the picture on the card that follows the pointer (256 × 150, at 2x). */
 export const bio: { text: string; href?: string; preview?: string }[] = [
 	{ text: 'I’m Faruq, a product designer in Lagos. For five years I’ve helped startups and growing teams ship products people understand on first use. Now I’m focused on AI, turning confusing AI products into clear ones, and building ' },
-	{ text: 'Quillo', href: '/work/quillo/', preview: '/images/home/preview-quillo.webp' },
+	{ text: 'Quillo', href: '/work/quillo/', preview: '/images/home/previews/quillo.webp' },
 	{ text: ' and ' },
-	{ text: 'Tape', href: '/work/tape/', preview: '/images/home/preview-tape.webp' },
+	{ text: 'Tape', href: '/work/tape/', preview: '/images/home/previews/tape.webp' },
 	{ text: ' on the side.' },
 ];

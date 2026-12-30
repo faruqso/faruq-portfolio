@@ -362,8 +362,7 @@ function setUpStats() {
 
 function setUpBio() {
 	const bio = $('[data-bio]')!;
-	const card = $('[data-peek]')!;
-	const peeks = $$('[data-peek-of]', card);
+	const card = $('[data-preview-card]')!;
 	const follow = follower(card);
 
 	new IntersectionObserver(([entry]) => entry.isIntersecting && bio.classList.add('is-in-view'), {
@@ -384,7 +383,7 @@ function setUpBio() {
 	for (const link of $$('.ab__link', bio)) {
 		link.addEventListener('pointermove', (e) => {
 			if (!finePointer.matches || e.pointerType === 'touch') return;
-			for (const peek of peeks) peek.classList.toggle('is-shown', peek.dataset.peekOf === link.dataset.project);
+			for (const view of $$('[data-for]', card)) view.hidden = view.dataset.for !== link.dataset.name;
 			follow.move(e);
 		});
 		link.addEventListener('pointerleave', follow.hide);

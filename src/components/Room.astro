@@ -3,6 +3,7 @@
  * The Work and Lab pages (Figma page "All work", notes "Work and Lab" 00 to 05, and All work 01 to 07 for the rest).
  * Real work sits on a grid. Explorations lie loose on a table. Every project waits in grey until you point at it.
  */
+import Icon from './Icon.astro';
 import Layout from '../layouts/Layout.astro';
 import { filters, only, rooms, type Kind } from '../data/all-work';
 import { prints, sizes } from '../scripts/wall';
@@ -164,8 +165,8 @@ const lie = (i: number) => {
 				<span class="fill" aria-hidden="true"></span>
 				<span class="btn__label" data-mag-inner>
 					<span class="btn__roll">
-						<span>{rooms[next].enter}<i aria-hidden="true">→</i></span>
-						<span aria-hidden="true">{rooms[next].enter}<i>→</i></span>
+						<span>{rooms[next].enter}<Icon name="arrow-right" size={16} /></span>
+						<span aria-hidden="true">{rooms[next].enter}<Icon name="arrow-right" size={16} /></span>
 					</span>
 				</span>
 			</span>

@@ -48,7 +48,7 @@
 	z-index: 0;
 	height: 432px;
 	padding: 140px 0 0;
-	width: min(100% - 2 * var(--pad), 1280px);
+	width: min(100% - 2 * var(--layout-margin), 1280px);
 	margin-inline: auto;
 }
 
@@ -124,7 +124,7 @@
 .bk-photo__in {
 	position: relative;
 	height: 100%;
-	border-radius: var(--round-small);
+	border-radius: var(--radius-small);
 	overflow: hidden;
 }
 
@@ -140,7 +140,7 @@
 	inset: 0;
 	display: grid;
 	place-items: center;
-	border-radius: var(--round-small);
+	border-radius: var(--radius-small);
 	backface-visibility: hidden;
 }
 
@@ -186,7 +186,7 @@
 	min-height: 736px;
 	margin-inline: auto;
 	padding: 16px 16px 16px 64px;
-	border-radius: var(--round-panel);
+	border-radius: var(--radius-panel);
 	background: var(--grey-100);
 }
 
@@ -268,7 +268,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	width: 44px;
 	height: 44px;
 	padding: 0;
-	border: 1px solid var(--grey-84);
+	border: 1px solid #d9d9d6;
 	border-radius: 50%;
 	background: var(--grey-100);
 	transition: background-color var(--fast);
@@ -293,7 +293,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	height: 112px;
 	padding: 15px 17px;
 	border: 1px solid transparent;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	background: var(--fill);
 	text-align: left;
 	letter-spacing: inherit;
@@ -441,7 +441,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	width: 28px;
 	margin-left: -14px;
 	border: 2px solid var(--ink);
-	border-radius: var(--round-tile);
+	border-radius: var(--radius-tile);
 	background: var(--grey-100);
 	box-shadow: 0 6px 16px rgb(0 0 0 / 0.18);
 	font-size: var(--size-small);
@@ -490,7 +490,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	position: absolute;
 	inset: 0;
 	border: 2px solid var(--ink);
-	border-radius: var(--round-tile);
+	border-radius: var(--radius-tile);
 	background: var(--grey-100);
 }
 
@@ -504,7 +504,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	translate: -50% 0;
 	bottom: calc(100% + 6px);
 	padding: 0 14px;
-	border-radius: var(--round-tile);
+	border-radius: var(--radius-tile);
 	background: var(--ink);
 	font-size: var(--size-small);
 	font-weight: 500;
@@ -561,7 +561,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	height: 56px;
 	padding: 0 20px;
 	border: 1px solid var(--grey-84);
-	border-radius: var(--round-card);
+	border-radius: var(--radius-card-small);
 	background: var(--grey-100);
 	white-space: nowrap;
 	letter-spacing: inherit;
@@ -823,7 +823,6 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk-sent__cta {
 	min-width: 180px;
-	min-height: 60px;
 	margin-top: 24px;
 }
 
@@ -879,7 +878,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 .bk-ticket__main,
 .bk-ticket__stub {
 	padding: 28px;
-	border-radius: var(--round-card);
+	border-radius: var(--radius-card-small);
 	background: var(--ink);
 }
 
@@ -1007,22 +1006,9 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk .bk-next {
 	width: 100%;
-	min-height: 60px;
-	font-size: var(--size-body);
-	letter-spacing: -0.02em;
-	box-shadow: none;
 	transition:
 		background-color 0.3s,
 		color 0.3s;
-}
-
-.bk .bk-next[aria-disabled='true'] {
-	background: var(--grey-17);
-	color: var(--grey-64);
-}
-
-.bk-next[aria-disabled='true'] > .fill {
-	display: none;
 }
 
 .bk .bk-next.is-in:not([aria-disabled='true']) {
@@ -1063,7 +1049,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 .bk-call,
 .bk-quote {
-	width: min(100% - 2 * var(--pad), 1280px);
+	width: min(100% - 2 * var(--layout-margin), 1280px);
 	margin-inline: auto !important;
 }
 
@@ -1160,7 +1146,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	min-width: 0;
 	height: 330px;
 	padding: 24px;
-	border-radius: var(--round-card);
+	border-radius: var(--radius-card-small);
 	background: var(--guest);
 	color: var(--ink);
 	transition: opacity var(--quick);
@@ -1351,7 +1337,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		width: min(100% - 16px, 560px);
 		min-height: 0;
 		padding: 16px;
-		border-radius: var(--round-card);
+		border-radius: var(--radius-card-small);
 	}
 
 	.bk__left {
@@ -1427,7 +1413,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 	.bk-bar {
 		height: 44px;
-		border-radius: var(--round-tile);
+		border-radius: var(--radius-tile);
 	}
 
 	.bk-bar__strip span {
@@ -1519,7 +1505,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		margin-inline: auto;
 		padding: 36px 20px calc(20px + env(safe-area-inset-bottom));
 		border: 0;
-		border-radius: var(--round-card) var(--round-card) 0 0;
+		border-radius: var(--radius-card-small) var(--radius-card-small) 0 0;
 		translate: 0 var(--drag, 0);
 		transition: translate 0.5s var(--ease-curve);
 	}
@@ -1620,7 +1606,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	.is-sent .bk__left {
 		order: 2;
 		padding: 24px 16px;
-		border-radius: var(--round-card);
+		border-radius: var(--radius-card-small);
 		background: var(--grey-100);
 	}
 
@@ -1647,10 +1633,6 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		height: 53.5px;
 	}
 
-	.bk .btn--dark {
-		background: var(--ink);
-	}
-
 	.bk-sent__plans a {
 		text-underline-offset: 2px;
 	}
@@ -1669,7 +1651,6 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 	.bk-sent__cta {
 		width: 100%;
-		min-height: 56px;
 		margin-top: 20px;
 	}
 
@@ -1706,7 +1687,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		height: 88px;
 		margin: 9px auto 0;
 		padding: 0 16px 0 22px;
-		border-radius: var(--round-card);
+		border-radius: var(--radius-card-small);
 		background: var(--ink);
 		color: var(--grey-100);
 		box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
@@ -1746,7 +1727,7 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 		height: 56px;
 		padding: 0 24px;
 		border: 0;
-		border-radius: var(--round-card);
+		border-radius: var(--radius-card-small);
 		background: var(--grey-100);
 		font-size: var(--size-ui);
 		font-weight: 500;
@@ -1755,8 +1736,8 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	}
 
 	.bk .bk-dock button[aria-disabled='true'] {
-		background: var(--grey-17);
-		color: var(--grey-64);
+		background: var(--button-waiting);
+		color: var(--button-waiting-text);
 	}
 
 	.bk .mbtn {

@@ -19,11 +19,11 @@ body:has(.cp) {
 }
 
 .cp {
-	--body: #4a5358;
-	--soft: #6f7679;
-	--line: var(--grey-90);
-	--card: var(--grey-97);
-	--round-big: 32px;
+	--body: var(--text-body);
+	--soft: var(--text-caption);
+	--line: var(--line-hairline);
+	--card: var(--surface-card);
+	--radius-card: 32px;
 	--type-title: 68px;
 	--type-title-lh: 1.09;
 	--type-title-ls: -0.03em;
@@ -37,7 +37,7 @@ body:has(.cp) {
 
 /* Two classes, so it also wins over the list reset in site.css. */
 .cp .cp-wrap {
-	width: min(100% - 2 * var(--pad), 1280px);
+	width: min(100% - 2 * var(--layout-margin), 1280px);
 	margin-inline: auto;
 }
 
@@ -55,18 +55,18 @@ body:has(.cp) {
 /* ---------- Panels ---------- */
 
 .cp-panel {
-	--u: calc(min(100cqi - 2 * var(--edge), 1680px) / var(--frame, 1408));
+	--u: calc(min(100cqi - 2 * var(--layout-panel-margin), 1680px) / var(--frame, 1408));
 	position: relative;
-	width: min(100% - 2 * var(--edge), 1680px);
+	width: min(100% - 2 * var(--layout-panel-margin), 1680px);
 	margin-inline: auto;
 	overflow: hidden;
-	border-radius: var(--round-panel);
+	border-radius: var(--radius-panel);
 	container-type: inline-size;
 }
 
 .cp-panel + .cp-panel,
 .cp-panel + .cp-pair {
-	margin-top: var(--gap);
+	margin-top: var(--layout-gap);
 }
 
 /*
@@ -132,28 +132,6 @@ body:has(.cp) {
 	flex-wrap: wrap;
 	gap: 12px;
 	margin-top: 32px;
-}
-
-/* The buttons in a case study are a size up from the rest of the site. */
-.cp .btn {
-	min-height: 56px;
-	padding: 0 22px 0 28px;
-	font-size: 18px;
-	letter-spacing: 0;
-}
-
-.cp .btn__roll > span {
-	align-items: center;
-	gap: 12px;
-}
-
-.cp .btn i {
-	font-size: 1.35em;
-	line-height: 1;
-}
-
-.cp .btn--dark {
-	background: var(--ink);
 }
 
 .cp-open .cp-label {
@@ -229,6 +207,8 @@ body:has(.cp) {
 
 .cp-short li .cp-label {
 	line-height: 34px;
+	letter-spacing: 0;
+	color: var(--text-quiet);
 }
 
 /* ---------- A part of the story ---------- */
@@ -271,7 +251,7 @@ body:has(.cp) {
 .cp-trio {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: var(--gap);
+	gap: var(--layout-gap);
 }
 
 .cp-trio li {
@@ -280,7 +260,7 @@ body:has(.cp) {
 
 .cp-trio .cp-shot {
 	overflow: hidden;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	box-shadow: 0 12px 30px rgb(11 30 85 / 0.14);
 }
 
@@ -304,16 +284,16 @@ body:has(.cp) {
 	height: 44px;
 	padding: 0 18px;
 	border-radius: 22px;
-	background: var(--accent, var(--grey-100));
+	background: var(--pin, var(--grey-100));
 	font-size: var(--size-body);
 	font-weight: 500;
-	color: var(--accent-ink, var(--ink));
+	color: var(--pin-ink, var(--ink));
 }
 
 .cp .cp-notes {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 24px var(--gap);
+	gap: 24px var(--layout-gap);
 	margin-top: 36px;
 }
 
@@ -358,12 +338,12 @@ body:has(.cp) {
 	width: 40px;
 	height: 40px;
 	border-radius: 50%;
-	background: var(--accent, var(--ink));
+	background: var(--pin, var(--ink));
 	box-shadow: 0 4px 12px rgb(11 30 85 / 0.25);
 	font-size: var(--size-body);
 	font-weight: 500;
 	line-height: 1;
-	color: var(--accent-ink, var(--grey-100));
+	color: var(--pin-ink, var(--grey-100));
 	transition:
 		scale 0.25s var(--ease-soft),
 		opacity 0.25s var(--ease-soft);
@@ -444,7 +424,7 @@ body:has(.cp) {
 	gap: 24px 40px;
 	margin-top: 16px;
 	padding: 32px 48px 34px 36px;
-	border-radius: var(--round-card);
+	border-radius: var(--radius-card-small);
 	background: var(--card);
 }
 
@@ -471,7 +451,7 @@ body:has(.cp) {
 	align-items: center;
 	margin-top: 32px;
 	padding: 33px 40px;
-	border-radius: var(--round-card);
+	border-radius: var(--radius-card-small);
 	background: var(--card);
 }
 
@@ -490,7 +470,7 @@ body:has(.cp) {
 .cp .cp-numbers {
 	display: grid;
 	grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-	gap: var(--gap);
+	gap: var(--layout-gap);
 	margin-top: 32px;
 }
 
@@ -500,7 +480,7 @@ body:has(.cp) {
 	justify-content: space-between;
 	min-height: 250px;
 	padding: 24px 28px 56px;
-	border-radius: var(--round-big);
+	border-radius: var(--radius-card);
 	font-size: var(--size-lead);
 	line-height: 26px;
 }
@@ -516,12 +496,12 @@ body:has(.cp) {
 .cp-say {
 	margin-top: 32px !important;
 	padding: 64px;
-	background: var(--deep, var(--panel));
+	background: var(--project-dark, var(--panel));
 	color: var(--grey-100);
 }
 
 .cp-say .cp-label {
-	color: var(--deep-label, var(--grey-60));
+	color: var(--project-dark-label, var(--grey-60));
 }
 
 .cp .cp-say h2,
@@ -605,7 +585,7 @@ body:has(.cp) {
 .cp-live__window div {
 	position: relative;
 	padding-top: 44px;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	overflow: hidden;
 	background: var(--grey-100);
 	box-shadow: 0 20px 50px rgb(0 0 0 / 0.18);
@@ -657,11 +637,17 @@ body:has(.cp) {
 	--ink: #121212;
 }
 
+.cp-more .cp-label {
+	line-height: 17px;
+	letter-spacing: 0;
+	color: var(--text-quiet);
+}
+
 .cp-more__row {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 20px;
-	width: min(100% - 2 * var(--pad), 1280px);
+	width: min(100% - 2 * var(--layout-margin), 1280px);
 	margin: 32px auto 0 !important;
 }
 
@@ -670,7 +656,8 @@ body:has(.cp) {
 	height: 100%;
 	padding: 24px 24px 28px;
 	border-radius: 24px;
-	background: #f5f5f5;
+	background: var(--tone-card);
+	color: var(--tone-text);
 	transition: translate 0.25s ease-out;
 }
 
@@ -678,7 +665,7 @@ body:has(.cp) {
 	display: block;
 	overflow: hidden;
 	border-radius: 16px;
-	background: var(--grey-93);
+	background: var(--tone-cover);
 }
 
 .cp-card__cover img,
@@ -695,7 +682,6 @@ body:has(.cp) {
 	grid-template-columns: repeat(3, 1fr);
 	gap: 10px;
 	padding: 28px;
-	background: var(--grey-12);
 }
 
 .cp-card__tiles i {
@@ -714,16 +700,7 @@ body:has(.cp) {
 	margin-top: 8px;
 	font-size: var(--size-note);
 	line-height: 20px;
-	color: var(--grey-42);
-}
-
-.cp-card--all {
-	background: var(--ink);
-	color: var(--grey-100);
-}
-
-.cp-card--all .cp-card__line {
-	color: var(--grey-71);
+	color: var(--tone-caption);
 }
 
 @media (hover: hover) {
@@ -829,7 +806,7 @@ body:has(.cp) {
 	}
 
 	body:has(.cp) {
-		--pad: 20px;
+		--layout-margin: 20px;
 	}
 
 	.cp--lab {
@@ -846,11 +823,11 @@ body:has(.cp) {
 
 	.cp {
 		--frame: 374;
-		--gap: 8px;
-		--edge: 8px;
-		--round-panel: 28px;
-		--round-big: 24px;
-		--round-card: 24px;
+		--layout-gap: 8px;
+		--layout-panel-margin: 8px;
+		--radius-panel: 28px;
+		--radius-card: 24px;
+		--radius-card-small: 24px;
 		--type-title: 42px;
 		--type-title-lh: 1.095;
 	}
@@ -883,16 +860,6 @@ body:has(.cp) {
 
 	.cp .cp-open__title {
 		margin-top: 16px;
-	}
-
-	.cp .btn {
-		min-height: 50px;
-		padding: 0 18px 0 24px;
-		font-size: 17px;
-	}
-
-	.cp .btn__roll > span {
-		gap: 10px;
 	}
 
 	.cp-open__buttons {
@@ -981,7 +948,7 @@ body:has(.cp) {
 	}
 
 	.cp .cp-head h2 {
-		margin-top: 10px;
+		margin-top: 16px;
 		font-size: 32px;
 		line-height: 37px;
 	}
@@ -1099,10 +1066,6 @@ body:has(.cp) {
 		margin-bottom: 40px;
 	}
 
-	body:has(.cp) .ft__card {
-		border-radius: 20px;
-	}
-
 	.cp-live__words {
 		min-height: 0;
 		padding: 28px 20px 30px;
@@ -1202,15 +1165,14 @@ body:has(.cp) {
 		margin-top: 16px !important;
 	}
 
-	/* These three pages draw the row a little further out, under a smaller label. */
-	:is(.ce, .tp, .mo) .cp__end {
-		--pad: 16px;
-	}
-
-	:is(.ce, .tp, .mo) .cp-more .cp-label {
+	.cp-more .cp-label {
 		font-size: 11px;
 		line-height: 14px;
-		letter-spacing: 0;
+	}
+
+	/* These three pages draw the row a little further out. */
+	:is(.ce, .tp, .mo) .cp__end {
+		--layout-margin: 16px;
 	}
 
 	:is(.ce, .tp, .mo) .cp-more__row {
@@ -1225,6 +1187,11 @@ body:has(.cp) {
 
 	.cp-card {
 		padding: 16px 16px 20px;
+		border-radius: 20px;
+	}
+
+	.cp-card__cover {
+		border-radius: 14px;
 	}
 
 	.cp-card__cover img,
@@ -1238,16 +1205,19 @@ body:has(.cp) {
 	}
 
 	.cp-card strong {
-		margin-top: 18px;
+		margin-top: 20px;
 		font-size: 22px;
-		line-height: 30px;
-		letter-spacing: -0.01em;
+		line-height: 29px;
 	}
 
 	.cp-card__line {
 		margin-top: 6px;
-		font-size: 14px;
-		line-height: 19px;
+		font-size: 13px;
+		line-height: 17px;
+	}
+
+	.cp-card:not([data-tone]) .cp-card__line {
+		color: var(--text-quiet);
 	}
 }
 

@@ -28,11 +28,11 @@ const line = 'A website for a plumbing company that doesn’t exist. I built it 
 	image="/images/work/all/plumbify-1400.webp"
 	more={['kujera', 'power-craft', 'photora']}
 	class="pl"
-	theme="--ink:#0e1a33;--body:#465269;--tint:#2f7cf6;--tint-label:#dbe9ff;--tint-text:#e4eeff"
+	theme="--project-accent:#2f7cf6;--project-on-accent:#fff;--project-dark:#0e1a33;--project-soft:#e4effc;--project-soft-text:#1c55b8;--ink:#0e1a33;--body:#465269;--tint:var(--project-accent);--tint-label:#dbe9ff;--tint-text:#e4eeff;--live:var(--ink)"
 >
 	<Opening label="Plumbify · Website · Side project" title="One plumber, every job, and no photoshoot" line={line} dark>
 		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
-			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" class="pl-dark" />
+			<MagButton href={site} label="Visit the live site" size="live" variant="dark" note="opens in a new tab" />
 		</div>
 		<div class="cp-open__behind" slot="behind">
 			<i class="at pl-q pl-q--bl" style="--x:1008;--y:0;--w:400;--h:400;--mx:214;--my:0;--mw:160;--mh:160;--k:0;background:#5a9bff"></i>

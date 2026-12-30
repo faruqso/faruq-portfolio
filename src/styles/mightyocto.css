@@ -41,7 +41,7 @@
 
 .mo-shot {
 	overflow: hidden;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	box-shadow: 0 4px 16px rgb(15 23 33 / 0.06);
 }
 
@@ -177,16 +177,6 @@
 	color: rgb(255 255 255 / 0.45);
 }
 
-.mo .mo-open__live {
-	background: var(--white);
-	color: var(--ink);
-	box-shadow: inset 0 0 0 1.5px var(--ink);
-}
-
-.mo .mo-open__live .btn__roll > span + span {
-	color: var(--white);
-}
-
 .mo-open__screen {
 	--r: 24;
 	--mr: 18;
@@ -267,7 +257,7 @@
 	align-items: center;
 	min-height: 56px;
 	padding: 8px 20px;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	background: var(--white);
 	font-size: var(--size-ui);
 	font-weight: 500;
@@ -589,7 +579,7 @@
 	right: 24px;
 	top: 28px;
 	padding: 9px 18px;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	background: var(--ink);
 	font-size: var(--size-note);
 	font-weight: 500;
@@ -1510,7 +1500,7 @@
 
 	.mo .mo-shot,
 	.mo-close {
-		border-radius: var(--round-tile);
+		border-radius: var(--radius-tile);
 	}
 
 	.mo-pill {
@@ -1887,7 +1877,7 @@
 	}
 
 	.mo-steps__pic {
-		border-radius: var(--round-tile);
+		border-radius: var(--radius-tile);
 	}
 
 	/* A line down to the next card, in place of the arrow. */
@@ -1933,12 +1923,12 @@
 	.mo-fig__screen.cp-panel {
 		width: 100%;
 		padding: 0;
-		border-radius: var(--round-tile);
+		border-radius: var(--radius-tile);
 		background: none;
 	}
 
 	.mo-fig__screen .mo-shot {
-		border-radius: var(--round-tile);
+		border-radius: var(--radius-tile);
 	}
 
 	.mo-fig .mo-close {
@@ -2044,7 +2034,7 @@
 	.home .mo-pick figure {
 		margin-top: 16px;
 		padding: 14px 12px 12px;
-		border-radius: var(--round-box);
+		border-radius: var(--radius-box);
 	}
 
 	.mo-pick img {
@@ -2113,7 +2103,7 @@
 	.mo .mo-octo__chat {
 		width: 100%;
 		margin: 0;
-		border-radius: var(--round-tile);
+		border-radius: var(--radius-tile);
 	}
 
 	.mo-octo .mo-close {
@@ -2144,7 +2134,7 @@
 	}
 
 	.mo-octo__ways .mo-shot {
-		border-radius: var(--round-tile);
+		border-radius: var(--radius-tile);
 	}
 
 	.mo .mo-octo__ways p {
@@ -2176,7 +2166,7 @@
 
 	.mo-octo__lost .mo-shot {
 		margin-top: 28px;
-		border-radius: var(--round-tile);
+		border-radius: var(--radius-tile);
 	}
 
 	.mo-wall {

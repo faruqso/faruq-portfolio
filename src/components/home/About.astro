@@ -21,7 +21,7 @@ const words = (text: string) => text.split(/(\s+)/).filter(Boolean);
 					{
 						bio.map((part, p) =>
 							part.href ? (
-								<a class="ab__link w" href={part.href} data-project={part.text}>
+								<a class="ab__link w" href={part.href} data-name={part.text}>
 									{part.text}
 								</a>
 							) : (
@@ -35,19 +35,14 @@ const words = (text: string) => text.split(/(\s+)/).filter(Boolean);
 			</div>
 		</div>
 		{/* Follows the pointer over a project's name. The script fetches the pictures before the first hover. */}
-		<div class="peek" aria-hidden="true" data-peek>
+		<div class="ptag ptag--preview" aria-hidden="true" data-preview-card>
 			{
-				bio.map(
-					(part) =>
-						part.preview && (
-							<div data-peek-of={part.text}>
-								<img data-src={part.preview} alt="" width="256" height="150" />
-								<p>
-									{part.text}<i>·</i>View case study<Icon name="arrow-right" size={16} />
-								</p>
-							</div>
-						),
-				)
+				bio.filter((part) => part.preview).map((part) => (
+					<div data-for={part.text}>
+						<img data-src={part.preview} alt="" width="256" height="150" />
+						<span>{part.text} · View case study <Icon name="arrow-right" size={16} stroke-width="1.5" /></span>
+					</div>
+				))
 			}
 		</div>
 	</section>

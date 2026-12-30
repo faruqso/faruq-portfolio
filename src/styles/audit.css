@@ -20,7 +20,7 @@
 	grid-template-columns: minmax(0, 740px) minmax(400px, 544px);
 	justify-content: space-between;
 	gap: 40px;
-	width: min(100% - var(--pad) - 16px, 1344px);
+	width: min(100% - var(--layout-margin) - 16px, 1344px);
 	min-height: 788px;
 	margin-inline: auto;
 	padding-top: 140px;
@@ -48,7 +48,7 @@
 	align-self: start;
 	min-height: 648px;
 	padding: 40px;
-	border-radius: var(--round-panel);
+	border-radius: var(--radius-panel);
 	background: var(--grey-100);
 	scroll-margin-top: 24px;
 }
@@ -188,7 +188,7 @@
 .au-about li {
 	padding: 7px 13px;
 	border: 1px solid var(--line);
-	border-radius: var(--round-pill);
+	border-radius: var(--radius-pill);
 	background: var(--grey-100);
 	font-size: var(--size-small);
 	line-height: 20px;
@@ -198,9 +198,9 @@
 	/* Later in the page's order, but drawn under the title. The title's column holds the room for it. */
 	.au-about {
 		position: absolute;
-		left: max(var(--pad), 50% - 640px);
+		left: max(var(--layout-margin), 50% - 640px);
 		top: 524px;
-		width: min(696px, 100% - 2 * var(--pad) - 440px);
+		width: min(696px, 100% - 2 * var(--layout-margin) - 440px);
 	}
 }
 
@@ -464,7 +464,7 @@
 	align-content: start;
 	align-items: baseline;
 	padding: 13px 20px 24px;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	background: var(--grey-11);
 	transition:
 		background-color var(--quick),
@@ -540,7 +540,7 @@
 	width: 116px;
 	height: 148px;
 	padding: 16px 16px 18px;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	background: var(--grey-100);
 	font-size: 56px;
 	font-weight: 500;
@@ -700,7 +700,7 @@ html:not(.js) .au-card__icon path {
 		min-height: 0;
 		margin-top: 32px;
 		padding: 24px 16px 16px;
-		border-radius: var(--round-card);
+		border-radius: var(--radius-card-small);
 		scroll-margin-top: 12px;
 	}
 
@@ -723,7 +723,6 @@ html:not(.js) .au-card__icon path {
 	}
 
 	.au-form .btn {
-		min-height: 56px;
 		margin-top: 8px;
 	}
 
@@ -954,7 +953,6 @@ html:not(.js) .au-card__icon path {
 
 	.au-card .btn {
 		width: 100%;
-		min-height: 56px;
 		margin-top: 20px;
 	}
 }

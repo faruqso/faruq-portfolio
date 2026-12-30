@@ -29,11 +29,11 @@ const request = 'A black mushroom table lamp, soft light, same style as the room
 	image="/images/work/all/kujera-1400.webp"
 	more={['plumbify', 'luxora-hotel', 'photora']}
 	class="kj"
-	theme="--ink:#1c1a17;--body:#575048;--tint:#23211e;--tint-label:#e2a84b;--tint-text:#d9d3ca"
+	theme="--project-accent:#e2a84b;--project-on-accent:#1b1b1d;--project-dark:#1b1b1d;--project-soft:#f3ede3;--project-soft-text:#7a5416;--ink:#1c1a17;--body:#575048;--tint:#23211e;--tint-label:var(--project-accent);--tint-text:#d9d3ca;--live:var(--project-accent);--live-ink:var(--ink)"
 >
 	<Opening label="Kujera · Furniture shop · Side project" title="Furniture that looks like it was shot in one room" line={line} dark>
 		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
-			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" class="kj-amber" />
+			<MagButton href={site} label="Visit the live site" size="live" variant="dark" note="opens in a new tab" />
 		</div>
 		<div class="cp-open__behind kj-room" slot="behind">
 			<picture>

@@ -13,6 +13,7 @@ For whoever continues the build. Facts to check, not permissions.
 - Case studies, desktop and phone: Quillo website, Quillo app, Tape, MightyOcto app, MightyOcto website, Clay Eats, Luxora Hotel, Photora, Power Craft, Plumbify, Kujera.
 - Audit (`/audit`), Checklist (`/checklist`), Sprint (`/sprint`) and Page not found (`404`).
 - One design system: `DESIGN_SYSTEM.md` has the rules and the component list. The same header, menu and footer are on every page.
+- The code uses Figma's token names, buttons, icons and Footer F ("Design system" page, 30 Dec).
 - `/book` opens from every call button, Sprint included. "See all work" is on the home page on desktop and phones.
 
 - Homepage fix (Figma page "Homepage fix", node 463:8538, 30 Dec): built from the notes beside each row, on phone, tablet and desktop. The extra reviews on the Figma page "Reviews" are not decided, so they are not in.

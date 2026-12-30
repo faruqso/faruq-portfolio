@@ -2,6 +2,7 @@
 /** Book a call (Figma page "Book a call", Dev spec 00 to 13). Request mode: frames 11, 04 and 12. */
 import Layout from '../layouts/Layout.astro';
 import Field from '../components/Field.astro';
+import Icon from '../components/Icon.astro';
 import Portrait from '../components/Portrait.astro';
 import MagButton from '../components/home/MagButton.astro';
 import { beforeWeTalk, booking, callParts } from '../data/booking';
@@ -62,10 +63,10 @@ const mail = `mailto:${links.email}`;
 					</div>
 					<div class="bk-weeks">
 						<button type="button" aria-label="Earlier days" data-earlier>
-							<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4L6 8l4 4"></path></svg>
+							<Icon name="chevron-left" />
 						</button>
 						<button type="button" aria-label="Later days" data-later>
-							<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"></path></svg>
+							<Icon name="chevron-right" />
 						</button>
 					</div>
 				</div>
@@ -111,7 +112,7 @@ const mail = `mailto:${links.email}`;
 				<input type="hidden" name="subject" value="Call request from faruqso.com" />
 				<input type="checkbox" name="botcheck" class="bk-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
 				<button type="button" class="bk-back" data-back>
-					<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4L6 8l4 4"></path></svg>
+					<Icon name="chevron-left" />
 					Change the time
 				</button>
 				<h2>Who am I meeting?</h2>
@@ -120,7 +121,7 @@ const mail = `mailto:${links.email}`;
 				<Field id="bk-about" number="03" label="What confuses people right now? A link or a few words is enough." name="message" maxlength="1200" long />
 				<noscript>
 					<Field id="bk-when" number="04" label="Which days and times suit you? Say your city too." name="times" />
-					<button class="btn btn--dark" type="submit">Send</button>
+					<MagButton type="submit" label="Send" variant="dark" size="large" />
 					<p>Or write to <a href={mail}>{links.email}</a>.</p>
 				</noscript>
 				<p class="bk-note" data-note>Skip 03 if you like. It only helps me prepare.</p>
@@ -129,7 +130,7 @@ const mail = `mailto:${links.email}`;
 			{/* Step 3: request sent */}
 			<div class="bk__step bk__step--sent" data-sent hidden>
 				<p class="bk-sent__line" data-sent-line></p>
-				<MagButton href={links.allWork} label="See my work" variant="dark" class="bk-sent__cta" />
+				<MagButton href={links.allWork} label="See my work" variant="dark" size="large" class="bk-sent__cta" />
 				<h2>Before we talk</h2>
 				<ol>
 					{beforeWeTalk.map((line, i) => <li><small aria-hidden="true">0{i + 1}</small>{line}</li>)}
@@ -157,7 +158,7 @@ const mail = `mailto:${links.email}`;
 				</dl>
 			</div>
 			<div class="bk-ticket__stub">
-				<button type="button" class="btn btn--light bk-next" data-magnetic="pill" aria-disabled="true" data-next>
+				<button type="button" class="btn btn--light btn--large bk-next" data-magnetic="pill" aria-disabled="true" data-next>
 					<span class="fill" aria-hidden="true"></span>
 					<span class="btn__label" data-mag-inner data-next-label>Pick a time first</span>
 				</button>

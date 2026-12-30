@@ -7,7 +7,7 @@
 	grid-template-columns: minmax(0, 900px) minmax(360px, 408px);
 	justify-content: space-between;
 	gap: 36px;
-	width: min(100% - var(--pad) - 16px, 1344px);
+	width: min(100% - var(--layout-margin) - 16px, 1344px);
 	margin-inline: auto;
 	padding-top: 140px;
 	translate: 32px 0;
@@ -34,7 +34,7 @@
 .sp-ticket {
 	align-self: start;
 	padding: 32px 32px 36px;
-	border-radius: var(--round-card);
+	border-radius: var(--radius-card-small);
 	background: var(--ink);
 	color: var(--grey-100);
 	animation: sp-drop 0.6s var(--ease-pop) 0.15s backwards;
@@ -387,7 +387,7 @@
 	min-height: 316px;
 	margin-top: 32px;
 	padding: 20px 16px;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	background: var(--grey-11);
 	transition:
 		background-color var(--quick),
@@ -441,7 +441,7 @@
 .sp-fit > div {
 	min-height: 480px;
 	padding: 56px 56px 40px;
-	border-radius: var(--round-panel);
+	border-radius: var(--radius-panel);
 	background: var(--grey-100);
 }
 
@@ -500,7 +500,7 @@
 	display: flex;
 	justify-content: space-between;
 	gap: 48px;
-	width: min(100% - var(--pad) - 16px, 1344px);
+	width: min(100% - var(--layout-margin) - 16px, 1344px);
 	margin: 140px auto 0;
 	translate: 32px 0;
 }
@@ -813,6 +813,11 @@
 /* ---------- Phones ---------- */
 
 @media (max-width: 1023px) {
+	/* Drawn at 60 on phones too. */
+	.sp .btn--large {
+		min-height: 60px;
+	}
+
 	.sp__top,
 	.sp-proof,
 	.sp-faq {
@@ -973,7 +978,7 @@
 	.sp-fit > div {
 		min-height: 0;
 		padding: 28px 16px 26px;
-		border-radius: var(--round-card);
+		border-radius: var(--radius-card-small);
 	}
 
 	.ld .sp-fit h2 {
@@ -1110,7 +1115,7 @@
 		width: min(100% - 16px, var(--col));
 		height: 88px;
 		padding: 0 16px 0 20px;
-		border-radius: var(--round-card);
+		border-radius: var(--radius-card-small);
 		background: var(--ink);
 		color: var(--grey-100);
 		box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);

@@ -1,6 +1,6 @@
 ---
 import { featuredQuotes, links, stats, upworkReviews } from '../../data/home';
-import Icon from '../Icon.astro';
+import IconButton from '../IconButton.astro';
 import MagButton from './MagButton.astro';
 
 const two = (n: number) => String(n).padStart(2, '0');
@@ -38,18 +38,9 @@ const two = (n: number) => String(n).padStart(2, '0');
 				{featuredQuotes.map(() => <span><i /></span>)}
 			</div>
 			<div class="quote__arrows">
-				<button type="button" class="round round--light quote__pause" data-pause data-magnetic="round" aria-label="Pause the reviews">
-					<span class="fill" aria-hidden="true"></span>
-					<span data-mag-inner><Icon name="pause" /><Icon name="play" /></span>
-				</button>
-				<button type="button" class="round round--light" data-prev data-magnetic="round" aria-label="Previous review">
-					<span class="fill" aria-hidden="true"></span>
-					<span data-mag-inner><Icon name="arrow-left" /></span>
-				</button>
-				<button type="button" class="round round--dark" data-next data-magnetic="round" aria-label="Next review">
-					<span class="fill" aria-hidden="true"></span>
-					<span data-mag-inner><Icon name="arrow-right" /></span>
-				</button>
+				<IconButton icon={['pause', 'play']} label="Pause the reviews" variant="light" data-pause />
+				<IconButton icon="arrow-left" label="Previous review" variant="light" data-prev />
+				<IconButton icon="arrow-right" label="Next review" variant="dark" data-next />
 			</div>
 		</div>
 	</div>
@@ -101,6 +92,6 @@ const two = (n: number) => String(n).padStart(2, '0');
 				))
 			}
 		</ul>
-		<MagButton href={links.upwork} label="See my Upwork profile" icon="external" iconSize={16} variant="dark" />
+		<MagButton href={links.upwork} label="See my Upwork profile" arrow="external" variant="dark" />
 	</div>
 </section>

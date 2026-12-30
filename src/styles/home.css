@@ -135,7 +135,7 @@
 .photo__card img {
 	width: 100%;
 	height: 100%;
-	border-radius: var(--round-small);
+	border-radius: var(--radius-small);
 	object-fit: cover;
 }
 
@@ -192,7 +192,7 @@
 }
 
 .hero__title span {
-	color: var(--grey-45);
+	color: var(--text-quiet);
 }
 
 .hero__text {
@@ -271,8 +271,7 @@
 	color: var(--grey-60);
 }
 
-.ptag.is-on,
-.peek.is-on {
+.ptag.is-on {
 	opacity: 1;
 }
 
@@ -295,7 +294,7 @@
 	--card: min(640px, calc(100svh - var(--stick) - 16px));
 	/* Header and cards release together once the last card has pinned. */
 	--release: calc(var(--stick) + var(--card) + (var(--n) - 1) * var(--peek, 10px) - var(--head) - 72px);
-	width: min(100% - 2 * var(--pad), 1280px);
+	width: min(100% - 2 * var(--layout-margin), 1280px);
 	margin-inline: auto;
 }
 
@@ -328,7 +327,7 @@
 	vertical-align: baseline;
 	font: 500 14px/0 var(--mono);
 	letter-spacing: 0;
-	color: var(--grey-62);
+	color: var(--text-on-dark-quiet);
 }
 
 .kw__head sup {
@@ -361,7 +360,7 @@
 	margin-bottom: calc((var(--n) - 1 - var(--k)) * var(--peek, 10px));
 	padding: 40px;
 	border: 1px solid var(--grey-15);
-	border-radius: var(--round-card);
+	border-radius: var(--radius-card-small);
 	background: var(--grey-8);
 	transform-origin: 50% 0;
 }
@@ -391,12 +390,12 @@
 	align-items: center;
 	gap: 12px;
 	font: 500 13px/normal var(--mono);
-	color: var(--grey-62);
+	color: var(--text-on-dark-quiet);
 }
 
 .case__index b {
 	padding: 5px 10px;
-	border-radius: var(--round-pill);
+	border-radius: var(--radius-pill);
 	background: var(--grey-15);
 	font-size: var(--size-label);
 	font-weight: 500;
@@ -413,7 +412,7 @@
 .case__desc {
 	font-size: var(--size-lead);
 	line-height: 27px;
-	color: var(--grey-62);
+	color: var(--text-on-dark-quiet);
 }
 
 .case__bottom {
@@ -431,7 +430,7 @@
 .case dt {
 	font: 500 12px/normal var(--mono);
 	letter-spacing: var(--label-space);
-	color: var(--grey-62);
+	color: var(--text-on-dark-quiet);
 }
 
 .home .case dd {
@@ -442,14 +441,14 @@
 	color: var(--grey-90);
 }
 
+.home .case__btn:not(.is-in) {
+	box-shadow: none;
+}
+
 .case__btn {
 	min-height: 47px;
 	padding: 0 20px;
 	letter-spacing: 0;
-}
-
-.home .case__btn .btn__roll > span {
-	gap: 8px;
 }
 
 /* Short laptops: the facts go before they can touch the words above them, then the words get smaller. */
@@ -466,11 +465,6 @@
 .case.is-shorter .case__desc {
 	font-size: var(--size-ui);
 	line-height: 24px;
-}
-
-/* White buttons on the dark panel keep an edge once they fill black. */
-.wk .btn.is-in {
-	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
 }
 
 /* Keeps the visual’s own shape, so its sides are never cut off. */
@@ -532,7 +526,7 @@
 }
 
 .wk__head--side {
-	width: min(100% - 2 * var(--pad), 1280px);
+	width: min(100% - 2 * var(--layout-margin), 1280px);
 	margin-inline: auto;
 }
 
@@ -586,7 +580,7 @@
 
 .fan__card p {
 	font: 500 12px/18px var(--mono);
-	color: var(--grey-36);
+	color: var(--text-nav);
 }
 
 .home .fan__card:focus-visible {
@@ -665,7 +659,7 @@
 	font-weight: 500;
 	line-height: 50px;
 	letter-spacing: -1.4px;
-	color: var(--black);
+	color: var(--text-primary);
 }
 
 /* In the hidden ones too, so every review wraps the same way when it is measured. */
@@ -693,10 +687,6 @@
 
 .quote .pill {
 	flex: none;
-	border-color: var(--grey-90);
-	font: 500 12px/16px var(--mono);
-	letter-spacing: 0;
-	white-space: nowrap;
 }
 
 .quote__logo {
@@ -706,8 +696,8 @@
 	width: 52px;
 	height: 52px;
 	overflow: hidden;
-	border: 1px solid var(--grey-90);
-	border-radius: var(--round-tile);
+	border: 1px solid var(--line-hairline);
+	border-radius: var(--radius-tile);
 	background: var(--grey-100);
 }
 
@@ -731,14 +721,14 @@
 	min-width: 0;
 	font-size: var(--size-note);
 	line-height: 20px;
-	color: var(--grey-36);
+	color: var(--text-nav);
 }
 
 .quote__who strong {
 	font-size: var(--size-body);
 	font-weight: 500;
 	line-height: 22px;
-	color: var(--ink);
+	color: var(--text-primary);
 }
 
 .quote__controls {
@@ -778,13 +768,16 @@
 	gap: 10px;
 }
 
-.quote__arrows svg {
-	display: block;
+.home [data-pause]:not(.is-stopped) [data-icon='play'],
+.home [data-pause].is-stopped [data-icon='pause'] {
+	display: none;
 }
 
-.quote__pause:not(.is-stopped) svg + svg,
-.quote__pause.is-stopped svg:first-child {
-	display: none;
+/* Nothing moves by itself, so there is nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+	.quote [data-pause] {
+		display: none;
+	}
 }
 
 .kw__label {
@@ -843,7 +836,7 @@
 	min-height: 264px;
 	margin-right: 20px;
 	padding: 24px;
-	border-radius: var(--round-box);
+	border-radius: var(--radius-box);
 	background: #f4f4f4;
 	transition:
 		translate 0.25s var(--ease-soft),
@@ -952,17 +945,6 @@
 	background: var(--grey-86);
 }
 
-.proof .btn {
-	min-height: 48px;
-	padding-inline: 22px;
-	font-size: var(--size-note);
-	letter-spacing: -0.2px;
-}
-
-.home .proof .btn__roll > span {
-	gap: 8px;
-}
-
 .proof strong {
 	font-size: 48px;
 	font-weight: 500;
@@ -1049,51 +1031,31 @@
 }
 
 /* A project's picture, shown while the pointer is over its name (Figma: Project preview). */
-.peek {
-	position: fixed;
-	z-index: 40;
-	left: 0;
-	top: 0;
-	width: 282px;
+.ptag--preview {
 	padding: 12px;
-	border: 1px solid var(--grey-90);
+	border: 1px solid var(--line-hairline);
 	border-radius: 16px;
 	background: var(--grey-100);
-	box-shadow: 0 16px 40px rgb(0 0 0 / 0.14);
+	color: var(--text-primary);
+	box-shadow: var(--shadow-raised);
 	rotate: 3deg;
-	pointer-events: none;
-	opacity: 0;
-	transition: opacity 0.15s;
 }
 
-.peek > :not(.is-shown) {
-	display: none;
-}
-
-.peek img {
+.ptag--preview img {
 	display: block;
 	width: 256px;
 	height: 150px;
 	border-radius: 10px;
+	object-fit: cover;
 }
 
-.peek p {
+.ptag--preview span {
 	display: flex;
 	align-items: center;
-	margin-top: 10px !important;
-	font-size: var(--size-note);
+	gap: 6px;
+	margin-top: 10px;
 	font-weight: 500;
 	line-height: 20px;
-	white-space: nowrap;
-	color: var(--ink);
-}
-
-.peek i {
-	margin: 0 8px;
-}
-
-.peek svg {
-	margin-left: 6px;
 }
 
 /* ---------- 768–1279px: the desktop layout, tightened (not designed in Figma) ---------- */
@@ -1211,16 +1173,8 @@
 	.case__bottom,
 	.case__btn {
 		align-self: stretch;
-	}
-
-	.case__btn {
 		min-height: 48px;
 		font-size: var(--size-note);
-	}
-
-	.case__btn svg {
-		width: 18px;
-		height: 18px;
 	}
 
 	.home .case dl {
@@ -1232,7 +1186,7 @@
 		align-self: stretch;
 		min-height: 0;
 		aspect-ratio: 706 / 623;
-		border-radius: var(--round-small);
+		border-radius: var(--radius-small);
 	}
 
 	/* Part of the picture, larger. The numbers are in data/home.ts. */
@@ -1349,7 +1303,7 @@
 	}
 
 	.hero__ctas .btn {
-		min-height: 52px;
+		min-height: 51px;
 	}
 
 	.hero__proof-m {
@@ -1527,11 +1481,6 @@
 		gap: 8px;
 	}
 
-	.quote__arrows svg {
-		width: 18px;
-		height: 18px;
-	}
-
 	.kw__label {
 		margin-top: 48px;
 		padding-top: 27px;
@@ -1575,7 +1524,7 @@
 		width: 6px;
 		height: 6px;
 		border-radius: 3px;
-		background: #d0d0d0;
+		background: #d1d1d1;
 		transition: width var(--fast);
 	}
 
@@ -1590,7 +1539,7 @@
 		gap: 20px;
 		margin-top: 36px;
 		padding: 24px;
-		border-radius: var(--round-box);
+		border-radius: var(--radius-box);
 	}
 
 	.home .proof ul {
@@ -1667,10 +1616,5 @@
 
 	.photo {
 		transition-delay: 0s !important;
-	}
-
-	/* The reviews don't change by themselves, so there is nothing to pause. */
-	.quote__pause {
-		display: none;
 	}
 }

@@ -50,7 +50,7 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
 						{
 							both.map(([lens, l]) => (
 								<div data-for={lens}>
-									<MagButton href={l.file} download={l.saveAs} label="Download résumé" arrow="↓" variant="dark" />
+									<MagButton href={l.file} download={l.saveAs} label="Download résumé" arrow="arrow-down" variant="dark" />
 								</div>
 							))
 						}
@@ -131,7 +131,7 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
 												<p class="rs-label rs-wide">What I did</p>
 												<div class="rs-did__text">
 													{c.did.map((d) => <p>{d}</p>)}
-													{c.study && <MagButton href={c.study} label="View case study" arrow="→" variant="light" />}
+													{c.study && <MagButton href={c.study} label="View case study" arrow="arrow-right" variant="light" />}
 												</div>
 												{c.picture && <img class="rs-did__pic" src={c.picture} alt="" width="708" height="1070" loading="lazy" />}
 											</div>
@@ -252,7 +252,7 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
 					<i class="rs-slot__mouth" aria-hidden="true" />
 					<h3>{l.label}</h3>
 					<p class="rs-label">PDF · {pages(l.pages)}</p>
-					<MagButton href={l.file} download={l.saveAs} label="Download" arrow="↓" variant="light" class="rs-slot__btn" />
+					<MagButton href={l.file} download={l.saveAs} label="Download" arrow="arrow-down" variant="light" class="rs-slot__btn" />
 					<a class="rs-slot__link" href={l.file} download={l.saveAs}>
 						{l.label}, {pages(l.pages)} <span aria-hidden="true">↓</span>
 					</a>

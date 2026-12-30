@@ -15,11 +15,9 @@
 	--grey-78: #c7c7c7;
 	--grey-71: #b6b6b5;
 	--grey-64: #a3a3a3;
-	--grey-62: #9e9e9e; /* quiet text on dark */
 	--grey-60: #999;
 	--grey-54: #8c8c8c; /* labels */
 	--grey-47: #787878;
-	--grey-45: #737373; /* the quieter half of a headline (Figma: text/quiet) */
 	--grey-42: #6b6b6b; /* the lightest grey for text on white */
 	--grey-36: #5c5c5c; /* body text on white */
 	--grey-29: #4a4a4a;
@@ -32,7 +30,39 @@
 	--grey-11: #1e1e1e; /* cards on dark */
 	--ink: #121212;
 	--panel: #0b0b0b; /* dark sections */
-	--black: #0a0a0a; /* dark buttons and headlines */
+	--black: #0a0a0a; /* small dark buttons and headlines */
+
+	/* Text, surfaces and lines, under their Figma names. */
+	--text-primary: #121212;
+	--text-deep: #080808;
+	--text-body: #4a5358;
+	--text-caption: #6f7679;
+	--text-quiet: #737373;
+	--text-nav: #5c5c5c;
+	--text-muted: #8c8c8c; /* the quieter half of a big headline, never small words */
+	--text-on-dark: #fff;
+	--text-on-dark-quiet: #9e9e9e;
+	--surface-page: #fff;
+	--surface-card: #f5f5f5;
+	--surface-footer: #ececeb;
+	--surface-panel: #121212;
+	--surface-dark-page: #0b0b0b;
+	--line-hairline: #e6e6e6;
+	--line-footer: #d9d9d9;
+
+	/* Button edges and the waiting state */
+	--button-line: #d4d4d4;
+	--button-outline: #d0d0cc;
+	--button-outline-dark: #4a4a4a;
+	--button-waiting: #2a2a2a;
+	--button-waiting-text: #a8a8a5;
+	--icon-button-line: #d1d1d1;
+
+	/* Shadows */
+	--shadow-card: 0 6px 24px rgb(0 0 0 / 0.12);
+	--shadow-photo: 0 8px 24px rgb(0 0 0 / 0.12);
+	--shadow-raised: 0 16px 40px rgb(18 18 18 / 0.14);
+	--shadow-on-dark: 0 16px 40px rgb(0 0 0 / 0.4);
 
 	/* The warmer greys of cards and drawings */
 	--warm-95: #f3f3f1;
@@ -59,25 +89,60 @@
 	--label-space: 0.5px;
 
 	/* Corners */
-	--round-pill: 999px;
-	--round-panel: 40px;
-	--round-card: 28px;
-	--round-box: 20px;
-	--round-tile: 14px;
-	--round-small: 8px;
+	--radius-panel: 40px;
+	--radius-card: 32px;
+	--radius-card-small: 28px;
+	--radius-pill: 999px;
+	--radius-box: 20px;
+	--radius-tile: 14px;
+	--radius-small: 8px;
 
-	/* Space */
-	--pad: 80px; /* page edge */
-	--edge: 16px; /* around a full panel */
-	--gap: 16px;
+	/* Layout. Phones change the ones their page needs. */
+	--layout-margin: 80px; /* page edge */
+	--layout-panel-margin: 16px; /* around a full panel */
+	--layout-gap: 16px;
+	--layout-section-gap: 100px;
 	--wide: 1280px; /* the text column */
 
 	/* Motion */
 	--ease-curve: cubic-bezier(0.76, 0, 0.24, 1);
 	--ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 	--ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+	/* Figma's five speeds, for anything whose note gives no exact time. */
+	--speed-instant: 0.15s;
+	--speed-fast: 0.25s;
+	--speed-base: 0.4s;
+	--speed-slow: 0.6s;
+	--speed-long: 0.9s;
+	/* Exact times from the motion notes. */
 	--fast: 0.2s; /* colour */
 	--quick: 0.3s; /* small moves and fades */
 	--calm: 0.45s; /* things that slide */
 	--slow: 0.8s; /* pictures and panels */
+}
+
+/* The two tones a shared part can sit in. Dark: anything inside [data-tone='dark']. */
+:root,
+[data-tone='light'] {
+	--tone-page: #fff;
+	--tone-text: #121212;
+	--tone-title: #080808;
+	--tone-nav: #5c5c5c;
+	--tone-caption: #6b6b6b;
+	--tone-card: #f5f5f5;
+	--tone-cover: #ececeb;
+	--tone-button: #121212;
+	--tone-on-button: #fff;
+}
+
+[data-tone='dark'] {
+	--tone-page: #0b0b0b;
+	--tone-text: #fff;
+	--tone-title: #fff;
+	--tone-nav: #fff;
+	--tone-caption: #b3b3b3;
+	--tone-card: #121212;
+	--tone-cover: #1f1f1f;
+	--tone-button: #fff;
+	--tone-on-button: #121212;
 }

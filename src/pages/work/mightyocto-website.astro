@@ -41,7 +41,7 @@ const path = {
 	image="/images/work/all/mightyocto-website-1400.webp"
 	more={['mightyocto', 'quillo-website']}
 	class="mw"
-	theme="--ink:#0f1622;--tint:linear-gradient(#8be7f7,#14bfd9);--tint-label:#004e5b;--tint-text:#0a3d49;--deep:#0f1622"
+	theme="--project-accent:#00b8d4;--project-on-accent:#fff;--project-dark:#0f1622;--project-soft:#d7f6ff;--project-soft-text:#004e5b;--ink:#0f1622;--tint:linear-gradient(#8be7f7,#14bfd9);--tint-label:var(--project-soft-text);--tint-text:#0a3d49;--live:#0e1726"
 >
 	<Opening label="MightyOcto · Website" title="One page to sell a tool still being built" line={line}>
 		<div class="cp-open__behind mw-open__rings" slot="behind">
@@ -49,7 +49,7 @@ const path = {
 			<i class="at" style="--x:254;--y:170;--w:900;--h:900;--mx:-3;--my:396;--mw:380;--mh:380"></i>
 		</div>
 		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
-			<MagButton href={site} label="Visit the live site" arrow="↗" variant="dark" note="opens in a new tab" />
+			<MagButton href={site} label="Visit the live site" size="live" variant="dark" note="opens in a new tab" />
 		</div>
 		<div class="cp-art" style="--h:982;--mh:285">
 			<img class="at mw-open__octo" style="--x:960;--y:-374;--w:384;--h:568;--mx:222;--my:-190;--mw:140;--mh:207" src={pic('octopus')} width="768" height="1136" alt="" fetchpriority="high" />

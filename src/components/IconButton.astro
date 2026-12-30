@@ -1,0 +1,18 @@
+---
+/** Icon button: round, 52px, 44 on phones (Dev spec 02). Styles are `.round` in site.css. */
+import Icon, { type IconName } from './Icon.astro';
+
+type Props = {
+	/** Several icons share the button; `is-off` hides one (the reviews' pause and play). */
+	icon: IconName | IconName[];
+	label: string;
+	variant: 'dark' | 'light';
+	[attribute: string]: unknown;
+};
+const { icon, label, variant, ...rest } = Astro.props;
+---
+
+<button type="button" class={`round round--${variant}`} data-magnetic="round" aria-label={label} {...rest}>
+	<span class="fill" aria-hidden="true"></span>
+	<span data-mag-inner>{[icon].flat().map((name) => <Icon name={name} data-icon={name} />)}</span>
+</button>

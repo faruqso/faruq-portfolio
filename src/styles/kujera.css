@@ -3,7 +3,7 @@
 /* Kujera case study. Only what this page does its own way; the shared parts are in case.css. */
 
 .kj {
-	--amber: #e2a84b;
+	--amber: var(--project-accent);
 	--poppins: 'Poppins', sans-serif;
 }
 
@@ -15,13 +15,6 @@
 
 .kj .m-only {
 	display: none;
-}
-
-.kj :is(.kj-amber, .kj-live .btn),
-.kj :is(.kj-amber, .kj-live .btn).is-in {
-	background: var(--amber);
-	color: var(--ink);
-	box-shadow: none;
 }
 
 /* ---------- A room with prices (KJ 02) ---------- */
@@ -134,7 +127,7 @@
 	height: calc(600 * var(--u));
 	max-height: 716px;
 	padding: 48px 0 0 48px;
-	border-radius: var(--round-panel);
+	border-radius: var(--radius-panel);
 	overflow: hidden;
 	background: #ececea;
 }

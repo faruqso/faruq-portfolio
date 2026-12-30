@@ -24,7 +24,7 @@
 	grid-template-columns: minmax(300px, 360px) minmax(0, 928px);
 	gap: 40px;
 	/* The list reaches 48px past the text column on the right. */
-	width: min(100% - var(--pad) - 32px, 1328px);
+	width: min(100% - var(--layout-margin) - 32px, 1328px);
 	margin: 64px auto 0;
 	translate: 24px 0;
 }
@@ -33,7 +33,7 @@
 	min-height: 44px;
 	padding: 0 30px;
 	border: 0;
-	border-radius: var(--round-pill);
+	border-radius: var(--radius-pill);
 	background: var(--grey-100);
 	font-size: var(--size-small);
 	font-weight: 500;
@@ -270,10 +270,6 @@
 		padding-inline: 34px 37px;
 	}
 
-	.ck-more .btn {
-		min-height: 56px;
-	}
-
 	.ck__buttons .ck-btn:not(.ck-btn--dark) {
 		box-shadow: inset 0 0 0 1px var(--line);
 	}
@@ -299,7 +295,7 @@
 		width: min(100% - 16px, var(--col));
 		height: 88px;
 		padding: 0 16px 0 20px;
-		border-radius: var(--round-card);
+		border-radius: var(--radius-card-small);
 		background: var(--ink);
 		color: var(--grey-100);
 		box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
