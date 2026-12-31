@@ -14,7 +14,7 @@ import '../styles/sprint.css';
 
 const pageTitle = 'Launch Website Sprint — your startup site, designed and live in about 2 weeks';
 const pageDescription =
-	'For early-stage AI and SaaS founders: message, Figma design and a Framer build, live in about 2 weeks. From $2,000.';
+	'For early-stage AI and SaaS founders: message, Figma design and a Framer or Astro build, live in about 2 weeks. From $2,000.';
 
 // The quote about designing and building landing pages.
 const quote = testimonials.items[1];
@@ -122,16 +122,15 @@ const pale = 'var(--line)';
 								)}
 								{i === 3 && (
 									<div class="at sp-sheet sp-sheet--dark" style={at(48, 40, 598, 260, 14)}>
-										<div class="at" style={at(24, 24, 550, 172, 10, '#dcdcd9')}>
-											<b class="at sp-edit" style={at(16, 34, 300, 46)}>Edit this headline</b>
-											<i class="at" style={at(24, 92, 230, 10, 5, mid)} />
-											<span class="at sp-play" style={at(239, 56, 64, 64, 32)}>
-												<svg viewBox="0 0 26 26" stroke-width="2.17"><path d="M10 7v12l9-6z" /></svg>
+										<div class="at" style={at(24, 24, 550, 212, 10, '#dcdcd9')}>
+											<b class="at sp-address" style={at(24, 28, 260, 34)}>yourstartup.com</b>
+											<i class="at" style={at(24, 80, 230, 10, 5, mid)} />
+											<span class="at sp-chip" style={`${at(24, 142, 72, 34, 17)};--i:0`}>
+												<svg viewBox="0 0 16 16" stroke-width="1.33"><path d="M3 8.4l3 3 6.4-6.6" pathLength="1" /></svg>
+												Live
 											</span>
-											<Portrait class="at face sp-face" style={at(466, 88, 72, 72, 36)} loading="lazy" />
+											<Portrait class="at face sp-face" style={at(466, 128, 72, 72, 36)} loading="lazy" />
 										</div>
-										<i class="at" style={at(24, 224, 550, 4, 2, '#333')} />
-										<i class="at" style={at(24, 224, 180, 4, 2, 'var(--grey-100)')} />
 									</div>
 								)}
 							</div>

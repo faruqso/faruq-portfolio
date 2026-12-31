@@ -6,7 +6,7 @@
 - https://faruqso.com/ — Home: work, services, reviews and contact
 - https://faruqso.com/work/ — Client products and his own
 - https://faruqso.com/lab/ — Explorations made to try an idea, with no client behind them
-- https://faruqso.com/sprint/ — Launch Website Sprint: message, Figma design and Framer build, live in about 2 weeks, from $2,000
+- https://faruqso.com/sprint/ — Launch Website Sprint: message, Figma design and a Framer or Astro build, live in about 2 weeks, from $2,000
 - https://faruqso.com/audit/ — Free 5-minute video audit of a startup homepage, within 48 hours
 - https://faruqso.com/checklist/ — Free 21-point checklist to run before an AI startup homepage goes live
 - https://faruqso.com/book/ — Book a 30-minute call

@@ -167,7 +167,7 @@ export const audit = {
 export const sprint = {
 	eyebrow: 'Launch Website Sprint',
 	title: 'Your startup website, designed and live in about 2 weeks',
-	lead: 'For early-stage AI and SaaS founders without an in-house designer. I shape the message with you, design it in Figma, build it in Framer, and hand it over so your team can edit it.',
+	lead: 'For early-stage AI and SaaS founders without an in-house designer. I shape the message with you, design it in Figma, build it in Framer or Astro, and launch it on your domain.',
 	price: 'From $2,000 · about 2 weeks',
 	callLabel: 'Book a discovery call',
 	auditLabel: 'Start with a free audit',
@@ -183,12 +183,12 @@ export const sprint = {
 				description: 'The homepage and the key launch pages, desktop and mobile, with feedback rounds built into the timeline.',
 			},
 			{
-				title: 'Built in Framer',
+				title: 'Built in Framer or Astro',
 				description: 'Responsive, fast, with page titles, link previews and analytics set up.',
 			},
 			{
-				title: 'Handoff',
-				description: 'A short video showing your team how to edit text, swap images and add pages without me.',
+				title: 'Launch and handoff',
+				description: 'Your site goes live on your domain, and I walk you through it.',
 			},
 		],
 	},
@@ -197,8 +197,8 @@ export const sprint = {
 		steps: [
 			{ number: 'Days 1–2', title: 'Discovery and message', description: 'A call about your product and buyer, then a written page outline for you to approve.' },
 			{ number: 'Days 3–7', title: 'Design', description: 'I design the pages in Figma. You review, we refine.' },
-			{ number: 'Days 8–12', title: 'Build', description: 'I build the approved design in Framer and test it on real devices.' },
-			{ number: 'Days 13–14', title: 'Launch and handoff', description: 'We go live on your domain and I walk you through editing it.' },
+			{ number: 'Days 8–12', title: 'Build', description: 'I build the approved design in Framer or Astro and test it on real devices.' },
+			{ number: 'Days 13–14', title: 'Launch and handoff', description: 'We go live on your domain and I walk you through the site.' },
 		],
 	},
 	fit: {
