@@ -1173,8 +1173,8 @@
 	}
 
 	.case__desc {
-		font-size: var(--size-note);
-		line-height: 22px;
+		font-size: var(--size-ui);
+		line-height: 24px;
 	}
 
 	.case__bottom,
