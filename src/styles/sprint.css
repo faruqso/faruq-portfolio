@@ -205,8 +205,22 @@
 	margin: calc(-3 * var(--u)) 0 0 calc(-3 * var(--u));
 }
 
-.sp-pic .sp-address {
+.sp-pic .sp-edit {
+	padding-left: calc(8 * var(--u));
+	outline: calc(2 * var(--u)) solid var(--ink);
 	font-size: calc(28 * var(--u));
+	line-height: calc(50 * var(--u));
+}
+
+.sp-play {
+	display: grid;
+	place-items: center;
+	background: var(--grey-100);
+}
+
+.sp-play svg {
+	width: calc(26 * var(--u));
+	height: calc(26 * var(--u));
 }
 
 .sp-face {
@@ -256,6 +270,10 @@
 	.sp-get li:hover .sp-chip path {
 		animation: sp-tick 0.35s var(--ease-soft) calc(var(--i) * 140ms + 0.2s) backwards;
 	}
+
+	.sp-get li:hover .sp-play {
+		animation: sp-pulse 0.9s ease-out;
+	}
 }
 
 @keyframes sp-slide {
@@ -281,6 +299,22 @@
 @keyframes sp-tick {
 	from {
 		stroke-dashoffset: 1.05;
+	}
+}
+
+@keyframes sp-pulse {
+	0% {
+		transform: none;
+		box-shadow: 0 0 0 0 rgb(255 255 255 / 0.7);
+	}
+
+	35% {
+		transform: scale(1.1);
+	}
+
+	100% {
+		transform: none;
+		box-shadow: 0 0 0 28px rgb(255 255 255 / 0);
 	}
 }
 
