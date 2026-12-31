@@ -1,13 +1,18 @@
 /**
- * The book a call page (/book). Change the working hours and the call here.
- * Placeholders until Faruq confirms them: days, hours, length, Google Meet and the three parts of the call.
+ * The book a call page (/book).
+ * In calendar mode Cal.com decides which times are free: change working hours there, not here.
+ * The weekly rule below is only the fallback. The three parts of the call are still a first draft.
  */
 export const booking = {
 	/**
+	 * "calendar": real free times from Cal.com, one pick, booked at once.
 	 * "request": visitors pick up to three times from the weekly rule below and Faruq confirms one by email.
-	 * A live calendar (Cal.com or Calendly) needs an account first, so there is no second mode yet.
+	 * If Cal.com can't be reached, the page falls back to "request" by itself.
 	 */
-	mode: 'request',
+	mode: 'calendar' as 'calendar' | 'request',
+	/** The public booking link is cal.com/{user}/{event}. */
+	cal: { api: 'https://api.cal.com/v2', user: 'faruq-so', event: '30min' },
+	host: 'Faruq',
 	zone: 'Africa/Lagos',
 	city: 'Lagos',
 	/** 1 is Monday. */

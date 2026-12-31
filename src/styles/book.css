@@ -1256,6 +1256,121 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	}
 }
 
+/* ---------- Live calendar (frames 03, 05, 08, 09 and 10) ---------- */
+
+/* One picked time: the handle carries both clocks. */
+.bk-handle--one i {
+	width: 6px;
+	height: 18px;
+	border-inline: 1.5px solid var(--grey-54);
+}
+
+.bk-handle--one b {
+	position: absolute;
+	left: calc(var(--m) / 1440 * 100%);
+	translate: calc(var(--m) / 1440 * -100%) 0;
+	bottom: calc(100% + 6px);
+	padding: 0 14px;
+	border-radius: var(--radius-tile);
+	background: var(--ink);
+	font-size: var(--size-small);
+	font-weight: 500;
+	line-height: 28px;
+	white-space: nowrap;
+	color: var(--grey-100);
+}
+
+.bk-handle--one b + b {
+	top: calc(100% + 6px);
+	bottom: auto;
+	border: 1px solid var(--ink);
+	background: var(--grey-100);
+	line-height: 26px;
+	color: var(--ink);
+}
+
+.bk-handle.is-drag b {
+	display: none;
+}
+
+.bk .bk-time.is-taken,
+.bk .bk-time.is-taken:hover {
+	border-color: transparent;
+	background: var(--fill);
+	color: var(--soft);
+	text-decoration: line-through;
+	cursor: default;
+}
+
+/* Reading the calendar. */
+.bk-days > i,
+.bk-times > i {
+	border-radius: var(--radius-box);
+	background: #ececea;
+}
+
+.bk-days > i {
+	height: 112px;
+}
+
+.bk-times > i {
+	height: 56px;
+	border-radius: var(--radius-card-small);
+}
+
+.bk-days > i:nth-child(even),
+.bk-times > i:nth-child(even) {
+	background: var(--fill);
+}
+
+.bk.is-loading .bk-bar {
+	background: #ececea;
+}
+
+.bk.is-loading .bk-bar--his {
+	background: var(--fill);
+}
+
+.bk.is-loading :is(.bk-bar__strip, .bk-slots, .bk-handles, .bk-ghost),
+.bk.is-loading .bk-clocks > p {
+	visibility: hidden;
+}
+
+.bk.is-loading .bk__pick h3 {
+	font-weight: 400;
+	color: var(--soft);
+}
+
+.bk.is-full :is(.bk-clocks, .bk__pick, .bk-times, .bk-more) {
+	display: none;
+}
+
+.bk-full h3 {
+	margin-top: 48px;
+	font-size: 36px;
+	line-height: 44px;
+	letter-spacing: -0.04em;
+}
+
+.bk-full p {
+	margin-top: 8px;
+	font-size: var(--size-lead);
+	line-height: 26px;
+	color: var(--soft);
+}
+
+.bk-full__acts,
+.bk-sent__adds {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 28px;
+}
+
+.bk-sent__adds {
+	margin-top: 24px;
+}
+
 /* ---------- Phone layout ---------- */
 
 @media (max-width: 1023px) {
@@ -1870,6 +1985,39 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	.bk-quote strong {
 		font-size: var(--size-body);
 		line-height: 24px;
+	}
+}
+
+@media (max-width: 1023px) {
+	.bk-days > i {
+		height: 88px;
+		border-radius: 16px;
+	}
+
+	.bk-handle--one i {
+		width: 4px;
+		height: 14px;
+	}
+
+	.bk-full h3 {
+		margin-top: 32px;
+		font-size: 24px;
+		line-height: 30px;
+	}
+
+	.bk-full p {
+		font-size: var(--size-ui);
+		line-height: 24px;
+	}
+
+	.bk-full__acts,
+	.bk-sent__adds {
+		flex-direction: column;
+		margin-top: 20px;
+	}
+
+	.bk-full__acts {
+		padding-bottom: 8px;
 	}
 }
 
