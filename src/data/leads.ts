@@ -227,8 +227,8 @@ export const sprint = {
 	},
 	faqs: [
 		{
-			q: 'Why Framer?',
-			a: 'It’s fast, it looks exactly like the design, and your team can edit it without a developer.',
+			q: 'Framer or Astro?',
+			a: 'Both are fast, and your team can edit both. My Astro sites connect to a headless CMS.',
 		},
 		{
 			q: 'What do I need to bring?',
