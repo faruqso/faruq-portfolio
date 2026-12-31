@@ -426,10 +426,13 @@ function init() {
 	const menu = setUpMenu(schedule);
 	const button = setUpMenuButton(menu.covers);
 
-	/** Short screens: at least 24px between the words and the facts, or no facts; still no room, smaller words. */
+	/** Short screens: at least 24px between the words and the facts, or no facts; still no room, smaller words.
+	    Not where the picture sits on top (same query as home.css): there the picture gives up the room. */
+	const onTop = matchMedia('(max-width: 767px), (max-width: 1279px) and (orientation: portrait)');
 	const fitCards = () => {
 		for (const card of cards) {
 			card.classList.remove('is-short', 'is-shorter');
+			if (onTop.matches) continue;
 			const words = $('.case__top', card)!;
 			const rest = $('.case__bottom', card)!;
 			// offset sizes ignore the scale of a covered card.

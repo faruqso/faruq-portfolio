@@ -1173,8 +1173,8 @@
 	}
 
 	.case__desc {
-		font-size: var(--size-note);
-		line-height: 22px;
+		font-size: var(--size-ui);
+		line-height: 24px;
 	}
 
 	.case__bottom,
@@ -1375,9 +1375,7 @@
 		display: none;
 	}
 
-	/* Short phones keep this size too: .is-shorter would make the title bigger. */
-	.case h3,
-	.case.is-shorter h3 {
+	.case h3 {
 		font-size: 28px;
 		line-height: 32px;
 	}
