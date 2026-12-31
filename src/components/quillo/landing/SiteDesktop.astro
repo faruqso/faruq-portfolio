@@ -10,7 +10,6 @@ import Published from '../app/screens/Published.astro';
 import { cms, schemaCode, statusLabel, cmsDetail, faqs, plans, compare, uses, steps, clients, chapters } from '../../../data/quillo-landing';
 
 const p = '/images/case/quillo/photos';
-const sparkle = '<path d="M12 2.5c.4 3.9 2.6 6.1 6.5 6.5-3.9.4-6.1 2.6-6.5 6.5-.4-3.9-2.6-6.1-6.5-6.5 3.9-.4 6.1-2.6 6.5-6.5Z" fill="currentColor"/><path d="M19 14.5c.2 1.8 1.2 2.8 3 3-1.8.2-2.8 1.2-3 3-.2-1.8-1.2-2.8-3-3 1.8-.2 2.8-1.2 3-3Z" fill="currentColor"/>';
 const feather = '<path d="M20.2 3.8a5.5 5.5 0 0 0-7.8 0L5 11.2V19h7.8l7.4-7.4a5.5 5.5 0 0 0 0-7.8Z"/><path d="M16 8 3 21M17.5 15H9"/>';
 const recent = [
 	{ img: 'pastries.webp', t: 'Spring menu launch', s: '12m ago', pill: 'In review', tone: 'live' },
@@ -98,7 +97,6 @@ const recent = [
 	<!-- CMS picker -->
 	<section class="d-sec d-cms" data-sec="cms">
 		<div class="qs-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Integrations</span>
 			<h2 class="qs-h">Which CMS runs<br /><em>your website?</em></h2>
 			<p class="qs-lead" style="width:620px">Quillo connects through each CMS’s official API. Sanity is live in beta, and the rest are on the way.</p>
 		</div>
@@ -152,7 +150,6 @@ const recent = [
 	<!-- Demo video -->
 	<section class="d-sec d-demo" data-sec="demo">
 		<div class="qs-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Product demo</span>
 			<h2 class="qs-h">See Quillo in<br /><em>60 seconds.</em></h2>
 			<p class="qs-lead">From connecting Sanity to publishing a fresh photo, all on one phone.</p>
 		</div>
@@ -183,7 +180,6 @@ const recent = [
 	<!-- Features bento -->
 	<section class="d-sec d-feat" data-sec="features">
 		<div class="qs-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Why Quillo</span>
 			<h2 class="qs-h">The little website jobs,<br />finally <em>phone-sized.</em></h2>
 			<p class="qs-lead" style="width:620px">Typos, prices, photos and approvals. The small jobs that pile up when the CMS only works on a laptop.</p>
 		</div>
@@ -298,7 +294,6 @@ const recent = [
 		<div class="d-how__card">
 			<div class="d-how__left" data-in>
 				<div class="qs-head qs-head--left">
-					<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />How Quillo works</span>
 					<h2 class="qs-h">Up and running<br />in <em>three steps.</em></h2>
 				</div>
 				<ol class="d-steps">
@@ -341,7 +336,6 @@ npm install sanity-plugin-quillo
 	<!-- Use cases -->
 	<section class="d-sec d-uses" data-sec="uses">
 		<div class="qs-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Who it’s for</span>
 			<h2 class="qs-h">Made for people who<br /><em>aren’t sitting at a desk.</em></h2>
 			<p class="qs-lead" style="width:620px">Owners, field teams and agencies who keep a website fresh in between everything else.</p>
 		</div>
@@ -372,7 +366,6 @@ npm install sanity-plugin-quillo
 		<div class="d-agency__card">
 			<span class="d-agency__glow" aria-hidden="true"></span>
 			<div class="d-agency__left" data-in>
-				<span class="qs-eyebrow d-agency__eb"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />For agencies</span>
 				<h2 class="qs-h">White-label it for<br /><em>every client.</em></h2>
 				<p class="d-agency__lead">Give every client site its own branded editing app. Clients handle the small updates, and your team keeps its time for real projects.</p>
 				<ul class="d-agency__list">
@@ -412,7 +405,6 @@ npm install sanity-plugin-quillo
 	<!-- Comparison -->
 	<section class="d-sec d-cmp" data-sec="compare">
 		<div class="qs-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Compare</span>
 			<h2 class="qs-h">Laptop, mobile browser,<br /><em>or Quillo?</em></h2>
 			<p class="qs-lead" style="width:620px">Your CMS studio is great at a desk. Everywhere else, you need something built for a phone.</p>
 		</div>
@@ -454,7 +446,6 @@ npm install sanity-plugin-quillo
 	<!-- Pricing -->
 	<section class="d-sec d-price" data-sec="pricing">
 		<div class="qs-head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />Pricing</span>
 			<h2 class="qs-h">Simple pricing.<br /><em>Free while you’re small.</em></h2>
 			<p class="qs-lead">Free for one site, forever. Pay per site as your team grows.</p>
 		</div>
@@ -501,7 +492,6 @@ npm install sanity-plugin-quillo
 	<!-- FAQ -->
 	<section class="d-sec d-faq qs-faq" data-sec="faq">
 		<div class="qs-head qs-head--left d-faq__head" data-in>
-			<span class="qs-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" set:html={sparkle} />FAQ</span>
 			<h2 class="qs-h">Questions,<br /><em>answered.</em></h2>
 			<p class="qs-lead">Can’t find yours? Email hello@quillo.app and a human will reply.</p>
 		</div>
@@ -699,11 +689,7 @@ npm install sanity-plugin-quillo
 		text-shadow: 0 6px 30px rgba(13, 51, 140, 0.25);
 	}
 	.d-hero__h em {
-		font-family: 'Instrument Serif', Georgia, serif;
-		font-style: italic;
-		font-weight: 400;
-		font-size: 96px;
-		letter-spacing: -1px;
+		font-style: normal;
 	}
 	.d-hero__sub {
 		width: 780px;
@@ -2047,10 +2033,6 @@ npm install sanity-plugin-quillo
 		gap: 24px;
 		width: 520px;
 	}
-	.d-agency__eb {
-		background: rgba(255, 255, 255, 0.1);
-		color: var(--lime);
-	}
 	.d-agency__left .qs-h em {
 		color: var(--lime);
 	}
@@ -2502,11 +2484,7 @@ npm install sanity-plugin-quillo
 		line-height: 1.04;
 	}
 	.d-cta__h em {
-		font-family: 'Instrument Serif', Georgia, serif;
-		font-style: italic;
-		font-weight: 400;
-		font-size: 80px;
-		letter-spacing: -0.5px;
+		font-style: normal;
 	}
 	.d-cta__sub {
 		font-size: 19px;

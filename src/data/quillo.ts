@@ -13,24 +13,24 @@ export const quillo = {
 	toolsNote: 'Concept stage, not built yet. The MVP is scoped for React Native/Expo with a small backend.',
 
 	problem: {
-		label: '01 / The problem',
+		label: 'The problem',
 		title: 'The context',
 		text: 'Headless CMSs like Sanity and Contentful made websites faster to build, but editing one still means opening a laptop. The café owner changing today’s menu, the agent with fresh listing photos, the marketer approving a post between meetings: all of them wait until they are back at a desk.',
 	},
 	decision: {
-		label: '02 / The decision',
+		label: 'The decision',
 		title: 'A companion, not a copy',
 		text: 'Squeezing a whole CMS studio onto a phone would make every task worse. Quillo does the small, urgent jobs well: quick text edits, camera uploads, approvals, scheduling and offline drafts. Schema changes and big restructures stay in the studio, where they belong.',
 	},
 
 	connect: {
-		label: '03 / The constraint',
+		label: 'The constraint',
 		title: 'Designing around a missing login',
 		text: 'Sanity has no public “Sign in with Sanity” for third-party apps, so a normal OAuth onboarding was off the table. I designed a Studio plugin instead: the developer installs it once, it shows a QR code, and the editor scans it with Quillo. Pasting an API token is the fallback. The developer runs npx sanity schema deploy so the app can read the content model, and custom Studio fields appear as read-only previews.',
 	},
 
 	flow: {
-		label: '04 / The core flow',
+		label: 'The core flow',
 		title: 'From pocket to published',
 		text: 'The everyday loop had to work one-handed, in under a minute. Open the site, change a field, add a photo straight from the camera, then publish now or schedule it. Every step keeps the live site one tap away.',
 		screens: [
@@ -45,7 +45,7 @@ export const quillo = {
 	},
 
 	states: {
-		label: '05 / Real conditions',
+		label: 'Real conditions',
 		title: 'Built for the moments in between',
 		text: 'Phones lose signal, teams need sign-off, and urgent changes happen at odd hours. These states got the same care as the happy path.',
 		screens: [
@@ -56,7 +56,7 @@ export const quillo = {
 	},
 
 	business: {
-		label: '06 / The business',
+		label: 'The business',
 		title: 'White-label for agencies',
 		text: 'The strongest business case isn’t one editor at a time, it’s agencies. The same app, re-skinned per client, so an agency can hand every client their own branded way to edit their site. The example here is Northwind Realty.',
 		pricing: [
@@ -67,19 +67,19 @@ export const quillo = {
 	},
 
 	brand: {
-		label: '07 / Brand system',
+		label: 'Brand system',
 		title: 'Sky, glass and a lime spark',
-		text: 'Quillo should feel light, like something you reach for, not a tool you dread. Soft sky gradients, glass cards and 3D clay stickers set the mood. Plus Jakarta Sans does the work, and one Instrument Serif italic word per headline adds warmth.',
+		text: 'Quillo should feel light, like something you reach for, not a tool you dread. Soft sky gradients, glass cards and 3D clay stickers set the mood. Plus Jakarta Sans does all the work, and colour, not a second typeface, picks out the key word.',
 	},
 
 	landing: {
-		label: '08 / Landing page',
+		label: 'Landing page',
 		title: 'One page to sell it',
 		text: 'The page leads with the job, not the tech. A CMS picker answers “will it work with my site?” first, then a 60-second demo, features, setup, use cases, pricing and FAQ. The main call to action is Join the waitlist; Book a demo is only for agencies.',
 	},
 
 	result: {
-		label: '09 / Where it stands',
+		label: 'Where it stands',
 		title: 'Designed, not shipped. Yet.',
 		text: 'The design is complete: 24 app screens, the app icon, a landing page for desktop and mobile, and the Studio plugin flow. Next comes a 60-second demo video, then the MVP: React Native/Expo plus a small backend for webhooks and push notifications, roughly two to three months for one developer.',
 		roadmap: [
