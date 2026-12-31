@@ -941,6 +941,11 @@ body:has(.cp) {
 		padding: 88px 0 var(--after-phone, 0px);
 	}
 
+	/* The number cards stand clear of the "See it live" panel under them. */
+	.cp-part--last {
+		--after-phone: 64px;
+	}
+
 	.cp-head {
 		display: block;
 		min-height: 0;
