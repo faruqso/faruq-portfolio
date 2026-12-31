@@ -277,9 +277,6 @@
 .tp .cp-open__title {
 	max-width: 800px;
 	color: #fff;
-	font-size: clamp(56px, 6.11vw, 88px);
-	line-height: 1.045;
-	letter-spacing: -0.02em;
 	text-wrap: wrap;
 }
 
@@ -1656,12 +1653,6 @@
 		max-width: 270px;
 	}
 
-	.tp .cp-open__title {
-		font-size: 44px;
-		line-height: 47px;
-		letter-spacing: -0.035em;
-	}
-
 	.tp .cp-open__line {
 		max-width: none;
 		margin-top: 15px !important;
@@ -2499,5 +2490,12 @@
 
 	.tp-open {
 		top: var(--push);
+	}
+}
+
+/* Between phone and desktop the title stops short of the phone in the artwork. */
+@media (min-width: 768px) and (max-width: 1279px) {
+	.tp .cp-open__title {
+		max-width: 54vw;
 	}
 }

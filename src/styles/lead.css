@@ -36,9 +36,9 @@
 }
 
 .ld h1 {
-	font-size: clamp(56px, 5vw, 72px);
-	line-height: 1.0834;
-	letter-spacing: -0.039em;
+	font-size: clamp(56px, 4.73vw, 68px);
+	line-height: 1.09;
+	letter-spacing: -0.03em;
 	color: var(--ink);
 }
 
@@ -136,9 +136,9 @@
 	}
 
 	.ld h1 {
-		font-size: 40px;
-		line-height: 44px;
-		letter-spacing: -0.035em;
+		font-size: 42px;
+		line-height: 46px;
+		letter-spacing: -0.03em;
 	}
 
 	.ld h2 {

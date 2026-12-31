@@ -1380,9 +1380,9 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	}
 
 	.bk__top h1 {
-		font-size: 42px;
-		line-height: 46px;
-		letter-spacing: -0.045em;
+		font-size: 52px;
+		line-height: 56px;
+		letter-spacing: -0.04em;
 	}
 
 	.bk__lead {
@@ -2046,6 +2046,12 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 
 /* Narrow phones: both times still fit in their pill. */
 @media (max-width: 379px) {
+	/* Narrower than the design: the title shrinks so its longest line still fits. */
+	.bk__top h1 {
+		font-size: 13vw;
+		line-height: 1.08;
+	}
+
 	.bk-times {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 6px;

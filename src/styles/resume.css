@@ -113,9 +113,9 @@ body:has(.rs) {
 .rs-hero h1 {
 	width: max-content;
 	margin: 15px 0 26px -3px;
-	font-size: var(--size-hero);
-	line-height: 86px;
-	letter-spacing: -3.6px;
+	font-size: 88px;
+	line-height: 92px;
+	letter-spacing: -0.04em;
 }
 
 .rs-hero h1 span {
@@ -1152,9 +1152,8 @@ html:not(.js) .rs-say {
 	}
 
 	.rs-hero h1 {
-		font-size: 64px;
-		line-height: 70px;
-		letter-spacing: -2.8px;
+		font-size: clamp(64px, 6.1vw, 88px);
+		line-height: 1.05;
 	}
 
 	.rs-sub {
@@ -1306,9 +1305,8 @@ html:not(.js) .rs-say {
 	.rs-hero h1 {
 		width: auto;
 		margin: 12px 0 18px -1px;
-		font-size: 41px;
-		line-height: 46px;
-		letter-spacing: -1.6px;
+		font-size: 52px;
+		line-height: 56px;
 	}
 
 	.rs-sub {

@@ -1156,6 +1156,13 @@
 	}
 }
 
+@media (max-width: 767px) {
+	/* 350px wide at 390, as in Figma, so it sits on three lines. */
+	.sp h1 {
+		margin-right: -15px;
+	}
+}
+
 @media (max-width: 379px) {
 	.sp-ticket__price strong {
 		font-size: 15.4vw;

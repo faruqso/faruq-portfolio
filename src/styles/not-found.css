@@ -165,8 +165,9 @@
 	}
 
 	.nf h1 {
-		font-size: 48px;
-		line-height: 52px;
+		font-size: 52px;
+		line-height: 56px;
+		letter-spacing: -0.04em;
 	}
 
 	.nf-br {
