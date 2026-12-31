@@ -883,13 +883,21 @@
 	}
 
 	.pc .pc-site {
-		height: calc(691 * var(--u));
+		height: calc(374px + (min(374 * var(--u), 424px) - 87px) * 1.109);
+	}
+
+	/* The drawn power bank keeps its size and stays in the middle. */
+	.pc .pc-site__bank {
+		left: calc(50% - 105px);
+		top: 24px;
+		width: 210px;
+		height: 327px;
 	}
 
 	.pc .pc-site__panels {
 		position: absolute;
 		left: 0;
-		top: calc(371 * var(--u));
+		top: 371px;
 		display: flex;
 		gap: 10px;
 		padding-inline: 16px !important;
@@ -897,11 +905,13 @@
 	}
 
 	.pc-site__panels li {
-		width: 284px;
+		width: calc(min(374 * var(--u), 424px) - 87px);
 	}
 
 	.pc-site__panels img {
 		border-radius: 16px;
+		width: 100%;
+		height: auto;
 	}
 
 	.pc-turns {
@@ -945,14 +955,14 @@
 	}
 
 	.pc .pc-sizes {
-		--k1: calc(0.78125 * var(--u));
-		height: calc(540 * var(--u));
+		--k1: calc((min(374 * var(--u), 424px) - 88.2px) / 434.4);
+		height: calc(526 * var(--k1) + 139px);
 	}
 
 	.pc-sizes ol {
 		left: 0;
 		width: 100%;
-		padding: calc(48 * var(--k1)) 0 0 calc(33 * var(--k1));
+		padding: calc(61 * var(--k1)) 0 0 26.2px;
 		overflow-x: auto;
 		overflow-y: hidden;
 		overscroll-behavior-x: contain;
@@ -961,6 +971,24 @@
 
 	.pc-sizes ol::-webkit-scrollbar {
 		display: none;
+	}
+
+	.pc .pc-sizes li {
+		padding-top: calc(465 * var(--k1) + 22.7px);
+	}
+
+	.pc .pc-sizes h3 {
+		font-size: 20.3px;
+	}
+
+	.pc .pc-sizes small {
+		margin-top: 4px;
+		font-size: 14.4px;
+	}
+
+	.pc .pc-sizes p {
+		margin-top: 12.5px;
+		font-size: 16.7px;
 	}
 
 	.pc-sizes li:last-child {
@@ -994,7 +1022,9 @@
 	}
 
 	.pc .pc-phones {
-		--k1: calc(0.7389 * var(--u));
+		/* One card and its gap; a phone is 300 of every 314 of it. */
+		--pitch: calc(min(374 * var(--u), 424px) - 78px);
+		--k1: calc(var(--pitch) * 0.002353);
 		height: auto;
 		padding: 24px 0 31px;
 		font-size: 16px;
@@ -1003,7 +1033,7 @@
 
 	.pc-phones__row {
 		display: flex;
-		gap: calc(14 * var(--u));
+		gap: calc(var(--pitch) * 0.0446);
 		padding-inline: 16px;
 		overflow-x: auto;
 		overflow-y: hidden;
@@ -1025,8 +1055,11 @@
 		scroll-snap-align: start;
 	}
 
+	.pc-phones figure {
+		width: calc(406 * var(--k1));
+	}
+
 	.pc-phones figcaption {
-		max-width: 280px;
 		margin: 16px 4px 0;
 	}
 

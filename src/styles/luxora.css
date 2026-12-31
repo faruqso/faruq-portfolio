@@ -1002,7 +1002,7 @@
 	}
 
 	.lx-weather li {
-		width: 180px;
+		width: min(calc(50% - 29px), 171px);
 		padding: 16px 18px 14px;
 		border-radius: 21px;
 		font-size: 15px;
@@ -1032,9 +1032,14 @@
 		scroll-padding-inline: 16px;
 	}
 
+	/* "California king · 9 m² balcony" stays on one line at 360. */
+	.lx-room > div {
+		padding-inline: 18px;
+	}
+
 	.lx-room,
 	.lx-search {
-		width: 285px;
+		width: min(calc(100% - 56px), 335px);
 		min-height: 410px;
 		border-radius: 22px;
 		box-shadow: none;

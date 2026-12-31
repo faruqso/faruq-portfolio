@@ -93,6 +93,7 @@ Taken from Figma at 1440 and 390 wide.
 - `cp-part--last` is the last story part, before "See it live". `cp--lab` is on every Lab study.
 - Page colours stay in the story. The Header, Menu, menu button, More projects and Footer use the site's black (`#121212`).
 - More projects: cards on `#f5f5f5`, one row to swipe on phones, a black "See all work" card.
+- Phone swipe rows (Figma page "Swipe rows"): 62px of the next card shows before the first swipe, at every phone width. Size a card from its row, never with a fixed width. Art inside scales with the card.
 - Phones narrower than 390px (a folded Galaxy Z Fold is about 344px): the opening's words shrink with its picture, so words never sit on a picture. Test every new page at 344px and 320px.
 - Tablet and open-Fold designs are version 2, apart from the Footer. Don't build them until they are drawn.
 

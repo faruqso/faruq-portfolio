@@ -1164,7 +1164,7 @@
 	}
 
 	.kj-shops {
-		--k1: calc(0.9014 * var(--u));
+		--k1: calc((min(374 * var(--u), 424px) - 87px) / 355);
 		position: static;
 		display: flex;
 		gap: 10px;
@@ -1190,9 +1190,9 @@
 		left: auto;
 		top: auto;
 		flex: none;
-		width: calc(320 * var(--u));
+		width: calc(355 * var(--k1));
 		max-width: none;
-		height: calc(230 * var(--u));
+		height: calc(255.15 * var(--k1));
 		scroll-snap-align: start;
 	}
 

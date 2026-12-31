@@ -1828,7 +1828,9 @@
 	}
 
 	.tp-looks li {
-		width: 324px;
+		display: flex;
+		flex-direction: column;
+		width: min(calc(100% - 62px), 362px);
 		padding: 24px 20px 11px;
 		border-radius: 28px;
 		font-size: 16px;
@@ -1843,11 +1845,13 @@
 
 	.tp-looks p {
 		min-height: 0;
+		margin-bottom: 20px;
 	}
 
 	.tp-looks .tp-phone {
+		width: 100%;
 		max-width: none;
-		margin-top: 20px;
+		margin: auto 0 0;
 	}
 
 	.tp .tp-mix {
@@ -2068,15 +2072,17 @@
 	}
 
 	.tp-one__row .tp-strip:not(.tp-phone *) {
-		top: 417px;
+		/* Across the reel, however tall the phones are. */
+		top: calc(28px + (min(374 * var(--u), 424px) - 102px) * 1.36);
 		width: 100%;
 		height: 48px;
 	}
 
 	.tp-one ol {
-		grid-template-columns: repeat(3, 286px);
+		--card: calc(min(374 * var(--u), 424px) - 102px);
+		grid-template-columns: repeat(3, var(--card));
 		justify-content: start;
-		gap: 26px;
+		gap: 20px;
 		width: max-content;
 		margin: 0 !important;
 		padding-right: 20px !important;
@@ -2150,12 +2156,13 @@
 	.tp .tp-plan ol {
 		display: flex;
 		justify-content: flex-start;
-		gap: 22px;
+		gap: 20px;
 		padding-block: 24px 32px !important;
+		padding-inline: 20px !important;
 	}
 
 	.tp-plan li {
-		width: 300px;
+		width: min(calc(100% - 62px), 322px);
 		font-size: 16px;
 		line-height: 24px;
 	}
@@ -2170,7 +2177,7 @@
 	}
 
 	.tp-plan__bands {
-		inset: 488px 0 auto;
+		inset: auto 0 60px;
 	}
 
 	.tp-plan__bands i {
@@ -2356,10 +2363,11 @@
 		display: flex;
 		gap: 20px;
 		padding-block: 0 !important;
+		padding-inline: 20px !important;
 	}
 
 	.tp-ten li {
-		width: 286px;
+		width: min(calc(100% - 62px), 322px);
 	}
 
 	.tp-ten h3 {
