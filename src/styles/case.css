@@ -943,7 +943,7 @@ body:has(.cp) {
 
 	/* The number cards stand clear of the "See it live" panel under them. */
 	.cp-part--last:has(+ div > .cp-live) {
-		--after-phone: 64px;
+		--after-phone: 88px;
 	}
 
 	.cp-head {
