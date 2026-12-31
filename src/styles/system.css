@@ -72,7 +72,7 @@
 	--warm-73: #bdbdb9;
 
 	/* Letters */
-	--sans: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+	--sans: 'DM Sans Variable', 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif;
 	--mono: 'DM Mono', ui-monospace, monospace;
 	--size-tiny: 11px;
 	--size-label: 12px;
