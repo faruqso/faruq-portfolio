@@ -38,11 +38,11 @@
 	object-fit: cover;
 }
 
-/* Faruq's face in a circle. The page sets the size. */
+/* Faruq's face in a circle, cap to chin. The page sets the size. */
 .face {
 	border-radius: 50%;
 	object-fit: cover;
-	object-position: 50% 42%;
+	object-position: 50% 72%;
 }
 
 /* ---------- Form field (Field.astro) ---------- */

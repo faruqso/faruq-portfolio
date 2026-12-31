@@ -910,16 +910,6 @@ html:not(.js) .bk :is(.bk__step--times, .bk-ticket, .bk-back) {
 	flex: none;
 	width: 48px;
 	height: 48px;
-	border-radius: 50%;
-	overflow: hidden;
-}
-
-/* Close up on the face. */
-.bk-face img {
-	width: 160%;
-	height: auto;
-	max-width: none;
-	margin: -34px 0 0 -14px;
 }
 
 .bk-ticket__who strong {

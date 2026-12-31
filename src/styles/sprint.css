@@ -225,8 +225,6 @@
 
 .sp-face {
 	border: calc(3 * var(--u)) solid var(--grey-100);
-	object-fit: cover;
-	object-position: 50% 42%;
 }
 
 .sp-get__text {
