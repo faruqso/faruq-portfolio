@@ -1,5 +1,5 @@
 ---
-/** Book a call (Figma page "Book a call", Dev spec 00 to 13). Request mode: frames 11, 04 and 12. */
+/** Book a call (Figma page "Book a call", Dev spec 00 to 13). Calendar mode: frames 01 to 10. Request mode: 11 and 12. */
 import Layout from '../layouts/Layout.astro';
 import Field from '../components/Field.astro';
 import Icon from '../components/Icon.astro';
@@ -14,11 +14,15 @@ const total = callParts.reduce((sum, p) => sum + p.minutes, 0);
 const marks = callParts.reduce<number[]>((list, p) => [...list, list[list.length - 1] + p.minutes], [0]);
 const hours = Array.from({ length: 6 }, (_, i) => i * 4);
 const mail = `mailto:${links.email}`;
+const live = booking.mode === 'calendar';
+const description = live
+	? `Find ${booking.minutes} minutes that suit us both. See my free times on both our clocks and book one.`
+	: `Find ${booking.minutes} minutes that suit us both. Pick up to three times, see them on both our clocks, and Faruq confirms one by email.`;
 ---
 
 <Layout
 	title="Book a call"
-	description="Find 30 minutes that suit us both. Pick up to three times, see them on both our clocks, and Faruq confirms one by email."
+	description={description}
 	footer={{ ask: { question: ['Rather write', 'than talk?'], answer: 'Email me.', cta: { label: 'Email me', href: mail } } }}
 	class="bk" data-book data-step="times"
 >
@@ -98,6 +102,16 @@ const mail = `mailto:${links.email}`;
 				</div>
 				<div class="bk-times" role="group" aria-labelledby="bk-pick" data-times></div>
 				<button type="button" class="bk-more" data-more hidden></button>
+
+				{/* A week with nothing free (frame 09). */}
+				<div class="bk-full" data-full hidden>
+					<h3 data-full-title></h3>
+					<p data-full-line></p>
+					<div class="bk-full__acts">
+						<MagButton label="Go to the next free day" variant="dark" size="large" data-full-next />
+						<MagButton href={mail} label="Ask for another time" variant="outline" size="large" />
+					</div>
+				</div>
 			</div>
 
 			{/* Step 2: details. Without JavaScript this is the whole form. */}
@@ -130,12 +144,18 @@ const mail = `mailto:${links.email}`;
 			{/* Step 3: request sent */}
 			<div class="bk__step bk__step--sent" data-sent hidden>
 				<p class="bk-sent__line" data-sent-line></p>
-				<MagButton href={links.allWork} label="See my work" variant="dark" size="large" class="bk-sent__cta" />
+				<MagButton href={links.allWork} label="See my work" variant="dark" size="large" class="bk-sent__cta" data-sent-work />
+				{/* Booked (frame 05). */}
+				<div class="bk-sent__adds" data-sent-adds hidden>
+					<MagButton href="https://calendar.google.com/" label="Add to Google Calendar" variant="dark" size="large" data-add-google />
+					<MagButton href="#" label="Apple or Outlook file" variant="outline" size="large" download="call-with-faruq.ics" data-add-file />
+				</div>
 				<h2>Before we talk</h2>
 				<ol>
 					{beforeWeTalk.map((line, i) => <li><small aria-hidden="true">0{i + 1}</small>{line}</li>)}
 				</ol>
-				<p class="bk-sent__plans"><span class="bk-d-in">Plans changed? </span><a href={mail}>Email me<span class="bk-m"> if your plans change</span></a></p>
+				<p class="bk-sent__plans" data-plans-mail><span class="bk-d-in">Plans changed? </span><a href={mail}>Email me<span class="bk-m"> if your plans change</span></a></p>
+				<p class="bk-sent__plans" data-plans-cal hidden><span class="bk-d-in">Need another time? </span><a href="https://cal.com/" target="_blank" rel="noopener" data-manage>Change or cancel this call</a></p>
 			</div>
 		</div>
 
@@ -163,7 +183,7 @@ const mail = `mailto:${links.email}`;
 					<span class="btn__label" data-mag-inner data-next-label>Pick a time first</span>
 				</button>
 				<p data-next-note>No account needed</p>
-				<strong class="bk-ticket__stamp">Request sent</strong>
+				<strong class="bk-ticket__stamp" data-stamp>Request sent</strong>
 			</div>
 		</div>
 	</section>

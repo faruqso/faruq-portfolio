@@ -1622,10 +1622,6 @@
 		width: 42px;
 	}
 
-	.mw-live {
-		padding-top: 52px;
-	}
-
 	/* This page shows every picture whole, so its cards stack instead of swiping (MW 15). */
 	.mw .cp-more__row {
 		display: grid;

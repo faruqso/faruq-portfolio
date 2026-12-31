@@ -1,9 +1,12 @@
 /**
- * Book a call page (Figma "Book a call", Dev spec 02 to 12), request mode: visitors pick up to three times,
- * see each one on both clocks, and send them. Nothing here says "booked", because nobody has checked a calendar.
+ * Book a call page (Figma "Book a call", Dev spec 02 to 12), in one of two modes.
+ * Calendar mode: real free times from Cal.com, one pick, booked at once.
+ * Request mode: visitors pick up to three times from a weekly rule and send them. Nothing in this mode says
+ * "booked", because nobody has checked a calendar. It is also the fallback when Cal.com can't be reached.
  * Without this script the page is a plain contact form.
  */
 import { booking, commonZones } from '../data/booking';
+import { book, calendarFile, freeTimes, googleLink, manageLink, type Booked } from './cal';
 import { $, $$, clamp, reduced, setUpFrame, setUpMagnets } from './shared';
 import { compared, dayOf, dayText, gmt, offset, slots, timeText, wall, weekday } from './zones';
 
@@ -28,7 +31,16 @@ const state = {
 	/** Times before 8 AM and after 9 PM are out of the list until asked for. */
 	all: false,
 	step: 'times' as 'times' | 'details' | 'sent',
+	/** Calendar mode. Turns off for good if Cal.com can't be reached. */
+	live: booking.mode === 'calendar',
+	/** Free times from Cal.com. Null until they arrive. */
+	free: null as number[] | null,
+	/** A time that went while the visitor was typing, shown struck out. */
+	taken: 0,
+	/** True once a real booking is made. */
+	booked: false,
 };
+const maxPicks = () => (state.live ? 1 : booking.maxPicks);
 
 const city = (zone: string) =>
 	commonZones.find(([z]) => z === zone)?.[1] ?? zone.split('/').pop()!.replace(/_/g, ' ').replace('Calcutta', 'Kolkata');
@@ -41,15 +53,22 @@ function his(at: number) {
 	return timeText(at, booking.zone, state.hours) + other;
 }
 const sorted = () => [...state.picks].sort((a, b) => a - b);
-const timesOn = (day: number) => slots(day, state.zone, booking, earliest);
+const timesOn = (day: number) =>
+	state.live ? (state.free ?? []).filter((at) => at >= earliest && dayOf(at, state.zone) === day) : slots(day, state.zone, booking, earliest);
 const monday = (day: number) => day - weekday(day) + 1;
+const thisDay = () => dayOf(Date.now(), state.zone);
+/** The first week on offer: next week once it is the weekend. */
+const firstWeek = () => monday(thisDay()) + (weekday(thisDay()) > 5 ? 7 : 0);
+const week = (start: number) => [0, 1, 2, 3, 4].map((i) => start + i);
+const longDay = (day: number) => dayText(day, { weekday: 'long', month: 'long', day: 'numeric' });
 const comfortable = (at: number) => minutesOf(at) >= 480 && minutesOf(at) <= 1260;
 
-function firstDay() {
-	const today = dayOf(Date.now(), state.zone);
-	for (let d = today; d < today + 14; d++) if (weekday(d) < 6 && timesOn(d).length) return d;
-	return today;
+/** The first weekday with a free time on or after `from`. */
+function nextFree(from: number) {
+	const last = firstWeek() + booking.weeksAhead * 7;
+	for (let d = from; d < last; d++) if (weekday(d) < 6 && timesOn(d).length) return d;
 }
+const firstDay = () => nextFree(thisDay()) ?? thisDay();
 
 /* ---------- Small motions ---------- */
 
@@ -74,6 +93,9 @@ function setLines(box: Element, lines: string[]) {
 		}),
 	);
 }
+
+/** The words of a site button: there are two copies, for the roll on hover. */
+const relabel = (el: Element, text: string) => $$('.btn__roll > span', el).forEach((span) => (span.textContent = text));
 
 const button = (role: string, checked: boolean, name: string, html: string) => {
 	const b = document.createElement('button');
@@ -107,22 +129,30 @@ const daysBox = $('[data-days]')!;
 const earlier = $<HTMLButtonElement>('[data-earlier]')!;
 const later = $<HTMLButtonElement>('[data-later]')!;
 
+/** Why a day has nothing to pick. A day that is gone, or too close to book, isn't full. */
+function closed(day: number) {
+	if (day < thisDay()) return 'Past';
+	return (state.free ?? []).some((at) => at < earliest && dayOf(at, state.zone) === day) ? 'Too soon' : 'Full';
+}
+
 function drawDays() {
 	const start = monday(state.day);
-	const first = monday(firstDay());
+	const first = state.live ? firstWeek() : monday(firstDay());
 	$('[data-month]')!.textContent = dayText(state.day, { month: 'long', year: 'numeric' });
 	earlier.disabled = start <= first;
 	later.disabled = start >= first + (booking.weeksAhead - 1) * 7;
 	daysBox.replaceChildren(
-		...[0, 1, 2, 3, 4].map((i) => {
-			const day = start + i;
-			const open = timesOn(day).length > 0;
-			const chosen = day === state.day;
+		...week(start).map((day) => {
+			const free = timesOn(day).length;
+			const open = free > 0;
+			const chosen = open && day === state.day;
+			// Only a real calendar can say how many, or that a day is full.
+			const note = state.live ? (open ? `${free} free` : closed(day)) : open ? 'Open' : 'No times';
 			const b = button(
 				'radio',
 				chosen,
-				`${dayText(day, { weekday: 'long', month: 'long', day: 'numeric' })}, ${open ? 'open' : 'no times'}`,
-				`<span>${dayText(day, { weekday: 'short' })}</span><b>${dayText(day, { day: 'numeric' })}</b><small>${open ? 'Open' : 'No times'}</small>`,
+				`${longDay(day)}, ${note.toLowerCase()}`,
+				`<span>${dayText(day, { weekday: 'short' })}</span><b>${dayText(day, { day: 'numeric' })}</b><small>${note}</small>`,
 			);
 			b.className = 'bk-day';
 			b.disabled = !open;
@@ -138,6 +168,7 @@ function pickDay(day: number) {
 	const had = daysBox.contains(document.activeElement);
 	state.day = day;
 	state.all = false;
+	state.taken = 0;
 	drawDays();
 	drawTimes(true);
 	drawClocks(true);
@@ -147,7 +178,8 @@ function pickDay(day: number) {
 
 function pickWeek(step: number) {
 	const start = monday(state.day) + step * 7;
-	const day = [0, 1, 2, 3, 4].map((i) => start + i).find((d) => timesOn(d).length);
+	// A full week is still shown when the calendar is real, with the way to the next free day.
+	const day = week(start).find((d) => timesOn(d).length) ?? (state.live ? start : undefined);
 	if (day === undefined) return;
 	pickDay(day);
 	move(daysBox, { opacity: [0, 1], translate: [`${40 * step}px 0`, '0 0'] }, 350);
@@ -158,24 +190,57 @@ function pickWeek(step: number) {
 const timesBox = $('[data-times]')!;
 const more = $<HTMLButtonElement>('[data-more]')!;
 
+const heading = $('#bk-pick')!;
+const aside = $('.bk__pick p')!;
+const requestWords = [heading.innerHTML, aside.innerHTML];
+
+function drawHeading() {
+	if (!state.live) return;
+	const day = longDay(state.day);
+	heading.textContent = state.taken ? `Someone just took ${mine(state.taken)}. These are still free.` : day;
+	aside.textContent = state.taken ? day : `Your time on the left, ${booking.city} on the right`;
+}
+
+/** Hides the clocks and times when the whole week is full (frame 09). */
+function drawFull() {
+	const full = state.live && week(monday(state.day)).every((d) => !timesOn(d).length);
+	page.classList.toggle('is-full', full);
+	const box = $('[data-full]')!;
+	box.hidden = !full;
+	if (!full) return;
+	const next = nextFree(monday(state.day) + 7) ?? nextFree(thisDay());
+	$('[data-full-title]')!.textContent = next === undefined ? 'I am fully booked for now.' : 'This week is full.';
+	$('[data-full-line]')!.textContent = next === undefined ? 'Ask me and I will find a time.' : `My next free day is ${longDay(next)}.`;
+	const go = $('[data-full-next]')!;
+	go.hidden = next === undefined;
+	if (next === undefined) return;
+	relabel(go, `Go to ${longDay(next)}`);
+	go.dataset.day = String(next);
+}
+
 function drawTimes(fresh = false) {
+	drawFull();
+	drawHeading();
 	const open = timesOn(state.day);
 	const easy = open.filter(comfortable);
 	const hidden = open.filter((at) => !comfortable(at));
-	const list = state.all || !easy.length ? open : easy;
+	const list = [...(state.all || !easy.length ? open : easy)];
+	const gone = state.taken && dayOf(state.taken, state.zone) === state.day ? state.taken : 0;
+	if (gone) list.push(gone), list.sort((a, b) => a - b);
 	const focused = timesBox.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.at : null;
 	timesBox.replaceChildren(
 		...list.map((at, i) => {
 			const chosen = state.picks.includes(at);
 			const b = button(
-				'checkbox',
+				state.live ? 'radio' : 'checkbox',
 				chosen,
-				`${mine(at)} your time, ${his(at)} in ${booking.city}`,
+				`${mine(at)} your time, ${his(at)} in ${booking.city}${at === gone ? ', taken' : ''}`,
 				`<span>${mine(at)}</span><small>${his(at)}</small>`,
 			);
-			b.className = 'bk-time';
+			b.className = at === gone ? 'bk-time is-taken' : 'bk-time';
+			b.disabled = at === gone;
 			b.dataset.at = String(at);
-			b.tabIndex = i ? -1 : 0;
+			b.tabIndex = i === (list[0] === gone ? 1 : 0) ? 0 : -1;
 			b.addEventListener('click', () => toggle(at));
 			if (fresh) move(b, { opacity: [0, 1], translate: ['0 8px', '0 0'] }, 300, 120 + i * 30);
 			return b;
@@ -191,13 +256,15 @@ function drawTimes(fresh = false) {
 function toggle(at: number) {
 	const had = state.picks.includes(at);
 	if (had) state.picks = state.picks.filter((p) => p !== at);
-	else state.picks = [...state.picks, at].slice(-booking.maxPicks);
+	else state.picks = [...state.picks, at].slice(-maxPicks());
+	state.taken = 0;
 	afterPicks();
-	said.textContent = `${dayText(dayOf(at, state.zone), { weekday: 'long', month: 'long', day: 'numeric' })}, ${mine(at)} ${had ? 'removed' : 'chosen'}. ${state.picks.length} of ${booking.maxPicks}.`;
+	said.textContent = `${dayText(dayOf(at, state.zone), { weekday: 'long', month: 'long', day: 'numeric' })}, ${mine(at)} ${had ? 'removed' : 'chosen'}.${state.live ? '' : ` ${state.picks.length} of ${booking.maxPicks}.`}`;
 }
 
 function afterPicks() {
 	for (const b of $$('.bk-time', timesBox)) b.setAttribute('aria-checked', String(state.picks.includes(Number(b.dataset.at))));
+	drawHeading();
 	drawClocks();
 	drawTicket();
 }
@@ -253,7 +320,14 @@ function drawClocks(fresh = false) {
 			move(el, { opacity: [0, 1], scale: ['1 0.6', '1 1'] }, 350);
 		}
 		el.dataset.at = String(at);
-		el.textContent = String(order.indexOf(at) + 1);
+		if (state.live) {
+			// One pick, so the handle carries both times instead of a number (frame 03).
+			el.classList.add('bk-handle--one');
+			el.innerHTML = `<i></i><b>${mine(at)}</b><b>${timeText(at, booking.zone, state.hours)}</b>`;
+		} else {
+			el.classList.remove('bk-handle--one');
+			el.textContent = String(order.indexOf(at) + 1);
+		}
 		el.style.setProperty('--m', String(minutesOf(at) + half));
 	}
 }
@@ -343,7 +417,51 @@ function setUpBars() {
 const nexts = $$<HTMLButtonElement>('[data-next]');
 const count = ['', 'One time', 'Two times', 'Three times'];
 
+/** "10:30 to 11:00 AM": AM or PM is said once when both ends share it. */
+function span(at: number, zone: string) {
+	const from = timeText(at, zone, state.hours);
+	const to = timeText(at + booking.minutes * 60000, zone, state.hours);
+	const end = to.slice(-3);
+	return `${from.endsWith(end) && /[AP]M$/.test(end) ? from.slice(0, -3) : from} to ${to}`;
+}
+
+function drawLiveTicket() {
+	const at = state.picks[0];
+	const day = at ? dayOf(at, state.zone) : 0;
+	setLines(
+		$('[data-when]')!,
+		at ? [`${dayText(day, { weekday: 'long' })},`, `${dayText(day, { month: 'short', day: 'numeric' })},`, mine(at)] : ['Pick a day', 'and a time'],
+	);
+	page.classList.toggle('has-picks', !!at);
+	const rows: [string, string][] = [
+		['Your time', at ? span(at, state.zone) : ''],
+		[`${booking.city} time`, at ? span(at, booking.zone) : ''],
+		['Guest', nameField.value.trim()],
+	];
+	$$('[data-rows] > div').forEach((row, i) => {
+		$('dt', row)!.textContent = rows[i][0];
+		set($('dd', row)!, rows[i][1] || 'Not set yet');
+		row.classList.toggle('is-empty', !rows[i][1]);
+	});
+	const details = state.step === 'details';
+	$('[data-next-label]')!.textContent = !at ? 'Pick a time first' : details ? 'Book this time' : 'Next: your details';
+	set($('[data-next-note]')!, details ? 'You can change it later' : 'No account needed');
+	set($('[data-dock-line]')!, at ? `${dayText(day, { weekday: 'short', month: 'short', day: 'numeric' })}, ${mine(at)}` : 'Pick a time');
+	set($('[data-dock-note]')!, at ? `${his(at)} in ${booking.city}` : 'You see it on both clocks');
+	$('[data-dock] button')!.textContent = details ? 'Book' : 'Next';
+	drawNexts(!!at);
+}
+
+function drawNexts(ready: boolean) {
+	for (const b of nexts) {
+		const wasOff = b.getAttribute('aria-disabled') === 'true';
+		b.setAttribute('aria-disabled', String(!ready));
+		if (wasOff && ready) move(b, { scale: ['1', '1.03', '1'] }, 300);
+	}
+}
+
 function drawTicket() {
+	if (state.live) return drawLiveTicket();
 	const picks = sorted();
 	const n = picks.length;
 	const works = n === 1 ? 'that works' : 'that work';
@@ -361,11 +479,7 @@ function drawTicket() {
 	set($('[data-dock-line]')!, n ? `${count[n]} picked` : 'Pick a time');
 	set($('[data-dock-note]')!, n ? 'I confirm one by email' : 'You see it on both clocks');
 	$('[data-dock] button')!.textContent = details ? 'Send' : 'Next';
-	for (const b of nexts) {
-		const wasOff = b.getAttribute('aria-disabled') === 'true';
-		b.setAttribute('aria-disabled', String(!n));
-		if (wasOff && n) move(b, { scale: ['1', '1.03', '1'] }, 300);
-	}
+	drawNexts(n > 0);
 }
 
 /* ---------- Steps ---------- */
@@ -442,6 +556,7 @@ nameField.addEventListener('input', () => {
 	const card = $('[data-guest-card]')!;
 	if (letters) $('[data-initials]')!.textContent = letters;
 	card.classList.toggle('has-name', !!letters);
+	if (state.live) drawTicket();
 });
 
 const grow = () => {
@@ -462,8 +577,9 @@ form.addEventListener('submit', async (e) => {
 	const label = $('[data-next-label]')!;
 	const dock = $('[data-dock] button')!;
 	const note = $('[data-note]')!;
-	label.textContent = dock.textContent = 'Sending';
+	label.textContent = dock.textContent = state.live ? 'Booking' : 'Sending';
 	for (const b of nexts) b.setAttribute('aria-disabled', 'true');
+	if (state.live) return bookIt(note);
 
 	const data = new FormData(form);
 	const who = city(state.zone);
@@ -491,6 +607,70 @@ form.addEventListener('submit', async (e) => {
 	said.textContent = note.textContent;
 });
 
+/* ---------- Booking (calendar mode) ---------- */
+
+async function bookIt(note: HTMLElement) {
+	const at = state.picks[0];
+	try {
+		const made = await book(at, nameField.value.trim(), emailField.value.trim(), state.zone, about.value.trim());
+		sending = false;
+		return booked(at, made);
+	} catch {
+		// Either someone else got there first, or the booking didn't go through. Ask the calendar which.
+	}
+	const free = await freeTimes(Date.now(), until()).catch(() => null);
+	sending = false;
+	if (free) state.free = free;
+	if (free && !free.includes(at)) {
+		state.picks = [];
+		state.taken = at;
+		state.day = dayOf(at, state.zone);
+		note.textContent = 'Skip 03 if you like. It only helps me prepare.';
+		note.classList.remove('is-error');
+		redraw();
+		said.textContent = `Someone just took ${mine(at)}. Pick another time.`;
+		return goTo('times');
+	}
+	drawTicket();
+	const out = document.createElement('a');
+	out.href = `https://cal.com/${booking.cal.user}/${booking.cal.event}`;
+	out.target = '_blank';
+	out.rel = 'noopener';
+	out.textContent = 'book it on Cal.com';
+	note.replaceChildren('That didn’t book. Your answers are still here, so try once more, or ', out, '.');
+	note.classList.add('is-error');
+	said.textContent = note.textContent;
+}
+
+/** Frame 05: the headline becomes the answer. A booking that still needs a yes reads like a request. */
+function booked(at: number, made: Booked) {
+	state.booked = !made.waiting;
+	const headline = $('[data-headline]')!;
+	headline.innerHTML = '<span></span><br /><span></span>';
+	const [top, bottom] = $$('span', headline);
+	top.className = 'is-first';
+	top.textContent = made.waiting ? `Got it, ${first()}.` : `See you ${dayText(dayOf(at, state.zone), { weekday: 'long' })}`;
+	bottom.textContent = made.waiting ? 'I will write back.' : `at ${mine(at)}, ${first()}.`;
+	bottom.style.whiteSpace = 'normal';
+	[top, bottom].forEach((line, i) => move(line, { opacity: [0, 1], translate: ['0 40px', '0 0'] }, 500, i * 60));
+	set($('[data-lead]')!, `That is ${his(at)} for me in ${booking.city}.`);
+	const to = emailField.value.trim();
+	$('[data-sent-line]')!.textContent = made.waiting
+		? `I will confirm it and send a ${booking.place} link to ${to}.`
+		: `Your invite and the ${booking.place} link are on their way to ${to}.`;
+	if (!made.waiting) {
+		$('[data-sent-work]')!.hidden = true;
+		$('[data-sent-adds]')!.hidden = false;
+		$<HTMLAnchorElement>('[data-add-google]')!.href = googleLink(at, made.link);
+		$<HTMLAnchorElement>('[data-add-file]')!.href = calendarFile(at, made.link, made.uid);
+		$('[data-stamp]')!.textContent = 'Booked';
+	}
+	$('[data-plans-mail]')!.hidden = true;
+	$('[data-plans-cal]')!.hidden = false;
+	$<HTMLAnchorElement>('[data-manage]')!.href = manageLink(made.uid);
+	showSent(headline);
+}
+
 /* ---------- Request sent ---------- */
 
 function sent() {
@@ -505,6 +685,10 @@ function sent() {
 	set($('[data-lead]')!, `I check your ${n === 1 ? 'time' : `${count[n].split(' ')[0].toLowerCase()} times`} against my calendar first.`);
 	const which = n === 1 ? 'check your time' : `pick one${small.matches ? '' : ' of your times'}`;
 	$('[data-sent-line]')!.textContent = `I will ${which} and send a ${booking.place} link to ${emailField.value.trim()}.`;
+	showSent(headline);
+}
+
+function showSent(headline: HTMLElement) {
 	goTo('sent');
 	page.classList.add('is-sent');
 	if (small.matches) scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
@@ -690,14 +874,45 @@ function setUpScroll() {
 /* ---------- Start ---------- */
 
 function redraw() {
+	// Nothing to draw until the calendar has answered.
+	if (state.live && !state.free) return;
 	drawDays();
 	drawTimes();
 	drawClocks();
 	drawTicket();
 }
 
+/** The last moment worth asking the calendar about. */
+const until = () => Date.now() + (booking.weeksAhead * 7 + 10) * 864e5;
+
+/** Frame 10 while the calendar is read; request mode, with no error, if it can't be. */
+async function load() {
+	page.classList.add('is-loading');
+	daysBox.replaceChildren(...week(0).map(() => document.createElement('i')));
+	timesBox.replaceChildren(...Array.from({ length: 8 }, () => document.createElement('i')));
+	heading.textContent = 'Checking my calendar';
+	aside.textContent = '';
+	$('[data-month]')!.textContent = dayText(firstDay(), { month: 'long', year: 'numeric' });
+	earlier.disabled = later.disabled = true;
+	try {
+		state.free = await freeTimes(Date.now(), until());
+	} catch {
+		state.live = false;
+		[heading.innerHTML, aside.innerHTML] = requestWords;
+	}
+	page.classList.remove('is-loading');
+	state.day = firstDay();
+	zoneLabel();
+	redraw();
+}
+
 state.day = firstDay();
 form.hidden = true;
+$('[data-full-next]')!.addEventListener('click', (e) => {
+	const day = Number((e.currentTarget as HTMLElement).dataset.day);
+	pickDay(day);
+	$<HTMLElement>('[aria-checked="true"]', daysBox)?.focus();
+});
 earlier.addEventListener('click', () => pickWeek(-1));
 later.addEventListener('click', () => pickWeek(1));
 more.addEventListener('click', () => {
@@ -707,8 +922,9 @@ more.addEventListener('click', () => {
 });
 arrows(daysBox, true);
 arrows(timesBox, false);
-setUpZones();
-redraw();
+const zoneLabel = setUpZones();
+if (state.live) load();
+else redraw();
 setUpBars();
 setUpScroll();
 setUpFrame();
