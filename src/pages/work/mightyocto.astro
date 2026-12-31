@@ -9,8 +9,6 @@ import Facts from '../../components/case/Facts.astro';
 import PartHead from '../../components/case/PartHead.astro';
 import Choice from '../../components/case/Choice.astro';
 import Numbers from '../../components/case/Numbers.astro';
-import SeeItLive from '../../components/case/SeeItLive.astro';
-import MagButton from '../../components/home/MagButton.astro';
 import Arms from '../../components/case/mightyocto/Arms.astro';
 import BrandType from '../../components/case/mightyocto/BrandType.astro';
 import Figure from '../../components/case/mightyocto/Figure.astro';
@@ -24,7 +22,6 @@ import { parts } from '../../data/mightyocto';
 import '../../styles/mightyocto.css';
 
 const line = 'Muci had the idea. I designed the brand first, then more than 100 screens of the web app with the team.';
-const site = 'https://mightyocto.ai';
 const pic = (name: string, w: number, h: number, alt: string) => ({ src: `/images/work/mightyocto/${name}.webp`, w, h, alt });
 const big = (name: string, alt: string, h = 1764) => ({ ...pic(name, 2480, h, alt), small: `/images/work/mightyocto/${name}-sm.webp` });
 const part = (i: number) => ({ icon: parts[i].icon, n: i + 1, name: parts[i].name, tone: parts[i].tone });
@@ -85,9 +82,6 @@ const numbers = [
 	<Opening label="MightyOcto · Web app" title="An AI workspace where documents get written, approved and remembered" line={line}>
 		<div class="cp-open__behind" slot="behind">
 			<Icon name="octo" class="at mo-open__mark" style="--x:760;--y:-90;--w:900;--h:900;--mx:150;--my:-40;--mw:450;--mh:450" />
-		</div>
-		<div class="cp-open__buttons cp-load" style="--i:3" slot="action">
-			<MagButton href={site} label="Visit the public site" size="live" variant="light" note="opens in a new tab" />
 		</div>
 		<div class="cp-art" style="--h:682;--mh:448">
 			<Octo name="guide" class="at mo-open__octo" style="--x:1030;--y:-254;--w:275;--h:550;--mx:212;--my:-8;--mw:138;--mh:275" />
@@ -522,19 +516,6 @@ const numbers = [
 		<Numbers items={numbers} />
 	</section>
 
-	<div class="mo-live">
-		<SeeItLive
-			heading="Meet MightyOcto in public"
-			text="The public site shows the app and takes applications for a free trial."
-			href={site}
-			address="mightyocto.ai"
-			button="Visit the public site"
-			src="/images/work/mightyocto/live.webp"
-			w={1392}
-			h={964}
-			alt="The top of the MightyOcto website: “The Ultimate AI-Powered Document Management Solution!”"
-		/>
-	</div>
 	<PartsBar />
 </CaseLayout>
 
