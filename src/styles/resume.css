@@ -1344,6 +1344,8 @@ html:not(.js) .rs-say {
 	}
 
 	.rs-hero__ctas {
+		/* Under 390px the two don’t fit side by side, so "Book a call" drops to its own line. */
+		flex-wrap: wrap;
 		gap: 10px;
 		margin-top: 16px;
 	}

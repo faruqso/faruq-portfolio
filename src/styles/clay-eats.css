@@ -1615,9 +1615,26 @@
 	}
 }
 
-/* Between phone and desktop the title stops short of the phone in the artwork. */
+/* Between phone and desktop the words stop short of the phone in the artwork. */
 @media (min-width: 768px) and (max-width: 1279px) {
 	.ce .cp-open__title {
 		max-width: 54vw;
+	}
+
+	.ce .cp-open__line {
+		max-width: min(580px, 54vw - 24px);
+	}
+}
+
+/* Tablets: the intro takes the phone's smaller size, and the map pin sits just under it. */
+@media (min-width: 768px) and (max-width: 999px) {
+	.ce .cp-open .cp-open__line {
+		margin-top: 16px !important;
+		font-size: var(--size-body);
+		line-height: 27px;
+	}
+
+	.ce-open .ce-pin {
+		--y: 655 !important;
 	}
 }
